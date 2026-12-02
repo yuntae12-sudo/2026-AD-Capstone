@@ -1,0 +1,66 @@
+{
+  "version": "five_behavior_v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "observation_semantics": "schema3_five_behavior_signals_execution_v1",
+  "command_interval_ticks": 5,
+  "completion_dwell_ticks": 10,
+  "maneuver_timeout_ticks": 120,
+  "stop_position_tolerance_m": 1.0,
+  "stop_speed_tolerance_mps": 0.2,
+  "stop_comfort_decel_mps2": 2.0,
+  "stop_line_margin_m": 0.5,
+  "completion_heading_deg": 10.0,
+  "merge_completion_progress_m": 2.0,
+  "merge_lookahead_m": 80.0,
+  "prediction_horizon_s": 3.0,
+  "prediction_step_s": 0.1,
+  "minimum_lane_gap_m": 3.0,
+  "lane_gap_time_s": 1.5,
+  "avoid_safety_tolerance_s": 0.05,
+  "avoid_progress_tolerance_mps": 0.1,
+  "lateral_target_cost": 0.2,
+  "maneuver_completion_bonus": 1.0,
+  "note": "STOP candidate correctness: relevant mission scope and nearest queue before farther map stop; immutable accepted targets and lifecycle unchanged.",
+  "obstruction_binding": "current_obstruction_v3",
+  "experimental_pd": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "longitudinal_kp": 10,
+    "authorization": "User approved shared Rule-Based/SAC PD comparison on 2026-11-23; adoption pending results"
+  },
+  "experimental_prediction": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "observed_rear_braking_window_v3",
+    "authorization": "User approved observed rear deceleration prediction comparison on 2026-11-23; adoption pending results"
+  },
+  "experimental_stop_release": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "available_progress_v2"
+  },
+  "experimental_lead_binding": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "lane_occupancy_v1"
+  },
+  "experimental_interpolation": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "local_five_point_v1",
+    "authorization": "User approved section 6 interpolation comparison 2026-11-23; adoption requires results review"
+  },
+  "avoid_completion": "safe_evasion_v2",
+  "mapped_boundary_projection": "connected_endpoint_v2",
+  "experimental_traffic": {
+    "status": "USER_APPROVED_SEPARATE_TRAINING_EXPERIMENT",
+    "model": "mapped_command_rear_idm_v3",
+    "ego_visible": true
+  },
+  "stop_goal_binding": "nearest_relevant_v2",
+  "follow_target_order": "physical_front_rear_v2",
+  "follow_binding_note": "Initial FOLLOW target must satisfy unchanged physical front/rear order. Side objects remain in all collision checks. Comparison only; old configuration retained.",
+  "experimental_prediction_velocity": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "observed_rear_position_linear_v1",
+    "modes": [
+      "KEEP"
+    ],
+    "authorization": "User authorized separate KEEP rear velocity comparison 2026-12-01; uses only current/past1s positions; adoption pending results."
+  }
+}

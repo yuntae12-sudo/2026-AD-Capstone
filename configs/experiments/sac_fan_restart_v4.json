@@ -1,0 +1,17 @@
+{
+  "scope": "HYBRID_SAC_FAN_REVERSE_RECOVERY_DIAGNOSTIC",
+  "total_candidates": 7,
+  "lateral_offsets_m": [0.0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6],
+  "low_speed_restart": {
+    "enter_speed_mps": 0.1,
+    "exit_speed_mps": 2.0,
+    "max_reference_acceleration_mps2": 1.5,
+    "max_reference_jerk_mps3": 18.0,
+    "recover_reverse_paths": true
+  },
+  "reward_ttc_threshold_s": 3.0,
+  "road_margin_m": 0.1,
+  "collision_margin_m": 0.3,
+  "deployment_status": "NOT_DEPLOYED",
+  "note": "Hybrid diagnostic: recover SAC paths reversing along the route, including moving deceleration. Full checker, actual anchor, pure-SAC learner and reward remain unchanged."
+}

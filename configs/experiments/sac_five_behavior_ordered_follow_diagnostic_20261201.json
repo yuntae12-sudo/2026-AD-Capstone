@@ -1,0 +1,34 @@
+{
+  "version": "five_behavior_joint_v1",
+  "environment_configuration": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+  "selector_configuration": "configs/experiments/sac_fan_stop_corridor_v7.json",
+  "initialization": "transfer_actor_only_fresh_critics_optimizers_alpha_replay",
+  "seed": 0,
+  "warmup_transitions": 5000,
+  "minimum_replay_per_mode": 64,
+  "batch_size": 256,
+  "replay_capacity": 10000,
+  "online_updates": 1000,
+  "checkpoint_every_episodes": 25,
+  "evaluation_every_updates": 500,
+  "evaluation_scenes_per_mode": 3,
+  "maximum_episodes": 10000,
+  "maximum_episodes_without_update": 500,
+  "note": "FOLLOW initial target precondition fix. Rebind into a new manifest; no old replay resume. Fixed model verification first.",
+  "actor_source": "outputs/sac_refresh_matched10000_20261121/control10000",
+  "actor_source_learner_sha256": "95f0ff79ed4994292bde8cd544df88ecdd1b52c15fc004db577f4dadcafcb993",
+  "training_permitted": false,
+  "pilot_admission": {
+    "status": "USER_AUTHORIZED_LIMITED_PILOT_WITH_KNOWN_LIMITATIONS",
+    "default_adoption": false,
+    "driving_qualified": false,
+    "known_limitations": [
+      "initial rear handoff acceleration/jerk mismatch in 13aa",
+      "one supplemental MERGE validation scene; record ends before STOP completion",
+      "full validation/multiple seeds/independent test pending"
+    ],
+    "evidence": "outputs/sac_mapped_rear_20261130/completion.json"
+  },
+  "traffic_protocol": "mapped_command_rear_idm_v3",
+  "pilot_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING"
+}

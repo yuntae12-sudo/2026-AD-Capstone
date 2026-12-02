@@ -1,0 +1,317 @@
+{
+  "scene_id": "21f584ad2dd5d7b8",
+  "tick": 59,
+  "ego": {
+    "position": [
+      8222.529296875,
+      4743.93359375
+    ],
+    "velocity": [
+      2.843749523162842,
+      -0.008858812041580677
+    ],
+    "acceleration": [
+      -1.9998908042907715,
+      -0.015925257466733456
+    ],
+    "acceleration_valid": true,
+    "yaw": -0.0031151771545410156,
+    "length": 5.285999774932861,
+    "width": 2.3320000171661377,
+    "prediction_deceleration_mps2": 0.0
+  },
+  "memory": {
+    "previous_e_y": -0.003386265607778156,
+    "previous_e_v": -0.19998303448020405,
+    "filtered_de_y": 0.011818603156359544,
+    "filtered_de_v": -7.524870926960722e-05,
+    "last_a": -1.999837875366211,
+    "last_kappa": -0.0024726209230720997,
+    "errors_valid": true,
+    "applied_control_valid": true
+  },
+  "detail": {
+    "source": "COMMAND_AWARE_REFERENCE",
+    "active": true,
+    "profile_status": "PD_AWARE_DISTANCE_SHAPED_RESIDUAL",
+    "action_semantics": "pd_aligned_linear_model_experimental_v1",
+    "rule_assistance": true,
+    "mode": "KEEP",
+    "not_a_learned_policy_improvement": true,
+    "desired_speed_mps": 0.2086418458478016,
+    "desired_acceleration_mps2": -2.0,
+    "requested_first_reference_speed_mps": 2.6437644877672737,
+    "known_distance_m": 1.043209229239008,
+    "generator_jerk_budget_mps3": 16.0,
+    "rear_entry_speed_objective": false,
+    "finite_map_end_reserve_m": 1.05,
+    "post_lateral_keep_recovery": true,
+    "longitudinal_kp": 10.0,
+    "first_reference_speed_mps": 2.6008331483438645,
+    "residual_attenuation": "uniform_over_predicted_horizon",
+    "approach_deceleration_mps2": 0.45,
+    "straight_pd_distance_constraint": false,
+    "stop_pd_distance_constraint": false,
+    "settling_stop": false,
+    "settling_generator_reserve_release_m": 0.0,
+    "low_speed_curved_launch": false,
+    "traffic_goal_offset_m": 0.85,
+    "approach_alignment": "SHAPED_FULL_CHECK_REQUIRED",
+    "rear_approaching_traffic_stop": false,
+    "rear_position_constraint": {
+      "active": false
+    },
+    "stop_bound_refinements": 0,
+    "stop_bound_correction_m": 0.0,
+    "avoid_progress_limit_m": null,
+    "progress_envelope": {
+      "minimum_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_m": [
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008,
+        1.043209229239008
+      ],
+      "front_count": 0,
+      "rear_count": 0
+    },
+    "coordinate_jerk_cap_removed": true,
+    "lateral_physics_refinement": true,
+    "continued_lateral_physics": true,
+    "alignment_refinement": [
+      {
+        "assumed": null,
+        "actual": [
+          11,
+          false
+        ]
+      },
+      {
+        "assumed": [
+          11,
+          false
+        ],
+        "actual": [
+          11,
+          false
+        ]
+      }
+    ],
+    "alignment_status": "CONSISTENT",
+    "candidate_model": "affine_fixed_observed_suffix",
+    "execution_alignment": "unchanged_full_xy"
+  },
+  "variants": [
+    {
+      "request": 2.6437644877672737,
+      "current_feasible": true,
+      "actual_ref": 2.600833148343865,
+      "pd_acceleration": -2.4507790639458022,
+      "next_speed": 2.598685415163612,
+      "next_distance": 0.7710867924029179,
+      "next_feasible": false
+    },
+    {
+      "request": 2.4785292072818192,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499876,
+      "pd_acceleration": -2.8398353103076843,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 2.3132939267963644,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076914,
+      "next_speed": 2.5597797905274233,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 2.14805864631091,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499876,
+      "pd_acceleration": -2.8398353103076843,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 1.9828233658254553,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499875,
+      "pd_acceleration": -2.839835310307677,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 1.8175880853400006,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499875,
+      "pd_acceleration": -2.839835310307677,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 1.6523528048545462,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499875,
+      "pd_acceleration": -2.839835310307677,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 1.4871175243690915,
+      "current_feasible": true,
+      "actual_ref": 2.563780172499875,
+      "pd_acceleration": -2.839835310307677,
+      "next_speed": 2.559779790527424,
+      "next_distance": 0.7730320736347273,
+      "next_feasible": true
+    },
+    {
+      "request": 1.3218822438836368,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076985,
+      "next_speed": 2.5597797905274224,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 1.1566469633981822,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076985,
+      "next_speed": 2.5597797905274224,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.9914116829127275,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076985,
+      "next_speed": 2.5597797905274224,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.8261764024272731,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076985,
+      "next_speed": 2.5597797905274224,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.6609411219418184,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076985,
+      "next_speed": 2.5597797905274224,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.49570584145636376,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076914,
+      "next_speed": 2.5597797905274216,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.3304705609709093,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076914,
+      "next_speed": 2.5597797905274216,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.16523528048545444,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076914,
+      "next_speed": 2.5597797905274216,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    },
+    {
+      "request": 0.0,
+      "current_feasible": true,
+      "actual_ref": 2.5637801724998743,
+      "pd_acceleration": -2.8398353103076914,
+      "next_speed": 2.5597797905274216,
+      "next_distance": 0.7730320736347274,
+      "next_feasible": true
+    }
+  ],
+  "note": "1D same-state candidate feasibility probe only; no relaxed limits or rollout"
+}

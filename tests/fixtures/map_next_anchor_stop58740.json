@@ -1,0 +1,35 @@
+{
+  "ego": {
+    "position": [
+      6164.048828125,
+      1251.950927734375
+    ],
+    "velocity": [
+      -0.2131963074207306,
+      0.34777510166168213
+    ],
+    "acceleration": [
+      -0.041317641735076904,
+      0.06858855485916138
+    ],
+    "acceleration_valid": true,
+    "yaw": 2.120741128921509,
+    "length": 5.285999774932861,
+    "width": 2.3320000171661377,
+    "prediction_deceleration_mps2": 0.0,
+    "prediction_acceleration_mps2": 0.0
+  },
+  "memory": {
+    "previous_e_y": -0.0008661379313345957,
+    "previous_e_v": 0.008112800137227927,
+    "filtered_de_y": 0.005352281586752659,
+    "filtered_de_v": -0.010583017676009977,
+    "last_a": 0.08006969839334488,
+    "last_kappa": -0.0038551802281290293,
+    "errors_valid": true,
+    "applied_control_valid": true
+  },
+  "remaining": 0.1894534023945468,
+  "first_reference": 0.4153739918919824,
+  "source": "maproom-curved-prototype STOP58740 tick176"
+}

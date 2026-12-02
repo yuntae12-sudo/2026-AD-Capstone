@@ -1,0 +1,23 @@
+{
+  "version": "sac_supplemental_evaluation_v1",
+  "status": "USER_APPROVED_DEVELOPMENT_EVALUATION_ONLY",
+  "authorized_date_kst": "2026-11-30",
+  "authorization": "User approved mapped rear comparison and new MERGE evaluation-only registration; frozen splits retained.",
+  "not_independent_test": true,
+  "source": "official_validation",
+  "scenes": [
+    {
+      "scene_id": "a7ca30004525fc17",
+      "raw_sha256": "959439e8b50ebc4876a1d564dbf3b220457456e4155203f8603dd54962fc36fd",
+      "group_id": "a7ca30004525fc17",
+      "source_shard": "validation.tfrecord-00021-of-00150",
+      "record_index": 186,
+      "conditions": [
+        [
+          10,
+          "MERGE"
+        ]
+      ]
+    }
+  ]
+}

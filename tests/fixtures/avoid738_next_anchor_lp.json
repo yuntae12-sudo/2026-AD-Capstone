@@ -1,0 +1,14 @@
+{
+  "description": "Derived linear-program fixture, not raw WOMD data or a policy rollout",
+  "source": "outputs/sac_deadline_rootcause_20261201/avoid738-lp-3-1.npz",
+  "source_scene": "738b41cf13a785f8",
+  "source_tick": 3,
+  "source_arm": "finite-stop-rule-postavoid",
+  "solver": "scipy.optimize.linprog(method=highs), SciPy1.15.3",
+  "original_status": 4,
+  "original_message": "(HiGHS Status 0: Not Set)",
+  "same_problem_without_presolve_status": 0,
+  "primal_feasibility_tolerance": 1e-9,
+  "dual_feasibility_tolerance": 1e-9,
+  "note": "Internal solver error is not an infeasibility certificate. Full trajectory checks remain required."
+}
