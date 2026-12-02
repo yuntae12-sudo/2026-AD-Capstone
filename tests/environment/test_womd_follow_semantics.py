@@ -89,7 +89,8 @@ def test_virtual_pd_overtaking_is_rejected(monkeypatch):
     e.reset(following_scene(offset=4.4, lateral=True), provider_spec="fixed_follow")
     trajectory = Trajectory(scripted_proposal(e, e.token))
 
-    def overshoot(trajectory, ego, memory, tick, source=Source.NEW):
+    def overshoot(trajectory, ego, memory, tick, source=Source.NEW, *, longitudinal_kp=6.0):
+        assert longitudinal_kp == 6.0
         return ControlCommand(tick, 1.0, 0.0, source, False, None), replace(
             memory, last_a=1.0, last_kappa=0.0
         )

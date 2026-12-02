@@ -6,6 +6,7 @@ import numpy as np
 from src.environment.womd_control.environment import SACPlanningEnvironment
 from src.environment.womd_control.geometry import box, overlaps
 from src.training.sac.collector import collect_step
+from .sac_evidence import require_paired, frame_at
 
 
 class CapturingEnvironment(SACPlanningEnvironment):
@@ -135,28 +136,3 @@ def capture(scenario, provider, proposer, label, seed=0, max_ticks=200):
             reasons=dict(Counter(f["reason"] for f in steps)),
         ),
     )
-
-
-def require_paired(episodes):
-    if len(episodes) != 2:
-        raise ValueError("comparison requires exactly two episodes")
-    a, b = episodes
-    if (a["scene_id"], a["provider"], a["seed"]) != (
-        b["scene_id"],
-        b["provider"],
-        b["seed"],
-    ):
-        raise ValueError("comparison scene/provider/seed mismatch")
-    if a["frames"][0] != b["frames"][0] or a["map"] != b["map"]:
-        raise ValueError("comparison initial states/map mismatch")
-    for episode in episodes:
-        if [f["tick"] for f in episode["frames"]] != list(
-            range(len(episode["frames"]))
-        ):
-            raise ValueError("noncontiguous visualization ticks")
-
-
-def frame_at(episode, tick):
-    """Hold the final state with an explicit ended flag; never invent future motion."""
-    index = min(tick, len(episode["frames"]) - 1)
-    return episode["frames"][index], tick > index

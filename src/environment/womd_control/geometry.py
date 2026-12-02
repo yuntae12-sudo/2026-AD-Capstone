@@ -304,11 +304,13 @@ class Route:
         return False
 
 
-def build_route(scenario, ego, frame):
+def build_route(scenario, ego, frame, *, extended=False, start_lane_id=None):
     features = {int(f.id): f for f in scenario.map_features}
     lanes = {i: f.lane for i, f in features.items() if f.HasField("lane")}
     candidates = []
     for lane_id, lane in lanes.items():
+        if start_lane_id is not None and lane_id != start_lane_id:
+            continue
         if len(lane.polyline) < 2:
             continue
         xy = np.array([(p.x, p.y) for p in lane.polyline])
@@ -327,10 +329,10 @@ def build_route(scenario, ego, frame):
             lane = lanes[lane_id]
             for section in _lane_sections(lane, features):
                 center, left, right, _, _, _ = section
-                if contains_box(
+                if (start_lane_id is not None or contains_box(
                     np.concatenate([left, right[::-1]]),
                     box(ego.position, ego.yaw, ego.length, ego.width, 0.1),
-                ):
+                )):
                     valid.append((lane_id, section))
         except ResetRejected as error:
             reasons.append(str(error))
@@ -346,7 +348,7 @@ def build_route(scenario, ego, frame):
         if lane_id in lane_ids or lane_id not in lanes:
             raise ResetRejected("INVALID_ROUTE_TOPOLOGY")
         lane = lanes[lane_id]
-        if len(lane.entry_lanes) > 1 or lane.interpolating:
+        if (len(lane.entry_lanes) > 1 and not extended) or lane.interpolating:
             raise ResetRejected("MERGE_OR_INTERSECTION_OUTSIDE_INITIAL_ODD")
         speed = float(lane.speed_limit_mph) * 0.44704
         if not np.isfinite(speed) or speed <= 0:
@@ -397,14 +399,14 @@ def build_route(scenario, ego, frame):
         if len(lane.exit_lanes) != 1:
             raise ResetRejected("AMBIGUOUS_OR_SHORT_ROUTE")
         lane_id = int(lane.exit_lanes[0])
-    if scenario.dynamic_map_states:
+    if scenario.dynamic_map_states and not extended:
         if any(
             int(light.lane) in lane_ids
             for light in scenario.dynamic_map_states[frame].lane_states
         ):
             raise ResetRejected("SIGNALIZED_ROUTE_OUTSIDE_INITIAL_ODD")
     for feature in features.values():
-        if feature.HasField("stop_sign") and set(feature.stop_sign.lane).intersection(
+        if not extended and feature.HasField("stop_sign") and set(feature.stop_sign.lane).intersection(
             lane_ids
         ):
             raise ResetRejected("STOP_SIGN_OUTSIDE_INITIAL_ODD")

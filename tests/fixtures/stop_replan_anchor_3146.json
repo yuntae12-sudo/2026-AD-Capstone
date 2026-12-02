@@ -1,0 +1,189 @@
+{
+  "scope": "RECORDED_STOP_REPLAN_REGRESSION",
+  "scene_id": "3146fdf68712e359",
+  "tick": 185,
+  "ego": {
+    "position": [
+      -9607.0302734375,
+      13304.0615234375
+    ],
+    "velocity": [
+      -0.8038584589958191,
+      0.5712411403656006
+    ],
+    "acceleration": [
+      0.6375551223754883,
+      -0.45643150806427
+    ],
+    "acceleration_valid": true,
+    "yaw": 2.5237720012664795,
+    "length": 5.285999774932861,
+    "width": 2.3320000171661377,
+    "prediction_deceleration_mps2": 0.0,
+    "prediction_acceleration_mps2": 0.0
+  },
+  "memory": {
+    "previous_e_y": 0.0010341759437444142,
+    "previous_e_v": -0.07825062595887122,
+    "filtered_de_y": 0.0010451068876543676,
+    "filtered_de_v": -0.0158568693854155,
+    "last_a": -0.7840919494628906,
+    "last_kappa": 0.002514796331524849,
+    "errors_valid": true,
+    "applied_control_valid": true
+  },
+  "reference": {
+    "source": "COMMAND_AWARE_REFERENCE",
+    "active": true,
+    "profile_status": "PD_AWARE_DISTANCE_SHAPED_RESIDUAL",
+    "action_semantics": "pd_map_bounded_avoid_experimental_v1",
+    "rule_assistance": true,
+    "mode": "STOP",
+    "not_a_learned_policy_improvement": true,
+    "desired_speed_mps": 0.0,
+    "desired_acceleration_mps2": -0.7889252892568521,
+    "requested_first_reference_speed_mps": 0.9073701583551588,
+    "known_distance_m": 0.2025827232318534,
+    "generator_jerk_budget_mps3": 18.5,
+    "rear_entry_speed_objective": false,
+    "finite_map_end_reserve_m": 1.05,
+    "post_lateral_keep_recovery": false,
+    "longitudinal_kp": 10.0,
+    "first_reference_speed_mps": 0.8165495030790465,
+    "residual_attenuation": "uniform_over_predicted_horizon",
+    "approach_deceleration_mps2": 0.45,
+    "straight_pd_distance_constraint": false,
+    "stop_pd_distance_constraint": true,
+    "settling_stop": false,
+    "settling_generator_reserve_release_m": 0.0,
+    "low_speed_curved_launch": false,
+    "traffic_goal_offset_m": 0.85,
+    "approach_alignment": "SHAPED_FULL_CHECK_REQUIRED",
+    "rear_approaching_traffic_stop": false,
+    "rear_position_constraint": {
+      "active": false
+    },
+    "stop_bound_refinements": 0,
+    "stop_bound_correction_m": 0.0,
+    "stop_bound_checks": [
+      {
+        "reference_excess_m": 0.0,
+        "virtual_excess_m": 0.0
+      }
+    ],
+    "avoid_progress_limit_m": null,
+    "progress_envelope": null,
+    "coordinate_jerk_cap_removed": true,
+    "lateral_physics_refinement": true,
+    "continued_lateral_physics": false,
+    "alignment_refinement": [
+      {
+        "assumed": null,
+        "actual": [
+          17,
+          false
+        ]
+      },
+      {
+        "assumed": [
+          17,
+          false
+        ],
+        "actual": [
+          17,
+          false
+        ]
+      }
+    ],
+    "alignment_status": "CONSISTENT",
+    "candidate_model": "affine_fixed_observed_suffix",
+    "execution_alignment": "unchanged_full_xy",
+    "stop_alignment_scope": "entire_predicted_horizon",
+    "map_bounded_avoid_knots": true,
+    "stop_feasibility_trial": {
+      "rest_objective": true,
+      "front_count": 2,
+      "rear_count": 0,
+      "map_stop_present": false,
+      "maximum_goal_progress_m": 1.4925827232318534,
+      "minimum_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_m": [
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534,
+        1.4925827232318534
+      ],
+      "requested_first_reference_mps": 0.0,
+      "feasible": true
+    },
+    "stop_geometry": "mapped_moving_heading_v2",
+    "residual_projection_scale": 1.0,
+    "residual_projection_checks": 1,
+    "next_anchor_model": "static_pd_two_step_v1",
+    "next_anchor_scope": "static_longitudinal_bounds_only",
+    "finite_map_generation": "physical_room_conditional_next_v3",
+    "generator_physical_bounds": [],
+    "next_anchor_position_roundoff_m": 0.0013810679320049757,
+    "implicit_next_anchor_active": true,
+    "conditional_next_anchor_audit": [],
+    "launch_jerk_cap": "ordinary_budget_with_physical_lateral_constraints"
+  },
+  "source": "outputs/sac_deadline_rootcause_20261201/stop-refined-follow-sac"
+}

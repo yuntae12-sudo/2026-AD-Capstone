@@ -55,6 +55,59 @@ def test_inside_rejects_symlink_escape(tmp_path):
         data.inside(root / "escape/private.json", root)
 
 
+def fan_fixture(tmp_path):
+    root = tmp_path / "run"
+    model = root / "control"
+    write(model / "report.json", dict(arms=dict(online=dict(learner_sha256="known-model"))))
+    gif = tmp_path / "fan/comparison.gif"
+    gif.parent.mkdir(parents=True)
+    gif.write_bytes(b"GIF89a")
+    manifest = dict(scope="SAVED_SEVEN_FAN_VISUALIZATION", parent_experiment="run",
+                    source_model="run/control", source_learner_sha256="known-model",
+                    artifacts=[dict(path="fan/comparison.gif", title="7 candidates")])
+    write(tmp_path / "fan/fan-media.json", manifest)
+    return root, dict(models=dict(control=str(model))), manifest
+
+
+def test_fan_media_is_labeled_and_bound_to_its_parent_model(tmp_path):
+    root, decision, manifest = fan_fixture(tmp_path)
+    rows = data.fan_media(root, tmp_path, decision)
+    assert len(rows) == 1 and rows[0]["period"] == "fan"
+    manifest["source_learner_sha256"] = "other-model"
+    write(tmp_path / "fan/fan-media.json", manifest)
+    assert data.fan_media(root, tmp_path, decision) == []
+
+
+def test_fan_media_never_attaches_to_a_different_experiment(tmp_path):
+    root, decision, manifest = fan_fixture(tmp_path)
+    manifest["parent_experiment"] = "different-run"
+    write(tmp_path / "fan/fan-media.json", manifest)
+    assert data.fan_media(root, tmp_path, decision) == []
+
+
+def test_latest_diagnostic_can_lead_without_removing_earlier_gifs(tmp_path):
+    root, decision, manifest = fan_fixture(tmp_path)
+    (tmp_path / "fan/latest.gif").write_bytes(b"GIF89a")
+    (tmp_path / "fan/reasons.png").write_bytes(b"PNG")
+    manifest["artifacts"].append(dict(path="fan/latest.gif", title="Latest reverse recheck",
+                                       priority=10, note="Hybrid; collisions remain", analysis_path="fan/reasons.png"))
+    write(tmp_path / "fan/fan-media.json", manifest)
+    rows = data.fan_media(root, tmp_path, decision)
+    assert [r["path"] for r in rows] == ["fan/latest.gif", "fan/comparison.gif"]
+    assert rows[0]["note"] == "Hybrid; collisions remain"
+    assert rows[0]["analysis_path"] == "fan/reasons.png"
+
+
+def test_fan_media_rejects_symlink_escape(tmp_path):
+    root, decision, manifest = fan_fixture(tmp_path)
+    outside = tmp_path.parent / (tmp_path.name + "-outside.gif")
+    outside.write_bytes(b"GIF89a")
+    (tmp_path / "fan/escape.gif").symlink_to(outside)
+    manifest["artifacts"] = [dict(path="fan/escape.gif")]
+    write(tmp_path / "fan/fan-media.json", manifest)
+    assert data.fan_media(root, tmp_path, decision) == []
+
+
 def test_snapshot_displays_current_and_reused_separately(tmp_path):
     root = tmp_path / "run"
     model = root / "candidate120"

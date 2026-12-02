@@ -48,7 +48,7 @@ def save_checkpoint(path, state, replay, versions, run_state, *, episode_boundar
         raise
 
 
-def load_checkpoint(path, template, versions):
+def load_checkpoint(path, template, versions, *, replay_type=Replay):
     path = Path(path)
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest["versions"] != versions or not manifest["episode_boundary"]:
@@ -60,4 +60,4 @@ def load_checkpoint(path, template, versions):
         ):
             raise ValueError("checkpoint checksum mismatch")
     state = serialization.from_bytes(template, (path / "learner.msgpack").read_bytes())
-    return state, Replay.load(path / "replay.npz", versions), manifest["run_state"]
+    return state, replay_type.load(path / "replay.npz", versions), manifest["run_state"]

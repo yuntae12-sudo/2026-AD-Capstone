@@ -9,7 +9,7 @@ import uuid
 
 import numpy as np
 
-from src.contracts.observation import CoreObservation
+from src.contracts.observation import CoreObservation, PPOObservation
 from src.contracts.planning import (
     BehaviorCommand,
     CommandDraft,
@@ -64,7 +64,7 @@ class Boundary:
     terminated: bool
     truncated: bool
     terminal_reason: TerminalReason | None
-    ppo_observation: None = None  # this milestone uses an explicit fixed provider
+    ppo_observation: PPOObservation | None = None
 
 
 @dataclass(frozen=True)
@@ -105,6 +105,7 @@ class SACPlanningEnvironment:
     def __init__(self):
         self._initialized = False
         self._step_cache = {}
+        self.longitudinal_kp = 6.0
 
     @property
     def frame(self):
@@ -268,7 +269,7 @@ class SACPlanningEnvironment:
                 raise ResetRejected("INITIAL_LATERAL_ACCELERATION_LIMIT")
             if abs(cross / ego.speed**3) > 0.3 + 1e-6:
                 raise ResetRejected("INITIAL_CURVATURE_LIMIT")
-        self.route = build_route(scenario, ego, self.frame)
+        self.route = self._build_route(scenario, ego, self.frame)
         if np.dot(project(self.route.center, ego.position)[2], ego.velocity) < -0.01:
             raise ResetRejected("INITIAL_REVERSE_VELOCITY")
         if ego.speed > min(15, self.route.speed_limit(ego.position)) + 1e-6:
@@ -363,6 +364,12 @@ class SACPlanningEnvironment:
         self._refresh_target()
         self._initialized = True
         return self._boundary()
+
+    def _build_route(self, scenario, ego, frame):
+        return build_route(scenario, ego, frame)
+
+    def _after_physics(self, executed):
+        """Optional lifecycle hook; the fixed-provider environment is unchanged."""
 
     def _require(self, token):
         if not self._initialized:
@@ -523,12 +530,16 @@ class SACPlanningEnvironment:
                 position=target.position
                 + target.velocity * (self.tick - self.target_last_tick) * DT,
             )
+        return self._prediction_objects(objects)
+
+    def _prediction_objects(self, objects):
         return list(objects.values())
 
     def _actual_failure(self):
         import jax
 
         self._actual_events = ()
+        self._actual_collision_contacts = []
         ego = self.ego
         if (
             not np.isfinite(
@@ -547,11 +558,27 @@ class SACPlanningEnvironment:
             self.metrics_valid = False
             return TerminalReason.DATA_CORRUPTION
         collision = False
-        for other in objects.values():
-            if overlaps(
-                rectangle, box(other.position, other.yaw, other.length, other.width)
-            ):
+        forward = np.array([np.cos(ego.yaw), np.sin(ego.yaw)])
+        left = np.array([-forward[1], forward[0]])
+        for other_id, other in objects.items():
+            if overlaps(rectangle, box(other.position, other.yaw, other.length, other.width)):
                 collision = True
+                relative = np.asarray(other.position, dtype=np.float64) - ego.position
+                longitudinal = float(np.dot(relative, forward))
+                lateral = float(np.dot(relative, left))
+                self._actual_collision_contacts.append(dict(
+                    actor_id=int(other_id),
+                    relative_longitudinal_m=longitudinal,
+                    relative_lateral_m=lateral,
+                    relative_longitudinal_velocity_mps=float(
+                        np.dot(np.asarray(other.velocity, dtype=np.float64) - ego.velocity, forward)),
+                    center_side=("AHEAD" if longitudinal > 0.5 else
+                                 "BEHIND" if longitudinal < -0.5 else "ALIGNED"),
+                    actor_position_world_xy_m=np.asarray(other.position, dtype=np.float64).tolist(),
+                    actor_yaw_rad=float(other.yaw),
+                    actor_length_m=float(other.length),
+                    actor_width_m=float(other.width),
+                ))
         trajectory = jax.tree_util.tree_map(
             lambda x: x[
                 self.ego_index : self.ego_index + 1, self.frame : self.frame + 1
@@ -606,7 +633,7 @@ class SACPlanningEnvironment:
             raise ContractError("ANCHOR_MISMATCH")
         if not self.command.is_valid_at(self.tick):
             raise ContractError("EXPIRED_COMMAND")
-        trajectory = Trajectory(proposal)
+        trajectory = self._trajectory(proposal)
         objects = self._check_objects()
         check = self._check(trajectory, objects)
         attempts = [
@@ -656,13 +683,21 @@ class SACPlanningEnvironment:
             control, new_memory = emergency(ego, self.memory, self.tick)
         else:
             control, new_memory = pd_control(
-                chosen, ego, self.memory, self.tick, source
+                chosen, ego, self.memory, self.tick, source,
+                longitudinal_kp=self.longitudinal_kp,
             )
         return self._advance(
             proposal, check, control, new_memory, chosen, tuple(attempts)
         )
 
+    def _trajectory(self, proposal):
+        return Trajectory(proposal, interpolation_method=getattr(self, 'interpolation_method', 'central_three_point_v1'))
+
     def _check(self, trajectory, objects):
+        if not trajectory.stationary_alignment_enabled:
+            raise ContractError('CANDIDATE_LINEAR_MODEL_NOT_EXECUTABLE')
+        if trajectory.interpolation_method != getattr(self, 'interpolation_method', 'central_three_point_v1'):
+            raise ContractError('INTERPOLATION_VERSION_MISMATCH')
         ego = self.ego
         # FOLLOW must respect its original target; the target is never rebound.
         target = None
@@ -686,6 +721,7 @@ class SACPlanningEnvironment:
             self.memory,
             self.tick,
             follow_target=target,
+            longitudinal_kp=self.longitudinal_kp,
         )
 
     def _braking_trajectory(self):
@@ -729,7 +765,7 @@ class SACPlanningEnvironment:
             sequence="brake",
             model_version="checked-brake-v2",
         )
-        return Trajectory(proposal)
+        return self._trajectory(proposal)
 
     def step_forced(self, token):
         self._require(token)
@@ -861,6 +897,7 @@ class SACPlanningEnvironment:
             float(s - self.route.start_s),
             self.goal_satisfied,
         )
+        self._after_physics(executed)
         boundary = self._boundary()
         return (
             StepResult(

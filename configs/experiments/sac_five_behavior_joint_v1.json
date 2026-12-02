@@ -1,0 +1,18 @@
+{
+  "version": "five_behavior_joint_v1",
+  "environment_configuration": "configs/experiments/sac_five_behavior_v1.json",
+  "selector_configuration": "configs/experiments/sac_fan_adaptive_v5.json",
+  "initialization": "fresh_actor_critics_optimizers_alpha_replay",
+  "seed": 0,
+  "warmup_transitions": 5000,
+  "minimum_replay_per_mode": 64,
+  "batch_size": 256,
+  "replay_capacity": 10000,
+  "online_updates": 1000,
+  "checkpoint_every_episodes": 25,
+  "evaluation_every_updates": 500,
+  "evaluation_scenes_per_mode": 3,
+  "maximum_episodes": 10000,
+  "maximum_episodes_without_update": 500,
+  "note": "Initial joint experiment budget, not a performance threshold. Native scenes only, fresh self experience, BC0/teacher0. Scripted masked command supplier, not trained PPO. Missing validation modes remain NOT_EVALUATED."
+}

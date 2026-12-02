@@ -1,0 +1,35 @@
+{
+  "version": "five_behavior_v1",
+  "status": "EXPERIMENTAL_NOT_ADOPTED",
+  "observation_semantics": "schema3_five_behavior_signals_execution_v1",
+  "command_interval_ticks": 5,
+  "completion_dwell_ticks": 10,
+  "maneuver_timeout_ticks": 120,
+  "stop_position_tolerance_m": 1.0,
+  "stop_speed_tolerance_mps": 0.2,
+  "stop_comfort_decel_mps2": 2.0,
+  "stop_line_margin_m": 0.5,
+  "completion_heading_deg": 10.0,
+  "merge_completion_progress_m": 2.0,
+  "merge_lookahead_m": 80.0,
+  "prediction_horizon_s": 3.0,
+  "prediction_step_s": 0.1,
+  "minimum_lane_gap_m": 3.0,
+  "lane_gap_time_s": 1.5,
+  "avoid_safety_tolerance_s": 0.05,
+  "avoid_progress_tolerance_mps": 0.1,
+  "lateral_target_cost": 0.2,
+  "maneuver_completion_bonus": 1.0,
+  "note": "Unadopted v2 obstruction binding plus traffic STOP only for a currently forward obstruction. Rear objects remain in collision prediction. New manifest required.",
+  "obstruction_binding": "current_obstruction_v3",
+  "experimental_pd": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "longitudinal_kp": 10,
+    "authorization": "User approved shared Rule-Based/SAC PD comparison on 2026-11-23; adoption pending results"
+  },
+  "experimental_prediction": {
+    "status": "COMPARISON_ONLY_NOT_ADOPTED",
+    "model": "observed_rear_half_braking_v1",
+    "authorization": "User approved observed rear deceleration prediction comparison on 2026-11-23; adoption pending results"
+  }
+}

@@ -11,6 +11,7 @@ import numpy as np
 
 from src.contracts.planning import ControlCommand, DT, Source, WaypointProposal
 from .geometry import box, overlaps, project, wrap
+from .interpolation import current_interpolation, validate_interpolation, knot_derivatives
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,8 @@ class Ego:
     yaw: float
     length: float
     width: float
+    prediction_deceleration_mps2: float = 0.0
+    prediction_acceleration_mps2: float = 0.0
 
     @property
     def speed(self):
@@ -48,6 +51,8 @@ class CheckResult:
     max_position_error_m: float = 0.0
     max_speed_error_mps: float = 0.0
     violations: tuple[str, ...] = ()
+    first_failure: dict | None = None
+    sweep_diagnostics: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -84,22 +89,42 @@ def tracking_error(trajectory, ego, time):
 
 
 class Trajectory:
-    def __init__(self, proposal: WaypointProposal):
+    def __init__(self, proposal: WaypointProposal, *, interpolation_method=None, align_stationary_suffix=True,
+                 model_stationary_suffix=None):
+        self.stationary_alignment_enabled = bool(align_stationary_suffix)
+        self.interpolation_method = validate_interpolation(current_interpolation() if interpolation_method is None else interpolation_method)
         self.proposal = proposal
         self.start = proposal.generated_tick * DT
         self.end = self.start + 3.0
         p = np.vstack([proposal.anchor_world_xy, proposal.xy_world]).copy()
-        v, a = np.zeros_like(p), np.zeros_like(p)
-        v[0], a[0] = proposal.anchor_velocity_world, proposal.anchor_acceleration_world
-        v[1:30] = (p[2:] - p[:-2]) / (2 * DT)
-        a[1:30] = (p[2:] - 2 * p[1:30] + p[:-2]) / DT**2
-        v[30] = (3 * p[30] - 4 * p[29] + p[28]) / (2 * DT)
-        a[30] = (p[30] - 2 * p[29] + p[28]) / DT**2
+        v, a = knot_derivatives(p, proposal.anchor_velocity_world,
+                                proposal.anchor_acceleration_world, self.interpolation_method)
         # Only a terminal near-stationary suffix may be aligned (<= 1 mm).
         self.edited_indices = ()
         self.max_edit_m = 0.0
-        for first in range(1, 29):
+        if model_stationary_suffix is not None:
+            # An affine model of one already observed alignment regime. This
+            # is solver-only; environment._check rejects unaligned models.
+            first, use_anchor = model_stationary_suffix
+            if self.stationary_alignment_enabled or not 1 <= first <= 28:
+                raise ValueError('fixed suffix is only valid for candidate models')
+            old = p[first:].copy()
+            p[first:] = p[0] if use_anchor else p[first]
+            v, a = knot_derivatives(p, proposal.anchor_velocity_world,
+                                    proposal.anchor_acceleration_world, self.interpolation_method)
+            v[first:], a[first:] = 0, 0
+            self.edited_indices = tuple(range(first, 31))
+            self.max_edit_m = float(np.max(np.linalg.norm(old-p[first:], axis=1)))
+        for first in range(1, 29) if self.stationary_alignment_enabled else ():
             if np.max(np.linalg.norm(p[first:] - p[first], axis=1)) <= 0.001:
+                # A short spatial suffix is not necessarily stationary: a
+                # braking curve can still have nonzero velocity/acceleration.
+                # Snapping that suffix and forcing its derivatives to zero
+                # introduces an artificial jerk spike at its entrance.
+                # Align numerical rest only; otherwise preserve the proposal.
+                if (np.max(np.linalg.norm(v[first:], axis=1)) > 0.001
+                        or np.max(np.linalg.norm(a[first:], axis=1)) > 0.01):
+                    continue
                 old = p[first:].copy()
                 if (
                     first == 1
@@ -113,8 +138,8 @@ class Trajectory:
                 self.max_edit_m = float(np.max(np.linalg.norm(old - p[first:], axis=1)))
                 self.edited_indices = tuple(range(first, 31))
                 # Recompute the neighboring finite difference after editing.
-                v[1:30] = (p[2:] - p[:-2]) / (2 * DT)
-                a[1:30] = (p[2:] - 2 * p[1:30] + p[:-2]) / DT**2
+                v, a = knot_derivatives(p, proposal.anchor_velocity_world,
+                                        proposal.anchor_acceleration_world, self.interpolation_method)
                 v[first:], a[first:] = 0, 0
                 break
         c = np.zeros((30, 2, 6), np.float64)
@@ -200,7 +225,9 @@ def advance(ego, acceleration, curvature, duration=DT):
     )
 
 
-def pd_control(trajectory, ego, memory, tick, source=Source.NEW):
+def pd_control(trajectory, ego, memory, tick, source=Source.NEW, *, longitudinal_kp=6.0):
+    if not np.isfinite(longitudinal_kp) or longitudinal_kp <= 0:
+        raise ValueError('longitudinal_kp must be positive and finite')
     now = tick * DT
     v_ref = np.linalg.norm(trajectory.evaluate(min(now + DT, trajectory.end), 1))
     preview = np.clip(2 / max(ego.speed, 1), 0.3, 1.0)
@@ -220,7 +247,7 @@ def pd_control(trajectory, ego, memory, tick, source=Source.NEW):
         if memory.errors_valid
         else 0.0
     )
-    a_raw = 6 * e_v + 0.1 * de_v
+    a_raw = longitudinal_kp * e_v + 0.1 * de_v
     k_raw = (
         e_y / length**2
         + 0.5 * e_heading / length
@@ -271,6 +298,29 @@ class SceneObjects:
             [box(np.zeros(2), o.yaw, o.length, o.width) for o in objects]
         ).reshape(-1, 4, 2)
         self.max_speed = max((o.speed for o in objects), default=0.0)
+        self.decelerations = np.array([o.prediction_deceleration_mps2 for o in objects])
+        self.accelerations = np.array([o.prediction_acceleration_mps2 for o in objects])
+        if np.any(~np.isfinite(self.decelerations)) or np.any(self.decelerations < 0):
+            raise ValueError('invalid prediction deceleration')
+        if (np.any(~np.isfinite(self.accelerations)) or np.any(self.accelerations < 0)
+                or np.any((self.accelerations>0)&(self.decelerations>0))):
+            raise ValueError('invalid or conflicting prediction acceleration')
+
+    def max_speed_at(self, elapsed):
+        # Braking preserves the previous conservative initial-speed bound.
+        # Positive acceleration must increase sweep density over the horizon.
+        speeds=np.linalg.norm(self.velocities,axis=1)+self.accelerations*max(0.,float(elapsed))
+        return float(np.max(speeds,initial=0.))
+
+    def positions_at(self, elapsed):
+        if not np.any(self.decelerations) and not np.any(self.accelerations):
+            return self.positions + self.velocities * elapsed
+        speeds = np.linalg.norm(self.velocities, axis=1)
+        duration = np.minimum(float(elapsed), np.divide(speeds, self.decelerations,
+            out=np.full_like(speeds, np.inf), where=self.decelerations > 0))
+        distance = speeds*duration-.5*self.decelerations*duration**2+.5*self.accelerations*float(elapsed)**2
+        return self.positions + self.velocities*np.divide(distance, speeds,
+            out=np.zeros_like(speeds), where=speeds > 0)[:, None]
 
 
 def _scene_check(ego, route, objects, elapsed):
@@ -279,7 +329,7 @@ def _scene_check(ego, route, objects, elapsed):
     ego_box = box(ego.position, ego.yaw, ego.length, ego.width, 0.3)
     if not isinstance(objects, SceneObjects):
         objects = SceneObjects(objects)
-    positions = objects.positions + objects.velocities * elapsed
+    positions = objects.positions_at(elapsed)
     radii = 0.5 * (np.hypot(ego.length + 0.6, ego.width + 0.6) + objects.diagonals)
     # Broad phase may admit extra near-boundary pairs; the original scalar norm
     # is still authoritative, avoiding a reduction-order change at contact.
@@ -305,7 +355,7 @@ def _scene_checks(poses, route, objects, elapsed):
     for i in np.flatnonzero(contained):
         p = poses[i]
         ego_box = box(p.position, p.yaw, p.length, p.width, 0.3)
-        positions = objects.positions + objects.velocities * elapsed[i]
+        positions = objects.positions_at(elapsed[i])
         radii = 0.5 * (np.hypot(p.length + 0.6, p.width + 0.6) + objects.diagonals)
         padding = 32 * np.finfo(np.float64).eps * np.maximum(radii, 1)
         for j in np.flatnonzero(
@@ -368,8 +418,14 @@ def _reference_kinematics(trajectory, tick, max_other_speed=0.0):
         0.1 / max(max_speed + max_other, 1),
         np.deg2rad(2) / max(0.3 * max_speed, 1e-9),
     )
+    sweep_diagnostics = dict(
+        estimated_ego_max_speed_mps=max_speed,
+        estimated_other_max_speed_mps=max_other,
+        required_interval_s=float(interval),
+        minimum_supported_interval_s=0.002,
+    )
     if interval < 0.002 - 1e-12:
-        return CheckResult(False, "UNRESOLVED_SWEEP")
+        return CheckResult(False, "UNRESOLVED_SWEEP", sweep_diagnostics=sweep_diagnostics)
     times = np.linspace(
         now, trajectory.end, int(np.ceil((trajectory.end - now) / interval)) + 1
     )
@@ -398,27 +454,65 @@ def _reference_kinematics(trajectory, tick, max_other_speed=0.0):
     krate = (
         v[:, 0] * j[:, 1] - v[:, 1] * j[:, 0]
     ) / denom**3 - 3 * cross_va * dot_va / denom**5
-    violations = tuple(
-        name
-        for name, values, limit in (
-            ("tangential_acceleration", np.abs(at[moving]), 6),
-            ("lateral_acceleration", np.abs(alat[moving]), 4),
-            ("curvature", np.abs(kappa[moving]), 0.3),
-            ("tangential_jerk", np.abs(jerk[moving]), 20),
-            ("curvature_rate", np.abs(krate[moving]), 0.5),
-            ("low_speed_vector_acceleration", np.linalg.norm(a[~moving], axis=1), 6),
-            ("low_speed_vector_jerk", np.linalg.norm(j[~moving], axis=1), 20),
-        )
-        if np.any(values > limit + 1e-6)
+    specs = (
+        ("tangential_acceleration", np.abs(at), moving, 6.0, "m/s^2"),
+        ("lateral_acceleration", np.abs(alat), moving, 4.0, "m/s^2"),
+        ("curvature", np.abs(kappa), moving, 0.3, "1/m"),
+        ("tangential_jerk", np.abs(jerk), moving, 20.0, "m/s^3"),
+        ("curvature_rate", np.abs(krate), moving, 0.5, "1/(m*s)"),
+        ("low_speed_vector_acceleration", np.linalg.norm(a, axis=1), ~moving, 6.0, "m/s^2"),
+        ("low_speed_vector_jerk", np.linalg.norm(j, axis=1), ~moving, 20.0, "m/s^3"),
     )
+    violations, first_failure = [], None
+    for name, values, applicable, limit, unit in specs:
+        indices = np.flatnonzero(applicable & (values > limit + 1e-6))
+        if not len(indices):
+            continue
+        violations.append(name)
+        index = int(indices[0])
+        if first_failure is None or times[index] < first_failure["trajectory_time_s"]:
+            first_failure = dict(
+                constraint=name,
+                sample_index=index,
+                trajectory_time_s=float(times[index]),
+                time_from_now_s=float(times[index] - now),
+                position_world_xy_m=position[index].tolist(),
+                measured_value=float(values[index]),
+                limit_value=limit,
+                unit=unit,
+                comparison="greater_than",
+            )
+    violations = tuple(violations)
     if violations:
-        return CheckResult(False, "KINEMATIC_LIMIT", len(times), violations=violations)
+        return CheckResult(False, "KINEMATIC_LIMIT", len(times), violations=violations,
+                           first_failure=first_failure, sweep_diagnostics=sweep_diagnostics)
     return times, interval, position, v, speed
 
 
-def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_target=None):
+def _failure_at(reason, index, times, positions, *, now_s=None, constraint=None,
+                value=None, limit=None, unit=None, comparison=None):
+    base_time = float(times[0]) if now_s is None else float(now_s)
+    failure = dict(
+        constraint=constraint or reason,
+        sample_index=int(index),
+        trajectory_time_s=float(times[index]),
+        time_from_now_s=float(times[index] - base_time),
+        position_world_xy_m=np.asarray(positions[index], dtype=np.float64).tolist(),
+    )
+    if value is not None:
+        failure["measured_value"] = float(value)
+    if limit is not None:
+        failure["limit_value"] = float(limit)
+    if unit is not None:
+        failure["unit"] = unit
+    if comparison is not None:
+        failure["comparison"] = comparison
+    return failure
+
+
+def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_target=None, *, longitudinal_kp=6.0):
     objects = SceneObjects(objects)
-    reference = _reference_kinematics(trajectory, tick, objects.max_speed)
+    reference = _reference_kinematics(trajectory, tick, objects.max_speed_at(trajectory.end-tick*DT))
     if isinstance(reference, CheckResult):
         return reference
     times, interval, position, v, speed = reference
@@ -437,22 +531,33 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
     )
     for index, (velocity, s) in enumerate(zip(v, speed)):
         if s > min(limits[index], 15) + 1e-6:
+            limit = min(float(limits[index]), 15.0)
             return CheckResult(
-                False, "KINEMATIC_LIMIT", len(times), violations=("speed_limit",)
+                False, "KINEMATIC_LIMIT", len(times), violations=("speed_limit",),
+                first_failure=_failure_at("KINEMATIC_LIMIT", index, times, position,
+                    constraint="speed_limit", value=s, limit=limit, unit="m/s",
+                    comparison="greater_than"),
             )
-        if np.dot(tangents[index], velocity) < -0.01:
+        along_speed = float(np.dot(tangents[index], velocity))
+        if along_speed < -0.01:
             return CheckResult(
-                False, "KINEMATIC_LIMIT", len(times), violations=("reverse_velocity",)
+                False, "KINEMATIC_LIMIT", len(times), violations=("reverse_velocity",),
+                first_failure=_failure_at("KINEMATIC_LIMIT", index, times, position,
+                    constraint="reverse_velocity", value=along_speed, limit=-0.01,
+                    unit="m/s", comparison="less_than"),
             )
         reason = reasons[index]
         if reason:
-            return CheckResult(False, reason, len(times))
+            return CheckResult(False, reason, len(times), first_failure=_failure_at(
+                reason, index, times, position))
         if following is not None and not following[index]:
             return CheckResult(
                 False,
                 "COMMAND_VIOLATION",
                 len(times),
                 violations=("follow_overtaking",),
+                first_failure=_failure_at("COMMAND_VIOLATION", index, times, position,
+                    constraint="follow_overtaking"),
             )
     # Virtual PD uses private memory and the same discrete dynamics as Waymax.
     virtual, virtual_memory = ego, memory
@@ -460,7 +565,7 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
     count = int(round((trajectory.end - now) / DT))
     for step in range(count):
         control, virtual_memory = pd_control(
-            trajectory, virtual, virtual_memory, tick + step
+            trajectory, virtual, virtual_memory, tick + step, longitudinal_kp=longitudinal_kp
         )
         next_virtual = advance(
             virtual, control.acceleration_mps2, control.curvature_per_m
@@ -472,6 +577,7 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
             / DT
         )
         if abs(lateral_actual) > 4 + 1e-6:
+            failure_time = now + (step + 1) * DT
             return CheckResult(
                 False,
                 "KINEMATIC_LIMIT",
@@ -479,6 +585,12 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
                 max_position_error,
                 max_speed_error,
                 ("virtual_lateral_acceleration",),
+                first_failure=dict(constraint="virtual_lateral_acceleration",
+                    sample_index=step, trajectory_time_s=float(failure_time),
+                    time_from_now_s=float(failure_time - now),
+                    position_world_xy_m=next_virtual.position.tolist(),
+                    measured_value=float(abs(lateral_actual)), limit_value=4.0,
+                    unit="m/s^2", comparison="greater_than"),
             )
         durations = np.linspace(0, DT, int(np.ceil(DT / interval)) + 1)[1:]
         points = [
@@ -501,6 +613,7 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
         )
         for index, point in enumerate(points):
             if point.speed > min(15.0, limits[index]) + 1e-6:
+                limit = min(15.0, float(limits[index]))
                 return CheckResult(
                     False,
                     "KINEMATIC_LIMIT",
@@ -508,6 +621,10 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
                     max_position_error,
                     max_speed_error,
                     ("virtual_speed_limit",),
+                    first_failure=_failure_at("KINEMATIC_LIMIT", index, sample_times,
+                        [p.position for p in points], constraint="virtual_speed_limit",
+                        now_s=now, value=point.speed, limit=limit, unit="m/s",
+                        comparison="greater_than"),
                 )
             pe = float(np.linalg.norm(point.position - reference_positions[index]))
             ve = abs(point.speed - float(np.linalg.norm(reference_velocities[index])))
@@ -522,17 +639,27 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
                     and abs(wrap(point.yaw - reference_yaws[index])) > np.pi / 12 + 1e-6
                 )
             ):
+                constraint = "tracking_position" if pe > 0.75 + 1e-6 else (
+                    "tracking_speed" if ve > 2 + 1e-6 else "tracking_heading")
+                value, limit, unit = ((pe, 0.75, "m") if constraint == "tracking_position"
+                    else (ve, 2.0, "m/s") if constraint == "tracking_speed"
+                    else (float(abs(wrap(point.yaw-reference_yaws[index]))), np.pi/12, "rad"))
                 return CheckResult(
                     False,
                     "TRACKING_FAILURE",
                     len(times),
                     max_position_error,
                     max_speed_error,
+                    first_failure=_failure_at("TRACKING_FAILURE", index, sample_times,
+                        [p.position for p in points], now_s=now, constraint=constraint, value=value,
+                        limit=limit, unit=unit, comparison="greater_than"),
                 )
             reason = reasons[index]
             if reason:
                 return CheckResult(
-                    False, reason, len(times), max_position_error, max_speed_error
+                    False, reason, len(times), max_position_error, max_speed_error,
+                    first_failure=_failure_at(reason, index, sample_times,
+                        [p.position for p in points], now_s=now),
                 )
             if following is not None and not following[index]:
                 return CheckResult(
@@ -542,6 +669,9 @@ def check_trajectory(trajectory, ego, route, objects, memory, tick, follow_targe
                     max_position_error,
                     max_speed_error,
                     ("virtual_follow_overtaking",),
+                    first_failure=_failure_at("COMMAND_VIOLATION", index, sample_times,
+                        [p.position for p in points], now_s=now,
+                        constraint="virtual_follow_overtaking"),
                 )
         virtual = advance(virtual, control.acceleration_mps2, control.curvature_per_m)
     return CheckResult(True, "OK", len(times), max_position_error, max_speed_error)

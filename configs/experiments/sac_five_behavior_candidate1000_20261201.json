@@ -1,0 +1,39 @@
+{
+  "version": "five_behavior_joint_v1",
+  "environment_configuration": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+  "selector_configuration": "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+  "initialization": "transfer_actor_only_fresh_critics_optimizers_alpha_replay",
+  "seed": 0,
+  "warmup_transitions": 5000,
+  "minimum_replay_per_mode": 64,
+  "batch_size": 256,
+  "replay_capacity": 10000,
+  "online_updates": 1000,
+  "checkpoint_every_episodes": 25,
+  "evaluation_every_updates": 500,
+  "evaluation_scenes_per_mode": 3,
+  "maximum_episodes": 10000,
+  "maximum_episodes_without_update": 500,
+  "note": "Proposed next 1000-update run: transfer final joint1000 Actor only. Fresh critics/targets/optimizers/alpha/replay/counters. AVOID adapter comparison not yet adopted; do not start.",
+  "actor_source": "outputs/sac_five_behavior_mapped1000_20261130_resumed/checkpoints/episode-000057-update-0001000",
+  "actor_source_learner_sha256": "85e685c840ab3e1c1dfd91e96a4c2e150ea16ace50d2871e1106366fc854d8b4",
+  "training_permitted": false,
+  "pilot_admission": {
+    "status": "DRAFT_PENDING_COMPARISON_ADOPTION",
+    "default_adoption": false,
+    "driving_qualified": false,
+    "known_limitations": [
+      "initial rear handoff acceleration/jerk mismatch in 13aa",
+      "one supplemental MERGE validation scene; record ends before STOP completion",
+      "full validation/multiple training seeds/independent test pending",
+      "FOLLOW3352 residual loses feasible road candidate at tick19; later log actor1904 rear collision remains",
+      "FOLLOW3146 reference boundary bug fixed; later low-speed replanning infeasibility and tick190 emergency remain",
+      "AVOID three sampling seeds cover one train scene, not independent scenes or separately trained models"
+    ],
+    "evidence": "outputs/sac_deadline_rootcause_20261201/summary.json"
+  },
+  "traffic_protocol": "mapped_command_rear_idm_v3",
+  "pilot_status": "DRAFT_PENDING_COMPARISON_ADOPTION",
+  "actor_source_format": "native_joint_checkpoint_v1",
+  "actor_source_manifest_sha256": "5442eaf9ef20ed58b496aed95cb9c01adbd0aa605f7c47c61647f031b6045a48"
+}

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations} = require('../../web/sac_dashboard/app.js');
+const {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, visibleMedia, mediaPeriod, chooseRun,mergeEvaluationMedia,projectSummary} = require('../../web/sac_dashboard/app.js');
 function evaluation(label, goals=0, count=4, state='COMPLETE') {
   return {label, state, summary:{episodes:count, outcomes:{ROUTE_GOAL:goals,COLLISION:count-goals}},
     episodes:Array.from({length:count},(_,i)=>({scene_id:'scene'+Math.floor(i/2),provider:i%2?'fixed_follow':'fixed_keep'}))};
@@ -46,4 +46,67 @@ test('single-arm manual experiments do not await an absent control',()=>{
 
 test('live parent cannot hide a missing training child',()=>{
   const d=data();d.arms[1].process_alive=false;assert.match(deriveSummary(d).nextTitle,/실행 상태와 로그/);
+});
+
+test('fan diagnostics are separate from training and historical videos',()=>{
+  const d={media:[{label:'이번 실험',path:'new.gif'},{label:'7개 부채꼴 진단',period:'fan',path:'fan.gif'},
+    {label:'candidate · 이전 1,000회',path:'old.gif'}]};
+  assert.deepEqual(visibleMedia(d,'fan').map(m=>m.path),['fan.gif']);
+  assert.deepEqual(visibleMedia(d,'current').map(m=>m.path),['new.gif']);
+  assert.deepEqual(visibleMedia(d,'history').map(m=>m.path),['old.gif']);
+  assert.equal(mediaPeriod(d.media[1]),'fan');
+});
+
+test('newest active run replaces stale default, manual selection stays pinned',()=>{
+  assert.equal(chooseRun(['new-hybrid','old-pure'],'old-pure',false,null),'new-hybrid');
+  assert.equal(chooseRun(['new-hybrid','old-pure'],'old-pure',true,null),'old-pure');
+  assert.equal(chooseRun(['new-hybrid','old-pure'],'',false,'old-pure'),'old-pure');
+});
+
+function hybridData(){
+  return {kind:'hybrid_pilot',phase:'SELF_WARMUP',state:'RUNNING',process_alive:true,
+    warmup:{collected:150,target:5000},arms:[{arm:'hybrid',updates:0,total:1000,job_state:'RUNNING',process_alive:true}],
+    evaluation_target:6,evaluations:[],workers:[],jobs:[]};
+}
+test('hybrid collection is distinct from SAC updates and driving success',()=>{
+  const s=deriveSummary(hybridData());
+  assert.match(s.nextTitle,/자기 경험 수집 중/);assert.match(s.nextBody,/150 \/ 5,000/);
+  assert.equal(s.severity,'pending');
+});
+test('hybrid updating and interruption are reported without inherited 10000 updates',()=>{
+  const d=hybridData();d.phase='SAC_UPDATES';d.warmup.collected=5000;d.arms[0].updates=10;
+  assert.match(deriveSummary(d).nextBody,/10 \/ 1,000/);
+  d.state='INTERRUPTED';d.arms[0].job_state='INTERRUPTED';
+  assert.match(deriveSummary(d).nextTitle,/실행 상태와 로그/);
+});
+test('hybrid history remains recorded while the main table contains only Rule and trained SAC',()=>{
+  const d=hybridData();d.evaluation_order=['hybrid','hybrid_before','unadapted','unadapted_before'];
+  d.evaluations=d.evaluation_order.map(label=>evaluation(label,0,0,'PARTIAL / WAITING'));
+  assert.deepEqual(visibleEvaluations(d,false).map(e=>e.label),['hybrid']);
+  assert.equal(d.evaluations.length,4);
+});
+
+test('published GIFs show exactly Rule and trained fixed-seven SAC',()=>{
+  const d=hybridData();d.name='run';d.evaluation_progress={learner_sha256:'after'};d.media=[];
+  d.evaluations=[evaluation('hybrid',4,6),evaluation('hybrid_before',4,6)];
+  const manifest={scope:'HYBRID_EVALUATION_COMPARISON_MEDIA',experiment:'run',after_learner_sha256:'after',
+    artifacts:[{path:'run/visualization/a.gif',preview_path:'run/visualization/a.png',evidence_path:'run/visualization/a.json',period:'current',comparison_kind:'rule_after'},
+      {path:'run/visualization/old.gif',preview_path:'run/visualization/old.png',evidence_path:'run/visualization/old.json',period:'current',comparison_kind:'rule_before_after'}],
+    evaluations:[evaluation('rule_reference',4,6),evaluation('hybrid_before',4,6),evaluation('hybrid',4,6)]};
+  const merged=mergeEvaluationMedia(d,manifest);
+  assert.deepEqual(visibleEvaluations(merged,false).map(e=>e.label),['rule_reference','hybrid']);
+  assert.equal(visibleMedia(merged,'current').length,1);
+  assert.equal(visibleMedia(merged,'current')[0].comparison_kind,'rule_after');
+  assert.deepEqual(visibleMedia(merged,'current')[0].panel_labels,['Rule-Based','SAC 학습 모델 · 7후보']);
+  assert.equal(merged.evaluations.find(e=>e.label==='hybrid_before').summary.episodes,6);
+  assert.equal(mergeEvaluationMedia(d,{...manifest,after_learner_sha256:'other'}),d);
+  assert.equal(mergeEvaluationMedia(d,{...manifest,artifacts:[{path:'../escape.gif'}]}),d);
+});
+
+test('workspace code and synthetic verification never imply a trained five-mode policy',()=>{
+  const status={five_behavior:{code_present:true,verification:{status:'PASS',source_matches:false}},processes:[]};
+  const result=projectSummary(status);
+  assert.match(result.verification,/현재 코드 재검증 필요/);
+  assert.match(result.policy,/아직 확인되지/);
+  assert.match(result.processes,/확인 시각/);
 });

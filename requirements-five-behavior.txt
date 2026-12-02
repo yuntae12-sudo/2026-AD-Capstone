@@ -1,0 +1,3 @@
+# Optional dependency for the separate five-behavior environment only.
+# Install into the existing its-merge environment; do not reinstall JAX/Waymax.
+shapely>=2.0,<3

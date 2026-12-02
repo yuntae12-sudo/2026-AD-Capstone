@@ -20,7 +20,7 @@ def probe_boundary(environment, boundary, actor, key, samples=256):
     mean_proposal = proposal_from_action(
         e, boundary.token, np.asarray(mu[0], np.float64), sequence="gate-mean"
     )
-    mean_check = e._check(Trajectory(mean_proposal), objects)
+    mean_check = e._check(e._trajectory(mean_proposal), objects)
     row = dict(
         scene_id=boundary.token.scene_id,
         tick=boundary.token.sim_tick,
@@ -43,7 +43,7 @@ def probe_boundary(environment, boundary, actor, key, samples=256):
         proposal = proposal_from_action(
             e, boundary.token, raw, sequence=f"gate-{index}"
         )
-        check = e._check(Trajectory(proposal), objects)
+        check = e._check(e._trajectory(proposal), objects)
         reasons[check.reason] += 1
         row["accepted"] += int(check.valid)
     row.update(samples=samples, reasons=dict(reasons))

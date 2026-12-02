@@ -6,13 +6,14 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as effects
 from matplotlib.lines import Line2D
 from matplotlib.patches import Polygon
 import numpy as np
 from PIL import Image
 
 from src.environment.womd_control.geometry import box
-from .sac_rollout import frame_at, require_paired
+from .sac_evidence import frame_at, require_comparable
 
 COLORS = dict(
     ego="#2465ba",
@@ -23,6 +24,9 @@ COLORS = dict(
     reject="#d84e4b",
     chosen="#d28a19",
     brake="#c63c56",
+    candidate="#90a6b8",
+    selected_candidate="#7933d2",
+    original_sac="#303c4b",
 )
 
 
@@ -38,8 +42,89 @@ def selected_ticks(length, stride):
     return sorted(set(range(0, length, stride)) | {length - 1})
 
 
+def draw_candidates(ax, frame, xy, *, labels=False):
+    """Draw the defined candidate family; gray means no check was performed."""
+    candidates = frame.get("proposal_candidates", [])
+    for candidate in sorted(candidates, key=lambda c: c["selected"]):
+        points = xy(candidate["xy_world"])
+        selected = candidate["selected"]
+        color = (COLORS["selected_candidate"] if selected else COLORS["reject"]
+                 if candidate["checked"] and not candidate["valid"] else COLORS["candidate"])
+        artists = ax.plot(points[:, 0], points[:, 1], color=color,
+                          lw=3.2 if selected else 1.15,
+                          ls="-" if selected or candidate["checked"] else "--",
+                          alpha=1.0 if selected else .85, zorder=7 if selected else 5)
+        if selected:
+            artists[0].set_path_effects([effects.Stroke(linewidth=5.0, foreground="white"), effects.Normal()])
+        if labels:
+            acceleration = candidate.get("acceleration_bias_mps2", 0.)
+            label = f"{candidate['id']} {candidate['offset_m']:+.3f}m"
+            if acceleration:
+                label += f" / a+{acceleration:.2f}"
+            ax.annotate(label,
+                        points[-1], xytext=(4, 0), textcoords="offset points",
+                        color=color, fontsize=7, va="center", zorder=9)
+
+
+def draw_candidate_detail(ax, ep, frame):
+    tick = frame.get("proposal_tick")
+    if tick is None or not frame["raw_xy"]:
+        ax.text(.5, .5, "No proposal at reset", transform=ax.transAxes, ha="center")
+        ax.set_axis_off()
+        return
+    anchor = ep["frames"][tick]["ego"]
+    origin, yaw = np.asarray(anchor["xy"]), anchor["yaw"]
+    xy = lambda p: transform(p, origin, yaw)
+    ax.add_patch(Polygon(xy(ep["map"]["corridor"]), facecolor="#e3eee7",
+                         edgecolor="#5a8067", lw=1.0, zorder=0))
+    candidates = frame.get("proposal_candidates", [])
+    if candidates:
+        draw_candidates(ax, frame, xy, labels=True)
+        points = np.concatenate([xy(c["xy_world"]) for c in candidates])
+        selected = next((c for c in candidates if c["selected"]), None)
+        state = frame["candidate_selection"]
+        chosen = f"{selected['id']} ({selected['offset_m']:+.3f}m)" if selected else "none; fallback"
+        title = f"7 candidates / {state['checked_count']} checked / selected: {chosen}"
+        definition = state.get("fan_geometry", {})
+        if definition.get("scale", 1.) != 1.:
+            title += f" / width scale {definition['scale']:.3f}"
+        reference = state.get("center_reference", {})
+        if reference.get("source") == "LOW_SPEED_FORWARD_REFERENCE":
+            original = xy(frame["original_sac_xy"])
+            # The unsubmitted actor output is evidence, not one of the checked
+            # fan paths. Give it its own axes so a -26m rejected output cannot
+            # visually dominate a forward recovery candidate.
+            inset = ax.inset_axes([.70, .54, .28, .35], zorder=15)
+            inset.set_facecolor("#ffffff")
+            inset.plot(original[:, 0], original[:, 1], color=COLORS["original_sac"], lw=1.2, ls=":")
+            inset.axvline(0, color="#aab3bd", lw=.5)
+            inset.set_title("Original SAC (not submitted)", fontsize=6, pad=2)
+            inset.tick_params(labelsize=5)
+            inset.set_xlabel("Forward [m]", fontsize=5, labelpad=0)
+            title += f"\nRecovery reference; original SAC end {original[-1, 0]:+.2f}m (inset, unused)"
+    else:
+        points = xy(frame["raw_xy"])
+        ax.plot(points[:, 0], points[:, 1], color=COLORS["raw"] if frame["accepted"] else COLORS["reject"], lw=1.8)
+        title = "Original single proposed path"
+    if frame["executed_xy"]:
+        executed = xy(frame["executed_xy"])
+        ax.plot(executed[:, 0], executed[:, 1], color=COLORS["chosen"], lw=1.4, ls=":", zorder=8)
+    xmin, xmax = float(points[:, 0].min()), float(points[:, 0].max())
+    span = max(xmax - min(0, xmin), .1)
+    ax.set_xlim(min(0, xmin) - span*.02, xmax + span*.18)
+    padding = .15 if candidates else (.25 if anchor["speed"] < .1 else 1.5)
+    ax.set_ylim(min(-padding, float(points[:, 1].min())-.2),
+                max(padding, float(points[:, 1].max())+.2))
+    ax.set_title(title, loc="left", fontsize=9, pad=6)
+    ax.set_xlabel("Forward from proposal anchor [m]", fontsize=8)
+    ax.set_ylabel("Left [m]\n(lateral magnified)", fontsize=8)
+    ax.tick_params(labelsize=7)
+    ax.grid(alpha=.2)
+
+
 def draw_frame(evidence, tick):
     episodes = evidence["episodes"]
+    has_candidates = any("proposal_candidates" in f for ep in episodes for f in ep["frames"])
     initial = episodes[0]["frames"][0]["ego"]
     origin, yaw = np.asarray(initial["xy"]), initial["yaw"]
     current = [frame_at(ep, tick) for ep in episodes]
@@ -50,16 +135,17 @@ def draw_frame(evidence, tick):
     height = max(54.0, float(np.ptp(centers[:, 1])) + 30.0)
     width = max(width, height * 1.25)
     height = width / 1.25
-    fig = plt.figure(figsize=(14.4, 9), dpi=100, facecolor="#f4f6f8")
+    columns = len(episodes)
+    fig = plt.figure(figsize=(7.2 * columns, 11.5 if has_candidates else 9), dpi=100, facecolor="#f4f6f8")
     grid = fig.add_gridspec(
-        3,
-        2,
-        height_ratios=(5.4, 1.15, 0.55),
+        4 if has_candidates else 3,
+        columns,
+        height_ratios=(4.4, 2.0, 1.0, .4) if has_candidates else (5.4, 1.15, 0.55),
         left=0.055,
         right=0.975,
         top=0.85,
-        bottom=0.10,
-        hspace=0.38,
+        bottom=0.12 if has_candidates else 0.10,
+        hspace=0.56 if has_candidates else 0.38,
         wspace=0.18,
     )
     fig.text(
@@ -80,7 +166,7 @@ def draw_frame(evidence, tick):
     fig.text(
         0.975,
         0.925,
-        "VISUALIZATION PREVIEW  /  not a performance verdict",
+        evidence.get("display_source", "VISUALIZATION PREVIEW  /  not a performance verdict"),
         ha="right",
         fontsize=9,
         color="#6e7884",
@@ -125,14 +211,13 @@ def draw_frame(evidence, tick):
         line(ep["map"]["route"], color="#9bb8a6", lw=1.2, ls=":", zorder=2)
         history = ep["frames"][: min(tick + 1, len(ep["frames"]))]
         line([f["ego"]["xy"] for f in history], color=COLORS["actual"], lw=3, zorder=4)
-        line(
-            frame["raw_xy"],
-            color=COLORS["raw"] if frame["accepted"] else COLORS["reject"],
-            lw=2,
-            ls="--",
-            zorder=5,
-        )
-        line(frame["executed_xy"], color=COLORS["chosen"], lw=1.7, zorder=6)
+        if frame.get("proposal_candidates"):
+            draw_candidates(ax, frame, xy)
+            line(frame["executed_xy"], color=COLORS["chosen"], lw=1.4, ls=":", zorder=8)
+        else:
+            line(frame["raw_xy"], color=COLORS["raw"] if frame["accepted"] else COLORS["reject"],
+                 lw=2, ls="--", zorder=5)
+            line(frame["executed_xy"], color=COLORS["chosen"], lw=1.7, zorder=6)
         for v in frame["objects"] + [frame["ego"]]:
             is_ego = v is frame["ego"]
             color = (
@@ -194,6 +279,14 @@ def draw_frame(evidence, tick):
                 55,
             )
         )
+        if frame.get("proposal_candidates"):
+            center_candidate = frame["proposal_candidates"][0]
+            state = frame["candidate_selection"]
+            reason += f"\nCenter: {center_candidate['reason']}\nSelected: {state['selected_id'] or 'none (fallback)'}; checked {state['checked_count']}/7"
+            if state.get("center_reference", {}).get("source") == "LOW_SPEED_FORWARD_REFERENCE":
+                reason += "\nKINEMATIC RESTART REFERENCE (hybrid)"
+                if state["center_reference"].get("profile_status", "").startswith("INFEASIBLE"):
+                    reason += "\nReference optimizer: INFEASIBLE; check still required"
         ax.text(
             0.025,
             0.975,
@@ -210,7 +303,9 @@ def draw_frame(evidence, tick):
             ),
             zorder=12,
         )
-        metrics = fig.add_subplot(grid[1, col])
+        if has_candidates:
+            draw_candidate_detail(fig.add_subplot(grid[1, col]), ep, frame)
+        metrics = fig.add_subplot(grid[2 if has_candidates else 1, col])
         times = [f["time_s"] for f in history]
         metrics.plot(
             times, [f["ego"]["speed"] for f in history], color=COLORS["ego"], lw=1.8
@@ -226,7 +321,7 @@ def draw_frame(evidence, tick):
         metrics.set_ylabel("m/s", fontsize=8)
         metrics.grid(alpha=0.15)
         metrics.tick_params(labelsize=8)
-        strip = fig.add_subplot(grid[2, col])
+        strip = fig.add_subplot(grid[3 if has_candidates else 2, col])
         for f in history[1:]:
             strip.broken_barh(
                 [(f["time_s"] - 0.1, 0.1)],
@@ -248,11 +343,19 @@ def draw_frame(evidence, tick):
             ("brake", "-", "Braking (speed-chart shading)"),
         )
     ]
+    if has_candidates:
+        handles.extend([
+            Line2D([0], [0], color=COLORS["candidate"], lw=1.2, ls="--", label="Defined candidate / not checked"),
+            Line2D([0], [0], color=COLORS["selected_candidate"], lw=3.2, label="Selected fan path (first valid)"),
+        ])
+        if any("original_sac_xy" in f for ep in episodes for f in ep["frames"]):
+            handles.append(Line2D([0], [0], color=COLORS["original_sac"], lw=1.3,
+                                  ls=":", label="Unsubmitted SAC (separate inset)"))
     fig.legend(
         handles=handles,
         loc="lower center",
         bbox_to_anchor=(0.5, 0.032),
-        ncol=5,
+        ncol=4 if has_candidates else 5,
         frameon=False,
         fontsize=8,
     )
@@ -270,19 +373,52 @@ def draw_frame(evidence, tick):
     return image
 
 
-def render(evidence, output, stride=1):
-    require_paired(evidence["episodes"])
+def render_ticks(evidence, stride=1):
+    require_comparable(evidence["episodes"])
+    length = max(len(ep["frames"]) for ep in evidence["episodes"])
+    ticks = selected_ticks(length, stride)
+    # Do not skip a one-tick recovery decision when downsampling the movie.
+    events = set(ticks)
+    for episode in evidence["episodes"]:
+        previous = None
+        for frame in episode["frames"]:
+            selection = frame.get("candidate_selection")
+            if selection is not None:
+                state = (selection["selected_id"], selection["checked_count"], frame["source"])
+                if state != previous:
+                    events.add(frame["tick"])
+                previous = state
+    return sorted(events)
+
+
+def render(evidence, output, stride=1, progress_callback=None):
+    ticks = render_ticks(evidence, stride)
+    length = max(len(ep["frames"]) for ep in evidence["episodes"])
     output = Path(output)
     if output.exists():
         raise FileExistsError(output)
-    length = max(len(ep["frames"]) for ep in evidence["episodes"])
-    ticks = selected_ticks(length, stride)
     frames = []
+    palette = None
+    fan = any("proposal_candidates" in f for ep in evidence["episodes"] for f in ep["frames"])
     for tick in ticks:
         frame = draw_frame(evidence, tick)
         if tick == ticks[-1]:
             frame.save(output.with_suffix(".png"))
-        frames.append(frame.quantize(colors=128))
+        if fan:
+            if palette is None:
+                # Keep semantic line colors stable, even when a thin selected
+                # path occupies too few pixels for adaptive quantization.
+                palette = frame.quantize(colors=240)
+                table = palette.getpalette()[:240*3]
+                reserved = [tuple(int(color[i:i+2], 16) for i in (1, 3, 5))
+                            for color in COLORS.values()]
+                reserved += [(255,255,255)] * (16-len(reserved))
+                palette.putpalette(table + [value for color in reserved for value in color])
+            frames.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
+        else:
+            frames.append(frame.quantize(colors=128))
+        if progress_callback is not None:
+            progress_callback(len(frames), len(ticks))
     # Physical time remains 1x even when rendering every Nth simulation tick.
     durations = [(b - a) * 100 for a, b in zip(ticks, ticks[1:])] + [1500]
     frames[0].save(
