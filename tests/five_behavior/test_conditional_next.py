@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 import numpy as np
-from autonav.environment.womd_control.control import PDMemory
-from autonav.environment.womd_control.interpolation import interpolation_scope
+from autonav.contracts.control import PDMemory
+from autonav.planning.interpolation import interpolation_scope
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 from autonav.planning.references.sac_next_anchor import next_anchor_scope
 from autonav.planning.references.sac_conditional_next import conditional_next_scope

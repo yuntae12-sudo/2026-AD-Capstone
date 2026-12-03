@@ -6,7 +6,7 @@ import jax
 import numpy as np
 
 from scripts.training.train_ppo import FULL_TRAIN_SAMPLING_STRATEGY, deterministic_full_train_batch_ids, make_periodic_checkpoint_callback
-from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.state import create_train_state
 from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
 from autonav.training.ppo.checkpoint import load_checkpoint
 from autonav.training.ppo.config import load_ppo_config

@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego, PDMemory
+from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.references.sac_keep_forecast_reference import KeepForecastReference
 from autonav.planning.references.sac_predictive_avoid_reference import MapBoundedAvoidReference
 from autonav.planning.references.sac_current_lane_progress import CurrentRouteView

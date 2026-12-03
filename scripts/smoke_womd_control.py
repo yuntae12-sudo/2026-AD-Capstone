@@ -13,7 +13,7 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 ROOT = repository_root()
 
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal, route_reference_proposal
-from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.scenarios.road_geometry import ResetRejected
 from autonav.environment.womd_control.validation import measured_step, summarize
 
 

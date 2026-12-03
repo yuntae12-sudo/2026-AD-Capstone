@@ -26,11 +26,12 @@ def main():
     from autonav.contracts.planning import Maneuver, to_wire
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     from autonav.integration.ppo_sac import ACTION_NAMES, PPOSACBridge
-    from autonav.planning.references.sac_command_reference import command_selector
+    from autonav.planning.fan.configuration import command_selector
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.scenarios.five_behavior_selection import at_frame
-    from autonav.training.sac.five_behavior_runner import prepare, make_policy
-    from autonav.training.sac.five_behavior_data import read_json, write_json
+    from autonav.training.sac.preflight import prepare
+    from autonav.planning.sac.inference import make_policy
+    from autonav.io import read_json, write_json
     from autonav.training.sac.five_behavior_initialization import initialize_joint
     c,scenes,versions,_=prepare(a.configuration,a.manifest)
     checkpoint=resolve_checkpoint(a.checkpoint);meta=read_json(checkpoint/'manifest.json')

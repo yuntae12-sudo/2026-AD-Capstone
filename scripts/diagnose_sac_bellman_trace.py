@@ -32,16 +32,16 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_bellman_trace import decompose
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     from autonav.contracts.observation import CoreObservation
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.planning.sac.policy import tensor_observation, proposal_from_action
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
 
     read = lambda p: json.loads(p.read_text())

@@ -3,8 +3,8 @@ import pytest
 
 from autonav.planning.fan.sac_fan import FanGeometry
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
-from autonav.environment.womd_control.control import Trajectory
-from autonav.training.sac.policy import proposal_from_action
+from autonav.planning.trajectory import Trajectory
+from autonav.planning.sac.policy import proposal_from_action
 from tests.environment.test_womd_control import scene
 
 

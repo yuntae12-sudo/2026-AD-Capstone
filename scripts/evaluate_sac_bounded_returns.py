@@ -20,12 +20,12 @@ def main():
     from flax import serialization
     from scripts.audit_sac_fixed_policy_continuation import audit
     from scripts.sac_soft_return_bounds import entropy_bounds, conditional_return_bounds, ELL_ROUNDING_MARGIN
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.replay import unpack_observation
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.planning.sac.observation import unpack_observation
     read=lambda p:json.loads(p.read_text())
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     checked=audit(args.diagnostic,args.parent,args.source)
@@ -42,7 +42,7 @@ def main():
     known_rows={r['collection_id']:r for r in known['rows']}
     paths=[(stage,args.source/'online-learner.msgpack' if stage=='before' else args.diagnostic/'critic-evaluation-state.msgpack') for stage in ('before','after')]
     inputs=dict(checked['source_sha256'],**{str(p):sha(p) for p in [args.actual_values,args.fixed_cohort_values]+[p for _,p in paths]})
-    source_paths=[Path(__file__),Path('scripts/sac_soft_return_bounds.py'),Path('src/autonav/training/sac/networks.py'),Path('src/autonav/training/sac/policy.py')]
+    source_paths=[Path(__file__),Path('scripts/sac_soft_return_bounds.py'),Path('src/autonav/planning/sac/networks.py'),Path('src/autonav/planning/sac/policy.py')]
     sources={str(p):sha(p) for p in source_paths}
     ticks=[json.loads(line) for line in (args.diagnostic/'ticks.jsonl').read_text().splitlines()]
     with np.load(args.diagnostic/'diagnostic-replay.npz',allow_pickle=False) as z:

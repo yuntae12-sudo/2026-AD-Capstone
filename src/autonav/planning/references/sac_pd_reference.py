@@ -3,10 +3,10 @@ from functools import lru_cache
 import numpy as np
 from scipy.optimize import linprog
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Trajectory
-from autonav.environment.womd_control.geometry import project, sample, wrap
+from autonav.planning.trajectory import Trajectory
+from autonav.scenarios.road_geometry import project, sample, wrap
 from autonav.planning.fan.sac_fan_restart import _profile_matrices_for
-from autonav.environment.womd_control.interpolation import current_interpolation, first_knot_velocity_weights
+from autonav.planning.interpolation import current_interpolation, first_knot_velocity_weights
 from autonav.planning.references.sac_command_reference import CommandAwareReference
 from autonav.planning.references.sac_command_reference_v3 import spatial_residual, stop_approach_speed
 

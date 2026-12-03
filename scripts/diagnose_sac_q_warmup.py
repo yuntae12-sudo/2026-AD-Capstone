@@ -34,15 +34,16 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import Actor, Critic
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.replay import Replay, unpack_observation
+    from autonav.planning.sac.networks import Actor, Critic
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import unpack_observation
     from autonav.training.sac.runtime import versions, write_report
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.critic_factory import diagnostic_critic
 
     version = versions(args.manifest)
     meta = json.loads((args.checkpoint / "manifest.json").read_text())
@@ -159,9 +160,9 @@ def main():
         write_report(args.output, report)
     # Deliberately selected counterexamples, not an unbiased training evaluation.
     from autonav.training.sac.runtime import selected_scenes
-    from autonav.training.sac.replay import pack_observation
+    from autonav.planning.sac.observation import pack_observation
     from autonav.training.sac.collector import collect_step
-    from autonav.training.sac.policy import proposal_from_action
+    from autonav.planning.sac.policy import proposal_from_action
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.contracts.planning import Maneuver

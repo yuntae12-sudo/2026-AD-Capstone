@@ -10,7 +10,7 @@ from contextvars import ContextVar
 
 import numpy as np
 
-from autonav.environment.womd_control.interpolation import knot_derivatives
+from autonav.planning.interpolation import knot_derivatives
 from autonav.planning.references.sac_linear_model import candidate_stationary_suffix
 
 _enabled = ContextVar('candidate_suffix_gate', default=False)

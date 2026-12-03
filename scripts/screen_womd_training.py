@@ -23,8 +23,8 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 ROOT = repository_root()
 
 import numpy as np
-from autonav.environment.womd_control.control import Ego
-from autonav.environment.womd_control.geometry import ResetRejected, build_route
+from autonav.contracts.control import Ego
+from autonav.scenarios.road_geometry import ResetRejected, build_route
 from autonav.scenarios.womd20 import parse_scenario, raw_records, validate_scenario
 
 
@@ -100,7 +100,7 @@ def screen(args):
     ).strip()
     version = hashlib.sha256(
         Path(__file__).read_bytes()
-        + (ROOT / "src/autonav/environment/womd_control/geometry.py").read_bytes()
+        + (ROOT / "src/autonav/scenarios/road_geometry.py").read_bytes()
     ).hexdigest()
     for shard_index in range(args.start_shard, args.start_shard + args.shards):
         path = args.root / f"training_20s.tfrecord-{shard_index:05d}-of-01000"

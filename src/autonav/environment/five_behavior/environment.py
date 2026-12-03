@@ -12,8 +12,10 @@ import json
 import numpy as np
 from autonav.contracts.planning import BehaviorCommand, CommandRequest, ContractError, Direction, DT, ExecutionFeedback, ExecutionRequest, Maneuver, Receipt, RejectionReason, Source, Stage, TerminalReason, to_wire
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
-from autonav.environment.womd_control.control import CheckResult, emergency, advance, pd_control
-from autonav.environment.womd_control.geometry import box, project, sample, wrap
+from autonav.safety.types import CheckResult
+from autonav.control.pd import emergency, pd_control
+from autonav.control.vehicle_model import advance
+from autonav.scenarios.road_geometry import box, project, sample, wrap
 from autonav.environment.five_behavior.geometry import LaneChangeCorridor, choose_avoid, surrounding_sectors
 from autonav.environment.five_behavior.routes import mapped_route, merge_join, control_lane_ids
 
@@ -183,7 +185,7 @@ class FiveBehaviorEnvironment(SACPlanningEnvironment):
             if (types.get(oid) == 1 and os > s and occupied
                     and abs(wrap(other.yaw-np.arctan2(tangent[1], tangent[0]))) < np.pi/6):
                 if self.settings.get('follow_target_order') == 'physical_front_rear_v2':
-                    from autonav.environment.womd_control.control import _following_order
+                    from autonav.safety.trajectory import _following_order
                     # A newly bound FOLLOW must satisfy the same physical order
                     # as the checker at t=0. A car alongside may have its center
                     # ahead while its rear is already behind our front. It stays

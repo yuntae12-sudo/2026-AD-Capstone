@@ -27,7 +27,7 @@ os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '3')
 
 from autonav.scenarios.five_behavior_selection import LoggedCandidateProbe, at_frame, describe_candidates, development_split
 from autonav.scenarios.womd20 import parse_scenario, raw_records
-from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.scenarios.road_geometry import ResetRejected
 
 MODES = ('KEEP', 'FOLLOW', 'MERGE', 'AVOID', 'STOP')
 
@@ -49,8 +49,8 @@ def write(path, value):
 def provenance():
     paths = [Path(__file__), ROOT/'src/autonav/scenarios/five_behavior_selection.py',
              ROOT/'src/autonav/scenarios/womd20.py', ROOT/'configs/experiments/sac_five_behavior_v1.json']
-    for folder in ['src/autonav/environment/five_behavior', 'src/autonav/environment/womd_control', 'src/autonav/contracts']:
-        paths.extend(sorted((ROOT/folder).rglob('*.py')))
+    from autonav.provenance import sac_source_paths
+    paths.extend(sac_source_paths(ROOT))
     return {str(p.relative_to(ROOT)): sha(p) for p in paths}
 
 

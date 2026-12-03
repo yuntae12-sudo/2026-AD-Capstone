@@ -39,7 +39,7 @@ def main():
     tf.config.set_visible_devices([], "GPU")
     from flax import serialization
     from autonav.training.sac import learner
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from scripts.sac_initial_state_capture import capture_first_update
     driver = importlib.import_module("scripts.diagnose_sac_terminal_" + args.driver)
     original_update, original_argv = learner.update, sys.argv

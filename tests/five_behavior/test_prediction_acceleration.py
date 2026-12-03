@@ -1,6 +1,6 @@
 from dataclasses import replace
 import numpy as np
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from autonav.environment.five_behavior.prediction_acceleration import observed_rear_acceleration_window as estimate
 
 
@@ -20,7 +20,7 @@ def test_acceleration_uses_past_trend_and_rejects_stale_or_invalid_history():
 
 
 def test_accelerating_forecast_and_sweep_bound_leave_cv_and_braking_intact():
-    from autonav.environment.womd_control.control import SceneObjects
+    from autonav.safety.trajectory import SceneObjects
     import pytest
     actor=Ego(np.array([2.,3.]),np.array([2.,0.]),np.zeros(2),True,0.,4.,2.)
     scene=SceneObjects([actor,replace(actor,prediction_deceleration_mps2=1.),

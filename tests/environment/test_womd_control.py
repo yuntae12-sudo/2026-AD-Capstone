@@ -9,9 +9,13 @@ import numpy as np
 import pytest
 
 from autonav.contracts.planning import CommandRequest, ContractError, ExecutionRequest, Maneuver, Source, TerminalReason, decode_waypoints
-from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, advance, pd_control, tracking_error
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.control.vehicle_model import advance
+from autonav.control.pd import pd_control
+from autonav.control.tracking import tracking_error
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal, route_reference_proposal
-from autonav.environment.womd_control.geometry import ResetRejected, box, contains_box, overlaps
+from autonav.scenarios.road_geometry import ResetRejected, box, contains_box, overlaps
 from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
 
 

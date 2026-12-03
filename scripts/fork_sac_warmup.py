@@ -27,9 +27,10 @@ def main():
     from flax import serialization
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.replay import Replay
-    from autonav.training.sac.checkpoint import file_hash, save_checkpoint
+    from autonav.provenance import file_hash
+    from autonav.training.sac.checkpoint import save_checkpoint
     from autonav.training.sac.runtime import versions, write_report
     from scripts.sac_experiment_runtime import checkpoint_metadata, runner_hash
     from scripts.pure_sac_protocol import protocol_metadata, validate_pure_state, require_synthetic_report

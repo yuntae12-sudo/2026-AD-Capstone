@@ -2,9 +2,9 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from autonav.environment.five_behavior.geometry import choose_avoid, surrounding_sectors, LaneChangeCorridor
-from autonav.environment.womd_control.control import Ego
-from autonav.environment.womd_control.geometry import Route
-from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.contracts.control import Ego
+from autonav.scenarios.road_geometry import Route
+from autonav.scenarios.road_geometry import ResetRejected
 from autonav.contracts.planning import Maneuver
 from autonav.contracts.observation import CoreObservation
 from autonav.training.sac.five_behavior import BalancedBehaviorReplay

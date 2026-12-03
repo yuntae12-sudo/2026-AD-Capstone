@@ -13,7 +13,7 @@ from waymax import config, datatypes, dynamics, env
 from waymax.agents.waypoint_following_agent import IDMRoutePolicy
 from waymax.env.planning_agent_environment import _initialized_overlap
 from autonav.contracts.planning import Maneuver, DT
-from autonav.environment.womd_control.geometry import box, overlaps, project, wrap
+from autonav.scenarios.road_geometry import box, overlaps, project, wrap
 from autonav.planning.traffic_projection import traffic_station
 
 

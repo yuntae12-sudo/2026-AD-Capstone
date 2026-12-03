@@ -19,7 +19,7 @@ os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL','3')
 os.environ.setdefault('JAX_PLATFORMS','cpu')
 from autonav.scenarios.womd20 import raw_records, parse_scenario, validate_scenario
 from autonav.scenarios.five_behavior_selection import development_split, logged_ego, LoggedCandidateProbe, describe_candidates
-from autonav.environment.womd_control.geometry import project, wrap, build_route, arc
+from autonav.scenarios.road_geometry import project, wrap, build_route, arc
 
 
 def context_geometry(p):
@@ -120,7 +120,7 @@ def main():
         scope='NATIVE_CANDIDATE_PREFILTER' if args.eligible_only else 'RAW_MAP_CONTEXT_CUES_NOT_TRAINING_ELIGIBILITY',
         policy_steps=0,learning_updates=0,frame_stride=args.frame_stride,kinds=args.kinds,
         source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
-            [Path(__file__),ROOT/'src/autonav/environment/womd_control/geometry.py',ROOT/'src/autonav/environment/five_behavior/environment.py',ROOT/'src/autonav/environment/five_behavior/routes.py']},
+            [Path(__file__),ROOT/'src/autonav/scenarios/road_geometry.py',ROOT/'src/autonav/environment/five_behavior/environment.py',ROOT/'src/autonav/environment/five_behavior/routes.py']},
         rows=[],scanned_shards=[],scanned_development_scenes=0,held_out_skipped=0)
     groups={};errors=Counter();started=time.monotonic()
     def save():

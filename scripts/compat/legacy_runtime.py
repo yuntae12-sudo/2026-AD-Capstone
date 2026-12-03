@@ -224,7 +224,10 @@ def main(argv=None):
     if not (snapshot / entry).is_file():
         parser.error("entry does not exist in the original source")
     tail = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
-    env = dict(os.environ, PYTHONPATH=str(snapshot), AUTONAV_PROJECT_ROOT=str(root))
+    pythonpath = [str(snapshot)]
+    if (snapshot / "src/autonav").is_dir():
+        pythonpath.insert(0, str(snapshot / "src"))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(pythonpath), AUTONAV_PROJECT_ROOT=str(snapshot))
     print("Original source:", commit, "(checkpoint metadata unchanged)", flush=True)
     raise SystemExit(subprocess.call([sys.executable, str(snapshot / entry), *tail], cwd=snapshot, env=env))
 

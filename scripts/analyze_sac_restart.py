@@ -14,8 +14,8 @@ ROOT=repository_root()
 
 import numpy as np
 from autonav.visualization.sac_evidence import require_paired
-from autonav.environment.womd_control.control import Trajectory
-from autonav.environment.womd_control.geometry import box, overlaps
+from autonav.planning.trajectory import Trajectory
+from autonav.scenarios.road_geometry import box, overlaps
 
 
 def read(path):return json.loads(Path(path).read_text())

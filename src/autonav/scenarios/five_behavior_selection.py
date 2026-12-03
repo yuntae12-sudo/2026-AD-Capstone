@@ -11,8 +11,8 @@ import numpy as np
 
 from autonav.contracts.planning import BehaviorCommand, CommandDraft, Direction, Maneuver, Stage, to_wire
 from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-from autonav.environment.womd_control.control import Ego
-from autonav.environment.womd_control.geometry import ResetRejected, project, sample
+from autonav.contracts.control import Ego
+from autonav.scenarios.road_geometry import ResetRejected, project, sample
 from autonav.scenarios.womd20 import validate_scenario
 
 

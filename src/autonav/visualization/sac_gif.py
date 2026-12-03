@@ -12,7 +12,7 @@ from matplotlib.patches import Polygon
 import numpy as np
 from PIL import Image
 
-from autonav.environment.womd_control.geometry import box
+from autonav.scenarios.road_geometry import box
 from autonav.visualization.sac_evidence import frame_at, require_comparable
 
 COLORS = dict(

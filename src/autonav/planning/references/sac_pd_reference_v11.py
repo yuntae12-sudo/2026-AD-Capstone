@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.optimize import linprog
 from autonav.planning.references.sac_pd_reference import subdivided_bounds
-from autonav.environment.womd_control.interpolation import knot_derivatives, first_knot_velocity_weights
+from autonav.planning.interpolation import knot_derivatives, first_knot_velocity_weights
 from autonav.planning.references.sac_pd_reference_v10 import MapEndRestartReference
 
 

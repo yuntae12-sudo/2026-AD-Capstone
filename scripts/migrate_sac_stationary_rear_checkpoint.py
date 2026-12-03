@@ -112,7 +112,7 @@ def main():
     a=p.parse_args()
     os.environ['JAX_PLATFORMS']='cpu';os.environ['JAX_ENABLE_X64']='true'
     from scripts.training.train_sac_five_behavior import resolve_checkpoint
-    from autonav.training.sac.five_behavior_runner import prepare
+    from autonav.training.sac.preflight import prepare
     _,_,versions,_=prepare(a.configuration,a.manifest)
     source=resolve_checkpoint(a.checkpoint)
     migrate(source,a.output,versions)

@@ -46,7 +46,7 @@ def probe_ticks(frames):
 
 def observation_fingerprint(core):
     """All policy features/field masks/item masks, including failure feedback."""
-    from autonav.training.sac.replay import pack_observation
+    from autonav.planning.sac.observation import pack_observation
 
     digest = hashlib.sha256()
     for array in pack_observation(core):
@@ -80,18 +80,18 @@ def main():
     import jax.numpy as jnp
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import Actor, Critic, normalized_action, observation_speed, sample_action
-    from autonav.training.sac.policy import proposal_from_action, tensor_observation
+    from autonav.planning.sac.networks import Actor, Critic, normalized_action, observation_speed, sample_action
+    from autonav.planning.sac.policy import proposal_from_action, tensor_observation
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
     from autonav.training.sac.teacher import FrenetTeacher
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.critic_factory import diagnostic_critic
 
     source = json.loads((args.diagnostic / "report.json").read_text())
     evaluation = json.loads((args.evaluation / "report.json").read_text())

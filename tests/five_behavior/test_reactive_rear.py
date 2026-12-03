@@ -94,7 +94,7 @@ def test_route_end_invalidates_selected_rear_without_sentinel_ghost_or_reentry()
 
 
 def test_reactive_training_cannot_be_enabled_by_omitting_guard(tmp_path):
-    from autonav.training.sac.five_behavior_data import load_configuration
+    from autonav.training.sac.configuration import load_configuration
     source=Path('configs/experiments/sac_five_behavior_reactive_visible_joint_trial.json')
     c=json.loads(source.read_text());c.pop('training_permitted')
     p=tmp_path/'configuration.json';p.write_text(json.dumps(c))

@@ -21,9 +21,9 @@ def main():
         raise FileExistsError(args.output)
     import numpy as np
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
-    from autonav.training.sac.policy import proposal_from_action
+    from autonav.planning.sac.policy import proposal_from_action
     from autonav.training.sac.replay import Replay
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario

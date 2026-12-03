@@ -6,7 +6,7 @@ import numpy as np
 
 def validate_provenance(directory, manifest):
     from scripts.continue_sac_refresh_context import SCOPE, SOURCE_FILES, validate_budget
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     directory, manifest = Path(directory), Path(manifest)
     read = lambda p: json.loads(Path(p).read_text())
     report = read(directory/"report.json")

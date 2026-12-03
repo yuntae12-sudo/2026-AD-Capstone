@@ -4,7 +4,7 @@ import numpy as np
 
 from autonav.planning.fan.sac_fan_selector import HybridFanSelector
 from autonav.training.sac.hybrid_collection import collect_hybrid_step
-from autonav.training.sac.policy import proposal_from_action
+from autonav.planning.sac.policy import proposal_from_action
 from autonav.training.sac.replay import Replay
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from tests.environment.test_sac_fan_restart import stopped

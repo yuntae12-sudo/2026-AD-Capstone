@@ -7,7 +7,8 @@ since it is a pure constant, not algorithm logic.
 """
 
 from autonav.environment.its_merge.behavior_action import BehaviorAction
-from autonav.decision.ppo.its_merge import distribution, loss, networks, policy, state
+from autonav.decision.ppo.its_merge import distribution, networks, policy
+from autonav.training.ppo import loss, state
 
 
 def test_networks_module_imports():

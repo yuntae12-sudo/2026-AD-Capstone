@@ -7,7 +7,7 @@ import pytest
 
 from autonav.contracts.planning import ContractError
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
-from autonav.environment.womd_control.interpolation import FIVE_POINT, interpolation_scope
+from autonav.planning.interpolation import FIVE_POINT, interpolation_scope
 from autonav.planning.references.sac_lateral_profile import _trajectory, _lateral_matrices
 from autonav.planning.references.sac_linear_model import linear_candidate_scope, raw_candidate_model, candidate_stationary_suffix
 
@@ -16,7 +16,7 @@ CASES = json.loads((Path(__file__).parents[1] / 'fixtures/lateral_alignment_affi
 
 @pytest.mark.parametrize('version', ['linear', 'aligned'])
 def test_trial_configuration_loads_real_selector(version):
-    from autonav.training.sac.five_behavior_data import load_configuration
+    from autonav.training.sac.configuration import load_configuration
     configuration = Path(__file__).parents[2]/f'configs/experiments/sac_five_behavior_{version}_consistency_trial.json'
     assert load_configuration(configuration)['training_permitted'] is False
 

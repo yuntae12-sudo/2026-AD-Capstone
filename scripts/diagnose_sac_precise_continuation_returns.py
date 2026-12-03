@@ -29,13 +29,13 @@ def main():
     from flax import serialization
     from scripts.audit_sac_fixed_policy_continuation import audit
     from scripts.sac_bellman_trace import decompose
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import observation_speed, sample_action
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.replay import unpack_observation
+    from autonav.planning.sac.networks import observation_speed, sample_action
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.planning.sac.observation import unpack_observation
 
     read = lambda p: json.loads(p.read_text())
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -233,9 +233,9 @@ def main():
     for path, expected in checked["source_sha256"].items():
         assert sha(Path(path)) == expected, path
     paths = [Path(__file__), Path("scripts/sac_bellman_trace.py"),
-             Path("scripts/audit_sac_fixed_policy_continuation.py"), Path("src/autonav/training/sac/networks.py"),
-             Path("src/autonav/training/sac/policy.py"), Path("src/autonav/training/sac/replay.py"),
-             Path("scripts/sac_diagnostic_actor.py"), Path("scripts/sac_diagnostic_critic.py")]
+             Path("scripts/audit_sac_fixed_policy_continuation.py"), Path("src/autonav/planning/sac/networks.py"),
+             Path("src/autonav/planning/sac/policy.py"), Path("src/autonav/training/sac/replay.py"),
+             Path("src/autonav/planning/sac/actor_factory.py"), Path("src/autonav/planning/sac/critic_factory.py")]
     result = dict(status="COMPLETE", qualified=False, scope="HIGH_PRECISION_ALL_TRAIN_PATH_VALUE_REANALYSIS",
                   actual_transitions=len(rows), complete_rollouts=len(episodes),
                   complete_ticks=len(all_complete), budget_truncated_excluded=excluded,

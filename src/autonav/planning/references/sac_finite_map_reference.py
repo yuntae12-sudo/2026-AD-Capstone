@@ -8,7 +8,7 @@ while retaining the original speed objective and the full footprint checker.
 from contextvars import ContextVar
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_corridor_lateral import pd_corridor_lateral_profile
 from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
 from autonav.planning.references.sac_stationary_suffix import stationary_suffix_scope

@@ -5,7 +5,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from autonav.training.sac.networks import Actor, Critic, correlation_matrix, normalized_action, sample_action
+from autonav.planning.sac.networks import Actor, Critic, correlation_matrix, normalized_action, sample_action
 from autonav.training.sac.learner import initialize, update_checked
 from tests.training.test_sac_learning import observation
 

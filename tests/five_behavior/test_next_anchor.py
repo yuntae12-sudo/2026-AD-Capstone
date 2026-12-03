@@ -4,8 +4,8 @@ from pathlib import Path
 from dataclasses import replace
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import PDMemory
-from autonav.environment.womd_control.interpolation import interpolation_scope, first_knot_velocity_weights
+from autonav.contracts.control import PDMemory
+from autonav.planning.interpolation import interpolation_scope, first_knot_velocity_weights
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
 from autonav.planning.references.sac_next_anchor import next_anchor_scope
 

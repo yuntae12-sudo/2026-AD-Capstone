@@ -1,8 +1,10 @@
 """Candidate-only reference/PD STOP bound refinement and interpolation headroom."""
 import numpy as np
 from autonav.contracts.planning import Maneuver, Source
-from autonav.environment.womd_control.control import Trajectory, pd_control, advance
-from autonav.environment.womd_control.geometry import box, project
+from autonav.planning.trajectory import Trajectory
+from autonav.control.pd import pd_control
+from autonav.control.vehicle_model import advance
+from autonav.scenarios.road_geometry import box, project
 from autonav.planning.references.sac_pd_reference import pd_profile
 from autonav.planning.references.sac_pd_reference_v29 import StableRearStopReference
 

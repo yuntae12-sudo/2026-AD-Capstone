@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 from autonav.decision.ppo.its_merge import distribution
-from autonav.decision.ppo.its_merge.loss import entropy_bonus, ppo_clipped_surrogate_loss
+from autonav.training.ppo.loss import entropy_bonus, ppo_clipped_surrogate_loss
 from autonav.decision.ppo.its_merge.networks import build_policy_network, build_value_network
 from autonav.decision.ppo.its_merge.policy import PPOPolicy
 from autonav.training.ppo.config import load_ppo_config, load_reward_config
@@ -117,7 +117,7 @@ def test_run_training_is_real_not_a_stub(ppo_core, reward_config, env):
     train state with independent optax optimizers, so one is built
     fresh here the same way run_training's own dedicated tests do)."""
 
-    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.state import create_train_state
     from autonav.training.common.seeding import make_seed_state
     from tests.training.test_rollout import SINGLE_MANEUVER
 

@@ -33,15 +33,16 @@ def main():
     import numpy as np
     from scipy.stats import chi2
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.runtime import versions, write_report
-    from autonav.training.sac.checkpoint import file_hash
-    from autonav.training.sac.replay import Replay, unpack_observation
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.networks import Actor, Critic, normalized_action, observation_speed
+    from autonav.provenance import file_hash
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import unpack_observation
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.planning.sac.networks import Actor, Critic, normalized_action, observation_speed
     from autonav.training.sac.learner import initialize
-    from scripts.sac_diagnostic_critic import diagnostic_critic, critic_factory_hash
+    from autonav.planning.sac.critic_factory import diagnostic_critic, critic_factory_hash
 
     version = versions(args.manifest)
     source = json.loads((args.diagnostic / "report.json").read_text())

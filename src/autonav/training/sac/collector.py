@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 from autonav.training.sac.replay import Transition
 from autonav.training.sac.reward import reward_after_step
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 
 
 class PendingTransition:

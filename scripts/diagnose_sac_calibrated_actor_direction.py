@@ -36,16 +36,16 @@ def main():
     from flax import serialization
     from scripts.audit_sac_fixed_policy_continuation import audit
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.sac_diagnostic_sampling import sample_recent, draw_indices, indices_hash
     from autonav.contracts.observation import CoreObservation
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize, update
-    from autonav.training.sac.networks import observation_speed, sample_action
-    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
+    from autonav.planning.sac.networks import observation_speed, sample_action
+    from autonav.planning.sac.policy import Policy, tensor_observation, proposal_from_action
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
 
@@ -62,10 +62,10 @@ def main():
         inputs[str(p)] = sha(p)
         assert diagnostic["input_sha256"][str(p)] == sha(p)
     sources = {str(p): sha(p) for p in [Path(__file__), *map(Path, (
-        "scripts/sac_diagnostic_actor.py", "scripts/sac_diagnostic_critic.py",
+        "src/autonav/planning/sac/actor_factory.py", "src/autonav/planning/sac/critic_factory.py",
         "scripts/sac_diagnostic_sampling.py", "scripts/diagnose_sac_q_values.py",
-        "src/autonav/training/sac/learner.py", "src/autonav/training/sac/networks.py",
-        "src/autonav/training/sac/policy.py", "src/autonav/training/sac/collector.py"))]}
+        "src/autonav/training/sac/learner.py", "src/autonav/planning/sac/networks.py",
+        "src/autonav/planning/sac/policy.py", "src/autonav/training/sac/collector.py"))]}
     args.output.mkdir(parents=True)
     report = dict(status="RUNNING", qualified=False, production_checkpoint=False,
         scope="DISCARDED_PAIRED_ACTOR_DIRECTION_PROBE", versions=version,

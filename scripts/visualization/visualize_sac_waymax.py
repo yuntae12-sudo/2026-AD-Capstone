@@ -54,7 +54,7 @@ def main():
     tf.config.set_visible_devices([], "GPU")
     import jax
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_experiment_runtime import load_model, model_proposer, scripted_proposer
     from scripts.pure_sac_protocol import protocol_metadata

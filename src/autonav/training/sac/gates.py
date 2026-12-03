@@ -3,9 +3,9 @@
 from collections import Counter
 import jax
 import numpy as np
-from autonav.training.sac.networks import observation_speed, sample_action
-from autonav.training.sac.policy import proposal_from_action, tensor_observation
-from autonav.environment.womd_control.control import Trajectory
+from autonav.planning.sac.networks import observation_speed, sample_action
+from autonav.planning.sac.policy import proposal_from_action, tensor_observation
+from autonav.planning.trajectory import Trajectory
 
 
 def probe_boundary(environment, boundary, actor, key, samples=256):

@@ -323,11 +323,11 @@ def execute(plan, smoke=False):
     import jax
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.sac_experiment_runtime import model_proposer
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.learner import initialize, update, update_checked
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
     from autonav.training.sac.replay import Replay

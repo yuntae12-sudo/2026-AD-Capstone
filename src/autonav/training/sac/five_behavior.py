@@ -2,10 +2,11 @@
 from dataclasses import replace
 import numpy as np
 from autonav.contracts.planning import Maneuver, Source
-from autonav.environment.womd_control.geometry import project, wrap
+from autonav.scenarios.road_geometry import project, wrap
 from autonav.training.sac.collector import CollectedStep, PendingTransition
 from autonav.training.sac.reward import calculate_reward, collision_ttc, RewardResult
-from autonav.training.sac.replay import Replay, unpack_observation
+from autonav.training.sac.replay import Replay
+from autonav.planning.sac.observation import unpack_observation
 from autonav.contracts.observation import CORE_SHAPES
 
 REPLAY_SEMANTICS = 'schema3_five_behavior_signals_execution_v1'

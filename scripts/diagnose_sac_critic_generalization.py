@@ -42,13 +42,14 @@ def main():
     import jax.numpy as jnp
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.learner import initialize, gradient_norm
-    from autonav.training.sac.networks import Actor, Critic
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.replay import Replay, unpack_observation
+    from autonav.planning.sac.networks import Actor, Critic
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import unpack_observation
     from autonav.training.sac.runtime import versions, write_report
 
     version = versions(args.manifest)

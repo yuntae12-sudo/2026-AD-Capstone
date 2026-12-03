@@ -6,8 +6,8 @@ future crossing of the ego's *current* position as a stationary front wall.
 """
 from dataclasses import dataclass
 import numpy as np
-from autonav.environment.womd_control.control import SceneObjects
-from autonav.environment.womd_control.geometry import project
+from autonav.safety.trajectory import SceneObjects
+from autonav.scenarios.road_geometry import project
 from autonav.planning.traffic_projection import traffic_station
 
 

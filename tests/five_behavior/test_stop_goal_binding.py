@@ -3,7 +3,7 @@ import numpy as np
 from dataclasses import replace
 from autonav.contracts.planning import Maneuver
 from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from tests.five_behavior.scenes import scene
 
 

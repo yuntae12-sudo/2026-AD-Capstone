@@ -125,7 +125,7 @@ def test_run_update_aggregation_reflects_full_sweep_not_just_last_minibatch():
     the last element for a batch engineered to have very different
     per-minibatch advantage scales)."""
 
-    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.state import create_train_state
     from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
     from autonav.training.ppo.trainer import run_update
 
@@ -261,7 +261,7 @@ def test_run_update_aggregation_not_last_value_across_epochs():
     values via repeated single-epoch run_update calls and comparing
     their mean to the multi-epoch aggregate."""
 
-    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.state import create_train_state
     from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
     from autonav.training.ppo.trainer import run_update
 
@@ -393,7 +393,7 @@ def test_resumed_minibatch_order_matches_uninterrupted_run():
     resumes the STOCHASTIC minibatch-shuffling state, not merely the
     static weights."""
 
-    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.state import create_train_state
     from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
     from autonav.training.ppo.trainer import run_update
 

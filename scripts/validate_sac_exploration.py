@@ -18,10 +18,12 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 from autonav.contracts.planning import ObservationToken, WaypointProposal, encode_waypoints, decode_waypoints, future_times
-from autonav.environment.womd_control.control import Trajectory, CheckResult, _reference_kinematics
-from autonav.training.sac.networks import sample_action
+from autonav.planning.trajectory import Trajectory
+from autonav.safety.types import CheckResult
+from autonav.safety.trajectory import _reference_kinematics
+from autonav.planning.sac.networks import sample_action
 from autonav.training.sac.runtime import versions, write_report
-from autonav.training.sac.checkpoint import file_hash
+from autonav.provenance import file_hash
 
 CASES = (
     (10.0, 0.0, 0.0),

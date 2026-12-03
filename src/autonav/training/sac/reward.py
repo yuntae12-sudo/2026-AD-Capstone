@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from autonav.contracts.planning import Maneuver, Source, TerminalReason
-from autonav.environment.womd_control.geometry import project, wrap
+from autonav.scenarios.road_geometry import project, wrap
 
 
 def collision_ttc(ego, objects, horizon=3.0):

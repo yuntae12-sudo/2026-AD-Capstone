@@ -3,7 +3,7 @@ import pytest
 from autonav.planning.references.sac_command_reference_v2 import longitudinal_profile
 from autonav.planning.references.sac_command_reference_v3 import spatial_residual, stop_approach_speed
 from autonav.planning.fan.sac_fan_restart import _profile_matrices
-from autonav.environment.womd_control.control import Trajectory
+from autonav.planning.trajectory import Trajectory
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from tests.environment.test_womd_control import scene
 
@@ -57,7 +57,7 @@ def test_small_lateral_residual_at_rest_passes_only_after_spatial_shaping():
 def test_stop_approach_accounts_for_lead_but_not_adjacent_or_rear_vehicles():
     from types import SimpleNamespace as NS
     from dataclasses import replace
-    from autonav.environment.womd_control.control import Ego
+    from autonav.contracts.control import Ego
     ego=Ego(np.array([10.,0.]),np.zeros(2),np.zeros(2),True,0.,4.,2.)
     e=NS(ego=ego,route=NS(center=np.array([[0.,0.],[100.,0.]]),speed_limit=lambda xy:10.))
     lead=replace(ego,position=np.array([18.,0.]))

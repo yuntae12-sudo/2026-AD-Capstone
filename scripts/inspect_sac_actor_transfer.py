@@ -29,12 +29,14 @@ def main():
     from flax import serialization
     from autonav.contracts.observation import CoreObservation
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from autonav.planning.references.sac_command_reference import command_selector as HybridFanSelector
-    from autonav.training.sac.five_behavior_runner import prepare
-    from autonav.training.sac.five_behavior_data import read_json, write_json, reset_selected, MODES
+    from autonav.planning.fan.configuration import command_selector as HybridFanSelector
+    from autonav.training.sac.preflight import prepare
+    from autonav.io import read_json, write_json
+    from autonav.scenarios.five_behavior_manifest import reset_selected
+    from autonav.training.sac.five_behavior_data import MODES
     from autonav.training.sac.five_behavior_initialization import initialize_joint, TRANSFER
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
+    from autonav.planning.sac.policy import Policy, tensor_observation, proposal_from_action
     config,scenes,versions,_=prepare(a.configuration,a.manifest)
     if config['initialization']!=TRANSFER:raise ValueError('requires explicit actor-only transfer configuration')
     state=initialize_joint(config)
@@ -61,7 +63,7 @@ def main():
         path=a.baseline_checkpoint;meta=read_json(path/'manifest.json');raw=(path/'learner.msgpack').read_bytes()
         baseline_sha=hashlib.sha256(raw).hexdigest()
         if baseline_sha!=meta['hashes']['learner.msgpack']:raise ValueError('baseline checkpoint checksum mismatch')
-        for name in ('src/autonav/training/sac/networks.py','src/autonav/training/sac/policy.py','src/autonav/training/sac/replay.py','src/autonav/contracts/planning.py','src/autonav/environment/five_behavior/observation.py'):
+        for name in ('src/autonav/planning/sac/networks.py','src/autonav/planning/sac/policy.py','src/autonav/training/sac/replay.py','src/autonav/contracts/planning.py','src/autonav/environment/five_behavior/observation.py'):
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=meta['versions']['source_sha256'][name]:
                 raise ValueError('baseline inference source changed: '+name)
         # This is fixed-input actor inference, not an old checkpoint resume or

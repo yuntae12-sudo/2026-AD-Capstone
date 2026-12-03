@@ -1,0 +1,252 @@
+{
+  "baseline_commit": "8bb698bb92a66e518da5cb375e1537a2724bbb98",
+  "symbols": [
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "Ego",
+      "new": "src/autonav/contracts/control.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "PDMemory",
+      "new": "src/autonav/contracts/control.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "TrackingError",
+      "new": "src/autonav/contracts/control.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "CheckResult",
+      "new": "src/autonav/safety/types.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "Trajectory",
+      "new": "src/autonav/planning/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "advance",
+      "new": "src/autonav/control/vehicle_model.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "pd_control",
+      "new": "src/autonav/control/pd.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "emergency",
+      "new": "src/autonav/control/pd.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "tracking_error",
+      "new": "src/autonav/control/tracking.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "SceneObjects",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "_scene_check",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "_scene_checks",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "_following_order",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "_reference_kinematics",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "_failure_at",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/control.py",
+      "symbol": "check_trajectory",
+      "new": "src/autonav/safety/trajectory.py"
+    },
+    {
+      "old": "src/autonav/training/sac/replay.py",
+      "symbol": "pack_observation",
+      "new": "src/autonav/planning/sac/observation.py"
+    },
+    {
+      "old": "src/autonav/training/sac/replay.py",
+      "symbol": "unpack_observation",
+      "new": "src/autonav/planning/sac/observation.py"
+    },
+    {
+      "old": "src/autonav/training/sac/checkpoint.py",
+      "symbol": "file_hash",
+      "new": "src/autonav/provenance.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "read_json",
+      "new": "src/autonav/io.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "write_json",
+      "new": "src/autonav/io.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "NativeScenes",
+      "new": "src/autonav/scenarios/five_behavior_manifest.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "reset_selected",
+      "new": "src/autonav/scenarios/five_behavior_manifest.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "load_configuration",
+      "new": "src/autonav/training/sac/configuration.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "traffic_semantics",
+      "new": "src/autonav/training/sac/provenance.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_data.py",
+      "symbol": "experiment_versions",
+      "new": "src/autonav/training/sac/provenance.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "prepare",
+      "new": "src/autonav/training/sac/preflight.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "make_policy",
+      "new": "src/autonav/planning/sac/inference.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "json_line",
+      "new": "src/autonav/io.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "EpisodeMetrics",
+      "new": "src/autonav/evaluation/sac/metrics.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "summarize_evaluation",
+      "new": "src/autonav/evaluation/sac/metrics.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "log_decision",
+      "new": "src/autonav/evaluation/sac/metrics.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "evaluation_supplier",
+      "new": "src/autonav/evaluation/sac/five_behavior.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "evaluate_state",
+      "new": "src/autonav/evaluation/sac/five_behavior.py"
+    },
+    {
+      "old": "src/autonav/training/sac/five_behavior_runner.py",
+      "symbol": "evaluate",
+      "new": "src/autonav/evaluation/sac/five_behavior.py"
+    },
+    {
+      "old": "src/autonav/planning/references/sac_command_reference.py",
+      "symbol": "command_selector",
+      "new": "src/autonav/planning/fan/configuration.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/interpolation.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/interpolation.py"
+    },
+    {
+      "old": "src/autonav/environment/womd_control/geometry.py",
+      "symbol": "*",
+      "new": "src/autonav/scenarios/road_geometry.py"
+    },
+    {
+      "old": "src/autonav/training/sac/networks.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/sac/networks.py"
+    },
+    {
+      "old": "src/autonav/training/sac/policy.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/sac/policy.py"
+    },
+    {
+      "old": "scripts/sac_diagnostic_actor.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/sac/actor_factory.py"
+    },
+    {
+      "old": "scripts/sac_diagnostic_critic.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/sac/critic_factory.py"
+    },
+    {
+      "old": "scripts/sac_physical_critic.py",
+      "symbol": "*",
+      "new": "src/autonav/planning/sac/physical_critic.py"
+    },
+    {
+      "old": "src/autonav/decision/ppo/its_merge/state.py",
+      "symbol": "*",
+      "new": "src/autonav/training/ppo/state.py"
+    },
+    {
+      "old": "src/autonav/decision/ppo/its_merge/loss.py",
+      "symbol": "*",
+      "new": "src/autonav/training/ppo/loss.py"
+    },
+    {
+      "old": "src/autonav/training/sac/supplemental_evaluation.py",
+      "symbol": "*",
+      "new": "src/autonav/scenarios/supplemental_evaluation.py"
+    }
+  ],
+  "consolidated": {
+    "select_cases": [
+      "scripts/diagnose_sac_branch_q.py",
+      "scripts/diagnose_sac_early_moving_branch_q.py",
+      "scripts/diagnose_sac_stratified_branch_q.py",
+      "scripts/diagnose_sac_terminal_branch_q.py",
+      "scripts/diagnose_sac_refresh_context_branch_q.py",
+      "scripts/diagnose_sac_provider_protected_branch_q.py",
+      "scripts/diagnose_sac_rejection_branch_q.py",
+      "scripts/diagnose_sac_successor_branch_q.py",
+      "scripts/diagnose_sac_refresh_branch_q.py"
+    ],
+    "residual_speed": [
+      "scripts/sac_residual_speed_trial.py",
+      "src/autonav/planning/references/sac_residual_speed.py"
+    ]
+  }
+}

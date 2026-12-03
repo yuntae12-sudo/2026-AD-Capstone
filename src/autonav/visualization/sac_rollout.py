@@ -4,7 +4,7 @@ from collections import Counter
 import numpy as np
 
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
-from autonav.environment.womd_control.geometry import box, overlaps
+from autonav.scenarios.road_geometry import box, overlaps
 from autonav.training.sac.collector import collect_step
 from autonav.visualization.sac_evidence import require_paired, frame_at
 

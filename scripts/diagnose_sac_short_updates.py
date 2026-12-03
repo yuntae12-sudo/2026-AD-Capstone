@@ -66,15 +66,15 @@ def main():
     import numpy as np
     from flax import serialization
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.networks import Actor, Critic, sample_action, observation_speed
-    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.planning.sac.networks import Actor, Critic, sample_action, observation_speed
+    from autonav.planning.sac.policy import tensor_observation, proposal_from_action
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.learner import initialize, update
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from autonav.environment.womd_control.control import Trajectory
+    from autonav.planning.trajectory import Trajectory
 
     cpu, gpu = jax.devices("cpu")[0], jax.devices("gpu")[0]
     meta = json.loads((args.checkpoint / "manifest.json").read_text())

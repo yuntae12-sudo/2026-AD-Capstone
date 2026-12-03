@@ -5,6 +5,8 @@
 입력을 사용하며 실제 팀원 PPO 통합·주행 성능 검증과 구분합니다.
 
 2026-12-03 Phase 1에서 구현 내용은 유지하고 소스를 `src/autonav/`로 옮겼습니다.
+Phase 2에서는 PD·차량 모델·경로 검사와 SAC 학습·추론·평가를 역할별로 분리했습니다.
+기존 import와 실행 경로는 호환 계층으로 유지합니다.
 기존 ITS 연구의 **4행동 PPO → Frenet → LTV-MPC**도 별도 경로로 보존합니다.
 
 기존 Conda 환경을 활성화한 뒤 저장소 루트에서 설치합니다. 수치 라이브러리는
@@ -22,6 +24,7 @@ node --test tests/web/*.cjs
 - [현재 구조·이동표·실행 호환성](docs/architecture/framework.md)
 - [인계 가이드](docs/HANDOFF.md) · [협업 규약](docs/onboarding/collaboration.md)
 - [Phase 1 작업·검증 기록](docs/records/framework-phase1-20261203.md)
+- [Phase 2 책임 분리·검증 기록](docs/records/framework-phase2-20261203.md)
 
 과거 체크포인트는 소스 경로와 내용까지 검사합니다. 새 패키지에서 바로 재개하면
 검증에 실패할 수 있습니다. **해시 검사를 유지한 원본 소스 복원 명령**은

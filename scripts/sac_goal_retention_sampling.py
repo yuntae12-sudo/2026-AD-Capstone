@@ -47,7 +47,7 @@ def sample_recent(replay):
         raise ValueError("retention diagnostic requires nonempty replay without wrap")
     if replay.arrays["teacher_accepted"][:replay.size].any():
         raise ValueError("own-goal retention requires teacher0")
-    from autonav.training.sac.replay import unpack_observation
+    from autonav.planning.sac.observation import unpack_observation
     indices = draw_indices(replay.rng, replay.size, replay.arrays["bootstrap"], replay.arrays["reward"])
     result = {k: v[indices] for k, v in replay.arrays.items() if k not in ("episode_uid", "scene_id")}
     result["observation"] = unpack_observation(result.pop("obs"), result.pop("fields"), result.pop("items"))

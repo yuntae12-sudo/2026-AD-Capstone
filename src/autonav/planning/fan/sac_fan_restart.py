@@ -12,8 +12,8 @@ from math import comb
 import numpy as np
 
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
-from autonav.environment.womd_control.interpolation import current_interpolation, knot_derivatives
+from autonav.scenarios.road_geometry import project
+from autonav.planning.interpolation import current_interpolation, knot_derivatives
 
 
 @dataclass
@@ -135,7 +135,7 @@ def _forward_profile(speed, acceleration, desired, acceleration_limit, jerk_limi
     matrix = matrices[:, 2:]
     # Use the selected interpolant, including the optional five-point trial.
     # A small progress preference breaks ties.
-    from autonav.environment.womd_control.interpolation import first_knot_velocity_weights
+    from autonav.planning.interpolation import first_knot_velocity_weights
     cost = -first_knot_velocity_weights().copy()
     cost[-1] -= 0.001
     result = linprog(cost, A_ub=np.vstack([matrix, -matrix]),

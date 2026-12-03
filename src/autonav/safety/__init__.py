@@ -1,1 +1,1 @@
-"""Phase 2 extraction boundary; existing implementations remain intact."""
+"""Finite-horizon trajectory checks and their outcomes."""

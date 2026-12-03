@@ -1,7 +1,7 @@
 """Unadopted, checked reference experiment; no policy or safety-limit changes."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project, sample, wrap
+from autonav.scenarios.road_geometry import project, sample, wrap
 from autonav.planning.references.sac_command_reference import CommandAwareReference
 from autonav.planning.fan.sac_fan_restart import _profile_matrices
 

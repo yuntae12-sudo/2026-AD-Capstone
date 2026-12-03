@@ -1,1 +1,1 @@
-"""Phase 2 extraction boundary; existing implementations remain intact."""
+"""Policy evaluation, metrics and diagnostic helpers."""

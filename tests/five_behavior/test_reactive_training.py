@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
 from autonav.environment.five_behavior import reactive_rear
-from autonav.training.sac.five_behavior_data import load_configuration
+from autonav.training.sac.configuration import load_configuration
 from autonav.training.sac.five_behavior import BalancedBehaviorReplay
 from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 

@@ -1,7 +1,7 @@
 """Deterministic integration input, NEVER teacher replay for SAC training."""
 import numpy as np
 from autonav.contracts.planning import Maneuver, DT, ContractError
-from autonav.environment.womd_control.geometry import project, sample
+from autonav.scenarios.road_geometry import project, sample
 
 
 def _motion_reference(e, token):

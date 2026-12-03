@@ -2,7 +2,10 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control, advance
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.control.pd import pd_control
+from autonav.control.vehicle_model import advance
 from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
 from autonav.planning.references.sac_pd_reference_v36 import target_lane_progress_limit
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile

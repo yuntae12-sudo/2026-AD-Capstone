@@ -21,11 +21,12 @@ def main():
     import tensorflow as tf
     tf.config.set_visible_devices([],'GPU')
     import time
-    from autonav.training.sac.five_behavior_data import NativeScenes, read_json, write_json
+    from autonav.scenarios.five_behavior_manifest import NativeScenes
+    from autonav.io import read_json, write_json
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     from autonav.scenarios.five_behavior_selection import at_frame, describe_candidates
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.environment.womd_control.geometry import ResetRejected
+    from autonav.scenarios.road_geometry import ResetRejected
     old=NativeScenes(a.manifest);source=read_json(a.manifest)
     out=a.output.resolve();out.mkdir(parents=True);(out/'candidates').mkdir()
     paths=[Path(__file__).resolve(),a.environment.resolve(),

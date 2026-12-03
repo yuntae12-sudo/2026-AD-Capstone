@@ -5,7 +5,7 @@ import pytest
 
 from autonav.contracts.observation import CoreObservation
 from autonav.contracts.planning import Maneuver, Source, TerminalReason, decode_waypoints
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal
 from autonav.training.sac.collector import PendingTransition, collect_step
 from autonav.training.sac.replay import Replay, Transition
@@ -200,7 +200,7 @@ def test_teacher_uses_independent_velocity_and_vector_acceleration():
 
 
 def test_raw_policy_action_is_not_reencoded_after_world_rounding():
-    from autonav.training.sac.policy import proposal_from_action
+    from autonav.planning.sac.policy import proposal_from_action
 
     e = SACPlanningEnvironment()
     b = e.reset(scene())

@@ -10,7 +10,7 @@ from functools import lru_cache
 from shapely.geometry import Polygon
 from autonav.scenarios.vendor.waymo_open_dataset.protos import map_pb2
 
-from autonav.environment.womd_control.geometry import Route, ResetRejected, _clean, _cross, arc, box, build_route, project, sample, wrap
+from autonav.scenarios.road_geometry import Route, ResetRejected, _clean, _cross, arc, box, build_route, project, sample, wrap
 
 
 def mapped_sections(lane, features, width, *, connected_endpoints=False):

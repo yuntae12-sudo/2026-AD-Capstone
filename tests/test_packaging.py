@@ -81,8 +81,9 @@ def test_version_sources_cover_relocated_reference_helpers(tmp_path):
     manifest.write_text('{}')
     # Independent reconstruction of the original hash algorithm at new paths.
     root = repository_root()
-    paths = [root/'src/autonav/paths.py']
-    for folder in ('contracts', 'environment/womd_control', 'training/sac', 'planning'):
+    paths = [root/'src/autonav'/name for name in ('paths.py', 'io.py', 'provenance.py')]
+    for folder in ('contracts', 'scenarios', 'environment/womd_control', 'environment/five_behavior',
+                   'training/sac', 'planning', 'control', 'safety', 'evaluation/sac'):
         paths.extend((root/'src/autonav'/folder).rglob('*.py'))
     assert root/'src/autonav/planning/references/sac_pd_reference_v37.py' in paths
     digest = hashlib.sha256()
@@ -125,6 +126,32 @@ def test_checkpoint_source_reconstruction_requires_exact_bytes(tmp_path):
     (snapshot/'src/planning/reference.py').write_text('tampered = True\n')
     with pytest.raises(ValueError, match='checksum mismatch'):
         prepare_checkpoint(tmp_path, checkpoint, revision='HEAD')
+
+
+def test_packaged_historical_runtime_uses_frozen_imports_and_configs(tmp_path):
+    subprocess.run(['git', 'init', '-q', str(tmp_path)], check=True)
+    for folder in ('src/autonav', 'scripts', 'configs/contracts'):
+        (tmp_path/folder).mkdir(parents=True)
+    (tmp_path/'requirements.txt').write_text('')
+    config = tmp_path/'configs/contracts/planning_v3.json'
+    config.write_text('{"frozen": true}')
+    (tmp_path/'src/autonav/__init__.py').write_text('SOURCE = "historical"\n')
+    (tmp_path/'scripts/probe.py').write_text(
+        'import autonav,json,os\nfrom pathlib import Path\n'
+        'assert autonav.SOURCE == "historical"\n'
+        'root=Path(os.environ["AUTONAV_PROJECT_ROOT"])\n'
+        'assert json.loads((root/"configs/contracts/planning_v3.json").read_text())["frozen"]\n'
+        'assert Path(autonav.__file__).is_relative_to(root)\nprint("FROZEN_RUNTIME_OK")\n')
+    subprocess.run(['git', '-C', str(tmp_path), 'add', '.'], check=True)
+    subprocess.run(['git', '-C', str(tmp_path), '-c', 'user.name=Layout test',
+                    '-c', 'user.email=layout@example.invalid', 'commit', '-qm', 'fixture'], check=True)
+    config.write_text('{"frozen": false}')
+    env = dict(os.environ, AUTONAV_PROJECT_ROOT=str(tmp_path))
+    result = subprocess.run([sys.executable, str(repository_root()/'scripts/compat/legacy_runtime.py'),
+        '--source-ref', 'HEAD', '--entry', 'scripts/probe.py'], cwd=tmp_path,
+        env=env, text=True, capture_output=True, check=True)
+    assert 'FROZEN_RUNTIME_OK' in result.stdout
+    assert json.loads(config.read_text()) == {'frozen': False}
 
 
 @pytest.mark.parametrize('relative', ['scripts/train_sac_five_behavior.py',

@@ -18,7 +18,7 @@ def passing_lower_bound(route, target_position, ego_length, target_length):
     The converse does not prove feasibility.
     """
     import numpy as np
-    from autonav.environment.womd_control.geometry import project
+    from autonav.scenarios.road_geometry import project
     target_s = project(route.center, np.asarray(target_position))[0]
     return float(target_s + (ego_length + target_length) / 2)
 
@@ -40,7 +40,8 @@ def main():
     import time
     import numpy as np
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from autonav.training.sac.five_behavior_data import NativeScenes, reset_selected, write_json
+    from autonav.scenarios.five_behavior_manifest import NativeScenes, reset_selected
+    from autonav.io import write_json
 
     scenes = NativeScenes(args.manifest)
     rows = [r for r in scenes.rows if r['mode'] == 'AVOID']

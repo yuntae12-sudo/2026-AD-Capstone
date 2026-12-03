@@ -7,7 +7,7 @@ boundaries. Only a unique, exactly shared endpoint and a one-index overlap
 are accepted here. No missing segment or nominal lane width is constructed.
 """
 import numpy as np
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 
 
 def connected_boundary_projection(point, index, entries):

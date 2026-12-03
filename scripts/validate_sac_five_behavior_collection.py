@@ -35,13 +35,18 @@ def main():
     import jax
     from autonav.contracts.planning import Maneuver
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from autonav.planning.references.sac_command_reference import command_selector
+    from autonav.planning.fan.configuration import command_selector
     from autonav.training.sac.five_behavior import BalancedBehaviorReplay
     from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
-    from autonav.training.sac.five_behavior_data import read_json, write_json, reset_selected, MODES
-    from autonav.training.sac.five_behavior_runner import prepare, make_policy, evaluation_supplier, EpisodeMetrics
+    from autonav.io import read_json, write_json
+    from autonav.scenarios.five_behavior_manifest import reset_selected
+    from autonav.training.sac.five_behavior_data import MODES
+    from autonav.training.sac.preflight import prepare
+    from autonav.planning.sac.inference import make_policy
+    from autonav.evaluation.sac.five_behavior import evaluation_supplier
+    from autonav.evaluation.sac.metrics import EpisodeMetrics
     from autonav.training.sac.five_behavior_initialization import initialize_joint
-    from autonav.training.sac.replay import pack_observation
+    from autonav.planning.sac.observation import pack_observation
     from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 
     config, scenes, versions, preflight = prepare(args.configuration, args.manifest)

@@ -13,8 +13,9 @@ def main():
     os.environ['JAX_PLATFORMS']='cpu';os.environ['JAX_ENABLE_X64']='true'
     import tensorflow as tf
     tf.config.set_visible_devices([],'GPU')
-    from autonav.training.sac.five_behavior_data import NativeScenes, write_json
-    from autonav.training.sac.supplemental_evaluation import policy, VERSION
+    from autonav.scenarios.five_behavior_manifest import NativeScenes
+    from autonav.io import write_json
+    from autonav.scenarios.supplemental_evaluation import policy, VERSION
     from autonav.scenarios.five_behavior_selection import at_frame, describe_candidates, development_split
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment

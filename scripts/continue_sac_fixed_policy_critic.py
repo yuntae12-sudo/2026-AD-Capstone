@@ -34,8 +34,8 @@ def main():
     from flax import serialization
     from scripts.audit_sac_fixed_policy_critic import audit
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.sac_diagnostic_sampling import sample_recent, sampling_spec
     from scripts.sac_fixed_policy_continuation import continuation_plan
     from scripts.sac_fixed_policy_critic import critic_evaluation_step
@@ -43,10 +43,10 @@ def main():
     from autonav.contracts.planning import to_wire
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import Policy, proposal_from_action, tensor_observation
+    from autonav.planning.sac.policy import Policy, proposal_from_action, tensor_observation
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
 

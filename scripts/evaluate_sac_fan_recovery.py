@@ -30,10 +30,10 @@ def main():
     import jax
     from flax import serialization
     from autonav.training.sac.runtime import selected_scenes, write_report
-    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.planning.sac.policy import tensor_observation, proposal_from_action
     from autonav.visualization.sac_rollout import capture
     from autonav.scenarios.womd20 import parse_scenario
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.planning.fan.sac_fan_selector import HybridFanSelector
 
     sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()

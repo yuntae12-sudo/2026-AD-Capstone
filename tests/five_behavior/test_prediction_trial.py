@@ -1,6 +1,7 @@
 from dataclasses import replace
 import numpy as np
-from autonav.environment.womd_control.control import Ego, SceneObjects
+from autonav.contracts.control import Ego
+from autonav.safety.trajectory import SceneObjects
 from autonav.environment.five_behavior.prediction import observed_rear_deceleration
 
 

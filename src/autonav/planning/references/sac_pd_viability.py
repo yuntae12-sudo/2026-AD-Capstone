@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace
 import numpy as np
-from autonav.environment.womd_control.interpolation import first_knot_velocity_weights
+from autonav.planning.interpolation import first_knot_velocity_weights
 
 _audit = ContextVar('pd_one_step_audit', default=None)
 

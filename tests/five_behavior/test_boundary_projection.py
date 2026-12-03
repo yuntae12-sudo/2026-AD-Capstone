@@ -26,7 +26,7 @@ def test_route_recovers_observed_seam_without_moving_existing_goal():
     from autonav.environment.five_behavior.routes import mapped_sections
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     from autonav.scenarios.five_behavior_selection import logged_ego
-    from autonav.environment.womd_control.geometry import sample
+    from autonav.scenarios.road_geometry import sample
     p=scene(merge=False);features={int(f.id):f for f in p.map_features};lane=features[1].lane
     seam=20;join=lane.polyline[seam].x-.4
     line=features[30].road_line;line.ClearField('polyline')

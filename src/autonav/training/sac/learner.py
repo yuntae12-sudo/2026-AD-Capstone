@@ -6,7 +6,7 @@ import numpy as np
 import optax
 from flax import struct
 from flax.training.train_state import TrainState
-from autonav.training.sac.networks import Actor, Critic, observation_speed, require_x64, sample_action
+from autonav.planning.sac.networks import Actor, Critic, observation_speed, require_x64, sample_action
 
 
 @struct.dataclass

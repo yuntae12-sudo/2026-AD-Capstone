@@ -21,7 +21,7 @@ ROOT=repository_root()
 os.environ.setdefault('JAX_PLATFORMS','cpu')
 from autonav.scenarios.womd20 import raw_records, parse_scenario
 from autonav.scenarios.five_behavior_selection import development_split, logged_ego, LoggedCandidateProbe, describe_candidates
-from autonav.environment.womd_control.geometry import project, wrap, arc
+from autonav.scenarios.road_geometry import project, wrap, arc
 from autonav.environment.five_behavior.routes import merge_join
 from scripts.dataset.reselect_sac_five_behavior import provenance, write
 

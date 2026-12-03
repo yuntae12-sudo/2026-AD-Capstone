@@ -4,8 +4,8 @@ import time
 import numpy as np
 
 from autonav.contracts.planning import ContractError
-from autonav.environment.womd_control.control import Trajectory
-from autonav.environment.womd_control.interpolation import interpolation_scope
+from autonav.planning.trajectory import Trajectory
+from autonav.planning.interpolation import interpolation_scope
 from autonav.planning.fan.sac_fan import FanGeometry
 from autonav.planning.fan.sac_fan_restart import LowSpeedFanReference
 

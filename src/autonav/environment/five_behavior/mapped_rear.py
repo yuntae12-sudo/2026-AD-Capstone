@@ -9,7 +9,7 @@ import jax.numpy as jnp
 from scipy.interpolate import CubicHermiteSpline
 from waymax import datatypes
 from autonav.contracts.planning import DT
-from autonav.environment.womd_control.geometry import arc, project, sample, wrap
+from autonav.scenarios.road_geometry import arc, project, sample, wrap
 
 
 def continued_path(scenario, actor_id, current, route):

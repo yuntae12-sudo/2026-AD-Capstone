@@ -27,7 +27,7 @@ def runner_hash():
 
 
 def checkpoint_metadata(path, version):
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
 
     path = Path(path)
     meta = json.loads((path / "manifest.json").read_text())
@@ -45,7 +45,7 @@ def load_model(path, version, seed):
     from flax import serialization
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
 
     meta = checkpoint_metadata(path, version)
     if meta["run_state"]["seed"] != seed:
@@ -99,7 +99,7 @@ def validate_gate_coverage(report, expected):
 
 
 def require_bc_checkpoint(checkpoint, gate_path, synthetic_path, manifest, seed):
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.gates import require_training_gate
     from autonav.training.sac.runtime import versions, selected_scenes
 
@@ -139,7 +139,7 @@ def require_bc_checkpoint(checkpoint, gate_path, synthetic_path, manifest, seed)
 def model_proposer(actor, seed, deterministic, device):
     """GPU policy inference, CPU simulator; no mixed-device JIT arguments."""
     import jax
-    from autonav.training.sac.policy import Policy, proposal_from_action
+    from autonav.planning.sac.policy import Policy, proposal_from_action
 
     with jax.default_device(device):
         if any(
@@ -159,7 +159,7 @@ def model_proposer(actor, seed, deterministic, device):
 
 def scripted_proposer(name):
     from autonav.training.sac.teacher import FrenetTeacher
-    from autonav.training.sac.policy import proposal_from_action
+    from autonav.planning.sac.policy import proposal_from_action
 
     teacher = FrenetTeacher()
 
@@ -169,7 +169,7 @@ def scripted_proposer(name):
         if name == "stationary_proposal":
             xy = np.broadcast_to(e.ego.position, (30, 2)).copy()
         elif name == "braking_proposal":
-            from autonav.environment.womd_control.control import advance
+            from autonav.control.vehicle_model import advance
 
             virtual, acceleration = e.ego, e.memory.last_a
             points = []

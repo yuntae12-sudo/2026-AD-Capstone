@@ -1,8 +1,8 @@
 """Comparison-only rear clearance constraints inside the traffic STOP goal band."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import SceneObjects
-from autonav.environment.womd_control.geometry import box, project
+from autonav.safety.trajectory import SceneObjects
+from autonav.scenarios.road_geometry import box, project
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference
 

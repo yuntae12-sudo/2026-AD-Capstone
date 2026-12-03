@@ -4,7 +4,7 @@ from scripts.revalidate_sac_evidence import require_unchanged_dependencies
 
 def sources():
     return {
-        "src/autonav/training/sac/networks.py": b"def sample_action(): return 1\nclass Actor: pass\nclass Critic: pass\n",
+        "src/autonav/planning/sac/networks.py": b"def sample_action(): return 1\nclass Actor: pass\nclass Critic: pass\n",
         "src/autonav/training/sac/learner.py": b"def optimizer(): return 1\n",
         "src/autonav/training/sac/runtime.py": b"def versions(): return 1\ndef selected_scenes(): return 2\n",
         "src/autonav/environment/womd_control/control.py": b"def check(): return 1\n",
@@ -14,7 +14,7 @@ def sources():
 def test_evidence_reuse_accepts_only_learner_critic_and_metadata_changes():
     old = sources()
     new = dict(old)
-    new["src/autonav/training/sac/networks.py"] = old["src/autonav/training/sac/networks.py"].replace(
+    new["src/autonav/planning/sac/networks.py"] = old["src/autonav/planning/sac/networks.py"].replace(
         b"class Critic: pass", b"class Critic: layer_norm=True"
     )
     new["src/autonav/training/sac/learner.py"] = b"def optimizer(): return 2\n"
@@ -27,9 +27,9 @@ def test_evidence_reuse_accepts_only_learner_critic_and_metadata_changes():
 @pytest.mark.parametrize(
     "path,old_text,new_text",
     [
-        ("src/autonav/training/sac/networks.py", b"return 1", b"return 2"),
+        ("src/autonav/planning/sac/networks.py", b"return 1", b"return 2"),
         (
-            "src/autonav/training/sac/networks.py",
+            "src/autonav/planning/sac/networks.py",
             b"class Actor: pass",
             b"class Actor: changed=True",
         ),

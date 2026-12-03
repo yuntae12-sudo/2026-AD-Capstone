@@ -1,7 +1,7 @@
 """Explicit low-speed residual shaping experiment, never a safety exemption."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_command_reference import CommandAwareReference, _reference
 from autonav.planning.references.sac_command_reference_v2 import longitudinal_profile
 

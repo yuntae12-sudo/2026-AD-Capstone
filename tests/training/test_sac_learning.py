@@ -8,8 +8,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from autonav.contracts.observation import CoreObservation
-from autonav.training.sac.replay import pack_observation, unpack_observation, Replay, Transition
-from autonav.training.sac.networks import Actor, Encoder, correlation_matrix, sample_action, masked_pool
+from autonav.planning.sac.observation import pack_observation, unpack_observation
+from autonav.training.sac.replay import Replay, Transition
+from autonav.planning.sac.networks import Actor, Encoder, correlation_matrix, sample_action, masked_pool
 from autonav.training.sac.learner import initialize, bc_update, targets, update_checked, update
 from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 

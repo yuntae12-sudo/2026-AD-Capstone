@@ -7,8 +7,8 @@ clear the destination lane; disappearance is never evidence of clearance.
 import numpy as np
 from shapely.geometry import MultiPoint, Polygon
 from autonav.contracts.planning import Source
-from autonav.environment.womd_control.control import SceneObjects
-from autonav.environment.womd_control.geometry import project
+from autonav.safety.trajectory import SceneObjects
+from autonav.scenarios.road_geometry import project
 
 
 def completion_space(target, ego, progress):

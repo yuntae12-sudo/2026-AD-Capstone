@@ -20,7 +20,7 @@ def main():
     from autonav.visualization.five_behavior_trace import build
     import numpy as np
     from PIL import Image,ImageDraw,ImageFont
-    from autonav.environment.womd_control.geometry import box
+    from autonav.scenarios.road_geometry import box
     first=json.loads((a.before/'report.json').read_text());second=json.loads((a.after/'report.json').read_text())
     if any(r.get('scope')!='SHORT_DRIVE_DIAGNOSTIC' or r['status']!='COMPLETE' for r in (first,second)):
         raise ValueError('requires completed short-drive reports')

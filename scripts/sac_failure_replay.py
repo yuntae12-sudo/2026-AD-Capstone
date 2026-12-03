@@ -30,7 +30,7 @@ def relative_state(ego, other):
 def replay_episode(rows, scenario, seed):
     from autonav.contracts.planning import WaypointProposal, from_wire, to_wire
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from autonav.environment.womd_control.geometry import box, overlaps, wrap
+    from autonav.scenarios.road_geometry import box, overlaps, wrap
     from autonav.training.sac.collector import collect_step
 
     e = SACPlanningEnvironment()

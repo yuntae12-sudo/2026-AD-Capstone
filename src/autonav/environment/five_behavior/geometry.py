@@ -1,6 +1,6 @@
 """Map-bounded lane-change corridors; no invented lane widths or convex hulls."""
 import numpy as np
-from autonav.environment.womd_control.geometry import ResetRejected, box, arc, project
+from autonav.scenarios.road_geometry import ResetRejected, box, arc, project
 
 
 def _shared_nodes(boundaries, routes):

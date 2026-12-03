@@ -18,7 +18,8 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 ROOT = repository_root()
 
 import numpy as np
-from autonav.environment.womd_control import control
+from autonav.safety.trajectory import check_trajectory
+from autonav.planning.trajectory import Trajectory
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal, scripted_proposal
 from autonav.scenarios.womd20 import parse_scenario
 from scripts.screen_womd_training import development_split, write_json
@@ -85,8 +86,8 @@ def main():
                     e.memory,
                     e.tick,
                 )
-                actual = control.check_trajectory(
-                    control.Trajectory(proposal),
+                actual = check_trajectory(
+                    Trajectory(proposal),
                     e.ego,
                     e.route,
                     objects,

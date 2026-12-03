@@ -30,13 +30,13 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.audit_sac_fixed_policy_critic import audit
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import observation_speed, sample_action
-    from autonav.training.sac.policy import tensor_observation
-    from autonav.training.sac.replay import unpack_observation
+    from autonav.planning.sac.networks import observation_speed, sample_action
+    from autonav.planning.sac.policy import tensor_observation
+    from autonav.planning.sac.observation import unpack_observation
 
     read = lambda p: json.loads(p.read_text())
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -49,8 +49,8 @@ def main():
     inputs = dict(checked["source_sha256"], **{str(args.actual_values): sha(args.actual_values)})
     script_paths = [Path(__file__), Path("scripts/sac_bellman_trace.py"),
                     Path("scripts/audit_sac_fixed_policy_critic.py"),
-                    Path("scripts/sac_diagnostic_actor.py"), Path("scripts/sac_diagnostic_critic.py"),
-                    Path("src/autonav/training/sac/networks.py"), Path("src/autonav/training/sac/replay.py")]
+                    Path("src/autonav/planning/sac/actor_factory.py"), Path("src/autonav/planning/sac/critic_factory.py"),
+                    Path("src/autonav/planning/sac/networks.py"), Path("src/autonav/training/sac/replay.py")]
     sources = {str(p): sha(p) for p in script_paths}
     inherited = report["inherited_replay_size"]
     with np.load(args.diagnostic / "diagnostic-replay.npz", allow_pickle=False) as archive:

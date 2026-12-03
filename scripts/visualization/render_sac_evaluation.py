@@ -58,6 +58,38 @@ def archived_runtime_matches(output, sources, models, manifest, shared):
         return False
 
 
+# The original files remain required for historical evidence. New reports must
+# also bind every separated controller/checker implementation they declare.
+SPLIT_COMMON_FILES = frozenset('src/autonav/' + name for name in (
+    'contracts/control.py', 'control/pd.py', 'control/vehicle_model.py',
+    'control/tracking.py', 'planning/trajectory.py', 'planning/interpolation.py',
+    'safety/types.py', 'safety/trajectory.py', 'scenarios/road_geometry.py',
+))
+
+
+def shared_runtime_evidence(source_hashes):
+    shared, changed = {}, []
+    for name, expected in source_hashes.items():
+        if (name.startswith(('src/autonav/contracts/', 'src/autonav/environment/womd_control/',
+                             'src/autonav/control/', 'src/autonav/safety/'))
+                or name in SPLIT_COMMON_FILES
+                or name in ('src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py')):
+            if sha(ROOT / name) != expected:
+                changed.append(name)
+            shared[name] = expected
+    required = {
+        'src/autonav/environment/womd_control/environment.py',
+        'src/autonav/environment/womd_control/control.py',
+        'src/autonav/environment/womd_control/validation.py',
+        'src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py',
+    }
+    if SPLIT_COMMON_FILES.intersection(source_hashes):
+        required.update(SPLIT_COMMON_FILES)
+    if not required <= shared.keys():
+        raise ValueError('Rule baseline lacks frozen common-runtime evidence')
+    return shared, changed
+
+
 def prepare(output, stride=2, rule_reference=None):
     """Validate provenance and exact pairing before rendering any frames."""
     from autonav.visualization.sac_evidence import require_comparable
@@ -138,17 +170,7 @@ def prepare(output, stride=2, rule_reference=None):
             or {k: v for k, v in rule_report['versions'].items() if k != 'code_sha256'}
             != {k: v for k, v in source['versions'].items() if k != 'code_sha256'}):
         raise ValueError('Rule baseline seed/contract/data/version mismatch')
-    shared, changed_runtime = {}, []
-    for name, expected in rule_decision['source_sha256'].items():
-        if name.startswith(('src/autonav/contracts/', 'src/autonav/environment/womd_control/')) or name in (
-                'src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py'):
-            if sha(ROOT / name) != expected:
-                changed_runtime.append(name)
-            shared[name] = expected
-    if not all(name in shared for name in ['src/autonav/environment/womd_control/environment.py',
-            'src/autonav/environment/womd_control/control.py', 'src/autonav/environment/womd_control/validation.py',
-            'src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py']):
-        raise ValueError('Rule baseline lacks frozen common-runtime evidence')
+    shared, changed_runtime = shared_runtime_evidence(rule_decision['source_sha256'])
     for scene, provider in pairs:
         rows = [r for r in rule_report['episodes'] if (r['scene_id'], r['provider']) == (scene, provider)]
         if len(rows) != 1:

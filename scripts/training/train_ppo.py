@@ -24,7 +24,7 @@ import numpy as np
 from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
 from autonav.environment.its_merge.merge_environment import MergeEnvironment
 from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
-from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.state import create_train_state
 from autonav.training.ppo.checkpoint import CheckpointPayload, get_git_sha, load_checkpoint, restore_numpy_rng, save_checkpoint
 from autonav.training.ppo.config import load_ppo_config, load_reward_config
 from autonav.training.common.provenance import load_dataset_provenance

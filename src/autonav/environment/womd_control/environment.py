@@ -12,8 +12,14 @@ import numpy as np
 from autonav.contracts.observation import CoreObservation, PPOObservation
 from autonav.contracts.planning import BehaviorCommand, CommandDraft, CommandRequest, ContractError, ControlCommand, Direction, DT, ExecutionFeedback, ExecutionRequest, Maneuver, ObservationToken, Receipt, RejectionReason, SCHEMA_VERSION, Source, Stage, TaskKind, TaskSpec, TerminalReason, WaypointProposal, array, encode_waypoints, future_times, to_wire
 from autonav.scenarios.womd20 import read_scenario, scenario_to_waymax, validate_scenario
-from autonav.environment.womd_control.control import CheckResult, Ego, PDMemory, Trajectory, advance, check_trajectory, emergency, pd_control, TrackingError, tracking_error, _following_order
-from autonav.environment.womd_control.geometry import ResetRejected, box, build_route, overlaps, project, wrap
+from autonav.safety.types import CheckResult
+from autonav.contracts.control import Ego, PDMemory, TrackingError
+from autonav.planning.trajectory import Trajectory
+from autonav.control.vehicle_model import advance
+from autonav.safety.trajectory import check_trajectory, _following_order
+from autonav.control.pd import emergency, pd_control
+from autonav.control.tracking import tracking_error
+from autonav.scenarios.road_geometry import ResetRejected, box, build_route, overlaps, project, wrap
 from autonav.environment.womd_control.observation import build_observation
 
 
@@ -247,7 +253,7 @@ class SACPlanningEnvironment:
         h = (self.last_frame - self.start_frame) * DT
         ta = min(h, max(0.0, (15 - ego.speed) / 6))
         max_distance = ego.speed * ta + 3 * ta**2 + 15 * (h - ta)
-        from autonav.environment.womd_control.geometry import sample
+        from autonav.scenarios.road_geometry import sample
 
         if (
             np.linalg.norm(sample(self.route.center, self.route.goal_s) - ego.position)
@@ -909,7 +915,7 @@ def route_reference_proposal(environment, token):
     policy. It reads no future logs, performs no candidate search, and receives
     exactly the same acceptance checks as every other proposal.
     """
-    from autonav.environment.womd_control.geometry import sample
+    from autonav.scenarios.road_geometry import sample
 
     e = environment
     ego = e.planning_anchor(token)

@@ -13,8 +13,12 @@ from autonav.contracts.planning import Maneuver, ObservationToken
 from autonav.scenarios.five_behavior_selection import development_split
 from autonav.training.sac.five_behavior import BalancedBehaviorReplay, BehaviorCollectionCounts
 from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
-from autonav.training.sac.five_behavior_data import NativeScenes, MODES, write_json
-from autonav.training.sac.five_behavior_runner import checkpoint_run, restore, ready, summarize_evaluation, evaluation_supplier
+from autonav.scenarios.five_behavior_manifest import NativeScenes
+from autonav.training.sac.five_behavior_data import MODES
+from autonav.io import write_json
+from autonav.training.sac.five_behavior_runner import checkpoint_run, restore, ready
+from autonav.evaluation.sac.metrics import summarize_evaluation
+from autonav.evaluation.sac.five_behavior import evaluation_supplier
 from autonav.training.sac.replay import Transition
 from tests.five_behavior.scenes import scene
 from tests.five_behavior.test_logic import observation
@@ -109,7 +113,7 @@ def test_reset_preserves_raw_timeline_and_rejects_rebound_goal(tmp_path):
     from autonav.contracts.planning import to_wire
     from autonav.scenarios.five_behavior_selection import LoggedCandidateProbe
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.training.sac.five_behavior_data import reset_selected
+    from autonav.scenarios.five_behavior_manifest import reset_selected
     path, _ = manifest_fixture(tmp_path)
     row = NativeScenes(path).for_mode('train', 'KEEP')[0]
     proto = parse_scenario(Path(row['proto_path']).read_bytes())
@@ -230,7 +234,7 @@ def test_small_stop_validation_includes_native_subtypes():
 
 def test_record_end_during_hold_remains_waiting_not_restart():
     from autonav.contracts.planning import Stage, Source, TerminalReason
-    from autonav.training.sac.five_behavior_runner import EpisodeMetrics
+    from autonav.evaluation.sac.metrics import EpisodeMetrics
     e = NS(route=NS(route_id='r', start_s=0., goal_s=50.),
            feedback=NS(stage=Stage.EXECUTING), settings={'stop_speed_tolerance_mps': .2})
     e.command = NS(command_id=4, draft=NS(maneuver=Maneuver.STOP))

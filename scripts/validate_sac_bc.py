@@ -39,12 +39,12 @@ def main():
     from autonav.contracts.observation import CoreObservation
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.gates import probe_boundary, require_training_gate
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import Policy, tensor_observation
-    from autonav.training.sac.replay import pack_observation
+    from autonav.planning.sac.policy import Policy, tensor_observation
+    from autonav.planning.sac.observation import pack_observation
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     cpu_device = jax.devices("cpu")[0]

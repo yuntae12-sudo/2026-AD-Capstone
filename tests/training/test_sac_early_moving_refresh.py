@@ -8,7 +8,7 @@ import numpy as np
 
 from scripts.sac_early_moving_refresh import EarlyMovingSuccessorRefresh, refresh_spec
 from autonav.contracts.observation import CoreObservation
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from tests.training.test_sac_provider_protected_refresh import execute, ids
 
 

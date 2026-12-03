@@ -2,7 +2,7 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego, PDMemory
+from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.references.sac_current_lane_progress import CurrentLaneProgress
 
 

@@ -1,6 +1,6 @@
 """Opt-in short-drive command ablation; not a trained PPO or default supplier."""
 from autonav.contracts.planning import Maneuver
-from autonav.training.sac.five_behavior_runner import evaluation_supplier
+from autonav.evaluation.sac.five_behavior import evaluation_supplier
 
 
 def moving_lead_follow_supplier(primary):

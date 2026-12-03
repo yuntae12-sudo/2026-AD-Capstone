@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 from flax import serialization
 
-from scripts.sac_diagnostic_actor import diagnostic_actor, actor_factory_hash
-from autonav.training.sac.networks import Actor, correlation_matrix, sample_action
+from autonav.planning.sac.actor_factory import diagnostic_actor, actor_factory_hash
+from autonav.planning.sac.networks import Actor, correlation_matrix, sample_action
 from tests.training.test_sac_learning import observation
 
 

@@ -22,7 +22,12 @@ def entrypoint_paths(root, name):
     if name in ENTRYPOINT_GROUPS:
         paths.add(root / 'scripts' / ENTRYPOINT_GROUPS[name] / name)
     paths.add(root / 'outputs/compatibility/7bdb0cbb7926d5868f246b4369dcecbc25acf589/scripts' / name)
-    for snapshot in (root / 'outputs/compatibility').glob('checkpoint-*'):
+    for snapshot in (root / 'outputs/compatibility').glob('*'):
+        if (len(snapshot.name) == 40 and all(c in '0123456789abcdef' for c in snapshot.name)
+                and (snapshot / '.git').exists()):
+            paths.add(snapshot / 'scripts' / name)
+            if name in ENTRYPOINT_GROUPS:
+                paths.add(snapshot / 'scripts' / ENTRYPOINT_GROUPS[name] / name)
         digest = snapshot.name.removeprefix('checkpoint-')
         if (len(digest) == 64 and all(c in '0123456789abcdef' for c in digest)
                 and (snapshot / 'source-reconstruction.json').is_file()):

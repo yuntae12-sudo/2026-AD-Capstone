@@ -2,8 +2,8 @@
 from dataclasses import asdict
 import numpy as np
 from autonav.contracts.planning import to_wire
-from autonav.environment.womd_control.geometry import project
-from autonav.environment.womd_control.control import SceneObjects
+from autonav.scenarios.road_geometry import project
+from autonav.safety.trajectory import SceneObjects
 
 
 def plain(value):

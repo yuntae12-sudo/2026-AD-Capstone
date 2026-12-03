@@ -7,7 +7,7 @@ import time
 import numpy as np
 
 from autonav.contracts.planning import DT, to_wire
-from autonav.environment.womd_control.geometry import wrap
+from autonav.scenarios.road_geometry import wrap
 
 
 def step_record(environment, result, before, previous, previous_control, duration_s):

@@ -1,8 +1,8 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from autonav.environment.womd_control.control import Ego
-from autonav.environment.womd_control.geometry import Route
+from autonav.contracts.control import Ego
+from autonav.scenarios.road_geometry import Route
 from autonav.environment.five_behavior.obstruction import obstruction_candidates, avoid_has_completion_space, moving_follow_target
 from autonav.contracts.planning import Maneuver
 
@@ -78,7 +78,7 @@ def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
 def test_stop_arrival_conditions_residual_without_falsifying_measured_anchor():
     from autonav.planning.references.sac_pd_reference import pd_profile
     from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
-    from autonav.environment.womd_control.control import Trajectory
+    from autonav.planning.trajectory import Trajectory
     # Recorded failure geometry, translated to local coordinates: nonzero
     # measured lateral acceleration must not be replaced with a fake zero.
     ego=Ego(np.zeros(2),np.array([-.04167633,-1.46248186]),

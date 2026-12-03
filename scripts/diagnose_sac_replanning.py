@@ -21,7 +21,7 @@ def explain_check(environment, trajectory):
     """
     from unittest.mock import patch
     import numpy as np
-    from autonav.environment.womd_control import control
+    from autonav.safety import trajectory as control
 
     events = []
     phase = "reference"
@@ -96,18 +96,19 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import Actor, Critic
-    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.planning.sac.networks import Actor, Critic
+    from autonav.planning.sac.policy import tensor_observation, proposal_from_action
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.teacher import FrenetTeacher
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from autonav.environment.womd_control.control import Trajectory, advance
-    from autonav.environment.womd_control.geometry import project, wrap
+    from autonav.planning.trajectory import Trajectory
+    from autonav.control.vehicle_model import advance
+    from autonav.scenarios.road_geometry import project, wrap
     from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_experiment_runtime import model_proposer
 

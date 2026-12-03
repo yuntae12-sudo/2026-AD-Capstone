@@ -4,7 +4,7 @@ import json
 import pytest
 
 from scripts.sac_diagnostic_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
-from autonav.training.sac.checkpoint import file_hash
+from autonav.provenance import file_hash
 
 
 @pytest.fixture

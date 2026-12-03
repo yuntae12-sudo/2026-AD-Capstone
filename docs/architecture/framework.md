@@ -1,41 +1,93 @@
-# 프로젝트 Framework — Phase 1
+# 프로젝트 Framework — Phase 2
 
-2026-12-03, `refactor/yuntae_261203`. 기준 커밋은
-`7bdb0cbb7926d5868f246b4369dcecbc25acf589`이다.
-이번 단계는 파일 이동·패키징·실행 경로 변경이다. 함수 책임 분리, 알고리즘 변경,
-레거시 삭제, 실험 정리는 다음 단계의 별도 승인 대상이다.
+2026-12-03, `refactor/yuntae_261203`. Phase 1의 패키징 기준은
+`8bb698bb92a66e518da5cb375e1537a2724bbb98`이다. Phase 2에서는 그 위에서 함수·클래스의
+책임과 의존 관계를 나눴다. 알고리즘·설정·연구 원본은 유지한다.
+실험 관리와 삭제 후보 검토는 Phase 3에 남는다.
 
 ## 현재 배치
 
 ```text
 src/autonav/
-├── contracts/                       # 관측·행동·경로 계약
-├── scenarios/{merge,vendor}/         # ITS 합류 데이터와 공통 WOMD 로딩
+├── contracts/                       # 관측·행동·경로 및 Ego/PD 상태 계약
+├── scenarios/                       # WOMD·manifest·도로 기하, ITS merge/vendor
 ├── environment/
 │   ├── its_merge/rewards/            # 기존 ITS 환경·보상
-│   ├── womd_control/                 # 현재 PD·차량·경로 검사 포함, 내부 분리 보류
+│   ├── womd_control/                 # 제어 환경·관측·검증 연결
 │   └── five_behavior/                # Capstone 5행동 환경
 ├── decision/ppo/its_merge/           # 기존 ITS 4행동 PPO, 팀원 5행동 PPO와 별개
-├── planning/{frenet,fan,references}/  # ITS Frenet / Seven-Fan / 버전별 SAC reference
-├── control/mpc/                     # 기존 ITS LTV-MPC
+├── planning/                        # trajectory/interpolation, SAC 추론·신경망
+│   └── {frenet,fan,references}/      # ITS Frenet / Seven-Fan / 버전별 reference
+├── control/                         # pd.py / vehicle_model.py / tracking.py
+│   └── mpc/                         # 기존 ITS LTV-MPC
 ├── integration/                     # 외부 PPO와 SAC 연결 계약
-├── training/{ppo,sac,common}/        # 학습·추론 혼합 파일은 구현을 그대로 보존
+├── training/{ppo,sac,common}/        # 학습 상태·loss·update·runner·preflight
 ├── visualization/
-├── safety/                          # 다음 단계 분리용 경계만 선언
-└── evaluation/                      # 다음 단계 분리용 경계만 선언
+├── safety/                          # 경로 검사·검사 결과
+├── evaluation/sac/                  # 평가 실행·metrics·진단 사례 선택
+├── io.py                            # JSON/JSONL 입출력
+└── provenance.py                    # 파일 해시·SAC 소스 범위
 scripts/{training,dataset,evaluation,visualization,web,compat}/
 configs/  tests/  data/  outputs/  docs/  web/  results/  paper/
 ```
 
-원래 `src/` 206개 Python 파일과 주요 CLI 20개를 이동했다.
+Phase 1에서 원래 `src/` 206개 Python 파일과 주요 CLI 20개를 이동했다.
 [파일별 정확한 이동표](phase1-file-map.json)를 기준으로 찾는다. `src/__init__.py`는
 이전 import의 클래스·모듈 정체성을 유지하는 호환 진입점이다. 새 코드에서는
 `from autonav...`를 사용한다. 수치 라이브러리는 패키지 import 시 초기화하지 않는다.
+
+Phase 2의 정확한 함수·클래스 위치는 [책임 분리표](phase2-symbol-map.json),
+실행한 검사와 한계는 [Phase 2 기록](../records/framework-phase2-20261203.md)에 있다.
 
 `experiments/` 관리 체계는 Phase 3에서 도입한다. 이번 단계에서 기존 config와 결과를
 이동하거나 중복 등록하지 않는다. `tests/`는 기존 분류·테스트 식별자를 유지하고
 각 테스트의 import를 이동표에 맞게 수정했다. 전후 회귀 비교를 위해 물리적인
 테스트 재분류는 보류했다. `tests/test_packaging.py`는 새 패키징·실행 호환성을 검증한다.
+
+## 어떤 코드를 어디서 수정하나
+
+아래 경로는 `src/autonav/` 기준이다. 기존 파일은 호환 export로 남지만 새 코드는
+실제 구현 모듈을 import한다. 검사 함수를 계측하거나 monkeypatch할 때도 실제 소유
+모듈인 `safety.trajectory`를 대상으로 한다.
+
+| 수정할 내용 | 구현 위치 |
+| --- | --- |
+| 자차 상태·PD 메모리·추종 오차 자료형 | `contracts/control.py` |
+| 경로 보간과 미분·샘플링 | `planning/trajectory.py`, `planning/interpolation.py` |
+| PD 제어·비상제동 / 차량 상태 예측 | `control/pd.py` / `control/vehicle_model.py` |
+| 충돌·도로·속도·추종 가능성 검사 | `safety/trajectory.py`, `safety/types.py` |
+| SAC 정책·공유 신경망·모델 선택 | `planning/sac/{policy,networks,actor_factory,critic_factory}.py` |
+| SAC 학습·평가 | `training/sac/five_behavior_runner.py` / `evaluation/sac/five_behavior.py` |
+| 에피소드 지표·로그 | `evaluation/sac/metrics.py` |
+| ITS PPO 추론 / 학습 상태·loss | `decision/ppo/its_merge/` / `training/ppo/{state,loss}.py` |
+| manifest·데이터 선택 / 실행 설정·사전 확인 | `scenarios/five_behavior_manifest.py` / `training/sac/{configuration,preflight}.py` |
+| 실행 지문·파일 해시 | `training/sac/provenance.py`, `provenance.py` |
+| Reference 버전 선택·후처리 순서 | `planning/references/registry.py`, `planning/fan/configuration.py` |
+
+SAC/PPO 추론 모듈은 학습·CLI 모듈을 import하지 않는다. 학습은 추론의 공통 신경망을
+사용한다. 평가기는 학습 runner에 의존하지 않지만 기존 collection·초기화·preflight
+함수는 공유한다. 이를 학습 패키지와 완전히 독립된 평가기로 표현하지 않는다.
+`src/autonav → scripts` import는 제거했다. 의존 관계 검사는 정적 직접 import 범위이며
+호환 alias와 함수 안의 지연 import까지 모두 없앴다는 뜻은 아니다.
+
+## 행동별 Reference를 찾는 순서
+
+먼저 config의 `command_reference`를 `planning/references/registry.py`에서 찾는다.
+등록된 46개 이름은 종전 구현과 연결된다. 추가 옵션의 적용 순서는
+`planning/fan/configuration.py`에 있다. 아래는 탐색 시작점이며 파일을 행동별로
+완전히 독립시켰다는 뜻은 아니다. 공통 기본 클래스와 버전 상속은 유지했다.
+
+| 행동 | `planning/references/`에서 찾을 파일·키워드 |
+| --- | --- |
+| KEEP | `sac_keep_forecast_reference.py`, `sac_current_lane_progress.py` |
+| FOLLOW | `sac_pd_reference*.py`, `sac_residual_kinematics.py`의 FOLLOW 옵션 |
+| MERGE | `sac_maneuver_lateral.py`, `sac_lateral_*.py`, `sac_pd_reference*.py` |
+| AVOID | `sac_predictive_avoid_reference.py`, `sac_residual_kinematics.py`의 AVOID 옵션 |
+| STOP | `sac_stop_*.py`, `sac_finite_stop_objective.py`, `sac_stationary_suffix.py` |
+
+9개 진단 스크립트의 동일 `select_cases`는 `evaluation/sac/diagnostics.py`로 통합했고,
+`scripts/sac_residual_speed_trial.py`는 기존 canonical 구현을 재사용한다.
+비슷해 보이지만 검증 조건·전역 의존성이 다른 audit 함수는 합치지 않았다.
 
 ## 설치와 실행
 
@@ -73,7 +125,8 @@ python scripts/compat/legacy_runtime.py \
   --output outputs/my_original_handoff_check
 ```
 
-기본 소스는 위 기준 커밋이며, `--source-ref <commit>`으로 명시할 수 있다.
+기본 소스는 패키징 전 `7bdb0cbb7926d5868f246b4369dcecbc25acf589`이며,
+`--source-ref <commit>`으로 명시할 수 있다.
 `outputs/compatibility/<commit>/`에 Git 원본을 검증하고 실행한다. outputs와 로컬 데이터·locator는 기존 위치에 연결하고, Git에 동결된 manifest는
 당시 바이트를 유지한다. 복원 폴더의 Git HEAD도 당시 커밋으로 고정한다. 모델·manifest·결과 원본은 변경하지 않는다. 출력은 새 경로를 지정한다.
 
@@ -103,6 +156,12 @@ python scripts/compat/legacy_runtime.py \
 새 패키지의 strict 복원에서 과거 source/factory 해시 불일치가 발생하는 것은 의도된 검증이다.
 기존 루트 CLI wrapper도 이 검사를 우회하지 않는다.
 
+Phase 2의 소스 지문은 새 control/safety/추론/평가 구현을 포함한다. 경로만 바뀐
+호환 파일을 해시하고 실제 구현 변경을 놓치지 않도록 `sac_source_paths()`를 공용으로 쓴다.
+공유 planning/scenarios/control 하위 경로를 넓게 포함하므로 ITS 공유 코드의 변경도
+지문을 바꿀 수 있다. 이는 보수적인 불일치 탐지이며 과거 해시를 번역하지 않는다.
+패키징 이후 커밋을 복원할 때도 복원 폴더의 `src/`와 config를 우선 사용한다.
+
 ## 웹과 과도기 파일
 
 웹 명령은 새 주요 CLI 경로를 가리킨다. 프로세스 확인은 이전·새 CLI 및 원본 소스
@@ -110,6 +169,10 @@ python scripts/compat/legacy_runtime.py \
 과거 보고서의 소스와 현재 코드가 다르면 불일치를 계속 표시한다.
 서버는 사용자가 직접 재시작해야 Python 변경이 반영된다. 기존 실행과 영상을 보존한다.
 
-Phase 2에서 PD/차량/안전성, SAC runner/평가/추론의 책임을 나누고
-`src → scripts` 의존성과 중복을 정리한다. 현재는 버전별 reference, 진단 helper,
-과거 실행 스크립트를 유지한다. 이를 미사용 또는 삭제 가능으로 단정하지 않는다.
+웹의 구현 존재 검사에도 새 모듈을 반영했다. 영상의 공통 runtime 증거 검사에서는
+분리된 PD/차량/경로/안전 파일의 해시를 함께 검사한다. 과거 기록은 그 당시 파일 집합을
+유지하고, 새로운 기록의 분리 모듈 누락·변경을 허용하지 않는다.
+
+Phase 3에서는 현재 설정과 과거 비교 실험, 실행 명령과 결과 연결 체계를 정리한다.
+현재는 버전별 reference, 진단 helper, 과거 실행 스크립트를 유지한다.
+이를 미사용 또는 삭제 가능으로 단정하지 않는다.

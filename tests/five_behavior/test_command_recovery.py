@@ -3,9 +3,10 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_command_reference import CommandAwareReference, command_selector
+from autonav.planning.references.sac_command_reference import CommandAwareReference
+from autonav.planning.fan.configuration import command_selector
 from autonav.environment.five_behavior.geometry import LaneChangeCorridor
-from autonav.environment.womd_control.geometry import Route
+from autonav.scenarios.road_geometry import Route
 
 
 def route(left,right,lid):
@@ -34,7 +35,7 @@ def test_shared_raw_boundary_prevents_resampling_holes_without_expanding_outer_r
 
 
 def test_unrelated_boundary_cannot_fill_a_missing_median():
-    from autonav.environment.womd_control.geometry import ResetRejected
+    from autonav.scenarios.road_geometry import ResetRejected
     a=route(np.array([[0.,3.],[10.,3.]]),np.array([[0.,1.],[10.,1.]]),1)
     b=route(np.array([[0.,-1.],[10.,-1.]]),np.array([[0.,-3.],[10.,-3.]]),2)
     with pytest.raises(ResetRejected,match='DISCONNECTED'):

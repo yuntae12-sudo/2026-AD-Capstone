@@ -7,7 +7,8 @@ import pytest
 from tests.environment.test_womd_control import scene
 from autonav.contracts.planning import Source
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal
-from autonav.environment.womd_control.control import Trajectory, _following_order
+from autonav.planning.trajectory import Trajectory
+from autonav.safety.trajectory import _following_order
 from autonav.training.sac.collector import collect_step
 
 
@@ -52,7 +53,7 @@ def test_laterally_separated_passing_is_rejected_even_without_collision():
         provider_spec="fixed_follow",
     )
     trajectory = Trajectory(scripted_proposal(e, e.token))
-    from autonav.environment.womd_control.control import check_trajectory
+    from autonav.safety.trajectory import check_trajectory
 
     unconstrained = check_trajectory(
         trajectory, e.ego, e.route, e._check_objects(), e.memory, e.tick
@@ -80,7 +81,7 @@ def test_bumper_order_uses_geometry_and_target_motion():
 
 def test_virtual_pd_overtaking_is_rejected(monkeypatch):
     from autonav.contracts.planning import ControlCommand
-    import autonav.environment.womd_control.control as control
+    import autonav.safety.trajectory as control
 
     e = SACPlanningEnvironment()
     e.reset(following_scene(offset=4.4, lateral=True), provider_spec="fixed_follow")

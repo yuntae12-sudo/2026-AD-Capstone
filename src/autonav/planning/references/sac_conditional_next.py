@@ -9,7 +9,7 @@ from contextvars import ContextVar
 from dataclasses import replace
 import numpy as np
 
-from autonav.environment.womd_control.interpolation import first_knot_velocity_weights
+from autonav.planning.interpolation import first_knot_velocity_weights
 from autonav.planning.references.sac_next_anchor import anchor_solver_scope, anchor_solver_state
 
 _audit = ContextVar('conditional_next_anchor_audit', default=None)

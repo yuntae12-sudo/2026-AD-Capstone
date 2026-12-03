@@ -1,7 +1,9 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.control.pd import pd_control
 from autonav.planning.references.sac_pd_reference import pd_profile, pd_reference_speed
 
 

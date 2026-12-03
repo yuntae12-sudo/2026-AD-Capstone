@@ -10,7 +10,7 @@ import numpy as np
 
 from autonav.contracts.planning import ContractError, Maneuver
 from autonav.environment.its_merge.behavior_action import BehaviorAction, BehaviorObjective
-from autonav.environment.womd_control.geometry import arc, project
+from autonav.scenarios.road_geometry import arc, project
 from autonav.planning.frenet.frenet_planner import EgoKinematicState, FollowInputs, PlanRequest, PlannerConfig, plan
 from autonav.planning.frenet.candidate_evaluator import CollisionLimits, CurrentAgentState, FeasibilityLimits
 from autonav.planning.frenet.reference import ReferenceLine

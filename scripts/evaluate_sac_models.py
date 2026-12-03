@@ -210,7 +210,7 @@ def main():
     import jax
     from flax import serialization
     from autonav.training.sac.runtime import versions
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from scripts.sac_experiment_runtime import evaluate, load_model, model_proposer, scripted_proposer
 
     cpu = jax.devices("cpu")[0]

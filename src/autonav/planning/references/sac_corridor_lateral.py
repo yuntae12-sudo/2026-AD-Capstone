@@ -1,7 +1,7 @@
 """Opt-in lane-change lateral interpolant with explicit maneuver room."""
 import numpy as np
 from scipy.optimize import linprog
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_lateral_profile import _trajectory, _lateral_matrices
 from autonav.planning.references.sac_lateral_corridor import corridor_constraints
 

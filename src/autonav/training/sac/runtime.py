@@ -11,10 +11,11 @@ import shutil
 from pathlib import Path
 import time
 import numpy as np
-from autonav.training.sac.checkpoint import file_hash, save_checkpoint, load_checkpoint
+from autonav.provenance import file_hash
+from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 from autonav.training.sac.collector import collect_step
 from autonav.training.sac.learner import initialize, bc_update
-from autonav.training.sac.policy import tensor_observation
+from autonav.planning.sac.policy import tensor_observation
 from autonav.training.sac.replay import Replay
 from autonav.training.sac.teacher import FrenetTeacher
 from autonav.contracts.observation import CoreObservation
@@ -36,14 +37,8 @@ def write_report(path, data):
 
 
 def versions(manifest):
-    paths = [ROOT / 'src/autonav/paths.py']
-    for folder in (
-        "src/autonav/contracts",
-        "src/autonav/environment/womd_control",
-        "src/autonav/training/sac",
-        "src/autonav/planning",
-    ):
-        paths.extend((ROOT / folder).rglob("*.py"))
+    from autonav.provenance import sac_source_paths
+    paths = sac_source_paths(ROOT)
     h = hashlib.sha256()
     for p in sorted(paths):
         h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes())

@@ -108,6 +108,31 @@ def test_archived_runtime_proof_is_bound_to_original_inputs_and_models(tmp_path,
     assert not exporter.archived_runtime_matches(output,sources,models,'manifest-sha',shared)
 
 
+def test_split_runtime_media_evidence_cannot_omit_or_hide_changed_pd(tmp_path, monkeypatch):
+    monkeypatch.setattr(exporter, 'ROOT', tmp_path)
+    required = set(exporter.SPLIT_COMMON_FILES) | {
+        'src/autonav/environment/womd_control/environment.py',
+        'src/autonav/environment/womd_control/control.py',
+        'src/autonav/environment/womd_control/validation.py',
+        'src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py',
+    }
+    sources = {}
+    for name in required:
+        path = tmp_path/name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('original evaluated source\n')
+        sources[name] = exporter.sha(path)
+    shared, changed = exporter.shared_runtime_evidence(sources)
+    assert not changed
+    pd = 'src/autonav/control/pd.py'
+    assert pd in shared
+    (tmp_path/pd).write_text('different PD source\n')
+    assert exporter.shared_runtime_evidence(sources)[1] == [pd]
+    del sources[pd]
+    with pytest.raises(ValueError, match='lacks frozen common-runtime evidence'):
+        exporter.shared_runtime_evidence(sources)
+
+
 def test_evaluate_runs_media_only_after_all_jobs_finish(tmp_path, monkeypatch):
     output,_=coordinator(tmp_path,monkeypatch)
     monkeypatch.setattr(runner,'run_evaluation_job',finish_fixture_job)

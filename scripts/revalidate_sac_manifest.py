@@ -22,9 +22,9 @@ def main():
             "keep the same inventory directory for candidate paths/checksums"
         )
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from autonav.environment.womd_control.geometry import ResetRejected
+    from autonav.scenarios.road_geometry import ResetRejected
     from autonav.scenarios.womd20 import parse_scenario
 
     original = json.loads(args.input.read_text())

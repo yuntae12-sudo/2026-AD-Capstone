@@ -3,9 +3,9 @@ from functools import lru_cache
 from types import SimpleNamespace
 import numpy as np
 from scipy.optimize import linprog
-from autonav.environment.womd_control.control import Trajectory
-from autonav.environment.womd_control.interpolation import current_interpolation, interpolation_scope
-from autonav.environment.womd_control.geometry import project
+from autonav.planning.trajectory import Trajectory
+from autonav.planning.interpolation import current_interpolation, interpolation_scope
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_linear_model import raw_candidate_model, candidate_stationary_suffix
 
 

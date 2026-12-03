@@ -1,6 +1,6 @@
 """Traffic station outside finite map endpoints, without extending ego roads."""
 import numpy as np
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 
 
 def traffic_station(center, point):

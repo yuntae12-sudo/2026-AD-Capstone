@@ -37,14 +37,18 @@ def main():
     from flax import serialization
     from autonav.contracts.planning import Maneuver
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from autonav.environment.womd_control.geometry import project
-    from autonav.planning.references.sac_command_reference import command_selector
-    from autonav.training.sac.five_behavior_runner import prepare, EpisodeMetrics, evaluation_supplier, log_decision, json_line
-    from autonav.training.sac.five_behavior_data import read_json, write_json, reset_selected
+    from autonav.scenarios.road_geometry import project
+    from autonav.planning.fan.configuration import command_selector
+    from autonav.training.sac.preflight import prepare
+    from autonav.evaluation.sac.metrics import EpisodeMetrics, log_decision
+    from autonav.evaluation.sac.five_behavior import evaluation_supplier
+    from autonav.io import json_line
+    from autonav.io import read_json, write_json
+    from autonav.scenarios.five_behavior_manifest import reset_selected
     from autonav.training.sac.five_behavior_initialization import initialize_joint
     from autonav.training.sac.five_behavior import reward_for_tick
-    from autonav.training.sac.policy import Policy, proposal_from_action
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.planning.sac.policy import Policy, proposal_from_action
+    from autonav.provenance import file_hash
     from scripts.sac_drive_context import drive_context
 
     run = a.run.resolve()

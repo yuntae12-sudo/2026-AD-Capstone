@@ -5,7 +5,10 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego, CheckResult, Trajectory, _reference_kinematics
+from autonav.contracts.control import Ego
+from autonav.safety.types import CheckResult
+from autonav.planning.trajectory import Trajectory
+from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.sac_lateral_profile import bounded_lateral_profile
 from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
 from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference

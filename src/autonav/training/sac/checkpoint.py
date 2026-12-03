@@ -9,14 +9,6 @@ from flax import serialization
 from autonav.training.sac.replay import Replay
 
 
-def file_hash(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def save_checkpoint(path, state, replay, versions, run_state, *, episode_boundary):
     if not episode_boundary:
         raise ValueError("checkpoint allowed only at an episode boundary")
@@ -61,3 +53,5 @@ def load_checkpoint(path, template, versions, *, replay_type=Replay):
             raise ValueError("checkpoint checksum mismatch")
     state = serialization.from_bytes(template, (path / "learner.msgpack").read_bytes())
     return state, replay_type.load(path / "replay.npz", versions), manifest["run_state"]
+
+from autonav.provenance import file_hash

@@ -3,7 +3,7 @@ from autonav.paths import repository_root
 import json
 from pathlib import Path
 
-from autonav.training.sac.checkpoint import file_hash
+from autonav.provenance import file_hash
 
 ROOT = repository_root()
 FRESH = 'fresh_actor_critics_optimizers_alpha_replay'
@@ -32,8 +32,8 @@ def native_initialization_metadata(config, source, expected):
     arm=origin.get('actor_critic_recipe')
     if origin.get('kind')!=TRANSFER or not isinstance(arm,dict):
         raise ValueError('native actor source requires an explicit supported model recipe')
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     diagnostic_actor(arm,restoring=True);diagnostic_critic(arm,restoring=True)
     updates=run.get('progress',{}).get('updates')
     if type(updates) is not int or updates<1:
@@ -74,8 +74,8 @@ def initialization_metadata(config):
     if any(k not in arm for k in required):
         raise ValueError('actor source lacks explicit model semantics')
     # Factories validate the historical math implementation hashes too.
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     diagnostic_actor(arm, restoring=True)
     diagnostic_critic(arm, restoring=True)
     return dict(kind=TRANSFER, source=str(source), learner_sha256=expected,
@@ -91,13 +91,13 @@ def initialize_joint(config, *, restore_template=False):
     from flax import serialization
     from autonav.contracts.observation import CoreObservation
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     metadata = initialization_metadata(config)
     observation = tensor_observation(CoreObservation.empty())
     if metadata['kind'] == FRESH:
         return initialize(observation, config['seed'])
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     arm = metadata['actor_critic_recipe']
     state = initialize(observation, config['seed'], actor=diagnostic_actor(arm, restoring=True),
                        critic=diagnostic_critic(arm, restoring=True))

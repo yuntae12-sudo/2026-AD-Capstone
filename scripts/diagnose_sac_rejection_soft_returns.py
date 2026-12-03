@@ -34,18 +34,19 @@ def main():
     import jax.numpy as jnp
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.networks import Actor, sample_action, observation_speed
-    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
-    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.planning.sac.networks import Actor, sample_action, observation_speed
+    from autonav.planning.sac.policy import Policy, tensor_observation, proposal_from_action
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import pack_observation
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from scripts.sac_diagnostic_critic import diagnostic_critic, critic_factory_hash
+    from autonav.planning.sac.critic_factory import diagnostic_critic, critic_factory_hash
     from scripts.sac_rejection_diagnostic_audit import audit
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     version=versions(args.manifest)

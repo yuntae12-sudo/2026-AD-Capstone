@@ -58,7 +58,7 @@ def test_follow_does_not_invent_safe_result_when_even_zero_residual_fails(mode):
 def test_avoid_safety_option_rejects_double_projection():
     import json
     from pathlib import Path
-    from autonav.planning.references.sac_command_reference import command_selector
+    from autonav.planning.fan.configuration import command_selector
     cfg=json.loads(Path('configs/experiments/sac_fan_keep_follow_compare_20261201.json').read_text())
     cfg['avoid_residual_safety']='seven_fan_ray_search_v1'
     with pytest.raises(ValueError,match='replaces'):

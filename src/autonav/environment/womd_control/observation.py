@@ -4,7 +4,7 @@ import numpy as np
 
 from autonav.contracts.observation import CORE_SHAPES, ITEM_SHAPES, CoreObservation
 from autonav.contracts.planning import DT, Direction, Maneuver, Source, Stage, rotation
-from autonav.environment.womd_control.geometry import arc, project, sample, wrap
+from autonav.scenarios.road_geometry import arc, project, sample, wrap
 
 
 def build_observation(environment):

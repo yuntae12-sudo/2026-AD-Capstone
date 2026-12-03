@@ -21,7 +21,7 @@ def main():
     import numpy as np
     from autonav.contracts.planning import WaypointProposal, from_wire
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from autonav.environment.womd_control.geometry import box, overlaps
+    from autonav.scenarios.road_geometry import box, overlaps
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
 

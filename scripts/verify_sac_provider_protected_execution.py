@@ -25,8 +25,9 @@ def main():
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     from autonav.training.sac.runtime import selected_scenes, versions
     from autonav.training.sac.collector import collect_step
-    from autonav.training.sac.policy import proposal_from_action
-    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.planning.sac.policy import proposal_from_action
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import pack_observation
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.contracts.planning import to_wire

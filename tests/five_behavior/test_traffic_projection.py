@@ -2,7 +2,7 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from autonav.planning.traffic_projection import traffic_station
 
 

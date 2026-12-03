@@ -51,7 +51,8 @@ def main():
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.training.sac.runtime import versions, write_report, selected_scenes
-    from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint, file_hash
+    from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import update
     from scripts.pure_sac_protocol import WARMUP, expected_updates, protocol_metadata, require_synthetic_report, validate_pure_state, pure_update
@@ -90,7 +91,7 @@ def main():
     with jax.default_device(learner_device):
         if pure:
             from autonav.contracts.observation import CoreObservation
-            from autonav.training.sac.policy import tensor_observation
+            from autonav.planning.sac.policy import tensor_observation
             from autonav.training.sac.learner import initialize
             from autonav.training.sac.replay import Replay
 

@@ -1,7 +1,7 @@
 """Opt-in current-observation obstruction binding; no future log access."""
 import numpy as np
 from autonav.environment.five_behavior.geometry import surrounding_sectors
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 
 
 def obstruction_candidates(e):
@@ -60,6 +60,6 @@ def occupies_route(route, other):
     Touching a boundary without positive overlap is not lane occupancy.
     """
     from shapely.geometry import Polygon
-    from autonav.environment.womd_control.geometry import box
+    from autonav.scenarios.road_geometry import box
     return bool(Polygon(route.polygon).intersection(
         Polygon(box(other.position, other.yaw, other.length, other.width))).area > 0.)

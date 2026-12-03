@@ -77,7 +77,8 @@ def test_corrupt_input_rejected_without_advancing_rng(size, bootstrap, reward):
 
 
 def test_real_replay_gather_and_saved_rng_preserve_actions_masks_and_rewards(tmp_path):
-    from autonav.training.sac.replay import Replay, unpack_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import unpack_observation
     replay = Replay(capacity=310, seed=7)
     for value in replay.arrays.values():
         value[...] = False if value.dtype == bool else 0

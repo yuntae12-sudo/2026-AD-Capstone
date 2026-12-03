@@ -39,17 +39,17 @@ def main():
     tf.config.set_visible_devices([], "GPU")
     import jax
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
+    from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
-    from autonav.training.sac.networks import Actor, Critic
+    from autonav.provenance import file_hash
+    from autonav.planning.sac.networks import Actor, Critic
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.contracts.observation import CoreObservation
     from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_experiment_runtime import model_proposer
     from autonav.visualization.sac_rollout import capture
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.critic_factory import diagnostic_critic
 
     source = json.loads((args.diagnostic / "report.json").read_text())
     arm = source["arms"][args.variant]

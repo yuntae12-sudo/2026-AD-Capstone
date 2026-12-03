@@ -46,7 +46,7 @@ def indices_hash(indices):
 
 def sample_recent(replay):
     """Gather original stored rows, with auditable indices and no extra update."""
-    from autonav.training.sac.replay import unpack_observation
+    from autonav.planning.sac.observation import unpack_observation
 
     if replay.size != replay.cursor or not 0 < replay.size < replay.capacity:
         raise ValueError("recent diagnostic requires nonempty replay without wrap")

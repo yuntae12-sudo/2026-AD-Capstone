@@ -22,11 +22,11 @@ def main():
     args = p.parse_args()
     import jax, numpy as np
     from autonav.contracts.observation import CoreObservation
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.replay import Replay
-    from autonav.training.sac.networks import Critic
+    from autonav.planning.sac.networks import Critic
     from autonav.training.sac import learner
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.runtime import write_report
 
     if args.output.exists():

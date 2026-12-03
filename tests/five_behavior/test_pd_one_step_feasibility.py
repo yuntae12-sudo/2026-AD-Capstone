@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import PDMemory
-from autonav.environment.womd_control.interpolation import FIVE_POINT, interpolation_scope
+from autonav.contracts.control import PDMemory
+from autonav.planning.interpolation import FIVE_POINT, interpolation_scope
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 from autonav.planning.references.sac_pd_viability import one_step_scope, enabled
 
@@ -57,6 +57,6 @@ def test_scope_restores_after_failed_solve():
 
 @pytest.mark.parametrize('name',['predictive_stop_geometry','one_step_feasibility'])
 def test_new_comparison_configuration_loads_without_enabling_training(name):
-    from autonav.training.sac.five_behavior_data import load_configuration
+    from autonav.training.sac.configuration import load_configuration
     config=load_configuration(Path(__file__).parents[2]/f'configs/experiments/sac_five_behavior_{name}_trial.json')
     assert config['training_permitted'] is False

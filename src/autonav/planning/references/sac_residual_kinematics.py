@@ -8,7 +8,8 @@ candidates still go through the full unchanged checker.
 import numpy as np
 import time
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import SceneObjects, CheckResult, _reference_kinematics
+from autonav.safety.trajectory import SceneObjects, _reference_kinematics
+from autonav.safety.types import CheckResult
 
 
 class StopResidualKinematics:

@@ -11,9 +11,10 @@ import numpy as np
 import pytest
 
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory
-from autonav.environment.womd_control.geometry import Route, box, project
-from autonav.environment.womd_control.interpolation import interpolation_scope
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.scenarios.road_geometry import Route, box, project
+from autonav.planning.interpolation import interpolation_scope
 from autonav.planning.references.sac_pd_reference_v29 import StableRearStopReference
 from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference, virtual_stop_excess, reference_stop_excess
 

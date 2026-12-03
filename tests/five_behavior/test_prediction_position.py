@@ -2,7 +2,7 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from autonav.environment.five_behavior.prediction_position import observed_rear_position_braking as estimate
 from autonav.environment.five_behavior.prediction_window import observed_rear_braking_window
 

@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Trajectory
+from autonav.planning.trajectory import Trajectory
 from autonav.planning.references.sac_residual_speed import ResidualSpeedBudget
-from autonav.planning.references.sac_command_reference import command_selector
+from autonav.planning.fan.configuration import command_selector
 
 
 def fixture():

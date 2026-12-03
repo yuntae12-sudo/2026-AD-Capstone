@@ -1,6 +1,6 @@
 """Unadopted FOLLOW gap response trial; unchanged physical/controller checks."""
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_reference_v15 import ConservativeStopSettlingReference
 
 

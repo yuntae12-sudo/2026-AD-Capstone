@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
-from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.state import create_train_state
 from autonav.training.ppo.config import load_ppo_config, load_reward_config
 from autonav.training.ppo.rollout import collect_rollout
 from autonav.training.common.seeding import make_seed_state

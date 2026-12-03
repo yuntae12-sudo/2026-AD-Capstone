@@ -8,7 +8,7 @@ from scripts.screen_womd_training import development_split, prefilter, summarize
 from scripts import screen_womd_training
 from scripts.benchmark_womd_control import timing
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
-from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.scenarios.road_geometry import ResetRejected
 from tests.environment.test_womd_control import scene
 
 

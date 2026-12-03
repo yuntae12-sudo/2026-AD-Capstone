@@ -35,18 +35,18 @@ def main():
     from flax import serialization
     from scripts.audit_sac_branch_replay import audit
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.sac_diagnostic_sampling import report_sampling_mode, sample_recent, sampling_spec
     from scripts.sac_fixed_policy_critic import critic_evaluation_step
     from autonav.contracts.observation import CoreObservation
     from autonav.contracts.planning import to_wire
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize
-    from autonav.training.sac.policy import Policy, proposal_from_action, tensor_observation
+    from autonav.planning.sac.policy import Policy, proposal_from_action, tensor_observation
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
@@ -92,7 +92,7 @@ def main():
              Path(__file__).with_name("sac_diagnostic_critic.py"),
              Path(__file__).with_name("sac_physical_critic.py"),
              Path(__file__).with_name("diagnose_sac_q_values.py"),
-             Path("src/autonav/training/sac/learner.py"), Path("src/autonav/training/sac/policy.py"),
+             Path("src/autonav/training/sac/learner.py"), Path("src/autonav/planning/sac/policy.py"),
              Path("src/autonav/training/sac/replay.py"), Path("src/autonav/training/sac/collector.py")]
     args.output.mkdir(parents=True)
     report = dict(status="RUNNING", qualified=False, production_checkpoint=False,

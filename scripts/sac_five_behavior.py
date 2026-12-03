@@ -146,7 +146,7 @@ def inventory(args):
     from autonav.training.sac.runtime import selected_scenes
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from autonav.environment.womd_control.geometry import sample, project, ResetRejected
+    from autonav.scenarios.road_geometry import sample, project, ResetRejected
     from autonav.contracts.planning import Maneuver
     import numpy as np
     out=new_output(args.output)

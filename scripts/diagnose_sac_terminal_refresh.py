@@ -120,10 +120,10 @@ def main():
     import numpy as np
     from flax import serialization
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
-    from autonav.training.sac.networks import Actor, Critic
+    from autonav.provenance import file_hash
+    from autonav.planning.sac.networks import Actor, Critic
     from autonav.training.sac.learner import initialize, update
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.collector import collect_step
     from autonav.contracts.observation import CoreObservation
@@ -131,8 +131,8 @@ def main():
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from scripts.sac_experiment_runtime import model_proposer
-    from scripts.sac_diagnostic_critic import diagnostic_critic, critic_factory_hash
-    from scripts.sac_diagnostic_actor import diagnostic_actor, actor_factory_hash
+    from autonav.planning.sac.critic_factory import diagnostic_critic, critic_factory_hash
+    from autonav.planning.sac.actor_factory import diagnostic_actor, actor_factory_hash
     from scripts.sac_terminal_retention_sampling import sampling_spec, sample_recent
     from scripts.sac_terminal_refresh import TerminalRefresh, refresh_spec
     from scripts.diagnose_sac_q_values import fork_environment

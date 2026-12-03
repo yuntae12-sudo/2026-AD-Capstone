@@ -17,7 +17,7 @@ import jax.tree_util as jtu
 import numpy as np
 import pytest
 
-from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.state import create_train_state
 from autonav.training.ppo.checkpoint import CheckpointPayload, get_git_sha, load_checkpoint, restore_numpy_rng, save_checkpoint
 from autonav.training.ppo.config import load_ppo_config, load_reward_config
 from autonav.training.common.seeding import make_seed_state

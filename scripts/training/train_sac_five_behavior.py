@@ -28,7 +28,7 @@ def resolve_checkpoint(path):
     if path.is_file():
         pointer = json.loads(path.read_text())
         target = Path(pointer['path'])
-        from autonav.training.sac.checkpoint import file_hash
+        from autonav.provenance import file_hash
         if file_hash(target/'manifest.json') != pointer['manifest_sha256']:
             raise ValueError('checkpoint pointer checksum mismatch')
         path = target
@@ -69,9 +69,11 @@ def main(argv=None):
     import jax
     if args.platform == 'cuda' and jax.devices()[0].platform != 'gpu':
         raise RuntimeError('--platform cuda requested but no GPU device is available')
-    from autonav.training.sac.five_behavior_runner import prepare, train, evaluate
+    from autonav.training.sac.preflight import prepare
+    from autonav.training.sac.five_behavior_runner import train
+    from autonav.evaluation.sac.five_behavior import evaluate
     if args.command == 'check':
-        from autonav.training.sac.five_behavior_data import write_json
+        from autonav.io import write_json
         _, _, versions, report = prepare(args.configuration, args.manifest)
         args.output.mkdir(parents=True, exist_ok=False)
         write_json(args.output/'report.json', dict(report, versions=versions))

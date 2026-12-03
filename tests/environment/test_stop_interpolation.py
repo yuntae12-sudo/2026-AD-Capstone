@@ -4,7 +4,9 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego, Trajectory, _reference_kinematics
+from autonav.contracts.control import Ego
+from autonav.planning.trajectory import Trajectory
+from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.sac_pd_reference import pd_profile
 from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
 from autonav.planning.references.sac_pd_reference_v7 import HorizonResidualReference
@@ -86,7 +88,9 @@ def test_slow_keep_can_reach_mapped_goal_but_fast_and_stop_reserves_stay():
 
 
 def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
-    from autonav.environment.womd_control.control import PDMemory, pd_control, advance
+    from autonav.contracts.control import PDMemory
+    from autonav.control.pd import pd_control
+    from autonav.control.vehicle_model import advance
     from autonav.planning.references.sac_pd_reference import pd_reference_speed
     from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
     memory=PDMemory();speed=.1;limit=.3
@@ -116,7 +120,9 @@ def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
 
 
 def test_approaching_stop_bounds_pd_with_existing_braking_memory():
-    from autonav.environment.womd_control.control import PDMemory, pd_control, advance
+    from autonav.contracts.control import PDMemory
+    from autonav.control.pd import pd_control
+    from autonav.control.vehicle_model import advance
     from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
     # STOP 82b9 tick28 scalar anchor/memory, with the same common PD gains.
     speed=5.27357435550213;acceleration=-.9379547281666913;limit=8.049977519340825

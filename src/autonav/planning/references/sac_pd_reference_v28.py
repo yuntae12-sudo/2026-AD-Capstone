@@ -1,7 +1,7 @@
 """Preserve signed distance to the traffic STOP boundary after passing its center."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 from autonav.planning.references.sac_pd_reference_v27 import RearConstrainedStopReference, rear_clearance_positions
 

@@ -9,8 +9,8 @@ the unchanged full checker remains authoritative.
 """
 import numpy as np
 from autonav.planning.references.sac_pd_reference import subdivided_bounds
-from autonav.environment.womd_control.interpolation import first_knot_velocity_weights
-from autonav.environment.womd_control.control import PDMemory
+from autonav.planning.interpolation import first_knot_velocity_weights
+from autonav.contracts.control import PDMemory
 
 
 def augment_static_next_anchor(cost,A,b,bounds,p):

@@ -44,9 +44,9 @@ import optax
 
 from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
 from autonav.decision.ppo.its_merge import distribution
-from autonav.decision.ppo.its_merge.loss import entropy_bonus, ppo_clipped_surrogate_loss, value_loss
+from autonav.training.ppo.loss import entropy_bonus, ppo_clipped_surrogate_loss, value_loss
 from autonav.decision.ppo.its_merge.policy import PPOPolicy
-from autonav.decision.ppo.its_merge.state import PPOTrainingState
+from autonav.training.ppo.state import PPOTrainingState
 from autonav.training.ppo.config import PPOConfig, RewardConfig
 from autonav.training.ppo.gae import compute_gae_segmented, normalize_advantages_masked
 from autonav.training.ppo.rollout import Transition, collect_rollout

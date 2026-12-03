@@ -2,7 +2,7 @@
 import numpy as np
 from autonav.contracts.observation import CoreObservation, PPOObservation
 from autonav.contracts.planning import Maneuver, Direction, rotation
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 
 
 def extend_observation(e, core):

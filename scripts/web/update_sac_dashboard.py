@@ -20,7 +20,10 @@ FIVE_FILES = (
     'src/autonav/training/sac/five_behavior.py',
 )
 JOINT_FILES = ('scripts/training/train_sac_five_behavior.py',
-    'src/autonav/training/sac/five_behavior_data.py', 'src/autonav/training/sac/five_behavior_collection.py',
+    'src/autonav/scenarios/five_behavior_manifest.py', 'src/autonav/training/sac/provenance.py',
+    'src/autonav/planning/sac/inference.py', 'src/autonav/evaluation/sac/five_behavior.py',
+    'src/autonav/control/pd.py', 'src/autonav/safety/trajectory.py',
+    'src/autonav/training/sac/five_behavior_collection.py',
     'src/autonav/training/sac/five_behavior_runner.py', 'configs/experiments/sac_five_behavior_joint_v1.json')
 
 

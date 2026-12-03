@@ -20,7 +20,7 @@ def main():
     from autonav.visualization.five_behavior_trace import build
     import numpy as np
     from PIL import Image,ImageDraw,ImageFont
-    from autonav.environment.womd_control.geometry import box
+    from autonav.scenarios.road_geometry import box
     def read(root,source):
         parent=json.loads((root/'report.json').read_text())
         if source=='collection':

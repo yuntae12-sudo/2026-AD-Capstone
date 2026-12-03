@@ -1,7 +1,9 @@
 from types import SimpleNamespace as NS
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Trajectory, CheckResult, _reference_kinematics
+from autonav.planning.trajectory import Trajectory
+from autonav.safety.types import CheckResult
+from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.sac_residual_kinematics import StopResidualKinematics
 import pytest
 

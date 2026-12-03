@@ -61,8 +61,9 @@ Caller owns subsequent sampling/training and must preserve all experiment inputs
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.training.sac.collector import collect_step
-    from autonav.training.sac.policy import proposal_from_action
-    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.planning.sac.policy import proposal_from_action
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import pack_observation
     from autonav.training.sac.runtime import selected_scenes, versions
 
     directory, checkpoint, manifest = map(Path, (directory, checkpoint, manifest))

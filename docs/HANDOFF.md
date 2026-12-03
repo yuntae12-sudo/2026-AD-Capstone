@@ -13,6 +13,12 @@ python -m pip install -e . --no-deps --no-build-isolation
 이전 루트 CLI는 호환 실행 파일로 유지합니다. [전체 이동표·원본 모델 복원](architecture/framework.md)을
 먼저 확인하세요. 기존 체크포인트에 새 소스 해시를 덮어쓰면 안 됩니다.
 
+Phase 2에서 PD는 `autonav.control.pd`, 차량 모델은 `autonav.control.vehicle_model`,
+경로 검사는 `autonav.safety.trajectory`로 분리했습니다. SAC 추론은 `autonav.planning.sac`,
+평가와 지표는 `autonav.evaluation.sac`에 있습니다. 기존 호환 export가 남아 있어도
+새 코드와 계측은 실제 구현 모듈을 참조합니다. [Phase 2 검증·남은 범위](records/framework-phase2-20261203.md)를
+확인한 뒤 이어 작업하세요. 팀원 PPO의 최신 구현은 아직 통합하지 않았습니다.
+
 웹 서버는 사용자가 직접 실행합니다. 이미 실행 중인 서버는 자동 재시작하지 않습니다.
 새 코드 적용 시 해당 웹 터미널에서 기존 서버를 종료한 뒤 실행합니다.
 

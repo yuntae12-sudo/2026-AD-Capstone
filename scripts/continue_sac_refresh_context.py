@@ -83,8 +83,8 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from scripts.sac_diagnostic_actor import diagnostic_actor
-    from scripts.sac_diagnostic_critic import diagnostic_critic
+    from autonav.planning.sac.actor_factory import diagnostic_actor
+    from autonav.planning.sac.critic_factory import diagnostic_critic
     from scripts.sac_experiment_runtime import model_proposer
     from scripts.sac_refresh_context_restore import restore_context
     from scripts.sac_terminal_retention_sampling import sample_recent
@@ -97,7 +97,7 @@ def main():
     from autonav.scenarios.womd20 import parse_scenario
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.learner import initialize, update
-    from autonav.training.sac.policy import tensor_observation
+    from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.replay import Replay
     from autonav.training.sac.runtime import selected_scenes, versions, write_report
 

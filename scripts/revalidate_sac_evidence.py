@@ -18,12 +18,8 @@ os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 
 ROOT = repository_root()
-FOLDERS = (
-    "src/autonav/contracts",
-    "src/autonav/environment/womd_control",
-    "src/autonav/training/sac",
-    "src/autonav/planning",
-)
+from autonav.provenance import SAC_SOURCE_ROOTS, sac_source_paths
+FOLDERS = SAC_SOURCE_ROOTS
 
 
 def excluding_definitions(source, allowed):
@@ -42,7 +38,7 @@ def require_unchanged_dependencies(before, after):
         raise ValueError("runtime source file set changed")
     allowed = {
         "src/autonav/training/sac/learner.py": None,
-        "src/autonav/training/sac/networks.py": {"Critic"},
+        "src/autonav/planning/sac/networks.py": {"Critic"},
         "src/autonav/training/sac/runtime.py": {"versions"},
     }
     changed = []
@@ -71,7 +67,7 @@ def main():
     if args.output.exists():
         raise FileExistsError(args.output)
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
-    from autonav.training.sac.checkpoint import file_hash
+    from autonav.provenance import file_hash
     from scripts.pure_sac_protocol import require_synthetic_report, validate_rule_baseline
 
     names = subprocess.check_output(
@@ -82,7 +78,7 @@ def main():
     names = [
         name
         for name in names
-        if Path(name).suffix == ".py" and str(Path(name).parent) in FOLDERS
+        if Path(name).suffix == ".py"
     ]
     old = {
         name: subprocess.check_output(
@@ -92,8 +88,7 @@ def main():
     }
     current = {
         str(path.relative_to(ROOT)): path.read_bytes()
-        for folder in FOLDERS
-        for path in (ROOT / folder).rglob("*.py")
+        for path in sac_source_paths(ROOT)
     }
     digest = hashlib.sha256()
     for name in sorted(old):

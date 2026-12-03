@@ -2,7 +2,7 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.control import Ego
+from autonav.contracts.control import Ego
 from autonav.environment.five_behavior.prediction_velocity import observed_rear_position_velocity as fit
 
 

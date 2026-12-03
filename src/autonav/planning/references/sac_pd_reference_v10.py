@@ -1,6 +1,6 @@
 """Unadopted low-speed KEEP restart within the existing finite mapped road."""
 from autonav.contracts.planning import Maneuver
-from autonav.environment.womd_control.geometry import project
+from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_reference_v9 import EarlyStopReference
 from autonav.planning.references.sac_command_reference_v3 import stop_approach_speed
 
