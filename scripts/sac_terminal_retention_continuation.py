@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from src.training.sac.checkpoint import file_hash
+from autonav.training.sac.checkpoint import file_hash
 
 
 MAX_CONTINUATION_UPDATES = 10_000

@@ -1,4 +1,4 @@
-"""P4 tests for src.training.rollout (docs/ppo/PPO_PLAN.md SS0.1/P4,
+"""P4 tests for autonav.training.ppo.rollout (docs/ppo/PPO_PLAN.md SS0.1/P4,
 SS7.1, SS7.2, SS11).
 
 The centerpiece test in this file (and arguably in all of P4) is
@@ -11,14 +11,14 @@ import jax
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
-from src.policies.ppo import distribution
-from src.policies.ppo.networks import build_policy_network, build_value_network
-from src.policies.ppo.policy import PPOPolicy
-from src.training.config import load_ppo_config, load_reward_config
-from src.training.gae import compute_gae, normalize_advantages_masked
-from src.training.rollout import Transition, collect_episode_rollout, collect_rollout
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.decision.ppo.its_merge import distribution
+from autonav.decision.ppo.its_merge.networks import build_policy_network, build_value_network
+from autonav.decision.ppo.its_merge.policy import PPOPolicy
+from autonav.training.ppo.config import load_ppo_config, load_reward_config
+from autonav.training.ppo.gae import compute_gae, normalize_advantages_masked
+from autonav.training.ppo.rollout import Transition, collect_episode_rollout, collect_rollout
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 

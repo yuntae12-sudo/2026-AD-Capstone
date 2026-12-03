@@ -10,13 +10,10 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-
 def validated_budget_end_indices(directory, report, rows):
     """Allow only final or hash-verified inherited budget cutoffs, never arbitrary gaps."""
     from scripts.sac_terminal_retention_continuation import validate_source
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
 
     ends = {len(rows) - 1}
     history = report.get("continuation_history", [])
@@ -54,7 +51,7 @@ def validated_budget_end_indices(directory, report, rows):
 
 
 def audit(directory, manifest):
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
 
     report = json.loads((directory / "report.json").read_text())
     if report["status"] != "COMPLETE":

@@ -5,9 +5,9 @@ import numpy as np
 import pytest
 
 from scripts.diagnose_sac_replanning import explain_check
-from src.environment.womd_control import control
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.training.sac.policy import proposal_from_action
+from autonav.environment.womd_control import control
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.training.sac.policy import proposal_from_action
 from tests.environment.test_womd_control import scene
 
 

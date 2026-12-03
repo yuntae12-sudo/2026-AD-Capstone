@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 import tensorflow as tf
 
-from scripts.prepare_womd20 import replay
-from src.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
-from src.scenarios.womd20 import scenario_to_waymax, validate_scenario
-from src.scenarios.womd20_index import scan_index
+from scripts.dataset.prepare_womd20 import replay
+from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+from autonav.scenarios.womd20 import scenario_to_waymax, validate_scenario
+from autonav.scenarios.womd20_index import scan_index
 
 
 def make_scenario(frames=198, scenario_id="synthetic_20s"):
@@ -124,7 +124,7 @@ def test_index_resumes_completed_shard_and_rechecks_changed_file(tmp_path, monke
     first = scan_index(root, output, limit_shards=1)
     assert first["scenarios"] == 1 and first["failed_shards"] == 0
     assert not first["full_scan_ok"]  # Pilot is never a full dataset pass.
-    import src.scenarios.womd20_index as module
+    import autonav.scenarios.womd20_index as module
     original = module.raw_records
     monkeypatch.setattr(module, "raw_records", lambda _: pytest.fail("Should resume without reading"))
     scan_index(root, output, limit_shards=1)

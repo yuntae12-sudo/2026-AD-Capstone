@@ -3,7 +3,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from scripts.sac_diagnostic_critic import diagnostic_critic, InputGainCritic, critic_factory_hash
-from src.training.sac.networks import Critic
+from autonav.training.sac.networks import Critic
 from tests.training.test_sac_learning import observation
 
 

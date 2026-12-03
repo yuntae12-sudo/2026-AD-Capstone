@@ -9,7 +9,7 @@ from urllib.request import urlopen
 import pytest
 
 from scripts import sac_five_behavior_composition as stats
-from scripts.serve_sac_dashboard import Handler
+from scripts.web.serve_sac_dashboard import Handler
 
 
 def write(path, data):

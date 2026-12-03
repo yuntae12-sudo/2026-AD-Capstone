@@ -10,8 +10,6 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -21,11 +19,11 @@ def main():
     parser.add_argument("--episodes", type=int, default=3)
     args = parser.parse_args()
     import numpy as np
-    from src.contracts.planning import WaypointProposal, from_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.environment.womd_control.geometry import box, overlaps
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.contracts.planning import WaypointProposal, from_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.environment.womd_control.geometry import box, overlaps
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     version = versions(args.manifest)
     meta = json.loads((args.collection / "report.json").read_text())

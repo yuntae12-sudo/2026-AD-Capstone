@@ -27,7 +27,7 @@ def runner_hash():
 
 
 def checkpoint_metadata(path, version):
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
 
     path = Path(path)
     meta = json.loads((path / "manifest.json").read_text())
@@ -43,9 +43,9 @@ def checkpoint_metadata(path, version):
 
 def load_model(path, version, seed):
     from flax import serialization
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import tensor_observation
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import tensor_observation
 
     meta = checkpoint_metadata(path, version)
     if meta["run_state"]["seed"] != seed:
@@ -99,9 +99,9 @@ def validate_gate_coverage(report, expected):
 
 
 def require_bc_checkpoint(checkpoint, gate_path, synthetic_path, manifest, seed):
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.gates import require_training_gate
-    from src.training.sac.runtime import versions, selected_scenes
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.gates import require_training_gate
+    from autonav.training.sac.runtime import versions, selected_scenes
 
     version = versions(manifest)
     meta = checkpoint_metadata(checkpoint, version)
@@ -139,7 +139,7 @@ def require_bc_checkpoint(checkpoint, gate_path, synthetic_path, manifest, seed)
 def model_proposer(actor, seed, deterministic, device):
     """GPU policy inference, CPU simulator; no mixed-device JIT arguments."""
     import jax
-    from src.training.sac.policy import Policy, proposal_from_action
+    from autonav.training.sac.policy import Policy, proposal_from_action
 
     with jax.default_device(device):
         if any(
@@ -158,8 +158,8 @@ def model_proposer(actor, seed, deterministic, device):
 
 
 def scripted_proposer(name):
-    from src.training.sac.teacher import FrenetTeacher
-    from src.training.sac.policy import proposal_from_action
+    from autonav.training.sac.teacher import FrenetTeacher
+    from autonav.training.sac.policy import proposal_from_action
 
     teacher = FrenetTeacher()
 
@@ -169,7 +169,7 @@ def scripted_proposer(name):
         if name == "stationary_proposal":
             xy = np.broadcast_to(e.ego.position, (30, 2)).copy()
         elif name == "braking_proposal":
-            from src.environment.womd_control.control import advance
+            from autonav.environment.womd_control.control import advance
 
             virtual, acceleration = e.ego, e.memory.last_a
             points = []
@@ -255,10 +255,10 @@ def evaluate(
 ):
     """All validation scene/provider pairs; inference never populates training replay."""
     import jax
-    from src.training.sac.runtime import selected_scenes, versions, write_report
-    from src.training.sac.collector import collect_step
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.training.sac.collector import collect_step
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
 
     output = Path(output)
     if output.exists():

@@ -1,4 +1,4 @@
-"""Stage 3-B tests for src/planning/frenet_types.py.
+"""Stage 3-B tests for src/autonav/planning/frenet/frenet_types.py.
 
 These are simple dataclasses; tests just confirm construction,
 immutability, and the documented default values for the Stage 3-C
@@ -8,7 +8,7 @@ immutability, and the documented default values for the Stage 3-C
 import numpy as np
 import pytest
 
-from src.planning.frenet_types import CartesianTrajectory, FrenetPath, FrenetState
+from autonav.planning.frenet.frenet_types import CartesianTrajectory, FrenetPath, FrenetState
 
 
 class TestFrenetState:

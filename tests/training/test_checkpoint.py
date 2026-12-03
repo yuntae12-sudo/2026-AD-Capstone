@@ -1,4 +1,4 @@
-"""P5 tests for src.training.checkpoint against REAL PPO train state
+"""P5 tests for autonav.training.ppo.checkpoint against REAL PPO train state
 (docs/ppo/PPO_PLAN.md SS0.1/P5, SS10).
 
 P1's own checkpoint test (``tests/training/test_config.py::
@@ -17,17 +17,11 @@ import jax.tree_util as jtu
 import numpy as np
 import pytest
 
-from src.policies.ppo.state import create_train_state
-from src.training.checkpoint import (
-    CheckpointPayload,
-    get_git_sha,
-    load_checkpoint,
-    restore_numpy_rng,
-    save_checkpoint,
-)
-from src.training.config import load_ppo_config, load_reward_config
-from src.training.seeding import make_seed_state
-from src.training.trainer import run_update
+from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.checkpoint import CheckpointPayload, get_git_sha, load_checkpoint, restore_numpy_rng, save_checkpoint
+from autonav.training.ppo.config import load_ppo_config, load_reward_config
+from autonav.training.common.seeding import make_seed_state
+from autonav.training.ppo.trainer import run_update
 
 
 def _leaves(pytree):
@@ -164,9 +158,9 @@ def test_full_save_load_resume_additional_update_cycle(tmp_path, ppo_config, rew
     restarting from scratch.
     """
 
-    from src.environment.merge_environment import MergeEnvironment
+    from autonav.environment.its_merge.merge_environment import MergeEnvironment
     from tests.training.test_rollout import SINGLE_MANEUVER
-    from src.training.trainer import run_training
+    from autonav.training.ppo.trainer import run_training
 
     env = MergeEnvironment(
         dataset_config_path="configs/dataset.yaml",

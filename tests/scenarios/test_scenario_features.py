@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/scenario_features.py using synthetic geometry.
+"""Tests for src/autonav/scenarios/merge/scenario_features.py using synthetic geometry.
 
 Covers Front/Rear ordering, bumper-to-bumper gap, relative-speed
 conventions, closing/non-closing TTC, no-front/no-rear handling, d_m
@@ -11,12 +11,8 @@ section 6).
 import numpy as np
 import pytest
 
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.scenario_features import (
-    AgentSelectionConfig,
-    extract_interaction_features,
-    find_target_lane_front_rear,
-)
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.scenario_features import AgentSelectionConfig, extract_interaction_features, find_target_lane_front_rear
 
 DEFAULT_CONFIG = AgentSelectionConfig(
     max_target_lane_lateral_distance_m=5.0,

@@ -2,11 +2,11 @@
 -candidate dataset (Compressed Commit E; multi-shard dataset expansion).
 
 For each scenario across every physical shard in the configured
-dataset expansion config (see ``src.scenarios.scenario_loader``),
+dataset expansion config (see ``autonav.scenarios.scenario_loader``),
 extracts all stable lane-transition candidates (Commit C), classifies
 them (Commit D), and extracts interaction features for ACCEPTed
 candidates -- flattening everything into one row per transition via
-``src.scenarios.dataset_builder.build_candidate_records``. Writes:
+``autonav.scenarios.merge.dataset_builder.build_candidate_records``. Writes:
 
     - ``--output`` (default data/manifests/merge_candidates.csv): the
       full candidate manifest, across all scanned shards.
@@ -55,22 +55,11 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from src.scenarios.dataset_builder import (
-    build_candidate_records,
-    compute_multi_shard_summary,
-    write_candidates_csv,
-    write_summary_json,
-)
-from src.scenarios.lane_assignment import load_lane_assignment_config
-from src.scenarios.merge_detector import load_merge_topology_config
-from src.scenarios.scenario_features import load_agent_selection_config
-from src.scenarios.scenario_loader import (
-    build_waymax_config,
-    iter_scenarios,
-    load_dataset_config,
-)
+from autonav.scenarios.merge.dataset_builder import build_candidate_records, compute_multi_shard_summary, write_candidates_csv, write_summary_json
+from autonav.scenarios.merge.lane_assignment import load_lane_assignment_config
+from autonav.scenarios.merge.merge_detector import load_merge_topology_config
+from autonav.scenarios.merge.scenario_features import load_agent_selection_config
+from autonav.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config
 
 DEFAULT_DATASET_CONFIG = "configs/dataset.yaml"
 DEFAULT_PHASE1_CONFIG = "configs/merge.yaml"

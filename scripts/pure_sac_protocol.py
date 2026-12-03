@@ -1,4 +1,5 @@
 """Explicit experimental amendment: no demonstrations or pretrained weights."""
+from autonav.paths import repository_root
 
 import hashlib
 import json
@@ -6,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 PROTOCOL_PATH = (
-    Path(__file__).resolve().parents[1] / "configs/experiments/pure_sac_v1.json"
+    repository_root() / "configs/experiments/pure_sac_v1.json"
 )
 WARMUP = 5000
 
@@ -25,7 +26,7 @@ def expected_updates(transitions):
 
 def pure_update(state, replay, transitions):
     """First 5000 actual transitions collect only; never backfill their updates."""
-    from src.training.sac.learner import update
+    from autonav.training.sac.learner import update
 
     if int(state.bc_updates) != 0 or int(state.updates) != expected_updates(
         transitions - 1

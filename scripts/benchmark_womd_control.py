@@ -5,6 +5,7 @@ Run independently of screening/other CPU jobs. Timings include proposal, full
 checker, actual Waymax dynamics, and next observation; exclude loading/rendering
 and report serialization. This is not learner/teacher throughput.
 """
+from autonav.paths import repository_root
 
 import argparse
 from collections import Counter
@@ -18,16 +19,11 @@ import time
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = repository_root()
 
 import numpy as np
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    route_reference_proposal,
-    scripted_proposal,
-)
-from src.scenarios.womd20 import parse_scenario
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal, scripted_proposal
+from autonav.scenarios.womd20 import parse_scenario
 from scripts.screen_womd_training import development_split, write_json
 
 

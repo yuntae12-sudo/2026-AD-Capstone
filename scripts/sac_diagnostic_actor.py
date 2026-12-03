@@ -3,6 +3,7 @@
 The production Actor, parameter layout and Gaussian sampler are unchanged.
 Only the B contraction uses float64; the NN and gain multiplication stay f32.
 """
+from autonav.paths import repository_root
 
 from dataclasses import dataclass
 import hashlib
@@ -11,14 +12,12 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 
-from src.training.sac.networks import (
-    Actor, correlation_matrix, observation_speed, require_x64,
-)
+from autonav.training.sac.networks import Actor, correlation_matrix, observation_speed, require_x64
 
 
 def actor_factory_hash():
     digest = hashlib.sha256()
-    for path in (Path(__file__), Path(__file__).resolve().parents[1] / "src/training/sac/networks.py"):
+    for path in (Path(__file__), repository_root() / "src/autonav/training/sac/networks.py"):
         digest.update(path.name.encode() + b"\0" + path.read_bytes())
     return digest.hexdigest()
 

@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from scripts import render_sac_evaluation as exporter
+from scripts.visualization import render_sac_evaluation as exporter
 from scripts import sac_evaluation_progress as progress
-from scripts import train_sac_hybrid_pilot as runner
-from src.visualization import sac_gif
-from src.visualization.sac_evidence import require_comparable
+from scripts.training import train_sac_hybrid_pilot as runner
+from autonav.visualization import sac_gif
+from autonav.visualization.sac_evidence import require_comparable
 from tests.visualization.test_sac_gif import evidence
 from tests.training.test_sac_evaluation_progress import coordinator, finish_fixture_job
 

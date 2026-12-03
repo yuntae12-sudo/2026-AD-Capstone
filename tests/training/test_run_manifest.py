@@ -1,4 +1,4 @@
-"""Tests for src.training.run_manifest -- the additive `.run.json`
+"""Tests for autonav.training.common.run_manifest -- the additive `.run.json`
 sidecar (docs/ppo/PPO_VISUALIZATION_GUIDE.md, task Section 11). Must
 never affect CheckpointPayload/save_checkpoint/load_checkpoint's
 contract -- these tests only exercise the sidecar itself."""
@@ -6,7 +6,7 @@ contract -- these tests only exercise the sidecar itself."""
 import json
 import os
 
-from src.training.run_manifest import run_manifest_path_for_checkpoint, write_run_manifest
+from autonav.training.common.run_manifest import run_manifest_path_for_checkpoint, write_run_manifest
 
 
 def test_run_manifest_path_replaces_pkl_suffix():

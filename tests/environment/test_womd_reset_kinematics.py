@@ -1,7 +1,7 @@
 import pytest
 from tests.environment.test_womd_control import scene
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.environment.womd_control.geometry import ResetRejected
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.environment.womd_control.geometry import ResetRejected
 
 
 @pytest.mark.parametrize(

@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/dataset_builder.py using synthetic data.
+"""Tests for src/autonav/scenarios/merge/dataset_builder.py using synthetic data.
 
 No real WOMD data required: constructs CandidateRecord objects and
 label dicts directly, matching the style of test_merge_detector.py.
@@ -8,14 +8,7 @@ import csv
 
 import pytest
 
-from src.scenarios.dataset_builder import (
-    CandidateRecord,
-    compute_multi_shard_summary,
-    compute_summary_statistics,
-    make_candidate_id,
-    sanitize_candidate_id_for_filename,
-    write_candidates_csv,
-)
+from autonav.scenarios.merge.dataset_builder import CandidateRecord, compute_multi_shard_summary, compute_summary_statistics, make_candidate_id, sanitize_candidate_id_for_filename, write_candidates_csv
 
 
 def _make_candidate(
@@ -333,7 +326,7 @@ def test_case_i_multi_shard_summary_includes_per_shard_stats():
 
 # ---------------------------------------------------------------------
 # Manual label sync / final manifest logic (exercises
-# scripts/build_merge_manifest.py's pure functions directly).
+# scripts/dataset/build_merge_manifest.py's pure functions directly).
 # ---------------------------------------------------------------------
 
 import sys
@@ -341,7 +334,7 @@ from pathlib import Path as _Path
 
 sys.path.insert(0, str(_Path(__file__).resolve().parent.parent.parent))
 
-from scripts.build_merge_manifest import sync_labels
+from scripts.dataset.build_merge_manifest import sync_labels
 
 
 def test_manual_label_preserved_across_resync():
@@ -457,21 +450,11 @@ import types
 
 import numpy as np
 
-from src.scenarios.dataset_builder import (
-    _derive_merge_frames,
-    _resolve_feature_reference_frame,
-    build_candidate_records,
-    materialize_merge_features,
-)
-from src.scenarios.lane_assignment import (
-    LaneAssignmentConfig,
-    assign_ego_lane_sequence,
-    compute_stable_lane_sequence,
-    find_lane_transitions,
-)
-from src.scenarios.lane_geometry import extract_lane_polylines
-from src.scenarios.merge_detector import MergeDecision, MergeTopologyConfig, detect_merge
-from src.scenarios.scenario_features import AgentSelectionConfig
+from autonav.scenarios.merge.dataset_builder import _derive_merge_frames, _resolve_feature_reference_frame, build_candidate_records, materialize_merge_features
+from autonav.scenarios.merge.lane_assignment import LaneAssignmentConfig, assign_ego_lane_sequence, compute_stable_lane_sequence, find_lane_transitions
+from autonav.scenarios.merge.lane_geometry import extract_lane_polylines
+from autonav.scenarios.merge.merge_detector import MergeDecision, MergeTopologyConfig, detect_merge
+from autonav.scenarios.merge.scenario_features import AgentSelectionConfig
 
 _LANE_ASSIGNMENT_CONFIG = LaneAssignmentConfig(
     max_lateral_distance_m=5.0,
@@ -690,7 +673,7 @@ def time_separated_scene():
 
 @pytest.fixture(scope="module")
 def time_separated_setup(time_separated_scene):
-    from src.scenarios.lane_geometry import project_point_to_polyline
+    from autonav.scenarios.merge.lane_geometry import project_point_to_polyline
 
     transitions = _find_all_transitions(time_separated_scene)
     assert len(transitions) == 1
@@ -780,7 +763,7 @@ def test_detector_arc_length_input_still_uses_transition_frame(
     """The detector's own source arc-length input (fed into detect_merge)
     must still be computed at transition_frame -- unchanged by this fix.
     """
-    from src.scenarios.lane_geometry import project_point_to_polyline
+    from autonav.scenarios.merge.lane_geometry import project_point_to_polyline
 
     transition, source_polyline, target_polyline, ego_source_arc_length = (
         time_separated_setup
@@ -799,7 +782,7 @@ def test_detector_arc_length_input_still_uses_transition_frame(
 
 
 def test_missing_merge_start_frame_no_silent_fallback():
-    from src.scenarios.lane_assignment import LaneTransition
+    from autonav.scenarios.merge.lane_assignment import LaneTransition
 
     transition = LaneTransition(
         source_lane_id=1, target_lane_id=2, transition_frame=20,
@@ -816,7 +799,7 @@ def test_missing_merge_start_frame_no_silent_fallback():
 
 
 def test_invalid_ego_frame_no_silent_fallback():
-    from src.scenarios.lane_assignment import LaneTransition
+    from autonav.scenarios.merge.lane_assignment import LaneTransition
 
     transition = LaneTransition(
         source_lane_id=1, target_lane_id=2, transition_frame=20,
@@ -834,7 +817,7 @@ def test_invalid_ego_frame_no_silent_fallback():
 
 
 def test_merge_start_frame_after_transition_frame_no_silent_fallback():
-    from src.scenarios.lane_assignment import LaneTransition
+    from autonav.scenarios.merge.lane_assignment import LaneTransition
 
     transition = LaneTransition(
         source_lane_id=1, target_lane_id=2, transition_frame=20,
@@ -859,7 +842,7 @@ def test_invalid_reference_leaves_feature_fields_blank(time_separated_scene):
     import copy
     import types as _types
 
-    from src.scenarios.lane_geometry import extract_lane_polylines
+    from autonav.scenarios.merge.lane_geometry import extract_lane_polylines
 
     transitions = _find_all_transitions(time_separated_scene)
     transition = transitions[0]

@@ -2,12 +2,12 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.environment.womd_control.control import Ego,PDMemory,Trajectory,CheckResult
-from src.environment.womd_control.geometry import box
-from src.environment.womd_control.interpolation import FIVE_POINT
+from autonav.contracts.planning import Maneuver
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, CheckResult
+from autonav.environment.womd_control.geometry import box
+from autonav.environment.womd_control.interpolation import FIVE_POINT
 
 
 @pytest.mark.parametrize('end,accepted',[(1.,True),(1.03,False)])

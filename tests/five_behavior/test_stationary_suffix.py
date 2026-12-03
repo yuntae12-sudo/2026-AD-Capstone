@@ -4,13 +4,13 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego,PDMemory,Trajectory,check_trajectory
-from src.environment.womd_control.geometry import Route
-from src.environment.womd_control.interpolation import interpolation_scope
-from src.planning.sac_pd_corridor_lateral import pd_corridor_lateral_profile
-from src.planning.sac_pd_reference_v25 import low_speed_constraint_times
-from src.planning.sac_linear_model import linear_candidate_scope
-from src.planning.sac_stationary_suffix import stationary_suffix_scope,stationary_suffix_constraints
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, check_trajectory
+from autonav.environment.womd_control.geometry import Route
+from autonav.environment.womd_control.interpolation import interpolation_scope
+from autonav.planning.references.sac_pd_corridor_lateral import pd_corridor_lateral_profile
+from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.sac_linear_model import linear_candidate_scope
+from autonav.planning.references.sac_stationary_suffix import stationary_suffix_scope, stationary_suffix_constraints
 
 @pytest.mark.parametrize('name',['restart_suffix_stop58740','restart_suffix_roundoff_stop58740'])
 def test_captured_restart_matches_the_executed_suffix_and_passes_full_check(name):

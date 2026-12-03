@@ -1,4 +1,4 @@
-"""Tests for scripts/train_ppo.py's display-only progress-reporting
+"""Tests for scripts/training/train_ppo.py's display-only progress-reporting
 wiring (make_periodic_checkpoint_callback / make_combined_update_callback).
 
 Never imports/exercises real PPO training, environment, or checkpoint
@@ -12,7 +12,7 @@ added for terminal UX, verifying:
 
 from unittest.mock import MagicMock
 
-import scripts.train_ppo as train_ppo
+import scripts.training.train_ppo as train_ppo
 
 
 def test_combined_callback_calls_periodic_checkpoint_and_reports_progress():

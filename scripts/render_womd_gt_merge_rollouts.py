@@ -8,6 +8,7 @@ material; a GIF is permitted only for a candidate explicitly marked
 """
 
 from __future__ import annotations
+from autonav.paths import repository_root
 
 import argparse
 import csv
@@ -25,11 +26,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.scenarios.scenario_proto_loader import iter_scenario_protobufs
+from autonav.scenarios.scenario_proto_loader import iter_scenario_protobufs
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 AUDIT_DIR = ROOT / "outputs/womd_gt_merge_audit_20261010"
 DEFAULT_CANDIDATES = (
     "validation_tfexample.tfrecord-00003-of-00150#57__t17__112_122",  # front+rear

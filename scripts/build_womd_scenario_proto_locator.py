@@ -31,9 +31,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from src.scenarios.scenario_proto_loader import iter_scenario_protobufs
+from autonav.scenarios.scenario_proto_loader import iter_scenario_protobufs
 
 BUCKET_ROOT = "gs://waymo_open_dataset_motion_v_1_3_1/uncompressed/scenario"
 SPLIT_TOTAL_SHARDS = {"training": 1000, "validation": 150}

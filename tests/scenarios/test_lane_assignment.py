@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/lane_assignment.py using synthetic geometry.
+"""Tests for src/autonav/scenarios/merge/lane_assignment.py using synthetic geometry.
 
 These do not depend on any WOMD tf_example fixture -- lanes are built
 directly as ``LanePolyline`` instances (bypassing roadgraph point
@@ -10,18 +10,8 @@ verified deterministically.
 import numpy as np
 import pytest
 
-from src.scenarios.lane_assignment import (
-    LaneAssignment,
-    LaneAssignmentConfig,
-    assign_lane,
-    compute_stable_lane_sequence,
-    find_lane_transitions,
-)
-from src.scenarios.lane_geometry import (
-    LanePolyline,
-    compute_arc_length,
-    nearest_lane_candidates,
-)
+from autonav.scenarios.merge.lane_assignment import LaneAssignment, LaneAssignmentConfig, assign_lane, compute_stable_lane_sequence, find_lane_transitions
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length, nearest_lane_candidates
 
 
 def _make_straight_lane(lane_id: int, y: float, x_range=(0.0, 100.0)):

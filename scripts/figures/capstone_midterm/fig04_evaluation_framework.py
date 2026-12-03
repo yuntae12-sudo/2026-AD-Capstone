@@ -3,7 +3,7 @@
 
 Real data only. Source:
 outputs/visualizations/train_diag64_step000036/selected_episodes.json
--- the real outcome-scan output of scripts/visualize_ppo.py
+-- the real outcome-scan output of scripts/visualization/visualize_ppo.py
 (checkpoint outputs/checkpoints/full_seed0_step000036.pkl, deterministic
 policy, the 64 Fixed-TRAIN64 canonical maneuvers). The first listed
 maneuver_id for Success/Collision/Timeout is re-run here (same
@@ -21,21 +21,19 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
-
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.config import load_reward_config
-from src.visualization import style as _style
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
-from src.visualization.ppo_rollout import run_ppo_episode
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.config import load_reward_config
+from autonav.visualization import style as _style
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from autonav.visualization.ppo_rollout import run_ppo_episode
 
 CHECKPOINT_PATH = "outputs/checkpoints/full_seed0_step000036.pkl"
 SELECTED_EPISODES_PATH = "outputs/visualizations/train_diag64_step000036/selected_episodes.json"

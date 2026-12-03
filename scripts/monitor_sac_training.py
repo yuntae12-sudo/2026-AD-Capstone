@@ -3,6 +3,7 @@
 
 Uses only the Python standard library. Ctrl+C stops this viewer, not training.
 """
+from autonav.paths import repository_root
 
 import argparse
 from datetime import datetime
@@ -14,7 +15,7 @@ import sys
 import time
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 DEFAULT_OUTPUT = ROOT / "outputs/pure_sac_stable_20261117"
 
 

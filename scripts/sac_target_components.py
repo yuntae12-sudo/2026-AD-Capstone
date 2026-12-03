@@ -2,7 +2,7 @@
 
 import jax
 import jax.numpy as jnp
-from src.training.sac.learner import draw
+from autonav.training.sac.learner import draw
 
 
 @jax.jit

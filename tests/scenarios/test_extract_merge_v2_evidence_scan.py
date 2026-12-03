@@ -15,11 +15,8 @@ import tensorflow as tf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from scripts.extract_merge_v2_evidence import (
-    _build_scenario_id_lookup,
-    _scenario_ids_for_shard,
-)
-from src.scenarios.scenario_proto_loader import index_scenario_topologies_for_ids
+from scripts.extract_merge_v2_evidence import _build_scenario_id_lookup, _scenario_ids_for_shard
+from autonav.scenarios.scenario_proto_loader import index_scenario_topologies_for_ids
 
 
 class _FakeExpansion:
@@ -48,7 +45,7 @@ def test_scenario_ids_for_shard_single_pass_stops_at_highest_wanted_index(tmp_pa
     _write_fake_tfexample_shard(shard_path, ids)
 
     visited = []
-    from src.scenarios import scenario_proto_loader
+    from autonav.scenarios import scenario_proto_loader
 
     original = scenario_proto_loader.iter_tfexample_scenario_ids
 
@@ -101,7 +98,7 @@ def test_index_scenario_topologies_for_ids_ignores_unwanted_and_keeps_wanted():
     def fake_scenario(scenario_id):
         return types.SimpleNamespace(scenario_id=scenario_id, map_features=[])
 
-    import src.scenarios.scenario_proto_loader as loader
+    import autonav.scenarios.scenario_proto_loader as loader
 
     def fake_iter_scenario_protobufs(paths):
         for sid in ["keep-me", "skip-me", "also-keep"]:
@@ -121,7 +118,7 @@ def test_index_scenario_topologies_for_ids_raises_on_duplicate_wanted_id():
     def fake_scenario(scenario_id):
         return types.SimpleNamespace(scenario_id=scenario_id, map_features=[])
 
-    import src.scenarios.scenario_proto_loader as loader
+    import autonav.scenarios.scenario_proto_loader as loader
 
     def fake_iter_scenario_protobufs(paths):
         yield fake_scenario("dup")

@@ -11,8 +11,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def episode_suffix(arrays, terminal_index, lookback=10):
     """Require a contiguous complete recorded suffix, never cross episode boundaries."""
@@ -59,17 +57,17 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.contracts.observation import CoreObservation
-    from src.contracts.planning import Maneuver
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.learner import initialize, update, targets, draw, gradient_norm
-    from src.training.sac.networks import Actor, Critic, normalized_action, observation_speed
-    from src.training.sac.policy import tensor_observation, proposal_from_action
-    from src.training.sac.replay import Replay, unpack_observation, pack_observation
-    from src.training.sac.runtime import versions, write_report, selected_scenes
-    from src.training.sac.collector import collect_step
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.contracts.observation import CoreObservation
+    from autonav.contracts.planning import Maneuver
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.learner import initialize, update, targets, draw, gradient_norm
+    from autonav.training.sac.networks import Actor, Critic, normalized_action, observation_speed
+    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.training.sac.replay import Replay, unpack_observation, pack_observation
+    from autonav.training.sac.runtime import versions, write_report, selected_scenes
+    from autonav.training.sac.collector import collect_step
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     from scripts.sac_diagnostic_critic import diagnostic_critic
     from scripts.sac_target_components import target_components

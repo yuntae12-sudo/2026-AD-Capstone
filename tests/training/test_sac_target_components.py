@@ -1,7 +1,7 @@
 import jax
 import numpy as np
 from scripts.sac_target_components import target_components
-from src.training.sac.learner import initialize, _bootstrapped_value
+from autonav.training.sac.learner import initialize, _bootstrapped_value
 from tests.training.test_sac_learning import observation
 
 

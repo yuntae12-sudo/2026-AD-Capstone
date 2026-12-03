@@ -18,7 +18,7 @@ def audit(directory, manifest):
     checked = validate(directory, manifest)
     if checked.get("status") != "COMPLETE":
         raise ValueError("actual collection validation did not complete")
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
     return dict(checked, report_sha256=file_hash(directory / "report.json"),
                 replay_sha256=file_hash(directory / "replay.npz"),
                 stratified_audit_adapter_sha256=file_hash(Path(__file__)))

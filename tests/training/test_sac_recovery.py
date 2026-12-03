@@ -1,12 +1,9 @@
 from pathlib import Path
 import numpy as np
 import pytest
-from src.contracts.observation import CoreObservation
-from src.training.sac.replay import Replay, Transition
-from src.training.sac.runtime import (
-    save_collection_boundary,
-    restore_collection_boundary,
-)
+from autonav.contracts.observation import CoreObservation
+from autonav.training.sac.replay import Replay, Transition
+from autonav.training.sac.runtime import save_collection_boundary, restore_collection_boundary
 
 
 def test_collection_resume_preserves_rng_cursor_and_archives_uncommitted_trace(

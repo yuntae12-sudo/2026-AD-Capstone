@@ -18,8 +18,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -41,15 +39,15 @@ def main():
     from scripts.sac_diagnostic_actor import diagnostic_actor
     from scripts.sac_diagnostic_critic import diagnostic_critic
     from scripts.sac_diagnostic_sampling import sample_recent, draw_indices, indices_hash
-    from src.contracts.observation import CoreObservation
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize, update
-    from src.training.sac.networks import observation_speed, sample_action
-    from src.training.sac.policy import Policy, tensor_observation, proposal_from_action
-    from src.training.sac.replay import Replay
-    from src.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize, update
+    from autonav.training.sac.networks import observation_speed, sample_action
+    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
 
     read = lambda p: json.loads(p.read_text())
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -66,8 +64,8 @@ def main():
     sources = {str(p): sha(p) for p in [Path(__file__), *map(Path, (
         "scripts/sac_diagnostic_actor.py", "scripts/sac_diagnostic_critic.py",
         "scripts/sac_diagnostic_sampling.py", "scripts/diagnose_sac_q_values.py",
-        "src/training/sac/learner.py", "src/training/sac/networks.py",
-        "src/training/sac/policy.py", "src/training/sac/collector.py"))]}
+        "src/autonav/training/sac/learner.py", "src/autonav/training/sac/networks.py",
+        "src/autonav/training/sac/policy.py", "src/autonav/training/sac/collector.py"))]}
     args.output.mkdir(parents=True)
     report = dict(status="RUNNING", qualified=False, production_checkpoint=False,
         scope="DISCARDED_PAIRED_ACTOR_DIRECTION_PROBE", versions=version,

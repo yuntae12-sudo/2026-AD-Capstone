@@ -1,8 +1,8 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from scripts.sac_drive_context import checker_prediction_snapshot,plain
-from src.environment.womd_control.control import Ego
+from scripts.sac_drive_context import checker_prediction_snapshot, plain
+from autonav.environment.womd_control.control import Ego
 
 
 def test_context_distinguishes_raw_actor_from_actual_checker_braking_forecast():

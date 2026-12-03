@@ -1,4 +1,4 @@
-"""Stage 3-C tests for src/planning/candidate_generator.py.
+"""Stage 3-C tests for src/autonav/planning/frenet/candidate_generator.py.
 
 Synthetic straight/curved references (same construction pattern as
 Stage 3-A/3-B's own tests). Real-WOMD maneuver coverage is exercised
@@ -10,18 +10,11 @@ task brief's "at least the physically-different-actions checks" real
 import numpy as np
 import pytest
 
-from src.planning.candidate_generator import (
-    _exact_max_abs_longitudinal_accel,
-    _solve_feasible_terminal_speed,
-    generate_follow_or_merge_candidate,
-    generate_keep_candidate,
-    generate_stop_candidate,
-    project_cartesian_to_frame,
-)
-from src.planning.frenet_transform import frenet_to_cartesian
-from src.planning.frenet_types import FrenetState
-from src.planning.reference import ReferenceLine
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.planning.frenet.candidate_generator import _exact_max_abs_longitudinal_accel, _solve_feasible_terminal_speed, generate_follow_or_merge_candidate, generate_keep_candidate, generate_stop_candidate, project_cartesian_to_frame
+from autonav.planning.frenet.frenet_transform import frenet_to_cartesian
+from autonav.planning.frenet.frenet_types import FrenetState
+from autonav.planning.frenet.reference import ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 HORIZON_S = 3.0
 DT_S = 0.1
@@ -175,7 +168,7 @@ def test_merge_terminal_lateral_position_converges_to_zero_in_target_frame():
         d=float(merge_path.d[-1]), d_d=float(merge_path.d_d[-1]), d_dd=float(merge_path.d_dd[-1]),
     )
     cart = frenet_to_cartesian(terminal_state, target_ref)
-    from src.planning.frenet_transform import cartesian_to_frenet
+    from autonav.planning.frenet.frenet_transform import cartesian_to_frenet
     reprojected = cartesian_to_frenet(cart.x, cart.y, cart.yaw, cart.velocity, cart.acceleration, target_ref)
     assert abs(reprojected.d) < 1e-3
 

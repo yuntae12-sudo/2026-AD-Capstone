@@ -5,7 +5,7 @@ Scenario-protobuf topology (tf_example geometry/interaction only).
 
 Why not just use v1's 168+18 confirmed maneuvers: v1's ACCEPT set is
 already filtered by v1's own geometric heuristics (see
-``src/scenarios/merge_detector.py``), which this whole v2 effort exists
+``src/autonav/scenarios/merge/merge_detector.py``), which this whole v2 effort exists
 to replace -- e.g. it can both false-positive (MAN_0013-style serial
 continuation) and false-negative (an interactive cut-in or a genuine
 multi-entry merge v1's convergence heuristic scored too weakly). Using
@@ -50,9 +50,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from src.scenarios.scenario_proto_loader import iter_tfexample_scenario_ids
+from autonav.scenarios.scenario_proto_loader import iter_tfexample_scenario_ids
 
 # Reject reasons that are unambiguous WITHOUT authoritative topology --
 # see module docstring for the physical justification for each.

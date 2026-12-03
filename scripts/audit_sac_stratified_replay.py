@@ -10,7 +10,7 @@ import numpy as np
 def audit(directory, manifest):
     from scripts.sac_stratified_refresh import refresh_spec
     from scripts.sac_branch_reconstruction import branch_history_indices
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
 
     read = lambda p: json.loads(p.read_text())
     report = read(directory / "report.json")

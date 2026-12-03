@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Fixed-weight, bounded physical rollout. No optimizer, replay or training updates."""
+from autonav.paths import repository_root
 import argparse
 import os
 from pathlib import Path
 import sys
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-
+ROOT=repository_root()
 
 def append_stop_restart(events, tick, speed, threshold):
     """Record one restart for each released STOP, not just one per episode."""
@@ -53,23 +52,23 @@ def main():
     from types import SimpleNamespace
     import numpy as np
     from flax import serialization
-    from src.contracts.planning import Maneuver
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.environment.womd_control.geometry import project
-    from src.training.sac.five_behavior_runner import prepare,EpisodeMetrics,evaluation_supplier,log_decision,json_line
-    from src.training.sac.five_behavior_data import reset_selected,read_json,write_json,MODES
-    from src.training.sac.five_behavior_initialization import initialize_joint
-    from src.training.sac.policy import Policy,proposal_from_action
-    from src.training.sac.five_behavior import reward_for_tick
-    from src.planning.sac_command_reference import command_selector as HybridFanSelector
+    from autonav.contracts.planning import Maneuver
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.womd_control.geometry import project
+    from autonav.training.sac.five_behavior_runner import prepare, EpisodeMetrics, evaluation_supplier, log_decision, json_line
+    from autonav.training.sac.five_behavior_data import reset_selected, read_json, write_json, MODES
+    from autonav.training.sac.five_behavior_initialization import initialize_joint
+    from autonav.training.sac.policy import Policy, proposal_from_action
+    from autonav.training.sac.five_behavior import reward_for_tick
+    from autonav.planning.references.sac_command_reference import command_selector as HybridFanSelector
     from contextlib import nullcontext
     from scripts.sac_drive_context import drive_context
-    from src.environment.five_behavior.reactive_rear import snapshot as traffic_snapshot
+    from autonav.environment.five_behavior.reactive_rear import snapshot as traffic_snapshot
     config,scenes,versions,_=prepare(a.configuration,a.manifest)
     state=initialize_joint(config)
     checkpoint_evidence=None
     if a.checkpoint:
-        from src.training.sac.checkpoint import file_hash
+        from autonav.training.sac.checkpoint import file_hash
         checkpoint=a.checkpoint.resolve()
         meta=read_json(checkpoint/'manifest.json')
         for key in ('initialization','observation_semantics','action_semantics'):
@@ -122,7 +121,7 @@ def main():
                 policy=Policy(state.actor,config['seed'],deterministic=not a.stochastic)
                 selector=HybridFanSelector(read_json(ROOT/config['selector_configuration']))
                 if a.supplier=='moving-lead-follow':
-                    from src.training.sac.diagnostic_supplier import moving_lead_follow_supplier
+                    from autonav.training.sac.diagnostic_supplier import moving_lead_follow_supplier
                     supplier=moving_lead_follow_supplier(Maneuver(row['mode']))
                 else:supplier=evaluation_supplier(Maneuver(row['mode']))
                 metrics=EpisodeMetrics(row,e,ticks)

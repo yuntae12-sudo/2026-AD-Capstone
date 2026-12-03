@@ -1,4 +1,4 @@
-"""Stage 3-E tests for src/environment/common_downstream.py -- the
+"""Stage 3-E tests for src/autonav/environment/its_merge/common_downstream.py -- the
 common Frenet-planning + LTV-MPC downstream adapter shared
 unconditionally by the FSM baseline and PPO policy (Stage 3-F wires
 this into MergeEnvironment; NOT this stage).
@@ -16,19 +16,14 @@ import inspect
 import numpy as np
 import pytest
 
-from src.control.ltv_mpc import load_mpc_config
-from src.control.mpc_types import ControllerCommand, MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE
-from src.environment.behavior_action import BehaviorAction, BehaviorObjective
-from src.environment.common_downstream import (
-    CommonDownstream,
-    DownstreamRequest,
-    DownstreamResult,
-    DownstreamStatus,
-)
-from src.planning.candidate_evaluator import CurrentAgentState
-from src.planning.frenet_planner import EgoKinematicState, FollowInputs, load_planner_config
-from src.planning.reference import ReferenceLine
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.control.mpc.ltv_mpc import load_mpc_config
+from autonav.control.mpc.mpc_types import ControllerCommand, MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE
+from autonav.environment.its_merge.behavior_action import BehaviorAction, BehaviorObjective
+from autonav.environment.its_merge.common_downstream import CommonDownstream, DownstreamRequest, DownstreamResult, DownstreamStatus
+from autonav.planning.frenet.candidate_evaluator import CurrentAgentState
+from autonav.planning.frenet.frenet_planner import EgoKinematicState, FollowInputs, load_planner_config
+from autonav.planning.frenet.reference import ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 
 def _make_polyline(xy: np.ndarray, lane_id: int = 1) -> LanePolyline:
@@ -316,7 +311,7 @@ def test_controller_failure_propagates_as_controller_failure_status(planner_conf
     the MPC reports as its own CONTROLLER_FAILURE, without inventing a
     command."""
 
-    from src.control.mpc_types import ControllerStatus, MpcResult
+    from autonav.control.mpc.mpc_types import ControllerStatus, MpcResult
 
     downstream = _downstream(planner_config, mpc_config)
     ego_state = EgoKinematicState(x=10.0, y=0.0, yaw=0.0, speed_mps=12.0)

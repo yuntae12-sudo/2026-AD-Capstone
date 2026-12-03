@@ -21,10 +21,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from src.policies.ppo.networks import NUM_ACTIONS
-from src.training.checkpoint import CheckpointPayload, load_checkpoint, restore_numpy_rng, save_checkpoint
-from src.training.trainer import _aggregate_downstream_rates, _exact_categorical_kl
-from src.training.rollout import Transition
+from autonav.decision.ppo.its_merge.networks import NUM_ACTIONS
+from autonav.training.ppo.checkpoint import CheckpointPayload, load_checkpoint, restore_numpy_rng, save_checkpoint
+from autonav.training.ppo.trainer import _aggregate_downstream_rates, _exact_categorical_kl
+from autonav.training.ppo.rollout import Transition
 
 
 # ======================================================================
@@ -89,7 +89,7 @@ def test_exact_kl_never_used_for_policy_mask_zero_rows():
     it were ever accidentally included in an exact-KL aggregate -- would
     contribute exactly zero divergence from a zero-logit "new" policy,
     making silent inclusion easy to miss. This test locks down the
-    SENTINEL VALUE itself (all-zero), which src/training/rollout.py's
+    SENTINEL VALUE itself (all-zero), which src/autonav/training/ppo/rollout.py's
     collect_episode_rollout is responsible for emitting on such frames,
     and confirms _filter_actor_rows-style boolean masking excludes it
     exactly like every other Actor-side field."""
@@ -125,15 +125,9 @@ def test_run_update_aggregation_reflects_full_sweep_not_just_last_minibatch():
     the last element for a batch engineered to have very different
     per-minibatch advantage scales)."""
 
-    from src.policies.ppo.state import create_train_state
-    from src.training.config import (
-        NetworkConfig,
-        PPOConfig,
-        PPOHyperparameters,
-        RolloutConfig,
-        TrackingConfig,
-    )
-    from src.training.trainer import run_update
+    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
+    from autonav.training.ppo.trainer import run_update
 
     rng_key = jax.random.PRNGKey(0)
     training_state = create_train_state(
@@ -267,11 +261,9 @@ def test_run_update_aggregation_not_last_value_across_epochs():
     values via repeated single-epoch run_update calls and comparing
     their mean to the multi-epoch aggregate."""
 
-    from src.policies.ppo.state import create_train_state
-    from src.training.config import (
-        NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig,
-    )
-    from src.training.trainer import run_update
+    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
+    from autonav.training.ppo.trainer import run_update
 
     rng_key = jax.random.PRNGKey(7)
     training_state = create_train_state(
@@ -401,11 +393,9 @@ def test_resumed_minibatch_order_matches_uninterrupted_run():
     resumes the STOCHASTIC minibatch-shuffling state, not merely the
     static weights."""
 
-    from src.policies.ppo.state import create_train_state
-    from src.training.config import (
-        NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig,
-    )
-    from src.training.trainer import run_update
+    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.ppo.config import NetworkConfig, PPOConfig, PPOHyperparameters, RolloutConfig, TrackingConfig
+    from autonav.training.ppo.trainer import run_update
 
     def _fresh_training_state():
         return create_train_state(
@@ -598,7 +588,7 @@ def _reward_config_with_decision_cost_enabled():
 
     import dataclasses
 
-    from src.training.config import load_reward_config
+    from autonav.training.ppo.config import load_reward_config
 
     base = load_reward_config()
     return dataclasses.replace(
@@ -611,8 +601,8 @@ def test_reward_terminal_includes_truncation_horizon_component():
     NOT terminated=True) step's -0.5 terminal component must be counted
     in reward/terminal, not silently folded into reward/decision_cost."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
 
@@ -641,8 +631,8 @@ def test_reward_terminal_includes_truncation_horizon_component():
 
 
 def test_reward_terminal_collision_and_offroad_split():
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = load_reward_config()
     collision_reward = compute_reward(reward_config, "failure_collision", is_policy_step=False)
@@ -672,8 +662,8 @@ def test_reward_terminal_success_plus_decision_cost_split_over_episode():
     reward/decision_cost captures the sum of all three steps'
     decision-cost components."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     nonterminal_reward = compute_reward(reward_config, "none", is_policy_step=True)
@@ -700,8 +690,8 @@ def test_reward_nonterminal_decision_cost_only_case():
     reward/decision_cost, with reward/terminal for that step being
     exactly 0 (it's neither terminated nor truncated)."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     nonterminal_reward = compute_reward(reward_config, "none", is_policy_step=True)
@@ -753,8 +743,8 @@ def test_component_split_success_plus_real_decision_step():
     the decision cost); the fix must give exactly +1.0 terminal / -0.01
     decision cost / +0.99 total."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     success_reward = compute_reward(reward_config, "success", is_policy_step=True)
@@ -792,8 +782,8 @@ def test_component_split_failure_collision_plus_real_decision_step():
     """Test B: FAILURE_COLLISION on a real policy-decision step:
     terminal=-1.0, decision=-0.01, total=-1.01."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     collision_reward = compute_reward(
@@ -825,8 +815,8 @@ def test_component_split_failure_offroad_plus_auto_execution_step():
     """Test C: FAILURE_OFFROAD on an auto-execution (policy_mask=0)
     step: terminal=-1.0, decision=0.0, total=-1.0."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = load_reward_config()
     offroad_reward = compute_reward(
@@ -858,8 +848,8 @@ def test_component_split_truncation_horizon_plus_real_decision_step():
     """Test D: TRUNCATION_HORIZON on a real policy-decision step:
     terminal=-0.5, decision=-0.01, total=-0.51."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     truncation_reward = compute_reward(
@@ -891,8 +881,8 @@ def test_component_split_nonterminal_plus_real_decision_step():
     """Test E: NONTERMINAL (termination_reason == none) on a real
     policy-decision step: terminal=0.0, decision=-0.01, total=-0.01."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     nonterminal_reward = compute_reward(reward_config, "none", is_policy_step=True)
@@ -928,8 +918,8 @@ def test_component_split_artificial_rollout_cutoff_excludes_terminal():
     Covers both a real-decision-step cutoff (decision cost -0.01) and
     an auto-execution-step cutoff (decision cost 0.0)."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
 
@@ -981,8 +971,8 @@ def test_component_split_episode_aggregate_identity():
     real decision step), sum(terminal components) + sum(decision-cost
     components) == sum(rewards), within 1e-6 tolerance."""
 
-    from src.rewards.merge_reward import compute_reward
-    from src.training.config import load_reward_config
+    from autonav.environment.its_merge.rewards.merge_reward import compute_reward
+    from autonav.training.ppo.config import load_reward_config
 
     reward_config = _reward_config_with_decision_cost_enabled()
     nonterminal_decision = compute_reward(reward_config, "none", is_policy_step=True)

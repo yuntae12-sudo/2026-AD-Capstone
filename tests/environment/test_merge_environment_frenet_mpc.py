@@ -18,8 +18,8 @@ the bottom) that both modes complete without crashing/NaN.
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import MergeEnvironment, ManeuverSpec
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import MergeEnvironment, ManeuverSpec
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 
@@ -452,7 +452,7 @@ def test_downstream_failure_fallback_never_alters_requested_or_executed_action(
       (c) the failure status is visible (not silently reported OK).
     """
 
-    import src.environment.common_downstream as common_downstream_module
+    import autonav.environment.its_merge.common_downstream as common_downstream_module
 
     def _always_fail(self, request):
         return common_downstream_module.DownstreamResult(
@@ -488,7 +488,7 @@ def test_fallback_command_finite_and_bounded_on_forced_controller_failure(
     reuse across monkeypatches risks warm-start cross-talk between
     tests)."""
 
-    import src.environment.common_downstream as common_downstream_module
+    import autonav.environment.its_merge.common_downstream as common_downstream_module
 
     def _always_controller_failure(self, request):
         return common_downstream_module.DownstreamResult(

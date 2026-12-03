@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Plan/run an existing pure SAC continuation recipe from the terminal."""
+from autonav.paths import repository_root
 import argparse
 from datetime import datetime
 import fcntl
@@ -12,8 +13,8 @@ import signal
 import subprocess
 import sys
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO))
+REPO = repository_root()
+
 from scripts.sac_dashboard_data import SCOPES, read_json
 from scripts.monitor_sac_continuation import live
 

@@ -1,5 +1,30 @@
 # Handoff Guide
 
+## 2026-12-03 구조 변경 후 시작 방법
+
+기존 `its-merge` 환경에서 저장소 루트 기준으로 한 번 설치합니다.
+
+```bash
+python -m pip install -e . --no-deps --no-build-isolation
+```
+
+새 소스 import는 `autonav.*`, 주요 CLI는 `scripts/training/`, `scripts/dataset/`,
+`scripts/evaluation/`, `scripts/visualization/`, `scripts/web/`에 있습니다.
+이전 루트 CLI는 호환 실행 파일로 유지합니다. [전체 이동표·원본 모델 복원](architecture/framework.md)을
+먼저 확인하세요. 기존 체크포인트에 새 소스 해시를 덮어쓰면 안 됩니다.
+
+웹 서버는 사용자가 직접 실행합니다. 이미 실행 중인 서버는 자동 재시작하지 않습니다.
+새 코드 적용 시 해당 웹 터미널에서 기존 서버를 종료한 뒤 실행합니다.
+
+```bash
+python scripts/web/serve_sac_dashboard.py
+```
+
+전체 일반 검증은 설치 후 `JAX_PLATFORMS=cpu WANDB_MODE=offline python -m pytest tests/ -m "not slow" -q`,
+웹 검증은 `node --test tests/web/*.cjs`입니다. GPU 학습과 `slow` 데이터 검증은 별도입니다.
+아래 기존 ITS 설정·학습 설명과 과거 이슈 기록은 보존합니다.
+
+
 ## Contents
 
 1. Prerequisites

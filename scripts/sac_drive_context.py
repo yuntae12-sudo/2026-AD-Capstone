@@ -1,9 +1,9 @@
 """Current-state diagnostics for bounded drives, never policy inputs."""
 from dataclasses import asdict
 import numpy as np
-from src.contracts.planning import to_wire
-from src.environment.womd_control.geometry import project
-from src.environment.womd_control.control import SceneObjects
+from autonav.contracts.planning import to_wire
+from autonav.environment.womd_control.geometry import project
+from autonav.environment.womd_control.control import SceneObjects
 
 
 def plain(value):

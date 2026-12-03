@@ -1,7 +1,7 @@
 from types import SimpleNamespace as NS
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_stop_approach import ConfiguredStopApproach
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_stop_approach import ConfiguredStopApproach
 
 
 class Reference:

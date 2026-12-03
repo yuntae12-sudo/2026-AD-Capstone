@@ -12,8 +12,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def scene_partition(scene_ids, forced_fit_scenes):
     """Group all repeats of a scene; force the old two action probes into fit."""
@@ -45,13 +43,13 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.learner import initialize, gradient_norm
-    from src.training.sac.networks import Actor, Critic
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import Replay, unpack_observation
-    from src.training.sac.runtime import versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.learner import initialize, gradient_norm
+    from autonav.training.sac.networks import Actor, Critic
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay, unpack_observation
+    from autonav.training.sac.runtime import versions, write_report
 
     version = versions(args.manifest)
     cp = json.loads((args.checkpoint / "manifest.json").read_text())

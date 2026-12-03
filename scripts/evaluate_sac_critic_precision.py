@@ -15,8 +15,6 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -33,10 +31,10 @@ def main():
     from scripts.sac_bellman_trace import decompose
     from scripts.sac_diagnostic_actor import diagnostic_actor
     from scripts.sac_diagnostic_critic import diagnostic_critic
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import unpack_observation
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import unpack_observation
 
     read = lambda p: json.loads(p.read_text())
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -58,7 +56,7 @@ def main():
     source_paths = [Path(__file__), Path("scripts/sac_bellman_trace.py"),
                     Path("scripts/audit_sac_fixed_policy_continuation.py"),
                     Path("scripts/sac_diagnostic_actor.py"), Path("scripts/sac_diagnostic_critic.py"),
-                    Path("src/training/sac/replay.py"), Path("src/training/sac/networks.py")]
+                    Path("src/autonav/training/sac/replay.py"), Path("src/autonav/training/sac/networks.py")]
     sources = {str(p): sha(p) for p in source_paths}
     with np.load(args.parent / "diagnostic-replay.npz", allow_pickle=False) as archive:
         arrays = {key: archive[key][6000:].copy() for key in ("obs", "fields", "items", "raw_u", "reward", "bootstrap")}

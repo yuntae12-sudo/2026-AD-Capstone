@@ -2,12 +2,12 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego, PDMemory
-from src.planning.sac_keep_forecast_reference import KeepForecastReference
-from src.planning.sac_predictive_avoid_reference import MapBoundedAvoidReference
-from src.planning.sac_current_lane_progress import CurrentRouteView
-from src.planning.sac_predictive_progress import target_lane_progress_envelope
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego, PDMemory
+from autonav.planning.references.sac_keep_forecast_reference import KeepForecastReference
+from autonav.planning.references.sac_predictive_avoid_reference import MapBoundedAvoidReference
+from autonav.planning.references.sac_current_lane_progress import CurrentRouteView
+from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
 
 
 def environment(remaining=30.):

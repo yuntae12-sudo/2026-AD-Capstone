@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Audit recorded AVOID completion geometry; no policy, training or rollout."""
+from autonav.paths import repository_root
 import argparse
 import hashlib
 import json
@@ -7,9 +8,7 @@ import os
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
+ROOT = repository_root()
 
 def passing_lower_bound(route, target_position, ego_length, target_length):
     """AVOID requires ego_s > target_s + half the two vehicle lengths.
@@ -19,7 +18,7 @@ def passing_lower_bound(route, target_position, ego_length, target_length):
     The converse does not prove feasibility.
     """
     import numpy as np
-    from src.environment.womd_control.geometry import project
+    from autonav.environment.womd_control.geometry import project
     target_s = project(route.center, np.asarray(target_position))[0]
     return float(target_s + (ego_length + target_length) / 2)
 
@@ -40,8 +39,8 @@ def main():
     tf.config.set_visible_devices([], 'GPU')
     import time
     import numpy as np
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.training.sac.five_behavior_data import NativeScenes, reset_selected, write_json
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.training.sac.five_behavior_data import NativeScenes, reset_selected, write_json
 
     scenes = NativeScenes(args.manifest)
     rows = [r for r in scenes.rows if r['mode'] == 'AVOID']
@@ -53,8 +52,8 @@ def main():
                   configuration_sha256=hashlib.sha256(args.configuration.read_bytes()).hexdigest(),
                   source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in [Path(__file__).resolve(),
-                                           ROOT/'src/environment/five_behavior/environment.py',
-                                           ROOT/'src/environment/five_behavior/routes.py']},
+                                           ROOT/'src/autonav/environment/five_behavior/environment.py',
+                                           ROOT/'src/autonav/environment/five_behavior/routes.py']},
                   expected_conditions=len(rows), conditions=[], training_updates=0,
                   rollout_ticks=0, manifest_modified=False, independent_test_opened=False,
                   limitation='Necessary completion geometry only; no certificate of safety or feasibility for other rows.')

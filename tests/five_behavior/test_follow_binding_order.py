@@ -2,9 +2,9 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.environment.womd_control.control import Ego, _following_order
-from src.environment.womd_control.geometry import Route
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.environment.womd_control.control import Ego, _following_order
+from autonav.environment.womd_control.geometry import Route
 
 
 def scene():

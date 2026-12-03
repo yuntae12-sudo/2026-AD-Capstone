@@ -1,4 +1,4 @@
-"""P5 tests for src.training.trainer.run_update / run_training (docs/ppo/
+"""P5 tests for autonav.training.ppo.trainer.run_update / run_training (docs/ppo/
 PPO_PLAN.md SS0.1/P5): the real multi-update PPO training loop against
 the real ``MergeEnvironment``.
 
@@ -11,12 +11,12 @@ updates on 1-2 real maneuvers), never a performance claim.
 import numpy as np
 import pytest
 
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
-from src.policies.ppo.state import create_train_state
-from src.training.config import load_ppo_config, load_reward_config
-from src.training.rollout import collect_rollout
-from src.training.seeding import make_seed_state
-from src.training.trainer import build_training_batch, run_training, run_update
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.training.ppo.config import load_ppo_config, load_reward_config
+from autonav.training.ppo.rollout import collect_rollout
+from autonav.training.common.seeding import make_seed_state
+from autonav.training.ppo.trainer import build_training_batch, run_training, run_update
 
 from tests.training.test_rollout import CAUSALITY_MANEUVER, SINGLE_MANEUVER
 
@@ -74,7 +74,7 @@ def test_run_update_changes_both_policy_and_value_params(env, ppo_config, reward
         value_hidden_sizes=ppo_config.network.hidden_sizes,
     )
 
-    from src.policies.ppo.policy import PPOPolicy
+    from autonav.decision.ppo.its_merge.policy import PPOPolicy
 
     ppo_policy = PPOPolicy(training_state.policy_network, training_state.policy_state.params)
     transitions = collect_rollout(
@@ -427,7 +427,7 @@ def test_reward_terminal_aggregation_counts_truncated_transitions_directly():
     and would have silently misclassified a TRUNCATION_HORIZON step's
     -0.5 terminal component as a decision-cost component instead."""
 
-    from src.training.rollout import Transition
+    from autonav.training.ppo.rollout import Transition
 
     transitions = [
         Transition(
@@ -482,9 +482,9 @@ def test_reward_component_propagation_matches_wandb_metrics():
     TRUNCATION_HORIZON respectively -- both on real policy-decision
     steps, the exact case the old bug mishandled) and reproduces
     run_training's own metric-computation formula directly against
-    src.training.trainer's current aggregation code path."""
+    autonav.training.ppo.trainer's current aggregation code path."""
 
-    from src.training.rollout import Transition
+    from autonav.training.ppo.rollout import Transition
 
     success_reward = 1.0 + (-0.01)  # SUCCESS on a real decision step
     truncation_reward = -0.5 + (-0.01)  # TRUNCATION_HORIZON on a real decision step
@@ -531,7 +531,7 @@ def test_reward_component_propagation_matches_wandb_metrics():
     ]
 
     # Reproduce trainer.py's CURRENT (fixed) aggregation formula
-    # exactly (src/training/trainer.py, run_training's per-update
+    # exactly (src/autonav/training/ppo/trainer.py, run_training's per-update
     # metrics block).
     reward_terminal = float(sum(t.reward_terminal_component for t in transitions))
     reward_decision_cost = float(sum(t.reward_decision_cost_component for t in transitions))

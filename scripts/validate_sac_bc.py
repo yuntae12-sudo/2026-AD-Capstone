@@ -16,7 +16,6 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 PROBE_TICKS = (0, 10, 30)
 
@@ -37,16 +36,16 @@ def main():
     from flax import serialization
     import jax
     import numpy as np
-    from src.contracts.observation import CoreObservation
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.gates import probe_boundary, require_training_gate
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import Policy, tensor_observation
-    from src.training.sac.replay import pack_observation
-    from src.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.gates import probe_boundary, require_training_gate
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import Policy, tensor_observation
+    from autonav.training.sac.replay import pack_observation
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     cpu_device = jax.devices("cpu")[0]
     inference_device = jax.devices()[0]

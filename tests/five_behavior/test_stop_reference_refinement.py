@@ -10,12 +10,12 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego, PDMemory, Trajectory
-from src.environment.womd_control.geometry import Route, box, project
-from src.environment.womd_control.interpolation import interpolation_scope
-from src.planning.sac_pd_reference_v29 import StableRearStopReference
-from src.planning.sac_pd_reference_v30 import RefinedCandidateReference, virtual_stop_excess, reference_stop_excess
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory
+from autonav.environment.womd_control.geometry import Route, box, project
+from autonav.environment.womd_control.interpolation import interpolation_scope
+from autonav.planning.references.sac_pd_reference_v29 import StableRearStopReference
+from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference, virtual_stop_excess, reference_stop_excess
 
 
 def recorded_case():

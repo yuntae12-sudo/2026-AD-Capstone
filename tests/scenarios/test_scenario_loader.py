@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/scenario_loader.py's multi-shard dataset
+"""Tests for src/autonav/scenarios/scenario_loader.py's multi-shard dataset
 expansion support (Commit: "support multi-shard merge dataset
 expansion").
 
@@ -20,14 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from waymax import config as waymax_config
 
-from src.scenarios.dataset_builder import make_candidate_id
-from src.scenarios.scenario_loader import (
-    DatasetExpansionConfig,
-    build_waymax_config,
-    load_dataset_config,
-    resolve_physical_shard,
-    select_single_shard_for_inspection,
-)
+from autonav.scenarios.merge.dataset_builder import make_candidate_id
+from autonav.scenarios.scenario_loader import DatasetExpansionConfig, build_waymax_config, load_dataset_config, resolve_physical_shard, select_single_shard_for_inspection
 
 
 # ---------------------------------------------------------------------

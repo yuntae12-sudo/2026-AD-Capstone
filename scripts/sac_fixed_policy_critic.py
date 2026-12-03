@@ -8,7 +8,7 @@ fixed; the result is not a coupled SAC training checkpoint.
 
 import numpy as np
 
-from src.training.sac.learner import update
+from autonav.training.sac.learner import update
 
 
 def critic_evaluation_step(state, batch, replay_size):

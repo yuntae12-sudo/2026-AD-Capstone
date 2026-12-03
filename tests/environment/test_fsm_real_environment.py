@@ -11,9 +11,9 @@ synthetic geometry).
 
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.fsm_policy import FsmPolicy
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.fsm_policy import FsmPolicy
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 

@@ -22,7 +22,7 @@ def audit(directory, manifest):
     checked = validate(directory, manifest)
     if checked.get("status") != "COMPLETE":
         raise ValueError("actual collection validation did not complete")
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac.checkpoint import file_hash
     return dict(
         checked,
         report_sha256=file_hash(directory / "report.json"),

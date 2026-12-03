@@ -17,7 +17,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 SCOPE = "OWN_REFRESH_CONTEXT_CONTINUATION"
 SOURCE_FILES = ("report.json", "online-learner.msgpack", "replay.npz", "ticks.jsonl",
@@ -92,15 +91,15 @@ def main():
     from scripts.sac_failure_branches import FailureBranches
     from scripts.sac_failure_complete_path import collect_complete_failure_path
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from src.contracts.observation import CoreObservation
-    from src.contracts.planning import to_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize, update
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize, update
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     version = versions(args.manifest)
     if version != source["versions"]:

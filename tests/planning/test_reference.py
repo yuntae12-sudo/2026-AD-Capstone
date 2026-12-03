@@ -1,4 +1,4 @@
-"""Stage 3-A tests for src/planning/reference.py.
+"""Stage 3-A tests for src/autonav/planning/frenet/reference.py.
 
 Synthetic hand-built geometries only (straight line, left/right arcs,
 non-uniform spacing, duplicates, short-but-valid lines) -- the real-
@@ -9,12 +9,8 @@ the Stage 3-A gate, not here.
 import numpy as np
 import pytest
 
-from src.planning.reference import (
-    DUPLICATE_POINT_EPS_M,
-    InvalidReferenceGeometryError,
-    ReferenceLine,
-)
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.planning.frenet.reference import DUPLICATE_POINT_EPS_M, InvalidReferenceGeometryError, ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 
 def _make_polyline(xy: np.ndarray, lane_id: int = 1) -> LanePolyline:

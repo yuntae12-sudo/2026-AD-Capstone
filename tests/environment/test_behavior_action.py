@@ -1,16 +1,9 @@
-"""Tests for src/environment/behavior_action.py."""
+"""Tests for src/autonav/environment/its_merge/behavior_action.py."""
 
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import (
-    NOMINAL_CRUISE_SPEED_MPS,
-    NUM_BEHAVIOR_ACTIONS,
-    STOP_TARGET_SPEED_MPS,
-    BehaviorAction,
-    BehaviorExecutor,
-    FOLLOW_NO_LEAD_FALLBACK,
-)
+from autonav.environment.its_merge.behavior_action import NOMINAL_CRUISE_SPEED_MPS, NUM_BEHAVIOR_ACTIONS, STOP_TARGET_SPEED_MPS, BehaviorAction, BehaviorExecutor, FOLLOW_NO_LEAD_FALLBACK
 
 
 def _observation(**overrides):
@@ -169,7 +162,7 @@ def test_merge_no_lead_reference_speed_is_nominal_cruise_regardless_of_ego_speed
     """BehaviorExecutor's desired-speed semantics are restored to their
     original, unconditional form (Planner-side feasibility shaping now
     owns physical feasibility -- see
-    src/planning/candidate_generator.py's
+    src/autonav/planning/frenet/candidate_generator.py's
     _solve_feasible_terminal_speed): MERGE-with-no-lead always targets
     NOMINAL_CRUISE_SPEED_MPS, independent of ego's current speed. This
     is a desired/requested speed, not a claim that it is physically

@@ -1,4 +1,4 @@
-"""P4 tests for src.training.gae (docs/ppo/PPO_PLAN.md SS0.1/P4, SS7.2).
+"""P4 tests for autonav.training.ppo.gae (docs/ppo/PPO_PLAN.md SS0.1/P4, SS7.2).
 
 Covers: handcrafted-trajectory GAE matching a hand-computed value,
 terminal-bootstrap handling, truncation handling, masked advantage
@@ -10,12 +10,7 @@ import math
 import numpy as np
 import pytest
 
-from src.training.gae import (
-    compute_gae,
-    compute_gae_segmented,
-    masked_mean_std,
-    normalize_advantages_masked,
-)
+from autonav.training.ppo.gae import compute_gae, compute_gae_segmented, masked_mean_std, normalize_advantages_masked
 
 GAMMA = 0.99
 LAMBDA = 0.95

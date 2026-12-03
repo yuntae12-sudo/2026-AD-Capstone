@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts/evaluate_checkpoint_progression.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts/evaluation/evaluate_checkpoint_progression.py"
 SPEC = importlib.util.spec_from_file_location("evaluate_checkpoint_progression", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

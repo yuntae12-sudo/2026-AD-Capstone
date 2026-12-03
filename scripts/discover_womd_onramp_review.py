@@ -6,6 +6,7 @@ below rank review candidates only. Real map lines are drawn without inventing
 lane polygons. The nominal-width footprint proxy is explicitly UNVERIFIED.
 """
 from __future__ import annotations
+from autonav.paths import repository_root
 
 import argparse
 import csv
@@ -22,10 +23,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.render_womd_gt_merge_rollouts import load_scenario, lane_xy, track_arrays
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 AUDIT = ROOT / 'outputs/womd_gt_merge_audit_20261010'
 CONTROLS = {'a650cfdc29e7cc3f', 'c6201759ab89810d'}
 KINDS = ('POTENTIAL_ON_RAMP', 'POTENTIAL_LANE_CHANGE', 'POTENTIAL_ZIPPER',
@@ -384,7 +384,7 @@ def main():
     out=args.output_dir
     if out.exists():raise FileExistsError(f'Refusing overwrite: {out}')
     out.mkdir(parents=True)
-    inputs=[AUDIT/'CORRECTION.md',AUDIT/'PHYSICAL_VALIDATION_REPORT_KO.md',AUDIT/'scenario_audit.csv',AUDIT/'maneuver_audit.csv',AUDIT/'physical_validation_sample/manual_review.csv',ROOT/'src/scenarios/physical_merge_validation.py',ROOT/'data/manifests/v2/womd_scenario_proto_locator.csv']
+    inputs=[AUDIT/'CORRECTION.md',AUDIT/'PHYSICAL_VALIDATION_REPORT_KO.md',AUDIT/'scenario_audit.csv',AUDIT/'maneuver_audit.csv',AUDIT/'physical_validation_sample/manual_review.csv',ROOT/'src/autonav/scenarios/merge/physical_merge_validation.py',ROOT/'data/manifests/v2/womd_scenario_proto_locator.csv']
     fingerprints={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     rows,locators,events,scenarios=shortlist(args.screen_limit,args.seed_screening)
     candidates=[];cache={};errors=[]

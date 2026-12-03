@@ -11,8 +11,8 @@ downstream_status is PLANNER_INFEASIBLE.
 This script does not change training, reward, planner thresholds, MPC,
 candidate generation, or dataset behavior in any way -- it only reads
 the `info["downstream_diagnostics"]` field each PPOStepRecord already
-carries verbatim (see src/environment/merge_environment.py's
-`downstream_diagnostics` info key and src/planning/candidate_evaluator.py's
+carries verbatim (see src/autonav/environment/its_merge/merge_environment.py's
+`downstream_diagnostics` info key and src/autonav/planning/frenet/candidate_evaluator.py's
 `EvaluationResult.feasibility_values`).
 
 Usage:
@@ -34,14 +34,12 @@ import sys
 from collections import Counter, defaultdict
 from typing import Dict, List, Optional
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.config import load_reward_config
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
-from src.visualization.ppo_rollout import PPOStepRecord, run_ppo_episode
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.config import load_reward_config
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from autonav.visualization.ppo_rollout import PPOStepRecord, run_ppo_episode
 
 FEASIBILITY_CHECKS = (
     "longitudinal_accel",

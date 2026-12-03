@@ -4,11 +4,11 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.environment.five_behavior import reactive_rear
-from src.training.sac.five_behavior_data import load_configuration
-from src.training.sac.five_behavior import BalancedBehaviorReplay
-from src.training.sac.checkpoint import save_checkpoint,load_checkpoint
+from autonav.contracts.planning import Maneuver
+from autonav.environment.five_behavior import reactive_rear
+from autonav.training.sac.five_behavior_data import load_configuration
+from autonav.training.sac.five_behavior import BalancedBehaviorReplay
+from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 
 TRIAL=dict(status='USER_APPROVED_SEPARATE_TRAINING_EXPERIMENT',
            model='bounded_command_rear_idm_v2',ego_visible=True)

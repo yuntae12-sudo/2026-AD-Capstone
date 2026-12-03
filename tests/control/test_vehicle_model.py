@@ -6,15 +6,15 @@ precision) matches the installed ``waymax.dynamics.bicycle_model.
 InvertibleBicycleModel.compute_update`` for one step, across
 representative Phase-2-realistic samples. This is Stage 3-D's single
 hardest correctness gate (Stage 3-0 audit) -- see
-``src/control/vehicle_model.py``'s module docstring for the exact
+``src/autonav/control/mpc/vehicle_model.py``'s module docstring for the exact
 quoted equation this reproduces.
 """
 
 import numpy as np
 import pytest
 
-from src.control import vehicle_model
-from src.control.mpc_types import MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE, MPC_DT_S
+from autonav.control.mpc import vehicle_model
+from autonav.control.mpc.mpc_types import MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE, MPC_DT_S
 
 waymax = pytest.importorskip("waymax")
 from waymax import datatypes  # noqa: E402

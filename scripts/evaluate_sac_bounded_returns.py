@@ -10,8 +10,6 @@ from pathlib import Path
 os.environ.setdefault('JAX_PLATFORMS','cuda,cpu')
 os.environ.setdefault('JAX_ENABLE_X64','true')
 os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE','false')
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -24,10 +22,10 @@ def main():
     from scripts.sac_soft_return_bounds import entropy_bounds, conditional_return_bounds, ELL_ROUNDING_MARGIN
     from scripts.sac_diagnostic_actor import diagnostic_actor
     from scripts.sac_diagnostic_critic import diagnostic_critic
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import unpack_observation
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import unpack_observation
     read=lambda p:json.loads(p.read_text())
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     checked=audit(args.diagnostic,args.parent,args.source)
@@ -44,7 +42,7 @@ def main():
     known_rows={r['collection_id']:r for r in known['rows']}
     paths=[(stage,args.source/'online-learner.msgpack' if stage=='before' else args.diagnostic/'critic-evaluation-state.msgpack') for stage in ('before','after')]
     inputs=dict(checked['source_sha256'],**{str(p):sha(p) for p in [args.actual_values,args.fixed_cohort_values]+[p for _,p in paths]})
-    source_paths=[Path(__file__),Path('scripts/sac_soft_return_bounds.py'),Path('src/training/sac/networks.py'),Path('src/training/sac/policy.py')]
+    source_paths=[Path(__file__),Path('scripts/sac_soft_return_bounds.py'),Path('src/autonav/training/sac/networks.py'),Path('src/autonav/training/sac/policy.py')]
     sources={str(p):sha(p) for p in source_paths}
     ticks=[json.loads(line) for line in (args.diagnostic/'ticks.jsonl').read_text().splitlines()]
     with np.load(args.diagnostic/'diagnostic-replay.npz',allow_pickle=False) as z:

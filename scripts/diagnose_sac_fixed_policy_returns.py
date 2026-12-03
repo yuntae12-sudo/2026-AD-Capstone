@@ -15,8 +15,6 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -33,11 +31,11 @@ def main():
     from scripts.sac_bellman_trace import decompose
     from scripts.sac_diagnostic_actor import diagnostic_actor
     from scripts.sac_diagnostic_critic import diagnostic_critic
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.learner import initialize
-    from src.training.sac.networks import observation_speed, sample_action
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import unpack_observation
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.networks import observation_speed, sample_action
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import unpack_observation
 
     read = lambda p: json.loads(p.read_text())
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -148,8 +146,8 @@ def main():
     for path, expected in checked["source_sha256"].items():
         assert sha(Path(path)) == expected, path
     paths = [Path(__file__), Path("scripts/sac_bellman_trace.py"),
-             Path("scripts/audit_sac_fixed_policy_critic.py"), Path("src/training/sac/networks.py"),
-             Path("src/training/sac/policy.py"), Path("src/training/sac/replay.py"),
+             Path("scripts/audit_sac_fixed_policy_critic.py"), Path("src/autonav/training/sac/networks.py"),
+             Path("src/autonav/training/sac/policy.py"), Path("src/autonav/training/sac/replay.py"),
              Path("scripts/sac_diagnostic_actor.py"), Path("scripts/sac_diagnostic_critic.py")]
     result = dict(status="COMPLETE", qualified=False, scope="TRAIN_SAMPLED_PATH_VALUE_CALIBRATION",
                   actual_transitions=len(rows), complete_rollouts=len(episodes),

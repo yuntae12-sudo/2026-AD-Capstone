@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from scripts.sac_terminal_refresh import TerminalRefresh
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def source(i, outcome=None, bootstrap=None):

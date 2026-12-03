@@ -1,5 +1,5 @@
 import pytest
-from src.training.sac.gates import summarize_acceptance, require_training_gate
+from autonav.training.sac.gates import summarize_acceptance, require_training_gate
 
 
 def test_behavior_specific_gate_cannot_hide_failed_means_or_weak_follow():

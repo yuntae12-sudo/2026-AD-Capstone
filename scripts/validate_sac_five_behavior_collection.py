@@ -4,14 +4,13 @@
 Diagnostic configurations may be inspected here but are never promoted to
 training. A successful storage audit is not a driving-performance gate.
 """
+from autonav.paths import repository_root
 import argparse
 import os
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
+ROOT = repository_root()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -34,16 +33,16 @@ def main():
     import numpy as np
     from flax import serialization
     import jax
-    from src.contracts.planning import Maneuver
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.planning.sac_command_reference import command_selector
-    from src.training.sac.five_behavior import BalancedBehaviorReplay
-    from src.training.sac.five_behavior_collection import collect_five_behavior_step
-    from src.training.sac.five_behavior_data import read_json, write_json, reset_selected, MODES
-    from src.training.sac.five_behavior_runner import prepare, make_policy, evaluation_supplier, EpisodeMetrics
-    from src.training.sac.five_behavior_initialization import initialize_joint
-    from src.training.sac.replay import pack_observation
-    from src.training.sac.checkpoint import save_checkpoint, load_checkpoint
+    from autonav.contracts.planning import Maneuver
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.planning.references.sac_command_reference import command_selector
+    from autonav.training.sac.five_behavior import BalancedBehaviorReplay
+    from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
+    from autonav.training.sac.five_behavior_data import read_json, write_json, reset_selected, MODES
+    from autonav.training.sac.five_behavior_runner import prepare, make_policy, evaluation_supplier, EpisodeMetrics
+    from autonav.training.sac.five_behavior_initialization import initialize_joint
+    from autonav.training.sac.replay import pack_observation
+    from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 
     config, scenes, versions, preflight = prepare(args.configuration, args.manifest)
     pool = {f"{r['scene_id']}:{r['start_frame']}:{r['mode']}": r

@@ -6,7 +6,7 @@ from scripts.sac_soft_return_bounds import conditional_return_bounds, entropy_bo
 
 def test_contract_sampler_entropy_is_inside_bounds_at_sigma_extremes():
     import jax.numpy as jnp
-    from src.training.sac.networks import sample_action
+    from autonav.training.sac.networks import sample_action
     rng = np.random.default_rng(19)
     epsilon = rng.normal(size=(4, 30, 2))
     low, high = entropy_bounds(epsilon)

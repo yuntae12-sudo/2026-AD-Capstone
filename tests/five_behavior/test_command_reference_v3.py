@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
-from src.planning.sac_command_reference_v2 import longitudinal_profile
-from src.planning.sac_command_reference_v3 import spatial_residual,stop_approach_speed
-from src.planning.sac_fan_restart import _profile_matrices
-from src.environment.womd_control.control import Trajectory
-from src.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.planning.references.sac_command_reference_v2 import longitudinal_profile
+from autonav.planning.references.sac_command_reference_v3 import spatial_residual, stop_approach_speed
+from autonav.planning.fan.sac_fan_restart import _profile_matrices
+from autonav.environment.womd_control.control import Trajectory
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from tests.environment.test_womd_control import scene
 
 
@@ -57,7 +57,7 @@ def test_small_lateral_residual_at_rest_passes_only_after_spatial_shaping():
 def test_stop_approach_accounts_for_lead_but_not_adjacent_or_rear_vehicles():
     from types import SimpleNamespace as NS
     from dataclasses import replace
-    from src.environment.womd_control.control import Ego
+    from autonav.environment.womd_control.control import Ego
     ego=Ego(np.array([10.,0.]),np.zeros(2),np.zeros(2),True,0.,4.,2.)
     e=NS(ego=ego,route=NS(center=np.array([[0.,0.],[100.,0.]]),speed_limit=lambda xy:10.))
     lead=replace(ego,position=np.array([18.,0.]))
@@ -70,9 +70,9 @@ def test_stop_approach_accounts_for_lead_but_not_adjacent_or_rear_vehicles():
 
 
 def test_stop_boundary_rejection_identifies_reference_and_crossing_time():
-    from src.contracts.planning import Maneuver
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.environment.womd_control.environment import scripted_proposal
+    from autonav.contracts.planning import Maneuver
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.womd_control.environment import scripted_proposal
     from tests.five_behavior.scenes import scene as five_scene
     e=FiveBehaviorEnvironment();e.reset(five_scene())
     e.set_stop_goal(np.array([8.,0.,0.]))

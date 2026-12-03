@@ -5,7 +5,7 @@ import pytest
 from scripts.diagnose_sac_q_values import observation_fingerprint
 from scripts.sac_failure_rollout_budget import collect_fixed_budget_rollouts
 from scripts.sac_failure_quota_extension import collect_quota_then_extension
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def boundary(tick):

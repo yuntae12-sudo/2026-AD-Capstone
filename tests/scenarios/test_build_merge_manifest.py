@@ -1,4 +1,4 @@
-"""Tests for scripts/build_merge_manifest.py's manifest-materialization
+"""Tests for scripts/dataset/build_merge_manifest.py's manifest-materialization
 fix ("materialize manually confirmed merge features").
 
 Builds a lightweight fake ``ScenarioRecord``-like object (real numpy
@@ -19,27 +19,14 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from src.scenarios.dataset_builder import (
-    make_candidate_id,
-    materialize_merge_features,
-    reconstruct_transition,
-)
-from src.scenarios.lane_assignment import LaneAssignmentConfig
-from src.scenarios.merge_detector import (
-    MergeDecision,
-    MergeTopologyConfig,
-    detect_merge,
-)
-from src.scenarios.scenario_features import AgentSelectionConfig
+from autonav.scenarios.merge.dataset_builder import make_candidate_id, materialize_merge_features, reconstruct_transition
+from autonav.scenarios.merge.lane_assignment import LaneAssignmentConfig
+from autonav.scenarios.merge.merge_detector import MergeDecision, MergeTopologyConfig, detect_merge
+from autonav.scenarios.merge.scenario_features import AgentSelectionConfig
 
-from src.scenarios.scenario_loader import DatasetExpansionConfig
+from autonav.scenarios.scenario_loader import DatasetExpansionConfig
 
-from scripts.build_merge_manifest import (
-    build_manifest,
-    materialize_confirmed_rows,
-    sync_labels,
-    validate_manifest_row,
-)
+from scripts.dataset.build_merge_manifest import build_manifest, materialize_confirmed_rows, sync_labels, validate_manifest_row
 
 LANE_ASSIGNMENT_CONFIG = LaneAssignmentConfig(
     max_lateral_distance_m=5.0,
@@ -294,12 +281,8 @@ def reconstructed(merge_scene):
 
 
 def _find_all_transitions(record):
-    from src.scenarios.lane_assignment import (
-        assign_ego_lane_sequence,
-        compute_stable_lane_sequence,
-        find_lane_transitions,
-    )
-    from src.scenarios.lane_geometry import extract_lane_polylines
+    from autonav.scenarios.merge.lane_assignment import assign_ego_lane_sequence, compute_stable_lane_sequence, find_lane_transitions
+    from autonav.scenarios.merge.lane_geometry import extract_lane_polylines
 
     log_trajectory = record.state.log_trajectory
     sdc_index = record.sdc_index
@@ -452,7 +435,7 @@ def test_case_b_via_materialize_confirmed_rows_end_to_end(monkeypatch, tmp_path,
         }
     ]
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -485,7 +468,7 @@ def test_case_b_via_materialize_confirmed_rows_end_to_end(monkeypatch, tmp_path,
 
 
 def test_case_d_accept_path_matches_refactored_function(merge_scene, reconstructed):
-    from src.scenarios.dataset_builder import build_candidate_records
+    from autonav.scenarios.merge.dataset_builder import build_candidate_records
 
     features_direct = materialize_merge_features(
         *reconstructed, merge_scene, MERGE_TOPOLOGY_CONFIG, AGENT_SELECTION_CONFIG,
@@ -546,7 +529,7 @@ def test_case_e_accept_unreviewed_excluded(monkeypatch, merge_scene, reconstruct
         }
     }
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -589,7 +572,7 @@ def test_case_f_review_confirmed_non_merge_excluded(monkeypatch, merge_scene, re
         }
     }
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -798,7 +781,7 @@ def test_case_k_detector_drift_raises(monkeypatch, tmp_path, merge_scene, recons
         }
     ]
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -852,7 +835,7 @@ def test_case_l_repeated_build_is_deterministic(monkeypatch, tmp_path, merge_sce
         }
     }
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -976,7 +959,7 @@ def test_case_j_materialization_reloads_correct_shard(
         },
     ]
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm,
         "iter_scenarios",
@@ -1123,7 +1106,7 @@ def test_wrong_split_regression_raises_before_scenario_loading(
         }
     ]
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
 
     def _explode(*args, **kwargs):
         raise AssertionError(
@@ -1178,7 +1161,7 @@ def test_unknown_shard_regression_no_fallback(
         }
     ]
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
 
     def _explode(*args, **kwargs):
         raise AssertionError(
@@ -1262,7 +1245,7 @@ def test_mixed_split_csv_rejected_by_build_manifest(
         },
     }
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )
@@ -1338,7 +1321,7 @@ def test_manifest_resolves_custom_configured_path_not_hardcoded_convention(
 
     seen_paths = []
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
 
     def fake_iter_scenarios(dataset_config, limit=None, **kw):
         seen_paths.append(dataset_config.path)
@@ -1394,7 +1377,7 @@ def test_manifest_wrong_split_fails_before_scenario_loading(
         tmp_path, "validation", [merge_scene.source_shard]
     )
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
 
     call_count = 0
 
@@ -1454,7 +1437,7 @@ def test_manifest_unknown_shard_raises_no_fallback(
         tmp_path, "validation", ["shard_a_known.tfrecord"]
     )
 
-    import scripts.build_merge_manifest as bmm
+    import scripts.dataset.build_merge_manifest as bmm
     monkeypatch.setattr(
         bmm, "iter_scenarios", lambda dataset_config, limit=None, **kw: iter([merge_scene])
     )

@@ -1,4 +1,4 @@
-"""Stage 3-B tests for src/planning/frenet_transform.py.
+"""Stage 3-B tests for src/autonav/planning/frenet/frenet_transform.py.
 
 Synthetic straight/curved reference lines here; a real-WOMD spot-check
 lives in scripts/audit_phase3_frenet_transform.py per the Stage 3-B
@@ -8,14 +8,10 @@ gate, not here.
 import numpy as np
 import pytest
 
-from src.planning.frenet_transform import (
-    LOW_SPEED_THRESHOLD_MPS,
-    cartesian_to_frenet,
-    frenet_to_cartesian,
-)
-from src.planning.frenet_types import FrenetState
-from src.planning.reference import ReferenceLine
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.planning.frenet.frenet_transform import LOW_SPEED_THRESHOLD_MPS, cartesian_to_frenet, frenet_to_cartesian
+from autonav.planning.frenet.frenet_types import FrenetState
+from autonav.planning.frenet.reference import ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 
 def _make_polyline(xy: np.ndarray, lane_id: int = 1) -> LanePolyline:

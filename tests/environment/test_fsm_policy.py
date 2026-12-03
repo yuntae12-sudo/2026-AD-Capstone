@@ -7,16 +7,9 @@ shared 14D observation vector.
 
 import inspect
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.fsm_policy import (
-    FOLLOW_GAP_M,
-    FOLLOW_TTC_S,
-    GAP_SAFE_M,
-    STOP_MARGIN_M,
-    TTC_SAFE_S,
-    FsmPolicy,
-)
-from src.environment.observation_builder import OBSERVATION_DIM, TTC_CAP_S
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.fsm_policy import FOLLOW_GAP_M, FOLLOW_TTC_S, GAP_SAFE_M, STOP_MARGIN_M, TTC_SAFE_S, FsmPolicy
+from autonav.environment.its_merge.observation_builder import OBSERVATION_DIM, TTC_CAP_S
 
 FSM = FsmPolicy()
 

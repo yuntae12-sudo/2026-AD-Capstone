@@ -17,7 +17,7 @@ import pytest
 
 os.environ["WANDB_MODE"] = "offline"
 
-from src.tracking.wandb_logger import REQUIRED_CONFIG_KEYS, WandbLogger  # noqa: E402
+from autonav.training.common.tracking.wandb_logger import REQUIRED_CONFIG_KEYS, WandbLogger  # noqa: E402
 
 
 def _minimal_config():

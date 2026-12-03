@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from dataclasses import replace
 
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.environment.womd_control.control import Trajectory
-from src.contracts.planning import Source
-from src.training.sac.policy import proposal_from_action
-from src.planning.sac_fan_restart import LowSpeedFanReference
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.environment.womd_control.control import Trajectory
+from autonav.contracts.planning import Source
+from autonav.training.sac.policy import proposal_from_action
+from autonav.planning.fan.sac_fan_restart import LowSpeedFanReference
 from tests.environment.test_womd_control import scene
 
 
@@ -121,7 +121,7 @@ def test_reverse_guard_covers_moving_deceleration_not_only_rest(monkeypatch, spe
     trajectory=Trajectory(proposal)
     times=np.linspace(trajectory.start,trajectory.end,3001)
     assert np.min(trajectory.evaluate(times,1)[:,0]) >= -1e-6
-    from src.environment.womd_control.control import _reference_kinematics, CheckResult
+    from autonav.environment.womd_control.control import _reference_kinematics, CheckResult
     check=_reference_kinematics(trajectory,0)
     assert isinstance(check,CheckResult) and not check.valid
     assert "tangential_jerk" in check.violations

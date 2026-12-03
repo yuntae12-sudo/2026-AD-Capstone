@@ -4,7 +4,7 @@ import pytest
 
 from scripts.sac_failure_complete_path import collect_complete_failure_path
 from scripts.diagnose_sac_q_values import observation_fingerprint
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def boundary(tick):

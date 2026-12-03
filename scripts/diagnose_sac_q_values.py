@@ -17,8 +17,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def fork_environment(environment):
     """Share immutable JAX snapshots/read-only geometry; isolate mutable ledgers.
@@ -48,7 +46,7 @@ def probe_ticks(frames):
 
 def observation_fingerprint(core):
     """All policy features/field masks/item masks, including failure feedback."""
-    from src.training.sac.replay import pack_observation
+    from autonav.training.sac.replay import pack_observation
 
     digest = hashlib.sha256()
     for array in pack_observation(core):
@@ -83,22 +81,16 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize
-    from src.training.sac.networks import (
-        Actor,
-        Critic,
-        normalized_action,
-        observation_speed,
-        sample_action,
-    )
-    from src.training.sac.policy import proposal_from_action, tensor_observation
-    from src.training.sac.runtime import selected_scenes, versions, write_report
-    from src.training.sac.teacher import FrenetTeacher
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.networks import Actor, Critic, normalized_action, observation_speed, sample_action
+    from autonav.training.sac.policy import proposal_from_action, tensor_observation
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.training.sac.teacher import FrenetTeacher
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_diagnostic_critic import diagnostic_critic
 
     source = json.loads((args.diagnostic / "report.json").read_text())

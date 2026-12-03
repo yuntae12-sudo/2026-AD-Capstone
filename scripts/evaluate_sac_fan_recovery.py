@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bounded hybrid fan rollout. No learner updates, replay insertion or adoption."""
+from autonav.paths import repository_root
 import argparse
 import hashlib
 import json
@@ -12,8 +13,6 @@ os.environ['JAX_PLATFORMS']='cpu'
 os.environ['JAX_ENABLE_X64']='true'
 os.environ.setdefault('OMP_NUM_THREADS','1')
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL','3')
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -30,12 +29,12 @@ def main():
     import numpy as np
     import jax
     from flax import serialization
-    from src.training.sac.runtime import selected_scenes,write_report
-    from src.training.sac.policy import tensor_observation,proposal_from_action
-    from src.visualization.sac_rollout import capture
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.runtime import selected_scenes, write_report
+    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.visualization.sac_rollout import capture
+    from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.planning.sac_fan_selector import HybridFanSelector
+    from autonav.planning.fan.sac_fan_selector import HybridFanSelector
 
     sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
     config=json.loads(args.configuration.read_text())
@@ -72,9 +71,9 @@ def main():
     report=dict(status='RUNNING',scope=config['scope'],qualified=False,
                 model_sha256=sha(weights),source_versions=source['versions'],configuration=config,
                 configuration_sha256=sha(args.configuration),script_sha256=sha(__file__),
-                restart_source_sha256=sha(Path(__file__).resolve().parents[1]/'src/planning/sac_fan_restart.py'),
-                fan_source_sha256=sha(Path(__file__).resolve().parents[1]/'src/planning/sac_fan.py'),
-                selector_source_sha256=sha(Path(__file__).resolve().parents[1]/'src/planning/sac_fan_selector.py'),
+                restart_source_sha256=sha(repository_root()/'src/autonav/planning/fan/sac_fan_restart.py'),
+                fan_source_sha256=sha(repository_root()/'src/autonav/planning/fan/sac_fan.py'),
+                selector_source_sha256=sha(repository_root()/'src/autonav/planning/fan/sac_fan_selector.py'),
                 scene_id=args.scene,provider=args.provider,seed=source['seed'],
                 learning_updates=0,replay_insertions=0,
                 note='Fixed trained weights; optional explicit kinematic restart reference, then seven geometric candidates and nearest first valid. This is a hybrid diagnostic, not pure-SAC learning or deployment. Prechecks are repeated by the unchanged environment; latency is not optimized.')

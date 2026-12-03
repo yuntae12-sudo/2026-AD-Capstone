@@ -1,8 +1,8 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import ContractError
-from src.integration.ppo_sac import ACTION_NAMES, PPOSACBridge
+from autonav.contracts.planning import ContractError
+from autonav.integration.ppo_sac import ACTION_NAMES, PPOSACBridge
 
 
 def fixture(action=0, needs_ppo=True, needs_sac=True, accepted=True):

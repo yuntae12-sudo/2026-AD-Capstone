@@ -1,8 +1,8 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego,PDMemory,Trajectory,pd_control
-from src.planning.sac_pd_reference import pd_profile,pd_reference_speed
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control
+from autonav.planning.references.sac_pd_reference import pd_profile, pd_reference_speed
 
 
 def trajectory(points,speed=10.,acceleration=0.):
@@ -22,8 +22,8 @@ def test_inverse_first_reference_matches_existing_filtered_pd_equation():
 
 
 def test_pd_aware_candidate_brakes_without_changing_controller_or_jerk_limit():
-    from src.planning.sac_command_reference import _reference
-    from src.contracts.planning import Maneuver
+    from autonav.planning.references.sac_command_reference import _reference
+    from autonav.contracts.planning import Maneuver
     ego=Ego(np.zeros(2),np.array([10.,0.]),np.zeros(2),True,0.,4.,2.)
     route=NS(center=np.array([[0.,0.],[500.,0.]]),length=500.,speed_limit=lambda xy:15.)
     e=NS(ego=ego,route=route,command=NS(draft=NS(maneuver=Maneuver.STOP,target_pose_world=[30.,0.,0.])))
@@ -46,7 +46,7 @@ def test_impossible_stopping_distance_returns_infeasible():
 
 def test_lane_entry_speed_responds_only_to_rear_projected_conflict():
     from dataclasses import replace
-    from src.planning.sac_pd_reference import lateral_entry_speed
+    from autonav.planning.references.sac_pd_reference import lateral_entry_speed
     ego=Ego(np.zeros(2),np.array([11.,0.]),np.zeros(2),True,0.,5.,2.3)
     actor=replace(ego,position=np.array([-6.,3.6]),velocity=np.array([12.6,-1.]))
     e=NS(ego=ego,route=NS(speed_limit=lambda p:15.),_check_objects=lambda:[actor])
@@ -59,8 +59,8 @@ def test_lane_entry_speed_responds_only_to_rear_projected_conflict():
 
 
 def test_curving_candidate_straightens_before_near_zero_future_speed():
-    from src.planning.sac_pd_reference import curve_positions
-    from src.contracts.planning import Maneuver
+    from autonav.planning.references.sac_pd_reference import curve_positions
+    from autonav.contracts.planning import Maneuver
     # Regression: a decelerating, almost-aligned vehicle at a finite lane end.
     # Curvature-rate previously exceeded 60 at the slow terminal knot.
     ego=Ego(np.zeros(2),np.array([8.488636,-.177295]),
@@ -90,8 +90,8 @@ def test_finite_route_can_make_avoid_completion_impossible_even_without_body_mar
 
 
 def test_post_lateral_recovery_cannot_leak_to_other_episode_or_follow():
-    from src.planning.sac_pd_reference import PDAwareReference
-    from src.contracts.planning import Maneuver
+    from autonav.planning.references.sac_pd_reference import PDAwareReference
+    from autonav.contracts.planning import Maneuver
     fallback=NS(active=False,center=lambda *args:('original',{'source':'legacy'}))
     ref=PDAwareReference(fallback)
     ref.lateral_recovery_route=('previous-episode','target-route')

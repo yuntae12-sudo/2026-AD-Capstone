@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from src.planning.polynomial import QuarticPolynomial, QuinticPolynomial
+from autonav.planning.frenet.polynomial import QuarticPolynomial, QuinticPolynomial
 
 TOL = 1e-8
 

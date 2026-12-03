@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.environment.womd_control.validation import summarize, tracking_summary
+from autonav.environment.womd_control.validation import summarize, tracking_summary
 
 
 def row(source="NEW", tracking=None):

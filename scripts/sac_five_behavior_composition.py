@@ -4,6 +4,7 @@
 Incrementally read complete JSONL prefixes. Retain compact facts, not paths or
 replay tensors. No learner, simulator, NumPy, or accelerator imports.
 """
+from autonav.paths import repository_root
 import argparse
 from collections import Counter, OrderedDict
 from datetime import datetime
@@ -14,7 +15,7 @@ from pathlib import Path
 import threading
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 MODES = ('KEEP', 'FOLLOW', 'MERGE', 'AVOID', 'STOP')
 SCHEMA = 'five_behavior_collection_composition_v1'
 STATIONARY_MPS = .1

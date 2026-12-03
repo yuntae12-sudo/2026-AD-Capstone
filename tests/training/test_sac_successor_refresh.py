@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from scripts.sac_successor_refresh import SuccessorRefresh, refresh_spec
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def base(bank, *, terminal=False, valid=False, kind="main"):

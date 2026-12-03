@@ -4,7 +4,7 @@ v2.csv) is a PPO decision-context candidate-level schema; runtime
 ManeuverSpec expects lane_chain/candidate_ids/merge_start_frame/
 topology_evidence/interaction_evidence (legacy/canonical merge table
 shape). These tests verify the new
-src.environment.full_split_evaluator.load_decision_dataset_maneuver_specs
+autonav.environment.its_merge.full_split_evaluator.load_decision_dataset_maneuver_specs
 loader + ManeuverSpec.from_decision_dataset_row/DATASET_SCHEMA_MERGE_
 DECISION_V2 contract bridge the two WITHOUT rewriting the frozen CSVs,
 and that the pre-existing legacy path is completely unaffected."""
@@ -14,13 +14,9 @@ import json
 
 import pytest
 
-from src.environment.full_split_evaluator import (
-    DECISION_DATASET_ROLES_FOR_PPO,
-    DECISION_TIERS_FOR_PPO,
-    load_decision_dataset_maneuver_specs,
-)
-from src.environment.merge_environment import ManeuverSpec
-from src.scenarios.merge_v2 import DATASET_SCHEMA_V2, MERGE_DATASET_SCHEMA
+from autonav.environment.its_merge.full_split_evaluator import DECISION_DATASET_ROLES_FOR_PPO, DECISION_TIERS_FOR_PPO, load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import ManeuverSpec
+from autonav.scenarios.merge.merge_v2 import DATASET_SCHEMA_V2, MERGE_DATASET_SCHEMA
 
 
 MANEUVER_FIELDS = [
@@ -373,7 +369,7 @@ def test_duplicate_candidate_id_raises(tmp_path):
 
 # 15. train_ppo explicit IDs validation works.
 def test_train_ppo_explicit_ids_validation_against_decision_dataset():
-    from scripts.train_ppo import _resolve_maneuver_ids
+    from scripts.training.train_ppo import _resolve_maneuver_ids
 
     specs = load_decision_dataset_maneuver_specs("train")
     some_id = sorted(s.maneuver_id for s in specs)[0]
@@ -393,7 +389,7 @@ def test_train_ppo_explicit_ids_validation_against_decision_dataset():
 # 16. visualization checkpoint scope can resolve decision dataset maneuver IDs.
 def test_visualize_resolve_maneuvers_checkpoint_scope_decision_dataset():
     import argparse
-    from scripts.visualize_ppo import _resolve_maneuvers
+    from scripts.visualization.visualize_ppo import _resolve_maneuvers
 
     specs = load_decision_dataset_maneuver_specs("train")
     target_ids = sorted(s.maneuver_id for s in specs)[:2]

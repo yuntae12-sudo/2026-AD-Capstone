@@ -105,7 +105,7 @@ function renderFiveResults(d){
 
 function fiveCommands(d,timestamp){
   const quote=s=>"'"+String(s).replaceAll("'","'\\''")+"'";
-  const base='python scripts/train_sac_five_behavior.py ', input=' --manifest '+quote(d.manifest)+' \\\n  --configuration '+quote(d.configuration);
+  const base='python scripts/training/train_sac_five_behavior.py ', input=' --manifest '+quote(d.manifest)+' \\\n  --configuration '+quote(d.configuration);
   const output='outputs/'+d.name, next='outputs/sac_five_behavior_joint_'+timestamp;
   const migrated=d.resumePlan;
   const checkpoint=migrated?migrated.checkpoint:output+'/latest-checkpoint.json';
@@ -128,7 +128,6 @@ function renderFiveTerminal(d){
   $('joint-resume-block').hidden=d.smoke||!d.checkpoint;
   $('joint-evaluate-block').hidden=d.smoke||!d.checkpoint;
   $('joint-running-note').textContent=d.process_alive?'현재 실행 중입니다. 진행 확인 명령으로 확인하고, 같은 학습을 중복 시작하지 마세요.':d.smoke?'연결 점검과 본 학습은 별도 실행입니다. 점검 모델을 본 학습에 재사용하지 않습니다.':'기존 checkpoint로 재개하거나 새 폴더에서 새로운 학습을 시작할 수 있습니다.';
-  if(d.collection?.compatibility?.status==='MISMATCH')$('joint-running-note').textContent+=' 현재 작업 트리와 실행 당시 코드/설정이 다릅니다. 아래 추가 평가·재개 명령은 버전 정합을 해결한 뒤 사용하세요. 진행 중인 프로세스의 설정을 바꾸라는 뜻은 아닙니다.';
   if(d.resumePlan){
     $('joint-running-note').textContent=`정지 뒤차 오류 보완·저장 복원 검증 완료. 원본 오류 기록은 보존하며 아래 재개 명령은 별도 이관 checkpoint를 사용합니다. ${d.updates}/${d.update_target}회에서 남은 ${d.update_target-d.updates}회만 진행합니다. 학습은 아직 시작하지 않았고 주행 성능 합격을 뜻하지 않습니다. 기록 전체가 정지한 차량은 원래 위치·유효 기간을 유지합니다.`;
     $('joint-resume-block').open=true;
@@ -138,6 +137,7 @@ function renderFiveTerminal(d){
       $('joint-resume-block').hidden=true;
     }
   }
+  if(d.collection?.compatibility?.status==='MISMATCH')$('joint-running-note').textContent+=' 현재 코드/설정과 실행 당시 기록이 다릅니다. 추가 평가·재개 전에 docs/architecture/framework.md의 원본 소스 복원 절차를 확인하세요. 위의 과거 복원 기록은 현재 코드에서의 재개 가능 여부를 보장하지 않습니다.';
 }
 
 function resumePlanMatches(p,d,m,a){

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check actor-only transfer on fixed native starts; no training or driving rollout."""
+from autonav.paths import repository_root
 import argparse
 import hashlib
 import json
@@ -7,9 +8,7 @@ import os
 from pathlib import Path
 import sys
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-
+ROOT=repository_root()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -28,14 +27,14 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from src.contracts.observation import CoreObservation
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.planning.sac_command_reference import command_selector as HybridFanSelector
-    from src.training.sac.five_behavior_runner import prepare
-    from src.training.sac.five_behavior_data import read_json,write_json,reset_selected,MODES
-    from src.training.sac.five_behavior_initialization import initialize_joint,TRANSFER
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import Policy,tensor_observation,proposal_from_action
+    from autonav.contracts.observation import CoreObservation
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.planning.references.sac_command_reference import command_selector as HybridFanSelector
+    from autonav.training.sac.five_behavior_runner import prepare
+    from autonav.training.sac.five_behavior_data import read_json, write_json, reset_selected, MODES
+    from autonav.training.sac.five_behavior_initialization import initialize_joint, TRANSFER
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
     config,scenes,versions,_=prepare(a.configuration,a.manifest)
     if config['initialization']!=TRANSFER:raise ValueError('requires explicit actor-only transfer configuration')
     state=initialize_joint(config)
@@ -62,7 +61,7 @@ def main():
         path=a.baseline_checkpoint;meta=read_json(path/'manifest.json');raw=(path/'learner.msgpack').read_bytes()
         baseline_sha=hashlib.sha256(raw).hexdigest()
         if baseline_sha!=meta['hashes']['learner.msgpack']:raise ValueError('baseline checkpoint checksum mismatch')
-        for name in ('src/training/sac/networks.py','src/training/sac/policy.py','src/training/sac/replay.py','src/contracts/planning.py','src/environment/five_behavior/observation.py'):
+        for name in ('src/autonav/training/sac/networks.py','src/autonav/training/sac/policy.py','src/autonav/training/sac/replay.py','src/autonav/contracts/planning.py','src/autonav/environment/five_behavior/observation.py'):
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=meta['versions']['source_sha256'][name]:
                 raise ValueError('baseline inference source changed: '+name)
         # This is fixed-input actor inference, not an old checkpoint resume or

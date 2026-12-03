@@ -12,8 +12,6 @@ os.environ["JAX_PLATFORMS"] = "cpu"
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -26,13 +24,7 @@ def main():
     if args.output.exists():
         raise FileExistsError(args.output)
     args.output.mkdir(parents=True)
-    from scripts.sac_failure_analysis import (
-        freeze_trace,
-        analyze,
-        select_collisions,
-        episode_groups,
-        evaluation_trend,
-    )
+    from scripts.sac_failure_analysis import freeze_trace, analyze, select_collisions, episode_groups, evaluation_trend
     from scripts.sac_failure_report import write_markdown, plot_report
 
     metadata, snapshot = freeze_trace(args.run, args.output)
@@ -86,8 +78,8 @@ def main():
 
         tf.config.set_visible_devices([], "GPU")
         import jax
-        from src.training.sac.runtime import versions, selected_scenes
-        from src.scenarios.womd20 import parse_scenario
+        from autonav.training.sac.runtime import versions, selected_scenes
+        from autonav.scenarios.womd20 import parse_scenario
         from scripts.sac_failure_replay import replay_episode
 
         if versions(args.manifest) != metadata["versions"]:

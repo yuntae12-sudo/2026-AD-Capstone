@@ -3,8 +3,8 @@
 violations (read-only, diagnostic-only analysis).
 
 Tests 3 hypotheses using per-step diagnostics already threaded through
-info["downstream_diagnostics"] (src/environment/merge_environment.py,
-src/planning/frenet_planner.py, src/environment/common_downstream.py):
+info["downstream_diagnostics"] (src/autonav/environment/its_merge/merge_environment.py,
+src/autonav/planning/frenet/frenet_planner.py, src/autonav/environment/its_merge/common_downstream.py):
 
   A. target-frame s_dot: does target-reference projection shrink
      ego_frenet.s_d well below the Cartesian ego_speed_mps during MERGE?
@@ -35,16 +35,14 @@ import sys
 from collections import defaultdict
 from typing import List, Optional
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-
 import numpy as np
 
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.config import load_reward_config
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
-from src.visualization.ppo_rollout import PPOStepRecord, run_ppo_episode
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.config import load_reward_config
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from autonav.visualization.ppo_rollout import PPOStepRecord, run_ppo_episode
 
 PHASE_PRE_COMMIT = "PRE_COMMIT_POLICY"
 PHASE_POST_COMMIT = "POST_COMMIT_AUTO_MERGE"
@@ -349,7 +347,7 @@ def quartic_sanity_check(horizon_s: float = 3.0) -> List[dict]:
     approximation against the REAL QuarticPolynomial.solve used by
     candidate_generator.py, for a range of delta_v magnitudes."""
 
-    from src.planning.polynomial import QuarticPolynomial
+    from autonav.planning.frenet.polynomial import QuarticPolynomial
 
     results = []
     for delta_v in (3.0, 6.0, 9.0, 12.0, 15.0):

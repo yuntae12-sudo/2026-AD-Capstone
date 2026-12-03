@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from src.visualization.sac_rollout import capture, frame_at, require_paired
-from src.visualization.sac_gif import render, selected_ticks, transform
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.training.sac.collector import collect_step
-from src.training.sac.teacher import FrenetTeacher
+from autonav.visualization.sac_rollout import capture, frame_at, require_paired
+from autonav.visualization.sac_gif import render, selected_ticks, transform
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.training.sac.collector import collect_step
+from autonav.training.sac.teacher import FrenetTeacher
 from tests.environment.test_womd_control import scene
 
 
@@ -29,7 +29,7 @@ def test_capture_preserves_actual_controller_and_checker():
 
 
 def test_emergency_does_not_display_the_rejected_path_as_executed():
-    from src.environment.womd_control.environment import scripted_proposal
+    from autonav.environment.womd_control.environment import scripted_proposal
 
     def invalid(e, token):
         xy = scripted_proposal(e, token).xy_world + np.array([0.0, 100.0])

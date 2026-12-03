@@ -6,11 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src.contracts import planning as p
-from src.contracts.observation import (
-    CORE_SHAPES, ITEM_SHAPES, FEATURE_COUNT, CoreObservation, PPOObservation,
-    masked_probabilities,
-)
+from autonav.contracts import planning as p
+from autonav.contracts.observation import CORE_SHAPES, ITEM_SHAPES, FEATURE_COUNT, CoreObservation, PPOObservation, masked_probabilities
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = json.loads((Path(__file__).parent / "fixtures/planning_v3.json").read_text())

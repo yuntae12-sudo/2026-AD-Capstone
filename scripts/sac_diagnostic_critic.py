@@ -3,7 +3,7 @@
 import math
 import hashlib
 from pathlib import Path
-from src.training.sac.networks import Critic
+from autonav.training.sac.networks import Critic
 
 # The legacy gain implementation below is unchanged. Allow its archived models
 # to restore after adding a new opt-in coordinate mode; unknown hashes fail.

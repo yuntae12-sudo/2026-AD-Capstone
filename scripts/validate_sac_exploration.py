@@ -13,25 +13,15 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import numpy as np
 import jax
 import jax.numpy as jnp
-from src.contracts.planning import (
-    ObservationToken,
-    WaypointProposal,
-    encode_waypoints,
-    decode_waypoints,
-    future_times,
-)
-from src.environment.womd_control.control import (
-    Trajectory,
-    CheckResult,
-    _reference_kinematics,
-)
-from src.training.sac.networks import sample_action
-from src.training.sac.runtime import versions, write_report
-from src.training.sac.checkpoint import file_hash
+from autonav.contracts.planning import ObservationToken, WaypointProposal, encode_waypoints, decode_waypoints, future_times
+from autonav.environment.womd_control.control import Trajectory, CheckResult, _reference_kinematics
+from autonav.training.sac.networks import sample_action
+from autonav.training.sac.runtime import versions, write_report
+from autonav.training.sac.checkpoint import file_hash
 
 CASES = (
     (10.0, 0.0, 0.0),

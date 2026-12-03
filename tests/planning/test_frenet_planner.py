@@ -1,10 +1,10 @@
-"""Stage 3-C tests for src/planning/frenet_planner.py -- the top-level
+"""Stage 3-C tests for src/autonav/planning/frenet/frenet_planner.py -- the top-level
 common Frenet behavior-execution planner entry point.
 
 Uses both synthetic references (straight/curved, same pattern as
 Stage 3-A/3-B and this stage's own generator/evaluator tests) and a
 handful of REAL WOMD maneuvers (via
-``src.environment.full_split_evaluator.load_maneuver_specs`` +
+``autonav.environment.its_merge.full_split_evaluator.load_maneuver_specs`` +
 ``MergeEnvironment``, the same loading pattern Stage 3-A/3-B's audit
 scripts already use) for the "physically different actions" checks,
 per the task brief.
@@ -13,19 +13,13 @@ per the task brief.
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import BehaviorAction, BehaviorObjective
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.planning.candidate_evaluator import CurrentAgentState, PlannerStatus
-from src.planning.frenet_planner import (
-    EgoKinematicState,
-    FollowInputs,
-    PlanRequest,
-    load_planner_config,
-    plan,
-)
-from src.planning.reference import ReferenceLine
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.environment.its_merge.behavior_action import BehaviorAction, BehaviorObjective
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.planning.frenet.candidate_evaluator import CurrentAgentState, PlannerStatus
+from autonav.planning.frenet.frenet_planner import EgoKinematicState, FollowInputs, PlanRequest, load_planner_config, plan
+from autonav.planning.frenet.reference import ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 
@@ -174,7 +168,7 @@ def test_merge_terminal_lateral_position_lands_near_target_centerline(config, so
     result = plan(_request(BehaviorAction.MERGE, objective, ego_state, source_ref, target_ref), config)
 
     assert result.status == PlannerStatus.OK
-    from src.planning.frenet_transform import cartesian_to_frenet
+    from autonav.planning.frenet.frenet_transform import cartesian_to_frenet
     terminal_x = result.cartesian_trajectory.x[-1]
     terminal_y = result.cartesian_trajectory.y[-1]
     terminal_yaw = result.cartesian_trajectory.yaw[-1]
@@ -250,7 +244,7 @@ def test_kinematically_infeasible_scenario_returns_planner_infeasible(config, so
 
 
 def test_reference_construction_failure_surfaces_as_invalid_reference_not_crash(config, target_ref):
-    from src.planning.reference import InvalidReferenceGeometryError, ReferenceLine as RL
+    from autonav.planning.frenet.reference import InvalidReferenceGeometryError, ReferenceLine as RL
 
     degenerate_polyline = _make_polyline(np.array([[0.0, 0.0]]), lane_id=99)
     with pytest.raises(InvalidReferenceGeometryError):

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run Rule-based vs pure SAC, with separate evidence and no BC dependency."""
+from autonav.paths import repository_root
 import argparse
 import fcntl
 import hashlib
@@ -12,9 +13,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
+ROOT = repository_root()
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

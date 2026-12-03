@@ -3,11 +3,8 @@ import json
 
 import pytest
 
-from scripts.sac_diagnostic_continuation import (
-    MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage,
-    validate_replay_capacity,
-)
-from src.training.sac.checkpoint import file_hash
+from scripts.sac_diagnostic_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
+from autonav.training.sac.checkpoint import file_hash
 
 
 @pytest.fixture

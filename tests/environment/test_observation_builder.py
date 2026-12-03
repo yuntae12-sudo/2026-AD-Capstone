@@ -1,4 +1,4 @@
-"""Tests for src/environment/observation_builder.py using synthetic
+"""Tests for src/autonav/environment/its_merge/observation_builder.py using synthetic
 geometry (no WOMD fixture dependency, matching the style of
 tests/scenarios/test_scenario_features.py).
 """
@@ -6,15 +6,9 @@ tests/scenarios/test_scenario_features.py).
 import numpy as np
 import pytest
 
-from src.environment.observation_builder import (
-    OBSERVATION_DIM,
-    OBSERVATION_FIELD_NAMES,
-    TTC_CAP_S,
-    ObservationInputs,
-    build_observation,
-)
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.scenario_features import AgentSelectionConfig
+from autonav.environment.its_merge.observation_builder import OBSERVATION_DIM, OBSERVATION_FIELD_NAMES, TTC_CAP_S, ObservationInputs, build_observation
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.scenario_features import AgentSelectionConfig
 
 DEFAULT_CONFIG = AgentSelectionConfig(
     max_target_lane_lateral_distance_m=5.0,

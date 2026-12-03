@@ -1,8 +1,8 @@
-"""Tests for src/environment/decision_state.py -- the MERGE
+"""Tests for src/autonav/environment/its_merge/decision_state.py -- the MERGE
 commitment / decision-phase state machine (Stage B-0 Section 4)."""
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.decision_state import DecisionPhase, DecisionState
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.decision_state import DecisionPhase, DecisionState
 
 
 def test_starts_in_decision_phase():

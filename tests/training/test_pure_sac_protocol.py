@@ -7,21 +7,13 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts.pure_sac_protocol import (
-    expected_updates,
-    protocol_metadata,
-    pure_update,
-    require_synthetic_report,
-    validate_pure_state,
-    validate_pure_evaluation_checkpoint,
-    validate_rule_baseline,
-)
+from scripts.pure_sac_protocol import expected_updates, protocol_metadata, pure_update, require_synthetic_report, validate_pure_state, validate_pure_evaluation_checkpoint, validate_rule_baseline
 from scripts.evaluate_sac_models import compare
 from tests.training.test_sac_experiment import evaluation
 
 
 def test_warmup_boundary_updates_once_without_backfilling(monkeypatch):
-    from src.training.sac import learner
+    from autonav.training.sac import learner
 
     calls = []
 
@@ -204,7 +196,7 @@ def test_cached_rule_baseline_requires_all_scenes_and_unchanged_runtime():
 
 def test_cold_actor_can_take_finite_sac_update_without_bc():
     import jax
-    from src.training.sac.learner import initialize, update_checked
+    from autonav.training.sac.learner import initialize, update_checked
     from tests.training.test_sac_learning import observation
 
     obs = observation()

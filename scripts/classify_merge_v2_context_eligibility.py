@@ -18,7 +18,7 @@ of scene where KEEP/FOLLOW/MERGE have state-dependent value -- the ego
 just didn't (or hadn't yet) committed by the time the log ends.
 
 Rule (grounded directly in classify_v2_merge's actual gate order,
-src/scenarios/merge_v2.py:175-247 -- not a name-based guess):
+src/autonav/scenarios/merge/merge_v2.py:175-247 -- not a name-based guess):
 
   INELIGIBLE (topology-level: fires before ANY interaction evidence is
   read -- these gates reject the map-level source/target relationship

@@ -20,24 +20,16 @@ import hashlib
 import numpy as np
 import pytest
 
-import src.environment.merge_environment as merge_environment_module
-from src.environment.behavior_action import BehaviorAction
-from src.environment.decision_window import (
-    DecisionStartUnresolvedError,
-    compute_decision_start_frame,
-)
-from src.environment.dataset_split import load_split_manifest
-from src.environment.episode_context import parse_candidate_ids, parse_lane_chain
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
-from src.scenarios.lane_assignment import load_lane_assignment_config
-from src.scenarios.lane_geometry import extract_lane_polylines
-from src.scenarios.scenario_loader import (
-    build_waymax_config,
-    iter_scenarios,
-    load_dataset_config,
-    select_single_shard_for_inspection,
-)
+import autonav.environment.its_merge.merge_environment as merge_environment_module
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.decision_window import DecisionStartUnresolvedError, compute_decision_start_frame
+from autonav.environment.its_merge.dataset_split import load_split_manifest
+from autonav.environment.its_merge.episode_context import parse_candidate_ids, parse_lane_chain
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.scenarios.merge.lane_assignment import load_lane_assignment_config
+from autonav.scenarios.merge.lane_geometry import extract_lane_polylines
+from autonav.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config, select_single_shard_for_inspection
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 VALIDATION_DATASET_CONFIG_PATH = "configs/dataset_validation.yaml"
@@ -298,7 +290,7 @@ def test_episode_horizon_extends_by_start_shift(env):
     min(100, max_steps_available), and if start_shift > 0 with room to
     spare it must be strictly greater than the base 100."""
 
-    from src.environment.termination import MAX_EPISODE_HORIZON_FRAMES
+    from autonav.environment.its_merge.termination import MAX_EPISODE_HORIZON_FRAMES
 
     _, info = env.reset(SINGLE_MANEUVER)
     shift = info["merge_start_frame"] - info["decision_start_frame"]

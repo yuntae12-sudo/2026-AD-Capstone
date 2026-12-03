@@ -1,10 +1,10 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from src.environment.womd_control.control import Ego
-from src.environment.womd_control.geometry import Route
-from src.environment.five_behavior.obstruction import obstruction_candidates,avoid_has_completion_space,moving_follow_target
-from src.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego
+from autonav.environment.womd_control.geometry import Route
+from autonav.environment.five_behavior.obstruction import obstruction_candidates, avoid_has_completion_space, moving_follow_target
+from autonav.contracts.planning import Maneuver
 
 
 def context():
@@ -42,7 +42,7 @@ def test_follow_target_is_not_a_fixed_traffic_stop_while_moving():
 
 
 def test_partial_cutout_remains_lead_only_in_occupancy_trial():
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     e,objects=context()
     objects[1]=replace(e.ego,position=np.array([25.,1.8]),velocity=np.array([7.,0.]))
     objects[2]=replace(e.ego,position=np.array([45.,0.]),velocity=np.zeros(2))
@@ -65,7 +65,7 @@ def test_finite_map_pass_space_is_required_without_extrapolation():
 
 
 def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
-    from src.planning.sac_pd_reference_v5 import GoalAwareReference
+    from autonav.planning.references.sac_pd_reference_v5 import GoalAwareReference
     e,_=context();e.command.draft.maneuver=Maneuver.STOP
     e.command.draft.target_pose_world=np.array([11.,0.,0.])
     e.settings.update(stop_comfort_decel_mps2=2.,stop_position_tolerance_m=1.)
@@ -76,9 +76,9 @@ def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
 
 
 def test_stop_arrival_conditions_residual_without_falsifying_measured_anchor():
-    from src.planning.sac_pd_reference import pd_profile
-    from src.planning.sac_pd_reference_v6 import StopArrivalReference
-    from src.environment.womd_control.control import Trajectory
+    from autonav.planning.references.sac_pd_reference import pd_profile
+    from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
+    from autonav.environment.womd_control.control import Trajectory
     # Recorded failure geometry, translated to local coordinates: nonzero
     # measured lateral acceleration must not be replaced with a fake zero.
     ego=Ego(np.zeros(2),np.array([-.04167633,-1.46248186]),

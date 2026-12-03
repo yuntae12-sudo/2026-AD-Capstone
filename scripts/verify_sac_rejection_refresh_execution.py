@@ -10,8 +10,6 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -24,13 +22,13 @@ def main():
     from scripts.audit_sac_rejection_refresh import audit
     from scripts.sac_branch_reconstruction import branch_history_indices
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from src.training.sac.runtime import selected_scenes, versions
-    from src.training.sac.collector import collect_step
-    from src.training.sac.policy import proposal_from_action
-    from src.training.sac.replay import Replay, pack_observation
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.contracts.planning import to_wire
+    from autonav.training.sac.runtime import selected_scenes, versions
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.policy import proposal_from_action
+    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.contracts.planning import to_wire
 
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     audited = audit(args.directory, args.checkpoint, args.manifest)

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Copy frozen conditions and reset-check an approved evaluation-only addition."""
+from autonav.paths import repository_root
 import argparse,hashlib,json,os,sys,time
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -12,12 +13,12 @@ def main():
     os.environ['JAX_PLATFORMS']='cpu';os.environ['JAX_ENABLE_X64']='true'
     import tensorflow as tf
     tf.config.set_visible_devices([],'GPU')
-    from src.training.sac.five_behavior_data import NativeScenes,write_json
-    from src.training.sac.supplemental_evaluation import policy,VERSION
-    from src.scenarios.five_behavior_selection import at_frame,describe_candidates,development_split
-    from src.scenarios.womd20 import parse_scenario
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.contracts.planning import Maneuver
+    from autonav.training.sac.five_behavior_data import NativeScenes, write_json
+    from autonav.training.sac.supplemental_evaluation import policy, VERSION
+    from autonav.scenarios.five_behavior_selection import at_frame, describe_candidates, development_split
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.contracts.planning import Maneuver
     old=NativeScenes(a.manifest);base=json.loads(a.manifest.read_text());registry,registry_sha=policy()
     raw=a.candidate.read_bytes();proto=parse_scenario(raw)
     registration=next(x for x in registry['scenes'] if x['scene_id']==proto.scenario_id)

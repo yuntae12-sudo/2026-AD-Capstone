@@ -1,9 +1,9 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego
-from src.environment.five_behavior.prediction_velocity import observed_rear_position_velocity as fit
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego
+from autonav.environment.five_behavior.prediction_velocity import observed_rear_position_velocity as fit
 
 
 def fixture():
@@ -31,7 +31,7 @@ def test_front_missing_history_and_cached_target_keep_observed_velocity():
 
 
 def test_environment_uses_only_observed_window_and_only_keep():
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     e,o,p,valid=fixture()
     history=NS(x=np.r_[p[:,0],np.ones(9)*999][None],y=np.r_[p[:,1],np.ones(9)*999][None],
         vel_x=np.ones((1,20))*8.,vel_y=np.ones((1,20))*(-.4),valid=np.ones((1,20),bool))

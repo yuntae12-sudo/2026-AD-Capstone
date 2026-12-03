@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
 
 TEST_DIR = Path("data/manifests/test")
 CANON = "data/manifests/merge_decision_manifest.csv"

@@ -2,10 +2,10 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_command_reference import CommandAwareReference,command_selector
-from src.environment.five_behavior.geometry import LaneChangeCorridor
-from src.environment.womd_control.geometry import Route
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_command_reference import CommandAwareReference, command_selector
+from autonav.environment.five_behavior.geometry import LaneChangeCorridor
+from autonav.environment.womd_control.geometry import Route
 
 
 def route(left,right,lid):
@@ -34,7 +34,7 @@ def test_shared_raw_boundary_prevents_resampling_holes_without_expanding_outer_r
 
 
 def test_unrelated_boundary_cannot_fill_a_missing_median():
-    from src.environment.womd_control.geometry import ResetRejected
+    from autonav.environment.womd_control.geometry import ResetRejected
     a=route(np.array([[0.,3.],[10.,3.]]),np.array([[0.,1.],[10.,1.]]),1)
     b=route(np.array([[0.,-1.],[10.,-1.]]),np.array([[0.,-3.],[10.,-3.]]),2)
     with pytest.raises(ResetRejected,match='DISCONNECTED'):
@@ -50,7 +50,7 @@ def test_keep_and_follow_use_existing_reference():
 
 
 def test_command_reference_preserves_sac_residual_and_actual_anchor(monkeypatch):
-    from src.planning import sac_command_reference as module
+    from autonav.planning.references import sac_command_reference as module
     ego=NS(speed=3.,position=np.array([10.,20.]),velocity=np.array([3.,0.]),acceleration=np.zeros(2))
     t=np.arange(1,31)*.1;anchor=ego.position+t[:,None]*ego.velocity
     residual=np.c_[t*.01,t*.02]
@@ -66,7 +66,7 @@ def test_command_reference_preserves_sac_residual_and_actual_anchor(monkeypatch)
 
 
 def test_unqualified_trial_cannot_start_training(monkeypatch,tmp_path):
-    from src.training.sac import five_behavior_runner as runner
+    from autonav.training.sac import five_behavior_runner as runner
     monkeypatch.setattr(runner,'prepare',lambda *a:({'training_permitted':False},None,None,None))
     with pytest.raises(ValueError,match='training is disabled'):
         runner.train(None,None,tmp_path/'never-created')

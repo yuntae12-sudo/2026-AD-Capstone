@@ -7,14 +7,9 @@ training loop or reward implementation yet (that's P2+).
 import jax
 import numpy as np
 
-from src.training.checkpoint import CheckpointPayload, get_git_sha
-from src.training.config import (
-    PPOConfig,
-    RewardConfig,
-    load_ppo_config,
-    load_reward_config,
-)
-from src.training.seeding import make_seed_state, split_key
+from autonav.training.ppo.checkpoint import CheckpointPayload, get_git_sha
+from autonav.training.ppo.config import PPOConfig, RewardConfig, load_ppo_config, load_reward_config
+from autonav.training.common.seeding import make_seed_state, split_key
 
 
 def test_load_ppo_base_config():
@@ -105,7 +100,7 @@ def test_git_sha_is_nonempty_string():
 
 
 def test_checkpoint_save_load_roundtrip(tmp_path):
-    from src.training.checkpoint import load_checkpoint, save_checkpoint
+    from autonav.training.ppo.checkpoint import load_checkpoint, save_checkpoint
 
     payload = CheckpointPayload(
         policy_params={"w": [1.0, 2.0]},

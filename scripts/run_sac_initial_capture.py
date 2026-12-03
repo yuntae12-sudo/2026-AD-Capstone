@@ -16,8 +16,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -40,8 +38,8 @@ def main():
     import tensorflow as tf
     tf.config.set_visible_devices([], "GPU")
     from flax import serialization
-    from src.training.sac import learner
-    from src.training.sac.checkpoint import file_hash
+    from autonav.training.sac import learner
+    from autonav.training.sac.checkpoint import file_hash
     from scripts.sac_initial_state_capture import capture_first_update
     driver = importlib.import_module("scripts.diagnose_sac_terminal_" + args.driver)
     original_update, original_argv = learner.update, sys.argv

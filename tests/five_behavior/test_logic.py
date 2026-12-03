@@ -1,14 +1,14 @@
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.environment.five_behavior.geometry import choose_avoid, surrounding_sectors, LaneChangeCorridor
-from src.environment.womd_control.control import Ego
-from src.environment.womd_control.geometry import Route
-from src.environment.womd_control.geometry import ResetRejected
-from src.contracts.planning import Maneuver
-from src.contracts.observation import CoreObservation
-from src.training.sac.five_behavior import BalancedBehaviorReplay
-from src.training.sac.replay import Transition
+from autonav.environment.five_behavior.geometry import choose_avoid, surrounding_sectors, LaneChangeCorridor
+from autonav.environment.womd_control.control import Ego
+from autonav.environment.womd_control.geometry import Route
+from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.contracts.planning import Maneuver
+from autonav.contracts.observation import CoreObservation
+from autonav.training.sac.five_behavior import BalancedBehaviorReplay
+from autonav.training.sac.replay import Transition
 
 
 def test_avoid_priority_cannot_trade_safety_for_speed():

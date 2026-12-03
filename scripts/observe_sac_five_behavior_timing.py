@@ -4,6 +4,7 @@
 Linux inotify timestamps are observation times, not instrumented function/GPU
 kernel times. Ambiguous/coalesced pairs are excluded. No policy is invoked.
 """
+from autonav.paths import repository_root
 import argparse
 from collections import Counter
 import ctypes
@@ -22,8 +23,8 @@ import threading
 import time
 from zoneinfo import ZoneInfo
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
+
 from scripts.sac_five_behavior_dashboard import process_matches, last_line
 
 

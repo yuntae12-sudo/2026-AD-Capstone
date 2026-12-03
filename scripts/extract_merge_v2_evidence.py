@@ -13,25 +13,15 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from src.scenarios.dataset_builder import reconstruct_transition
-from src.scenarios.interaction_evidence import extract_temporal_interaction_evidence
-from src.scenarios.lane_assignment import load_lane_assignment_config
-from src.scenarios.lane_geometry import project_point_to_polyline
-from src.scenarios.merge_v2 import classify_v2_merge
-from src.scenarios.scenario_features import load_agent_selection_config
-from src.scenarios.scenario_loader import (
-    build_waymax_config,
-    iter_scenarios,
-    load_dataset_config,
-    resolve_physical_shard,
-)
-from src.scenarios.scenario_proto_loader import (
-    index_scenario_topologies_for_ids,
-    iter_tfexample_scenario_ids,
-)
-from src.scenarios.v2_review_viz import render_v2_review_panel
+from autonav.scenarios.merge.dataset_builder import reconstruct_transition
+from autonav.scenarios.merge.interaction_evidence import extract_temporal_interaction_evidence
+from autonav.scenarios.merge.lane_assignment import load_lane_assignment_config
+from autonav.scenarios.merge.lane_geometry import project_point_to_polyline
+from autonav.scenarios.merge.merge_v2 import classify_v2_merge
+from autonav.scenarios.merge.scenario_features import load_agent_selection_config
+from autonav.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config, resolve_physical_shard
+from autonav.scenarios.scenario_proto_loader import index_scenario_topologies_for_ids, iter_tfexample_scenario_ids
+from autonav.scenarios.merge.v2_review_viz import render_v2_review_panel
 import numpy as np
 
 

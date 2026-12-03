@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Rebind cached development starts into a NEW manifest; never alter source data."""
+from autonav.paths import repository_root
 import argparse
 import hashlib
 import os
 from pathlib import Path
 import sys
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-
+ROOT=repository_root()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -22,15 +21,15 @@ def main():
     import tensorflow as tf
     tf.config.set_visible_devices([],'GPU')
     import time
-    from src.training.sac.five_behavior_data import NativeScenes,read_json,write_json
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.scenarios.five_behavior_selection import at_frame,describe_candidates
-    from src.scenarios.womd20 import parse_scenario
-    from src.environment.womd_control.geometry import ResetRejected
+    from autonav.training.sac.five_behavior_data import NativeScenes, read_json, write_json
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.scenarios.five_behavior_selection import at_frame, describe_candidates
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.environment.womd_control.geometry import ResetRejected
     old=NativeScenes(a.manifest);source=read_json(a.manifest)
     out=a.output.resolve();out.mkdir(parents=True);(out/'candidates').mkdir()
     paths=[Path(__file__).resolve(),a.environment.resolve(),
-           ROOT/'src/environment/five_behavior/environment.py',ROOT/'src/environment/five_behavior/obstruction.py']
+           ROOT/'src/autonav/environment/five_behavior/environment.py',ROOT/'src/autonav/environment/five_behavior/obstruction.py']
     report=dict(status='RUNNING',scope='REBIND_EXISTING_DEVELOPMENT_STARTS_NOT_PERFORMANCE',
                 source_manifest=str(a.manifest.resolve()),source_manifest_sha256=hashlib.sha256(a.manifest.read_bytes()).hexdigest(),
                 environment=str(a.environment.resolve()),source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},

@@ -5,12 +5,12 @@ os.environ.setdefault('JAX_ENABLE_X64','true')
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver, Direction, Stage, Source, ContractError
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.environment.five_behavior.reference import reference_proposal
-from src.environment.womd_control.environment import scripted_proposal
-from src.training.sac.five_behavior import collect_decision, BalancedBehaviorReplay
-from .scenes import scene
+from autonav.contracts.planning import Maneuver, Direction, Stage, Source, ContractError
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.environment.five_behavior.reference import reference_proposal
+from autonav.environment.womd_control.environment import scripted_proposal
+from autonav.training.sac.five_behavior import collect_decision, BalancedBehaviorReplay
+from tests.five_behavior.scenes import scene
 
 
 @pytest.mark.parametrize('mode',list(Maneuver))
@@ -174,7 +174,7 @@ def test_wrong_candidate_and_old_waypoint_are_rejected():
     _,b=e.select(Maneuver.FOLLOW,b.token)
     with pytest.raises(ContractError):e.step_waypoints(old,b.token)
     bad=replace(e.command.draft,target_agent_id=999999)
-    from src.contracts.planning import CommandRequest, ExecutionRequest
+    from autonav.contracts.planning import CommandRequest, ExecutionRequest
     request=CommandRequest('bad','bad',bad,ExecutionRequest.EXECUTE,'test')
     receipt,_=e.submit_behavior(request,e.token)
     assert not receipt.accepted

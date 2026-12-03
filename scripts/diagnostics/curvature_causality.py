@@ -39,23 +39,17 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-
 import numpy as np
 
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.planning.candidate_evaluator import CollisionLimits, FeasibilityLimits, evaluate_candidate
-from src.planning.candidate_generator import (
-    _solve_feasible_terminal_speed,
-    generate_follow_or_merge_candidate,
-    project_cartesian_to_frame,
-)
-from src.planning.frenet_planner import load_planner_config
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.config import load_reward_config
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
-from src.visualization.ppo_rollout import run_ppo_episode
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.planning.frenet.candidate_evaluator import CollisionLimits, FeasibilityLimits, evaluate_candidate
+from autonav.planning.frenet.candidate_generator import _solve_feasible_terminal_speed, generate_follow_or_merge_candidate, project_cartesian_to_frame
+from autonav.planning.frenet.frenet_planner import load_planner_config
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.config import load_reward_config
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from autonav.visualization.ppo_rollout import run_ppo_episode
 
 OUTPUT_DIR = "outputs/diagnostics/curvature_causality"
 CURVATURE_THRESHOLD = 0.3
@@ -126,8 +120,8 @@ def counterfactual_for_step(state, planner_config, feasibility_limits, collision
     from the SAME captured ego_frenet/reference boundary condition.
     Never touches the real environment."""
 
-    from src.planning.frenet_types import FrenetState
-    from src.planning.candidate_generator import _longitudinal_quartic_velocity_keeping, _build_frenet_path, _lateral_quintic
+    from autonav.planning.frenet.frenet_types import FrenetState
+    from autonav.planning.frenet.candidate_generator import _longitudinal_quartic_velocity_keeping, _build_frenet_path, _lateral_quintic
 
     ego_frenet_dict = state["ego_frenet_state"]
     if ego_frenet_dict is None:

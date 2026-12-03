@@ -17,8 +17,8 @@ enforced that precondition until this fix (both now short-circuit to
 False unless `self._decision_state.is_committed`).
 """
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 

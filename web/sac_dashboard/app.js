@@ -354,7 +354,7 @@ function renderTerminal(d) {
   if(!hybrid){renderCommands(d);return;}
   const timestamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/\D/g,'');
   const output='outputs/sac_hybrid_pilot1000_'+timestamp;
-  const base='python scripts/train_sac_hybrid_pilot.py ';
+  const base='python scripts/training/train_sac_hybrid_pilot.py ';
   $('monitor-command').textContent=d.evaluation_progress?.status?base+'evaluate-status --watch --output '+shell('outputs/'+d.name):'watch -n 5 '+shell(base+'status --output '+shell('outputs/'+d.name));
   $('plan-command').textContent=base+'check --output '+shell(output);
   $('run-command').textContent=base+'run --output '+shell(output);

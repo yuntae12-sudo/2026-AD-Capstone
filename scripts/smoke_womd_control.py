@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Measure bounded or full-record WOMD control, without launching training."""
+from autonav.paths import repository_root
 import argparse
 import json
 import os
@@ -9,16 +10,11 @@ import sys
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = repository_root()
 
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-    route_reference_proposal,
-)
-from src.environment.womd_control.geometry import ResetRejected
-from src.environment.womd_control.validation import measured_step, summarize
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal, route_reference_proposal
+from autonav.environment.womd_control.geometry import ResetRejected
+from autonav.environment.womd_control.validation import measured_step, summarize
 
 
 def nonnegative(value):

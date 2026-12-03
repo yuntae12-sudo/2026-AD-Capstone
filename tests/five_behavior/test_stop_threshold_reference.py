@@ -4,11 +4,11 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego, CheckResult, Trajectory, _reference_kinematics
-from src.planning.sac_lateral_profile import bounded_lateral_profile
-from src.planning.sac_pd_reference_v25 import low_speed_constraint_times
-from src.planning.sac_pd_reference_v26 import ApproachingRearStopReference
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego, CheckResult, Trajectory, _reference_kinematics
+from autonav.planning.references.sac_lateral_profile import bounded_lateral_profile
+from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference
 
 
 @pytest.mark.parametrize('case',json.loads((Path(__file__).parents[1]/'fixtures/stop_threshold_curvature_rate.json').read_text())['cases'])

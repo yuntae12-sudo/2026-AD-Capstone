@@ -7,8 +7,6 @@ import os
 from pathlib import Path
 import sys
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def audit(directory, checkpoint, manifest):
     import numpy as np

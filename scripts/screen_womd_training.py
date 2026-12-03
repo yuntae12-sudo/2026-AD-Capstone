@@ -5,6 +5,7 @@ Stage screen uses the production route builder with source values rounded exactl
 as in the Waymax adapter. Stage verify applies the full, unchanged environment
 reset to cached candidates. No policy is run on the held-out test split.
 """
+from autonav.paths import repository_root
 
 import argparse
 from collections import Counter
@@ -19,13 +20,12 @@ import time
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = repository_root()
 
 import numpy as np
-from src.environment.womd_control.control import Ego
-from src.environment.womd_control.geometry import ResetRejected, build_route
-from src.scenarios.womd20 import parse_scenario, raw_records, validate_scenario
+from autonav.environment.womd_control.control import Ego
+from autonav.environment.womd_control.geometry import ResetRejected, build_route
+from autonav.scenarios.womd20 import parse_scenario, raw_records, validate_scenario
 
 
 def development_split(scenario_id):
@@ -100,7 +100,7 @@ def screen(args):
     ).strip()
     version = hashlib.sha256(
         Path(__file__).read_bytes()
-        + (ROOT / "src/environment/womd_control/geometry.py").read_bytes()
+        + (ROOT / "src/autonav/environment/womd_control/geometry.py").read_bytes()
     ).hexdigest()
     for shard_index in range(args.start_shard, args.start_shard + args.shards):
         path = args.root / f"training_20s.tfrecord-{shard_index:05d}-of-01000"
@@ -167,13 +167,13 @@ def screen(args):
 
 def verify(args):
     import jax
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.contracts.planning import ContractError
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.contracts.planning import ContractError
 
     source_files = (
-        sorted((ROOT / "src/contracts").glob("*.py"))
-        + sorted((ROOT / "src/environment/womd_control").glob("*.py"))
-        + [ROOT / "src/scenarios/womd20.py", Path(__file__)]
+        sorted((ROOT / "src/autonav/contracts").glob("*.py"))
+        + sorted((ROOT / "src/autonav/environment/womd_control").glob("*.py"))
+        + [ROOT / "src/autonav/scenarios/womd20.py", Path(__file__)]
     )
     runtime_digest = hashlib.sha256(
         b"".join(p.read_bytes() for p in source_files)

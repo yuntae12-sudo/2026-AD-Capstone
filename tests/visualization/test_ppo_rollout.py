@@ -1,4 +1,4 @@
-"""Tests for src.visualization.ppo_rollout / ppo_checkpoint_policy
+"""Tests for autonav.visualization.ppo_rollout / ppo_checkpoint_policy
 (docs/ppo/PPO_VISUALIZATION_GUIDE.md).
 
 Focus areas (task spec Section 13):
@@ -15,21 +15,15 @@ import jax
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
-from src.policies.ppo import distribution
-from src.policies.ppo.networks import build_policy_network, build_value_network
-from src.policies.ppo.policy import PPOPolicy
-from src.training.checkpoint import CheckpointPayload, load_checkpoint, save_checkpoint
-from src.training.config import load_ppo_config, load_reward_config
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
-from src.visualization.ppo_rollout import (
-    OUTCOME_COLLISION,
-    OUTCOME_OFFROAD,
-    OUTCOME_SUCCESS,
-    OUTCOME_TIMEOUT,
-    run_ppo_episode,
-)
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.decision.ppo.its_merge import distribution
+from autonav.decision.ppo.its_merge.networks import build_policy_network, build_value_network
+from autonav.decision.ppo.its_merge.policy import PPOPolicy
+from autonav.training.ppo.checkpoint import CheckpointPayload, load_checkpoint, save_checkpoint
+from autonav.training.ppo.config import load_ppo_config, load_reward_config
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from autonav.visualization.ppo_rollout import OUTCOME_COLLISION, OUTCOME_OFFROAD, OUTCOME_SUCCESS, OUTCOME_TIMEOUT, run_ppo_episode
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 

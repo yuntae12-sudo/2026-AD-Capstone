@@ -10,8 +10,8 @@ test_wandb_logger.py`` for its behavioral tests) -- this file only
 checks its module-level constants here.
 """
 
-from src.tracking import wandb_logger
-from src.training import gae, rollout, trainer
+from autonav.training.common.tracking import wandb_logger
+from autonav.training.ppo import gae, rollout, trainer
 
 
 def test_rollout_module_imports():

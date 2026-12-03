@@ -4,6 +4,7 @@
 This records a new provenance envelope, not a new rollout or synthetic run.
 Learner weights and replay are never imported by this tool.
 """
+from autonav.paths import repository_root
 import argparse
 import ast
 import hashlib
@@ -15,13 +16,13 @@ import sys
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-ROOT = Path(__file__).resolve().parents[1]
+
+ROOT = repository_root()
 FOLDERS = (
-    "src/contracts",
-    "src/environment/womd_control",
-    "src/training/sac",
-    "src/planning",
+    "src/autonav/contracts",
+    "src/autonav/environment/womd_control",
+    "src/autonav/training/sac",
+    "src/autonav/planning",
 )
 
 
@@ -40,9 +41,9 @@ def require_unchanged_dependencies(before, after):
     if set(before) != set(after):
         raise ValueError("runtime source file set changed")
     allowed = {
-        "src/training/sac/learner.py": None,
-        "src/training/sac/networks.py": {"Critic"},
-        "src/training/sac/runtime.py": {"versions"},
+        "src/autonav/training/sac/learner.py": None,
+        "src/autonav/training/sac/networks.py": {"Critic"},
+        "src/autonav/training/sac/runtime.py": {"versions"},
     }
     changed = []
     for name in sorted(before):
@@ -69,12 +70,9 @@ def main():
     args = p.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
-    from src.training.sac.runtime import versions, selected_scenes, write_report
-    from src.training.sac.checkpoint import file_hash
-    from scripts.pure_sac_protocol import (
-        require_synthetic_report,
-        validate_rule_baseline,
-    )
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.training.sac.checkpoint import file_hash
+    from scripts.pure_sac_protocol import require_synthetic_report, validate_rule_baseline
 
     names = subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", args.source_revision, "--", *FOLDERS],
@@ -95,7 +93,7 @@ def main():
     current = {
         str(path.relative_to(ROOT)): path.read_bytes()
         for folder in FOLDERS
-        for path in (ROOT / folder).glob("*.py")
+        for path in (ROOT / folder).rglob("*.py")
     }
     digest = hashlib.sha256()
     for name in sorted(old):

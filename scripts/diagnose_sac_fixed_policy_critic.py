@@ -16,8 +16,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -41,16 +39,16 @@ def main():
     from scripts.sac_diagnostic_critic import diagnostic_critic
     from scripts.sac_diagnostic_sampling import report_sampling_mode, sample_recent, sampling_spec
     from scripts.sac_fixed_policy_critic import critic_evaluation_step
-    from src.contracts.observation import CoreObservation
-    from src.contracts.planning import to_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import Policy, proposal_from_action, tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import Policy, proposal_from_action, tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     read = lambda p: json.loads(p.read_text())
     digest = lambda value: hashlib.sha256(value).hexdigest()
@@ -94,8 +92,8 @@ def main():
              Path(__file__).with_name("sac_diagnostic_critic.py"),
              Path(__file__).with_name("sac_physical_critic.py"),
              Path(__file__).with_name("diagnose_sac_q_values.py"),
-             Path("src/training/sac/learner.py"), Path("src/training/sac/policy.py"),
-             Path("src/training/sac/replay.py"), Path("src/training/sac/collector.py")]
+             Path("src/autonav/training/sac/learner.py"), Path("src/autonav/training/sac/policy.py"),
+             Path("src/autonav/training/sac/replay.py"), Path("src/autonav/training/sac/collector.py")]
     args.output.mkdir(parents=True)
     report = dict(status="RUNNING", qualified=False, production_checkpoint=False,
                   scope="FIXED_POLICY_CRITIC_EVALUATION_NOT_SAC_TRAINING",

@@ -1,6 +1,6 @@
 """Synthetic Scenario protobuf fixtures run through real Waymax (not WOMD evidence)."""
 import numpy as np
-from src.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
 
 
 def scene(stopped=False, signal=False, merge=True):

@@ -3,14 +3,10 @@
 import numpy as np
 import pytest
 
-from scripts.diagnose_sac_q_values import (
-    fork_environment,
-    probe_ticks,
-    observation_fingerprint,
-)
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.training.sac.collector import collect_step
-from src.training.sac.policy import proposal_from_action
+from scripts.diagnose_sac_q_values import fork_environment, probe_ticks, observation_fingerprint
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.training.sac.collector import collect_step
+from autonav.training.sac.policy import proposal_from_action
 from tests.environment.test_womd_control import scene
 
 

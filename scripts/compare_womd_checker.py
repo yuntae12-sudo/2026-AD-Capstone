@@ -4,6 +4,7 @@
 Loads trusted local Git source, never downloads or changes the working tree.
 Both implementations receive the same real current state and raw proposals.
 """
+from autonav.paths import repository_root
 import argparse
 from dataclasses import asdict, fields
 import os
@@ -14,17 +15,12 @@ import types
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = repository_root()
 
 import numpy as np
-from src.environment.womd_control import control
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    route_reference_proposal,
-    scripted_proposal,
-)
-from src.scenarios.womd20 import parse_scenario
+from autonav.environment.womd_control import control
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal, scripted_proposal
+from autonav.scenarios.womd20 import parse_scenario
 from scripts.screen_womd_training import development_split, write_json
 
 
@@ -36,7 +32,7 @@ def historical(revision):
     loaded = {}
     for name in ("geometry", "control"):
         source = subprocess.check_output(
-            ["git", "show", f"{revision}:src/environment/womd_control/{name}.py"],
+            ["git", "show", f"{revision}:src/autonav/environment/womd_control/{name}.py"],
             cwd=ROOT,
             text=True,
         )

@@ -3,7 +3,7 @@
 
 Parses the plaintext "  update N: {...}" metric-dict lines already
 written to a W&B offline/online run's files/output.log (printed by
-src.training.trainer.run_training's own per-update logging -- this
+autonav.training.ppo.trainer.run_training's own per-update logging -- this
 script never touches W&B's API or binary .wandb format), and
 summarizes them into 4 quarters (updates 1-9, 10-18, 19-27, 28-36).
 

@@ -9,8 +9,8 @@ across multiple random valid (state, control) samples.
 import numpy as np
 import pytest
 
-from src.control import linearization, vehicle_model
-from src.control.mpc_types import MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE, MPC_DT_S
+from autonav.control.mpc import linearization, vehicle_model
+from autonav.control.mpc.mpc_types import MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE, MPC_DT_S
 
 EPS = 1e-6
 

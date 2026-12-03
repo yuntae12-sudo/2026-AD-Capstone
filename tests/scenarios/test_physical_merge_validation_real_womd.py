@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 from scripts.render_womd_gt_merge_rollouts import lane_xy, load_scenario, track_by_object_id
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.physical_merge_validation import TrackRole, validate_target_lane_track
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.physical_merge_validation import TrackRole, validate_target_lane_track
 
 
 ROOT = Path(__file__).resolve().parents[2]

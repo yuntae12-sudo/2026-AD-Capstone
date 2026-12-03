@@ -15,7 +15,7 @@ import pytest
 
 from scripts import sac_dashboard_data as data
 from scripts import sac_experiment as runner
-from scripts.serve_sac_dashboard import Handler
+from scripts.web.serve_sac_dashboard import Handler
 
 
 def write(path, obj):

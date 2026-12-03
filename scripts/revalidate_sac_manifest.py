@@ -9,8 +9,6 @@ import sys
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -23,11 +21,11 @@ def main():
         raise ValueError(
             "keep the same inventory directory for candidate paths/checksums"
         )
-    from src.training.sac.runtime import selected_scenes, versions, write_report
-    from src.training.sac.checkpoint import file_hash
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.environment.womd_control.geometry import ResetRejected
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.environment.womd_control.geometry import ResetRejected
+    from autonav.scenarios.womd20 import parse_scenario
 
     original = json.loads(args.input.read_text())
     rows = []

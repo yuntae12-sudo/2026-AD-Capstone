@@ -9,8 +9,6 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -29,7 +27,7 @@ def main():
     import tensorflow as tf
 
     tf.config.set_visible_devices([], "GPU")
-    from src.training.sac.runtime import collect_teacher, train_bc
+    from autonav.training.sac.runtime import collect_teacher, train_bc
 
     if args.stage == "collect":
         collect_teacher(

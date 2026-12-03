@@ -14,14 +14,10 @@ import numpy as np
 import pytest
 import yaml
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
-from src.environment.observation_builder import (
-    OBSERVATION_DIM,
-    OBSERVATION_FIELD_NAMES,
-    TTC_CAP_S,
-)
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.environment.its_merge.observation_builder import OBSERVATION_DIM, OBSERVATION_FIELD_NAMES, TTC_CAP_S
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 VALIDATION_DATASET_CONFIG_PATH = "configs/dataset_validation.yaml"
@@ -299,7 +295,7 @@ def test_behavior_executor_only_reads_documented_indices():
     import inspect
     import textwrap
 
-    from src.environment.behavior_action import BehaviorExecutor
+    from autonav.environment.its_merge.behavior_action import BehaviorExecutor
 
     source = textwrap.dedent(inspect.getsource(BehaviorExecutor.compute_objective))
     tree = ast.parse(source)

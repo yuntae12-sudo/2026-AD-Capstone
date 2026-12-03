@@ -2,10 +2,10 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Trajectory
-from src.planning.sac_residual_speed import ResidualSpeedBudget
-from src.planning.sac_command_reference import command_selector
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Trajectory
+from autonav.planning.references.sac_residual_speed import ResidualSpeedBudget
+from autonav.planning.references.sac_command_reference import command_selector
 
 
 def fixture():

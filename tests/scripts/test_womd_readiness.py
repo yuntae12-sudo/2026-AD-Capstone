@@ -7,8 +7,8 @@ import pytest
 from scripts.screen_womd_training import development_split, prefilter, summarize
 from scripts import screen_womd_training
 from scripts.benchmark_womd_control import timing
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.environment.womd_control.geometry import ResetRejected
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.environment.womd_control.geometry import ResetRejected
 from tests.environment.test_womd_control import scene
 
 

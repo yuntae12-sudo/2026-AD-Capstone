@@ -4,7 +4,7 @@
 Real data only. Two real artifacts are combined:
 
 1. The ACTUAL closed-loop executed trajectory: FsmPolicy
-   (src/environment/fsm_policy.py, the project's real rule-based
+   (src/autonav/environment/its_merge/fsm_policy.py, the project's real rule-based
    behavior-decision module) driving a real MergeEnvironment rollout
    step-by-step via the public reset()/step() API -- the same
    BehaviorExecutor + CommonDownstream (Frenet planner + LTV-MPC) path
@@ -13,7 +13,7 @@ Real data only. Two real artifacts are combined:
 
 2. The REAL per-action candidates at the decision frame where the FSM
    first commits to MERGE: this project's planner
-   (src.planning.frenet_planner.plan) generates exactly ONE candidate
+   (autonav.planning.frenet.frenet_planner.plan) generates exactly ONE candidate
    trajectory per BehaviorAction (confirmed: no multi-candidate search
    exists in this codebase) -- so "candidate paths" here means the 4
    real, actually-computed per-action candidates at that one frame
@@ -23,20 +23,18 @@ Real data only. Two real artifacts are combined:
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
-
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.environment.behavior_action import BehaviorAction, BehaviorExecutor
-from src.environment.fsm_policy import FsmPolicy
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.planning.frenet_planner import EgoKinematicState, FollowInputs, PlanRequest, load_planner_config, plan
-from src.visualization import style as _style
+from autonav.environment.its_merge.behavior_action import BehaviorAction, BehaviorExecutor
+from autonav.environment.its_merge.fsm_policy import FsmPolicy
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.planning.frenet.frenet_planner import EgoKinematicState, FollowInputs, PlanRequest, load_planner_config, plan
+from autonav.visualization import style as _style
 
 MANEUVER_ID = "training_tfexample.tfrecord-00000-of-01000#378__t18__237_456"
 MAX_STEPS = 100

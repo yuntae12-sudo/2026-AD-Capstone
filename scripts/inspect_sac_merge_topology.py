@@ -3,6 +3,7 @@
 
 This is a map/initial-state inventory, not policy execution or merge success.
 """
+from autonav.paths import repository_root
 import argparse
 from collections import Counter
 from datetime import datetime
@@ -15,14 +16,14 @@ import time
 from zoneinfo import ZoneInfo
 import numpy as np
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT));os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL','3')
+ROOT=repository_root()
+
 os.environ.setdefault('JAX_PLATFORMS','cpu')
-from src.scenarios.womd20 import raw_records,parse_scenario
-from src.scenarios.five_behavior_selection import development_split,logged_ego,LoggedCandidateProbe,describe_candidates
-from src.environment.womd_control.geometry import project,wrap,arc
-from src.environment.five_behavior.routes import merge_join
-from scripts.reselect_sac_five_behavior import provenance,write
+from autonav.scenarios.womd20 import raw_records, parse_scenario
+from autonav.scenarios.five_behavior_selection import development_split, logged_ego, LoggedCandidateProbe, describe_candidates
+from autonav.environment.womd_control.geometry import project, wrap, arc
+from autonav.environment.five_behavior.routes import merge_join
+from scripts.dataset.reselect_sac_five_behavior import provenance, write
 
 
 def main():

@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from scripts.sac_rejection_refresh import RejectionRefresh, refresh_spec
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def add(bank, i, *, valid=True, outcome=None, bootstrap=None, kind="main"):

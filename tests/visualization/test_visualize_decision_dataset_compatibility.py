@@ -1,6 +1,6 @@
 """Visualization <-> final MERGE Dataset checkpoint compatibility.
 
-scripts/visualize_ppo.py resolves a checkpoint's evaluation maneuvers
+scripts/visualization/visualize_ppo.py resolves a checkpoint's evaluation maneuvers
 through the checkpoint's own recorded dataset_schema_version, which
 must always be MERGE_DATASET_SCHEMA (the final canonical contract) --
 any other schema is a hard, clearly-reported error, since no other
@@ -12,12 +12,12 @@ import jax
 import numpy as np
 import pytest
 
-from scripts.visualize_ppo import _resolve_maneuvers
-from src.policies.ppo.networks import build_policy_network, build_value_network
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.checkpoint import CheckpointPayload, load_checkpoint, save_checkpoint
-from src.training.config import load_ppo_config
-from src.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
+from scripts.visualization.visualize_ppo import _resolve_maneuvers
+from autonav.decision.ppo.its_merge.networks import build_policy_network, build_value_network
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.checkpoint import CheckpointPayload, load_checkpoint, save_checkpoint
+from autonav.training.ppo.config import load_ppo_config
+from autonav.visualization.ppo_checkpoint_policy import restore_ppo_checkpoint
 
 REAL_SMOKE_CHECKPOINT = "outputs/checkpoints/smoke_seed0.pkl"
 
@@ -77,7 +77,7 @@ def test_genuine_schema_mismatch_still_fails(tmp_path):
 
 def test_decision_checkpoint_routes_through_decision_loader(monkeypatch, tmp_path):
     calls = []
-    import scripts.visualize_ppo as viz_mod
+    import scripts.visualization.visualize_ppo as viz_mod
 
     original = viz_mod.load_decision_dataset_maneuver_specs
 
@@ -111,8 +111,8 @@ def test_reward_v1_trace_fields_present_in_ppo_step_record():
     re-confirms the exact field names so a future refactor can't
     silently drop them."""
 
-    from src.visualization.ppo_rollout import PPOStepRecord
-    from src.visualization.trace_writer import TRACE_FIELDNAMES
+    from autonav.visualization.ppo_rollout import PPOStepRecord
+    from autonav.visualization.trace_writer import TRACE_FIELDNAMES
 
     reward_fields = {
         "reward_safety_component", "reward_progress_component",
@@ -125,7 +125,7 @@ def test_reward_v1_trace_fields_present_in_ppo_step_record():
 
 
 def test_decision_scope_split_train_excludes_validation():
-    from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
+    from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
 
     train_specs = load_decision_dataset_maneuver_specs("train")
     val_specs = load_decision_dataset_maneuver_specs("validation")
@@ -135,7 +135,7 @@ def test_decision_scope_split_train_excludes_validation():
 
 
 def test_unknown_dataset_schema_fails_clearly():
-    import scripts.visualize_ppo as viz_mod
+    import scripts.visualization.visualize_ppo as viz_mod
 
     class _FakeRestored:
         dataset_schema_version = "totally_unknown_schema_v99"
@@ -152,7 +152,7 @@ def test_checkpoint_scope_maneuver_ids_resolve_against_real_dataset(tmp_path):
     """A checkpoint whose config_snapshot names real TRAIN maneuver_ids
     resolves them all through the final decision-dataset loader."""
 
-    from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
+    from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
 
     real_ids = sorted(s.maneuver_id for s in load_decision_dataset_maneuver_specs("train"))[:5]
     checkpoint_path = _build_checkpoint(tmp_path, MERGE_DATASET_SCHEMA, maneuver_ids=real_ids)

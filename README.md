@@ -1,4 +1,40 @@
-# ITS-Merge-Decision
+# 2026-AD-Capstone
+
+현재 개발 대상은 **PPO → SAC → Seven-Fan → PD → Waymax**입니다.
+팀원 PPO의 최신 구현은 아직 합류하지 않았습니다. 현재 5행동 연결 검사는 임시 PPO
+입력을 사용하며 실제 팀원 PPO 통합·주행 성능 검증과 구분합니다.
+
+2026-12-03 Phase 1에서 구현 내용은 유지하고 소스를 `src/autonav/`로 옮겼습니다.
+기존 ITS 연구의 **4행동 PPO → Frenet → LTV-MPC**도 별도 경로로 보존합니다.
+
+기존 Conda 환경을 활성화한 뒤 저장소 루트에서 설치합니다. 수치 라이브러리는
+기존 requirements와 설치 환경을 유지합니다.
+
+```bash
+conda activate its-merge
+python -m pip install -e . --no-deps --no-build-isolation
+python scripts/training/train_sac_five_behavior.py --help
+python scripts/training/train_ppo.py --help
+JAX_PLATFORMS=cpu WANDB_MODE=offline python -m pytest tests/ -m 'not slow' -q
+node --test tests/web/*.cjs
+```
+
+- [현재 구조·이동표·실행 호환성](docs/architecture/framework.md)
+- [인계 가이드](docs/HANDOFF.md) · [협업 규약](docs/onboarding/collaboration.md)
+- [Phase 1 작업·검증 기록](docs/records/framework-phase1-20261203.md)
+
+과거 체크포인트는 소스 경로와 내용까지 검사합니다. 새 패키지에서 바로 재개하면
+검증에 실패할 수 있습니다. **해시 검사를 유지한 원본 소스 복원 명령**은
+[호환 실행 안내](docs/architecture/framework.md#과거-체크포인트와-실행)를 따릅니다.
+`configs/`, `data/`, 기존 `outputs/`의 위치와 원본은 유지합니다.
+
+---
+
+아래는 기존 ITS 연구 설명입니다. 당시 결과·명령 기록을 보존하며,
+현재 Capstone 5행동 구현과 혼동하지 않도록 구분합니다. 이전 `src.*` import와 주요
+루트 실행 명령은 호환 경로로 남아 있고, 새 개발은 위 패키지 경로를 사용합니다.
+
+## 기존 ITS-Merge-Decision 연구
 
 Research title:
 

@@ -2,9 +2,9 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_stop_feasibility import StopFeasibilityReference
-from src.environment.womd_control.control import Ego,PDMemory
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_stop_feasibility import StopFeasibilityReference
+from autonav.environment.womd_control.control import Ego, PDMemory
 
 
 class Reference:
@@ -89,7 +89,7 @@ def test_traffic_only_preserves_map_stop_entire_reference_and_objective(reasons,
 def test_pd_objective_option_keeps_traffic_scope_and_does_not_force_rest(configuration,finite):
     import json
     from pathlib import Path
-    from src.planning.sac_command_reference import command_selector
+    from autonav.planning.references.sac_command_reference import command_selector
     path=Path(__file__).parents[2]/'configs/experiments'/configuration
     selector=command_selector(json.loads(path.read_text()))
     wrapper=selector.restart

@@ -4,8 +4,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from src.training.sac.networks import Actor, Critic, correlation_matrix, sample_action
-from src.training.sac.learner import initialize, update_checked
+from autonav.training.sac.networks import Actor, Critic, correlation_matrix, sample_action
+from autonav.training.sac.learner import initialize, update_checked
 from tests.training.test_sac_learning import observation
 
 

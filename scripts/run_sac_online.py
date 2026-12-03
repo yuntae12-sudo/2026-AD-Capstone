@@ -19,8 +19,6 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -49,30 +47,15 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from src.contracts.planning import to_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.runtime import versions, write_report, selected_scenes
-    from src.training.sac.checkpoint import save_checkpoint, load_checkpoint, file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import update
-    from scripts.pure_sac_protocol import (
-        WARMUP,
-        expected_updates,
-        protocol_metadata,
-        require_synthetic_report,
-        validate_pure_state,
-        pure_update,
-    )
-    from scripts.sac_experiment_runtime import (
-        require_bc_checkpoint,
-        load_model,
-        model_proposer,
-        evaluate,
-        runner_hash,
-        restore_trace,
-        checkpoint_metadata,
-    )
+    from autonav.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.runtime import versions, write_report, selected_scenes
+    from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint, file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import update
+    from scripts.pure_sac_protocol import WARMUP, expected_updates, protocol_metadata, require_synthetic_report, validate_pure_state, pure_update
+    from scripts.sac_experiment_runtime import require_bc_checkpoint, load_model, model_proposer, evaluate, runner_hash, restore_trace, checkpoint_metadata
 
     if pure:
         version = versions(args.manifest)
@@ -106,10 +89,10 @@ def main():
     order, cursor, cycles = None, 0, 0
     with jax.default_device(learner_device):
         if pure:
-            from src.contracts.observation import CoreObservation
-            from src.training.sac.policy import tensor_observation
-            from src.training.sac.learner import initialize
-            from src.training.sac.replay import Replay
+            from autonav.contracts.observation import CoreObservation
+            from autonav.training.sac.policy import tensor_observation
+            from autonav.training.sac.learner import initialize
+            from autonav.training.sac.replay import Replay
 
             state = initialize(tensor_observation(CoreObservation.empty()), args.seed)
             replay = Replay(seed=args.seed, versions=version)

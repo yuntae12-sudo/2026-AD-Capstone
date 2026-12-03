@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/lane_geometry.py using synthetic geometry.
+"""Tests for src/autonav/scenarios/merge/lane_geometry.py using synthetic geometry.
 
 These tests do not depend on any WOMD tf_example fixture -- they build
 minimal ``RoadgraphPoints`` instances directly so lane reconstruction
@@ -10,14 +10,7 @@ import numpy as np
 import pytest
 from waymax.datatypes.roadgraph import RoadgraphPoints
 
-from src.scenarios.lane_geometry import (
-    ALL_LANE_TYPE_IDS,
-    compute_arc_length,
-    extract_lane_polylines,
-    nearest_lane_candidates,
-    project_point_to_polyline,
-    project_point_to_polyline_signed,
-)
+from autonav.scenarios.merge.lane_geometry import ALL_LANE_TYPE_IDS, compute_arc_length, extract_lane_polylines, nearest_lane_candidates, project_point_to_polyline, project_point_to_polyline_signed
 
 
 def _make_roadgraph_points(

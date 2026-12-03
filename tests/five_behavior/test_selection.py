@@ -1,9 +1,7 @@
 """Selection checks without simulator stepping or learned-policy evaluation."""
 import pytest
 
-from src.scenarios.five_behavior_selection import (
-    LoggedCandidateProbe, at_frame, describe_candidates, development_split,
-)
+from autonav.scenarios.five_behavior_selection import LoggedCandidateProbe, at_frame, describe_candidates, development_split
 from tests.five_behavior.scenes import scene
 
 

@@ -4,11 +4,9 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.environment.womd_control.interpolation import (
-    BASELINE, FIVE_POINT, interpolation_scope, first_knot_velocity_weights,
-)
-from src.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control
-from src.planning.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.environment.womd_control.interpolation import BASELINE, FIVE_POINT, interpolation_scope, first_knot_velocity_weights
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control
+from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 
 CASES=json.loads((Path(__file__).parents[1]/'fixtures/pd_first_reference_objective.json').read_text())
 

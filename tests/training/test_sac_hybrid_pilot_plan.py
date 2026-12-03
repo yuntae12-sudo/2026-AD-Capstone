@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import pytest
 
-from scripts import train_sac_hybrid_pilot as runner
+from scripts.training import train_sac_hybrid_pilot as runner
 
 
 def fixture(tmp_path,monkeypatch):

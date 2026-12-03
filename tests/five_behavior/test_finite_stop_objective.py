@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.planning.sac_finite_stop_objective import finite_stop_acceleration
+from autonav.planning.references.sac_finite_stop_objective import finite_stop_acceleration
 
 
 def test_zero_initial_acceleration_has_exact_finite_stop_integral():

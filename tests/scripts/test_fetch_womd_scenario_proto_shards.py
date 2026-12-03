@@ -12,12 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import pytest
 
-from scripts.fetch_womd_scenario_proto_shards import (
-    MAX_SHARDS_PER_RUN,
-    _parse_shard_list,
-    _remote_path,
-    main,
-)
+from scripts.fetch_womd_scenario_proto_shards import MAX_SHARDS_PER_RUN, _parse_shard_list, _remote_path, main
 
 
 def test_wildcard_shard_selection_rejected():

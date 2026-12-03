@@ -2,7 +2,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 from scripts.sac_failure_branches import FailureBranches
 
 

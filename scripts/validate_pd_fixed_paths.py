@@ -11,22 +11,10 @@ from pathlib import Path
 import sys
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
-from src.contracts.planning import (
-    ObservationToken,
-    WaypointProposal,
-    encode_waypoints,
-    future_times,
-)
-from src.environment.womd_control.control import (
-    Ego,
-    PDMemory,
-    Trajectory,
-    pd_control,
-    tracking_error,
-)
+from autonav.contracts.planning import ObservationToken, WaypointProposal, encode_waypoints, future_times
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control, tracking_error
 from scripts.screen_womd_training import write_json
 
 
@@ -162,11 +150,8 @@ def run_case(
 
 
 def run_real_fixed(proto):
-    from src.environment.womd_control.environment import (
-        SACPlanningEnvironment,
-        route_reference_proposal,
-    )
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal
+    from autonav.scenarios.womd20 import parse_scenario
     from scripts.screen_womd_training import development_split
 
     scenario = parse_scenario(proto.read_bytes())

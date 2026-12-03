@@ -1,4 +1,4 @@
-"""P4 tests for src.training.trainer.build_training_batch (docs/ppo/
+"""P4 tests for autonav.training.ppo.trainer.build_training_batch (docs/ppo/
 PPO_PLAN.md SS0.1/P4): the end-to-end rollout -> GAE ->
 masked-advantage-normalization -> PPO-ready batch dict.
 """
@@ -10,13 +10,13 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from src.policies.ppo import distribution
-from src.policies.ppo.loss import entropy_bonus, ppo_clipped_surrogate_loss
-from src.policies.ppo.networks import build_policy_network, build_value_network
-from src.policies.ppo.policy import PPOPolicy
-from src.training.config import load_ppo_config, load_reward_config
-from src.training.rollout import Transition, collect_episode_rollout
-from src.training.trainer import _exact_categorical_kl, build_training_batch, run_training
+from autonav.decision.ppo.its_merge import distribution
+from autonav.decision.ppo.its_merge.loss import entropy_bonus, ppo_clipped_surrogate_loss
+from autonav.decision.ppo.its_merge.networks import build_policy_network, build_value_network
+from autonav.decision.ppo.its_merge.policy import PPOPolicy
+from autonav.training.ppo.config import load_ppo_config, load_reward_config
+from autonav.training.ppo.rollout import Transition, collect_episode_rollout
+from autonav.training.ppo.trainer import _exact_categorical_kl, build_training_batch, run_training
 
 from tests.training.test_rollout import CAUSALITY_MANEUVER, SINGLE_MANEUVER, env  # noqa: F401
 
@@ -117,8 +117,8 @@ def test_run_training_is_real_not_a_stub(ppo_core, reward_config, env):
     train state with independent optax optimizers, so one is built
     fresh here the same way run_training's own dedicated tests do)."""
 
-    from src.policies.ppo.state import create_train_state
-    from src.training.seeding import make_seed_state
+    from autonav.decision.ppo.its_merge.state import create_train_state
+    from autonav.training.common.seeding import make_seed_state
     from tests.training.test_rollout import SINGLE_MANEUVER
 
     seed_state = make_seed_state(ppo_core["ppo_config"].seed)
@@ -149,7 +149,7 @@ def test_run_training_is_real_not_a_stub(ppo_core, reward_config, env):
 # ======================================================================
 # SS7.2 test B (loss-function level): masked frames must not affect the
 # REAL PPO policy loss / entropy / approx-KL / clip-fraction computed by
-# src.policies.ppo.loss, not merely the raw log_prob/action arrays.
+# autonav.decision.ppo.its_merge.loss, not merely the raw log_prob/action arrays.
 # ======================================================================
 
 

@@ -8,9 +8,9 @@ from urllib.request import urlopen
 
 import pytest
 
-from scripts.serve_sac_dashboard import Handler
-from src.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
-from src.visualization import five_behavior_trace as trace
+from scripts.web.serve_sac_dashboard import Handler
+from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+from autonav.visualization import five_behavior_trace as trace
 
 
 def write(path, value):
@@ -232,7 +232,7 @@ def test_smoke_update_boundary_is_explicit_inference_with_source_hash(tmp_path):
     root,uid=fixture(tmp_path)
     runner=Path(trace.__file__).resolve().parents[1]/'training/sac/five_behavior_runner.py'
     report=dict(mode='INTEGRATION_SMOKE_ONLY',status='COMPLETE',updates=1,
-        versions={'source_sha256':{'src/training/sac/five_behavior_runner.py':trace.digest(runner.read_bytes())}})
+        versions={'source_sha256':{'src/autonav/training/sac/five_behavior_runner.py':trace.digest(runner.read_bytes())}})
     ticks=[]; decisions=[]
     for tick,mode in enumerate(trace.MODES):
         ticks.append(dict(episode_uid=uid,tick=tick,command={'draft':{'maneuver':mode}}))
@@ -243,7 +243,7 @@ def test_smoke_update_boundary_is_explicit_inference_with_source_hash(tmp_path):
     assert value['after_tick']==4 and value['transition_ordinal']==5
     assert value['counts']=={m:1 for m in trace.MODES}
     assert value['evidence'].startswith('inferred_')
-    report['versions']['source_sha256']['src/training/sac/five_behavior_runner.py']='different'
+    report['versions']['source_sha256']['src/autonav/training/sac/five_behavior_runner.py']='different'
     assert trace.smoke_update_boundary(root,report) is None
 
 

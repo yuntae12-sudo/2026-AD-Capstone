@@ -9,9 +9,9 @@ import pytest
 from flax import serialization
 
 from scripts.sac_fixed_policy_critic import critic_evaluation_step
-from src.contracts.observation import CoreObservation
-from src.training.sac.learner import initialize, update
-from src.training.sac.replay import pack_observation, unpack_observation
+from autonav.contracts.observation import CoreObservation
+from autonav.training.sac.learner import initialize, update
+from autonav.training.sac.replay import pack_observation, unpack_observation
 
 
 @pytest.fixture

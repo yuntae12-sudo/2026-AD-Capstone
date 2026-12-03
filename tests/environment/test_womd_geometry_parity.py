@@ -4,19 +4,11 @@ import numpy as np
 import pytest
 from dataclasses import replace
 
-from src.environment.womd_control.geometry import box, contains_box, inside, project
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-)
-from src.contracts.planning import TerminalReason, ControlCommand, Source
-from src.environment.womd_control.control import (
-    Ego,
-    SceneObjects,
-    CheckResult,
-    _scene_check,
-)
-from src.environment.womd_control.geometry import overlaps
+from autonav.environment.womd_control.geometry import box, contains_box, inside, project
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal
+from autonav.contracts.planning import TerminalReason, ControlCommand, Source
+from autonav.environment.womd_control.control import Ego, SceneObjects, CheckResult, _scene_check
+from autonav.environment.womd_control.geometry import overlaps
 from tests.environment.test_womd_control import scene
 
 

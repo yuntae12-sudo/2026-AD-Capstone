@@ -15,7 +15,7 @@ used for outputs/merge_v2_calibration/human_review_rollouts) and recompute a
 REAL oriented-bounding-box overlap / center-distance / clearance using
 Waymax's own geometry primitives (waymax.utils.geometry.has_overlap /
 compute_pairwise_overlaps), which the environment's own OverlapMetric already
-uses for live collision/termination signaling (src/environment/termination.py)
+uses for live collision/termination signaling (src/autonav/environment/its_merge/termination.py)
 -- this audit does not reimplement a new SAT test.
 
 This produces a `diagnostic_verdict` per candidate:
@@ -37,11 +37,9 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 from waymax.utils import geometry as waymax_geometry
 
-from src.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config
+from autonav.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config
 
 TRAIN_EVIDENCE = "data/manifests/evidence_training.jsonl"
 DECISION_AUDIT_CSV = "outputs/merge_v2_decision_audit/training_decision_relevance.csv"

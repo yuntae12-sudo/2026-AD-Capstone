@@ -11,8 +11,6 @@ os.environ.setdefault('JAX_PLATFORMS','cuda,cpu')
 os.environ.setdefault('JAX_ENABLE_X64','true')
 os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE','false')
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL','3')
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-
 
 def discounted_terms(reward,ell,index,alpha,delta_ticks=1):
     if delta_ticks != 1:
@@ -37,19 +35,19 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.learner import initialize
-    from src.training.sac.networks import Actor,sample_action,observation_speed
-    from src.training.sac.policy import Policy,tensor_observation,proposal_from_action
-    from src.training.sac.replay import Replay,pack_observation
-    from src.training.sac.collector import collect_step
-    from src.training.sac.runtime import versions,selected_scenes,write_report
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from scripts.sac_diagnostic_critic import diagnostic_critic,critic_factory_hash
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.networks import Actor, sample_action, observation_speed
+    from autonav.training.sac.policy import Policy, tensor_observation, proposal_from_action
+    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from scripts.sac_diagnostic_critic import diagnostic_critic, critic_factory_hash
     from scripts.sac_early_moving_diagnostic_audit import audit
-    from scripts.diagnose_sac_q_values import fork_environment,observation_fingerprint
+    from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     version=versions(args.manifest)
     source=json.loads((args.diagnostic/'report.json').read_text())
     origin=json.loads((args.states_from/'report.json').read_text())

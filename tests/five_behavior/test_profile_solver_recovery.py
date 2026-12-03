@@ -2,7 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from src.planning import sac_pd_reference_v11 as profile
+from autonav.planning.references import sac_pd_reference_v11 as profile
 
 
 def test_real_next_anchor_problem_remains_feasible():

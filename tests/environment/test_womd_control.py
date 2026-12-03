@@ -8,35 +8,11 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from src.contracts.planning import (
-    CommandRequest,
-    ContractError,
-    ExecutionRequest,
-    Maneuver,
-    Source,
-    TerminalReason,
-    decode_waypoints,
-)
-from src.environment.womd_control.control import (
-    Ego,
-    PDMemory,
-    Trajectory,
-    advance,
-    pd_control,
-    tracking_error,
-)
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-    route_reference_proposal,
-)
-from src.environment.womd_control.geometry import (
-    ResetRejected,
-    box,
-    contains_box,
-    overlaps,
-)
-from src.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+from autonav.contracts.planning import CommandRequest, ContractError, ExecutionRequest, Maneuver, Source, TerminalReason, decode_waypoints
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, advance, pd_control, tracking_error
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal, route_reference_proposal
+from autonav.environment.womd_control.geometry import ResetRejected, box, contains_box, overlaps
+from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
 
 
 def scene():
@@ -422,7 +398,7 @@ def test_virtual_model_matches_installed_waymax_with_velocity_heading_mismatch()
     import jax
     import jax.numpy as jnp
     from waymax import datatypes, dynamics
-    from src.scenarios.womd20 import scenario_to_waymax
+    from autonav.scenarios.womd20 import scenario_to_waymax
 
     state, _ = scenario_to_waymax(scene())
     trajectory = jax.tree_util.tree_map(lambda x: x[:1, :1], state.log_trajectory)

@@ -2,13 +2,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from src.training.sac.learner import (
-    gradient_norm,
-    clip_gradients,
-    initialize,
-    update_checked,
-)
-from src.training.sac.networks import Critic
+from autonav.training.sac.learner import gradient_norm, clip_gradients, initialize, update_checked
+from autonav.training.sac.networks import Critic
 from tests.training.test_sac_learning import observation
 
 

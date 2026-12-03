@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Analyze saved Rule/SAC restart traces. Never executes a policy or simulator."""
+from autonav.paths import repository_root
 import argparse
 from collections import Counter
 import csv
@@ -9,12 +10,12 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
+
 import numpy as np
-from src.visualization.sac_evidence import require_paired
-from src.environment.womd_control.control import Trajectory
-from src.environment.womd_control.geometry import box,overlaps
+from autonav.visualization.sac_evidence import require_paired
+from autonav.environment.womd_control.control import Trajectory
+from autonav.environment.womd_control.geometry import box, overlaps
 
 
 def read(path):return json.loads(Path(path).read_text())

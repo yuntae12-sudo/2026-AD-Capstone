@@ -1,4 +1,4 @@
-"""Tests for src/environment/merge_environment.py -- the Stage B-1
+"""Tests for src/autonav/environment/its_merge/merge_environment.py -- the Stage B-1
 Environment Core.
 
 Unlike the rest of tests/scenarios/ and tests/environment/, these
@@ -18,8 +18,8 @@ and the shards it points to are not present locally.
 import numpy as np
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.merge_environment import MergeEnvironment, ManeuverSpec
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.merge_environment import MergeEnvironment, ManeuverSpec
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 
@@ -397,7 +397,7 @@ def test_horizon_truncation_fires_when_nothing_else_terminates(monkeypatch):
     assuming it equals the bare monkeypatched constant.
     """
 
-    import src.environment.merge_environment as merge_environment_module
+    import autonav.environment.its_merge.merge_environment as merge_environment_module
 
     monkeypatch.setattr(
         merge_environment_module, "MAX_EPISODE_HORIZON_FRAMES", 3

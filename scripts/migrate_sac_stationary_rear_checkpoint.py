@@ -4,6 +4,7 @@
 Only two audited source changes are allowed. Model/optimizer bytes, replay NPY
 members, counters and RNG stay unchanged. Originals are never rewritten.
 """
+from autonav.paths import repository_root
 import argparse
 import copy
 import hashlib
@@ -17,13 +18,13 @@ import tempfile
 import zipfile
 import numpy as np
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
+
 PATCHES={
-    'src/environment/five_behavior/mapped_rear.py':(
+    'src/autonav/environment/five_behavior/mapped_rear.py':(
         '7c74fbe30df8ea149b9df767709dc89c0e90875be8387c890208aee9e3b6da5a',
         '8c3bed5671d12b6a061e26ee37a26ccfd7aad3a7c3e259d4831b5ef703854cfa'),
-    'src/environment/five_behavior/reactive_rear.py':(
+    'src/autonav/environment/five_behavior/reactive_rear.py':(
         '7851b5e7ea49e4c92c3cb519aa1b60ff68be41468fc83e8925755af571af9d16',
         'ce0a6a5b656d14f17c056e00c4f3b35d03c03ce112a21e079d74a6c16aa6deff'),
 }
@@ -110,8 +111,8 @@ def main():
     for key in ('checkpoint','configuration','manifest','output'):p.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args()
     os.environ['JAX_PLATFORMS']='cpu';os.environ['JAX_ENABLE_X64']='true'
-    from scripts.train_sac_five_behavior import resolve_checkpoint
-    from src.training.sac.five_behavior_runner import prepare
+    from scripts.training.train_sac_five_behavior import resolve_checkpoint
+    from autonav.training.sac.five_behavior_runner import prepare
     _,_,versions,_=prepare(a.configuration,a.manifest)
     source=resolve_checkpoint(a.checkpoint)
     migrate(source,a.output,versions)

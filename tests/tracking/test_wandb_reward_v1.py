@@ -11,8 +11,8 @@ import os
 
 os.environ["WANDB_MODE"] = "offline"
 
-from src.tracking.wandb_logger import MINIMUM_METRICS, OPTIONAL_PROVENANCE_KEYS, WandbLogger  # noqa: E402
-from src.training.provenance import build_wandb_provenance_config, load_dataset_provenance  # noqa: E402
+from autonav.training.common.tracking.wandb_logger import MINIMUM_METRICS, OPTIONAL_PROVENANCE_KEYS, WandbLogger  # noqa: E402
+from autonav.training.common.provenance import build_wandb_provenance_config, load_dataset_provenance  # noqa: E402
 
 
 def _minimal_v1_config():
@@ -128,7 +128,7 @@ def test_provenance_not_hardcoded_a_second_time():
 
     import inspect
 
-    from src.training import provenance as provenance_module
+    from autonav.training.common import provenance as provenance_module
 
     source = inspect.getsource(provenance_module)
     with open("data/manifests/freeze.json", encoding="utf-8") as f:

@@ -2,21 +2,8 @@ import types
 
 import numpy as np
 
-from src.scenarios.merge_v2 import (
-    InteractionEvidence,
-    ManeuverType,
-    REJECT_CUT_IN_NOT_TOPOLOGY_MERGE,
-    REJECT_DIVERGE,
-    REJECT_GAP_ORDER_NOT_PERSISTENT,
-    REJECT_MAP_ARTIFACT,
-    REJECT_NO_INTERACTION,
-    REJECT_SERIAL_CONTINUATION,
-    REVIEW_AMBIGUOUS_TOPOLOGY,
-    TopologyEvidence,
-    V2Decision,
-    classify_v2_merge,
-)
-from src.scenarios.scenario_proto_loader import iter_scenario_protobufs, scenario_to_topology
+from autonav.scenarios.merge.merge_v2 import InteractionEvidence, ManeuverType, REJECT_CUT_IN_NOT_TOPOLOGY_MERGE, REJECT_DIVERGE, REJECT_GAP_ORDER_NOT_PERSISTENT, REJECT_MAP_ARTIFACT, REJECT_NO_INTERACTION, REJECT_SERIAL_CONTINUATION, REVIEW_AMBIGUOUS_TOPOLOGY, TopologyEvidence, V2Decision, classify_v2_merge
+from autonav.scenarios.scenario_proto_loader import iter_scenario_protobufs, scenario_to_topology
 import pytest
 
 
@@ -264,7 +251,7 @@ def test_iter_scenario_protobufs_preserves_gcs_uri_double_slash():
     remote-shard read while never surfacing on a local path. The path
     must reach ``tf.data.TFRecordDataset`` as the exact string given."""
 
-    import src.scenarios.scenario_proto_loader as loader
+    import autonav.scenarios.scenario_proto_loader as loader
 
     captured = []
 

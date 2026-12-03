@@ -6,8 +6,8 @@ action-index mapping regression (SS11), which must hold unconditionally
 since it is a pure constant, not algorithm logic.
 """
 
-from src.environment.behavior_action import BehaviorAction
-from src.policies.ppo import distribution, loss, networks, policy, state
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.decision.ppo.its_merge import distribution, loss, networks, policy, state
 
 
 def test_networks_module_imports():

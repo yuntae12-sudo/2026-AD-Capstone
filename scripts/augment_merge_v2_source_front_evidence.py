@@ -34,12 +34,10 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from src.scenarios.dataset_builder import reconstruct_transition
-from src.scenarios.lane_assignment import load_lane_assignment_config
-from src.scenarios.scenario_features import extract_interaction_features, load_agent_selection_config
-from src.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config
+from autonav.scenarios.merge.dataset_builder import reconstruct_transition
+from autonav.scenarios.merge.lane_assignment import load_lane_assignment_config
+from autonav.scenarios.merge.scenario_features import extract_interaction_features, load_agent_selection_config
+from autonav.scenarios.scenario_loader import build_waymax_config, iter_scenarios, load_dataset_config
 
 PHASE1_CONFIG = "configs/merge.yaml"
 OUT_DIR = Path("outputs/merge_v2_decision_audit_v2")

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """User-operated verification/data inspection. Never starts training automatically."""
+from autonav.paths import repository_root
 import argparse
 from datetime import datetime
 import hashlib
@@ -12,8 +13,8 @@ import time
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
+
 CONFIG=ROOT/'configs/experiments/sac_five_behavior_v1.json'
 
 
@@ -38,8 +39,8 @@ def provenance():
     paths=[CONFIG,Path(__file__).resolve(),ROOT/'requirements-five-behavior.txt']
     paths.extend(ROOT/p for p in ['requirements.txt','tests/contracts/test_planning.py',
                                   'tests/environment/test_womd_control.py'])
-    for directory in ['src/environment/five_behavior','src/environment/womd_control',
-                      'src/contracts','src/training/sac','tests/five_behavior']:
+    for directory in ['src/autonav/environment/five_behavior','src/autonav/environment/womd_control',
+                      'src/autonav/contracts','src/autonav/training/sac','tests/five_behavior']:
         paths.extend(sorted((ROOT/directory).glob('*.py')))
     return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 
@@ -142,11 +143,11 @@ def inventory(args):
     """Explicit user-run real-scene eligibility scan. No policy steps or learning."""
     os.environ.update(JAX_PLATFORMS=args.platform,JAX_ENABLE_X64='true',
                       XLA_PYTHON_CLIENT_PREALLOCATE='false')
-    from src.training.sac.runtime import selected_scenes
-    from src.scenarios.womd20 import parse_scenario
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-    from src.environment.womd_control.geometry import sample,project,ResetRejected
-    from src.contracts.planning import Maneuver
+    from autonav.training.sac.runtime import selected_scenes
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.womd_control.geometry import sample, project, ResetRejected
+    from autonav.contracts.planning import Maneuver
     import numpy as np
     out=new_output(args.output)
     report=dict(status='RUNNING',scope='FIVE_BEHAVIOR_RESET_INVENTORY',qualified=False,
@@ -173,7 +174,7 @@ def inventory(args):
                         record=dict(scene_id=sid,split=split,mode=mode.value,eligible=enabled,
                             cached_proto=str(path),raw_sha256=sha(path),group_id=row['group_id'])
                         if enabled:
-                            from src.contracts.planning import to_wire
+                            from autonav.contracts.planning import to_wire
                             record['command']=to_wire(e.candidates()[mode][0])
                         else:record['reason']='NO_VALID_CURRENT_COMMAND'
                         report['rows'].append(record)

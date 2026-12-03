@@ -4,8 +4,8 @@ behavioral tests for that live in ``tests/rewards/test_merge_reward.py``.
 This file only confirms module structure/imports.
 """
 
-from src.rewards import merge_reward, reward_wrapper
-from src.training.config import load_reward_config
+from autonav.environment.its_merge.rewards import merge_reward, reward_wrapper
+from autonav.training.ppo.config import load_reward_config
 
 
 def test_merge_reward_module_imports():

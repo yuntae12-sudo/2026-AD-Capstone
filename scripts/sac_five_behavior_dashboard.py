@@ -1,11 +1,12 @@
 """Read-only five-behavior dashboard adapter. No learner/Waymax imports."""
+from autonav.paths import repository_root, entrypoint_paths
 from datetime import datetime
 import json
 from pathlib import Path
 import time
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 MODES = ('KEEP', 'FOLLOW', 'MERGE', 'AVOID', 'STOP')
 RUN_MODES = ('JOINT_TRAINING', 'INTEGRATION_SMOKE_ONLY')
 
@@ -57,7 +58,7 @@ def process_matches(report, output, allowed=('smoke', 'train', 'resume', 'evalua
         out = next((a.split('=', 1)[1] for a in args[index:] if a.startswith('--output=')), None)
         if out is None:
             out = args[args.index('--output', index)+1]
-        return (script == ROOT/'scripts/train_sac_five_behavior.py' and args[index+1] in allowed
+        return (script in entrypoint_paths(ROOT, 'train_sac_five_behavior.py') and args[index+1] in allowed
                 and (info['cwd']/out).resolve() == Path(output).resolve())
     except (StopIteration, IndexError, ValueError):
         return False

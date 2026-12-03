@@ -5,11 +5,9 @@ import copy
 import numpy as np
 import pytest
 
-from scripts.sac_diagnostic_sampling import (
-    draw_indices, indices_hash, report_sampling_mode, sample_recent, sampling_spec,
-)
+from scripts.sac_diagnostic_sampling import draw_indices, indices_hash, report_sampling_mode, sample_recent, sampling_spec
 from scripts.audit_sac_replay_coverage import sampling_exposure
-from src.training.sac.replay import Replay
+from autonav.training.sac.replay import Replay
 
 
 def replay_fixture(size=300, seed=7):

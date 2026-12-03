@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from flax import serialization
 
-from scripts import train_sac_hybrid_pilot as runner
+from scripts.training import train_sac_hybrid_pilot as runner
 
 
 def prepared(tmp_path, monkeypatch):

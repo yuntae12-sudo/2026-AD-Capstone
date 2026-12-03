@@ -5,7 +5,7 @@ The triangle-inequality estimate is sampled, not a proof of feasibility; the
 unchanged seven-candidate/full swept checker still decides acceptance.
 """
 import numpy as np
-from src.contracts.planning import Maneuver
+from autonav.contracts.planning import Maneuver
 
 
 class ResidualSpeedBudget:

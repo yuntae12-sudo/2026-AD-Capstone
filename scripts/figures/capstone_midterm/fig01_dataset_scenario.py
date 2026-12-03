@@ -10,7 +10,7 @@ Waymax scene state at the maneuver's own merge_start_frame, and plots:
   - merge (target) lane centerline
   - ego vehicle
   - the real target-lane Front/Rear vehicles, identified via the
-    SAME src.scenarios.scenario_features.find_target_lane_front_rear
+    SAME autonav.scenarios.merge.scenario_features.find_target_lane_front_rear
     function the production 14D observation builder uses (never a
     manual/approximate reselection).
 
@@ -20,18 +20,16 @@ No synthetic trajectories, no placeholder vehicles.
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
-
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.environment.full_split_evaluator import load_decision_dataset_maneuver_specs
-from src.environment.merge_environment import MergeEnvironment
-from src.scenarios.scenario_features import find_target_lane_front_rear
-from src.visualization import style as _style
+from autonav.environment.its_merge.full_split_evaluator import load_decision_dataset_maneuver_specs
+from autonav.environment.its_merge.merge_environment import MergeEnvironment
+from autonav.scenarios.merge.scenario_features import find_target_lane_front_rear
+from autonav.visualization import style as _style
 
 MANEUVER_ID = "training_tfexample.tfrecord-00000-of-01000#378__t18__237_456"
 OUTPUT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..",
@@ -71,7 +69,7 @@ def main():
     width = np.asarray(traj.width)[:, 0]
     valid = np.asarray(traj.valid)[:, 0].astype(bool)
 
-    from src.scenarios.lane_geometry import project_point_to_polyline_signed
+    from autonav.scenarios.merge.lane_geometry import project_point_to_polyline_signed
     ego_s = project_point_to_polyline_signed(target_poly, ego_x, ego_y)["arc_length_m"]
 
     front_id, _front_s, rear_id, _rear_s = find_target_lane_front_rear(

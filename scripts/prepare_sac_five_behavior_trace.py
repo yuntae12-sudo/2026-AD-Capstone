@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Export completed five-behavior episodes for offline analysis/web playback."""
+from autonav.paths import repository_root
 import argparse
 import json
 from pathlib import Path
 import sys
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-from src.visualization.five_behavior_trace import build,index,sources
+ROOT=repository_root()
+
+from autonav.visualization.five_behavior_trace import build, index, sources
 
 
 def write(path,value):

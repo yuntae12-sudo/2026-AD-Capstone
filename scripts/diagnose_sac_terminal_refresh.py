@@ -16,8 +16,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -121,17 +119,17 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from src.training.sac.runtime import versions, selected_scenes, write_report
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.networks import Actor, Critic
-    from src.training.sac.learner import initialize, update
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.collector import collect_step
-    from src.contracts.observation import CoreObservation
-    from src.contracts.planning import to_wire
-    from src.scenarios.womd20 import parse_scenario
-    from src.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.networks import Actor, Critic
+    from autonav.training.sac.learner import initialize, update
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.collector import collect_step
+    from autonav.contracts.observation import CoreObservation
+    from autonav.contracts.planning import to_wire
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from scripts.sac_experiment_runtime import model_proposer
     from scripts.sac_diagnostic_critic import diagnostic_critic, critic_factory_hash
     from scripts.sac_diagnostic_actor import diagnostic_actor, actor_factory_hash
@@ -197,9 +195,7 @@ def main():
         init_mode = variant.get("critic_action_kernel_init", "standard")
         initialization_hash = None
         if init_mode == "zero":
-            from scripts.sac_critic_initialization import (
-                zero_critic_action_initialization,
-            )
+            from scripts.sac_critic_initialization import zero_critic_action_initialization
 
             state = zero_critic_action_initialization(state)
             initialization_hash = file_hash(

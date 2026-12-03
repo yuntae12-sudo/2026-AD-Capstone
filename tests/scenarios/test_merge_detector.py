@@ -1,4 +1,4 @@
-"""Tests for src/scenarios/merge_detector.py using synthetic geometry.
+"""Tests for src/autonav/scenarios/merge/merge_detector.py using synthetic geometry.
 
 Covers the minimum topology cases from the project plan (Commit D
 section 23, later hardened into a three-way ACCEPT/REJECT/REVIEW model
@@ -11,20 +11,9 @@ crossing lane, and weak/ambiguous convergence.
 import numpy as np
 import pytest
 
-from src.scenarios.lane_assignment import LaneTransition
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.merge_detector import (
-    REJECT_HEADING_MISMATCH,
-    REJECT_INSUFFICIENT_CONVERGENCE,
-    REJECT_PARALLEL_LANE_CHANGE,
-    REVIEW_AMBIGUOUS_SERIAL_OR_MERGE,
-    REJECT_SERIAL_CONTINUATION,
-    MergeDecision,
-    MergeTopologyConfig,
-    compute_merge_start_end_s,
-    compute_remaining_merge_distance,
-    detect_merge,
-)
+from autonav.scenarios.merge.lane_assignment import LaneTransition
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.merge_detector import REJECT_HEADING_MISMATCH, REJECT_INSUFFICIENT_CONVERGENCE, REJECT_PARALLEL_LANE_CHANGE, REVIEW_AMBIGUOUS_SERIAL_OR_MERGE, REJECT_SERIAL_CONTINUATION, MergeDecision, MergeTopologyConfig, compute_merge_start_end_s, compute_remaining_merge_distance, detect_merge
 
 DEFAULT_CONFIG = MergeTopologyConfig(
     max_source_end_distance_m=15.0,

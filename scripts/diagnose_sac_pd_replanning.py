@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Synthetic straight-line replanning diagnostic, not WOMD performance."""
+from autonav.paths import repository_root
 import argparse
 import json
 from pathlib import Path
 import sys
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+ROOT=repository_root()
 
 
 def main():
@@ -14,10 +15,10 @@ def main():
     if a.output.exists():p.error('use a new output path')
     import numpy as np
     from types import SimpleNamespace as NS
-    from src.contracts.planning import Maneuver
-    from src.environment.womd_control.control import Ego,PDMemory,Trajectory,pd_control,advance
-    from src.planning.sac_command_reference import _reference
-    from src.planning.sac_pd_reference import pd_profile,pd_reference_speed
+    from autonav.contracts.planning import Maneuver
+    from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control, advance
+    from autonav.planning.references.sac_command_reference import _reference
+    from autonav.planning.references.sac_pd_reference import pd_profile, pd_reference_speed
     arms=[]
     for method in ('reset_ramp','pd_aware'):
         ego=Ego(np.zeros(2),np.array([10.,0.]),np.zeros(2),True,0.,4.,2.)

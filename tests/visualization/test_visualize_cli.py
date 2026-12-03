@@ -1,4 +1,4 @@
-"""Tests for scripts/visualize_ppo.py's CLI argument
+"""Tests for scripts/visualization/visualize_ppo.py's CLI argument
 wiring (PPO Visualization Default-5 Extension, task spec Section 9):
 --scan-only/--render-all mutual exclusivity, and that an explicit
 --maneuver-ids scope is never truncated by the default per-outcome

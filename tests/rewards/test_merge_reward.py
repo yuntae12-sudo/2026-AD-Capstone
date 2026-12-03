@@ -1,10 +1,10 @@
 """Final reward targeted tests (behavioral coverage for
-src/rewards/merge_reward.py's Terminal+Safety+Progress+Decision reward
+src/autonav/environment/its_merge/rewards/merge_reward.py's Terminal+Safety+Progress+Decision reward
 and its RewardDecisionCost.enabled on/off contract).
 
 A minimal 14-length observation list is used throughout (mirrors
-src.environment.observation_builder.OBSERVATION_FIELD_NAMES's order),
-never importing src.environment (same constraint as merge_reward.py
+autonav.environment.its_merge.observation_builder.OBSERVATION_FIELD_NAMES's order),
+never importing autonav.environment (same constraint as merge_reward.py
 itself).
 """
 
@@ -15,12 +15,12 @@ import math
 
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.environment.termination import TerminationReason
-from src.rewards import merge_reward
-from src.rewards.merge_reward import compute_reward, compute_reward_breakdown
-from src.rewards.reward_wrapper import MergeRewardWrapper
-from src.training.config import load_reward_config
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.environment.its_merge.termination import TerminationReason
+from autonav.environment.its_merge.rewards import merge_reward
+from autonav.environment.its_merge.rewards.merge_reward import compute_reward, compute_reward_breakdown
+from autonav.environment.its_merge.rewards.reward_wrapper import MergeRewardWrapper
+from autonav.training.ppo.config import load_reward_config
 
 REWARD_CONFIG_V1 = load_reward_config("configs/reward.yaml")
 # RewardDecisionCost.enabled=True variant (the flag's "on" state) --
@@ -211,12 +211,12 @@ def test_ttc_negative_masked():
 def test_safety_mask_semantics_audit_against_upstream_ttc_source():
     """CASE A verification (this session's correctness patch): asserts
     the actual upstream fact this module's masking rule depends on --
-    that src.scenarios.scenario_features._compute_ttc has NO branch
+    that autonav.scenarios.merge.scenario_features._compute_ttc has NO branch
     that can produce a genuine (non-sentinel) finite TTC when
     gap_m<=0.0. If this ever changes upstream, this test must fail
     before the reward's masking rule silently becomes stale."""
 
-    from src.scenarios.scenario_features import _compute_ttc
+    from autonav.scenarios.merge.scenario_features import _compute_ttc
 
     for closing_speed in (-5.0, 0.0, 0.001, 1.0, 100.0):
         for gap in (-10.0, -0.001, 0.0):
@@ -750,14 +750,14 @@ def test_unrecognized_termination_reason_rejected():
 
 def test_reward_module_does_not_reimplement_termination_detection():
     """Code-level check: merge_reward.py must not import anything from
-    src.environment (it must consume only the already-computed
+    autonav.environment (it must consume only the already-computed
     termination_reason string/enum handed to it, not re-derive
     success/collision/offroad/timeout by importing the environment's
     own detection machinery).
 
     Checks actual import statements (not every substring occurrence) --
     the module docstring/comments legitimately mention
-    ``src.environment.observation_builder`` by name (to document which
+    ``autonav.environment.its_merge.observation_builder`` by name (to document which
     observation indices its local mirrored constants correspond to)
     without importing it; a plain substring check would false-positive
     on that prose."""
@@ -770,7 +770,7 @@ def test_reward_module_does_not_reimplement_termination_detection():
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported_modules.add(node.module)
 
-    assert not any(m == "src.environment" or m.startswith("src.environment.") for m in imported_modules)
+    assert not any(m == "autonav.environment" or m.startswith("autonav.environment.") for m in imported_modules)
     assert not any(m == "waymax" or m.startswith("waymax.") for m in imported_modules)
 
     # Signature-level check: compute_reward takes termination_reason

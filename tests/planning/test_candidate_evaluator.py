@@ -1,4 +1,4 @@
-"""Stage 3-C tests for src/planning/candidate_evaluator.py.
+"""Stage 3-C tests for src/autonav/planning/frenet/candidate_evaluator.py.
 
 Synthetic straight/curved references. Focused on the explicit
 feasibility/collision status contract: OK, PLANNER_INFEASIBLE,
@@ -10,21 +10,11 @@ into different geometry.
 import numpy as np
 import pytest
 
-from src.planning.candidate_evaluator import (
-    CollisionLimits,
-    CurrentAgentState,
-    FeasibilityLimits,
-    PlannerStatus,
-    check_collision,
-    evaluate_candidate,
-)
-from src.planning.candidate_generator import (
-    generate_keep_candidate,
-    generate_stop_candidate,
-)
-from src.planning.frenet_types import FrenetPath, FrenetState
-from src.planning.reference import ReferenceLine
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.planning.frenet.candidate_evaluator import CollisionLimits, CurrentAgentState, FeasibilityLimits, PlannerStatus, check_collision, evaluate_candidate
+from autonav.planning.frenet.candidate_generator import generate_keep_candidate, generate_stop_candidate
+from autonav.planning.frenet.frenet_types import FrenetPath, FrenetState
+from autonav.planning.frenet.reference import ReferenceLine
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 HORIZON_S = 3.0
 DT_S = 0.1
@@ -193,7 +183,7 @@ def test_reference_construction_failure_surfaces_as_invalid_reference():
     # producing a garbage reference, and that a caller mapping that
     # into INVALID_REFERENCE is straightforward (exercised end-to-end
     # in test_frenet_planner.py).
-    from src.planning.reference import InvalidReferenceGeometryError
+    from autonav.planning.frenet.reference import InvalidReferenceGeometryError
 
     degenerate_xy = np.array([[0.0, 0.0]])
     polyline = _make_polyline(degenerate_xy)
@@ -204,6 +194,6 @@ def test_reference_construction_failure_surfaces_as_invalid_reference():
 def test_check_collision_returns_none_when_no_agents(straight_ref):
     ego = FrenetState(s=10.0, s_d=15.0, s_dd=0.0, d=0.0, d_d=0.0, d_dd=0.0)
     path, _ = generate_keep_candidate(ego, 15.0, HORIZON_S, DT_S)
-    from src.planning.candidate_evaluator import _frenet_path_to_cartesian
+    from autonav.planning.frenet.candidate_evaluator import _frenet_path_to_cartesian
     cart = _frenet_path_to_cartesian(path, straight_ref)
     assert check_collision(cart, [], DEFAULT_COLLISION_LIMITS) is None

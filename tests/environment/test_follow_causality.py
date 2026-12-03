@@ -9,11 +9,8 @@ source_front_present==1.0 with gap=4.52m at its own reset frame,
 making it a genuine real-environment case for this check.
 """
 
-from src.environment.behavior_action import (
-    NOMINAL_CRUISE_SPEED_MPS,
-    BehaviorAction,
-)
-from src.environment.merge_environment import ManeuverSpec, MergeEnvironment
+from autonav.environment.its_merge.behavior_action import NOMINAL_CRUISE_SPEED_MPS, BehaviorAction
+from autonav.environment.its_merge.merge_environment import ManeuverSpec, MergeEnvironment
 
 DATASET_CONFIG_PATH = "configs/dataset.yaml"
 

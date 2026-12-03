@@ -6,9 +6,8 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.visualization.sac_fan import annotate_fan_episode
-from src.visualization.sac_rollout import require_paired
+from autonav.visualization.sac_fan import annotate_fan_episode
+from autonav.visualization.sac_rollout import require_paired
 
 
 def main():

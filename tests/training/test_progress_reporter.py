@@ -1,4 +1,4 @@
-"""Tests for src/training/progress_reporter.py.
+"""Tests for src/autonav/training/common/progress_reporter.py.
 
 Display-only terminal UX: pure formatting/arithmetic, no PPO/GAE/RNG/
 sampler/checkpoint/W&B/reward/environment dependency. Verifies the
@@ -11,13 +11,7 @@ import time
 
 import pytest
 
-from src.training.progress_reporter import (
-    ProgressReporter,
-    compute_snapshot,
-    format_avg_per_update,
-    format_hms,
-    format_progress_line,
-)
+from autonav.training.common.progress_reporter import ProgressReporter, compute_snapshot, format_avg_per_update, format_hms, format_progress_line
 
 
 def test_format_hms_basic():

@@ -1,4 +1,4 @@
-"""Tests for src.visualization.trace_writer / manifest / episode_summary
+"""Tests for autonav.visualization.trace_writer / manifest / episode_summary
 (task spec Section 13.D/E): trace.csv step order + 14D observation
 mapping + action semantics, and manifest/output-structure generation."""
 
@@ -8,12 +8,12 @@ import json
 import numpy as np
 import pytest
 
-from src.environment.observation_builder import OBSERVATION_FIELD_NAMES
-from src.visualization.episode_summary import build_episode_summary, write_episode_summary
-from src.visualization.manifest import build_manifest
-from src.visualization.ppo_checkpoint_policy import RestoredPPOCheckpoint
-from src.visualization.ppo_rollout import PPOEpisodeResult, PPOStepRecord
-from src.visualization.trace_writer import TRACE_FIELDNAMES, write_trace_csv
+from autonav.environment.its_merge.observation_builder import OBSERVATION_FIELD_NAMES
+from autonav.visualization.episode_summary import build_episode_summary, write_episode_summary
+from autonav.visualization.manifest import build_manifest
+from autonav.visualization.ppo_checkpoint_policy import RestoredPPOCheckpoint
+from autonav.visualization.ppo_rollout import PPOEpisodeResult, PPOStepRecord
+from autonav.visualization.trace_writer import TRACE_FIELDNAMES, write_trace_csv
 
 
 def _make_step(step_index, action_name, action_index, is_policy_step, merge_committed_before):

@@ -13,8 +13,6 @@ import time
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -23,13 +21,13 @@ def main():
     p.add_argument("--updates", type=int, default=2000)
     args = p.parse_args()
     import jax, numpy as np
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.networks import Critic
-    from src.training.sac import learner
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.runtime import write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.networks import Critic
+    from autonav.training.sac import learner
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.runtime import write_report
 
     if args.output.exists():
         raise FileExistsError(args.output)

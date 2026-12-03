@@ -3,17 +3,14 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from src.contracts.observation import CoreObservation
-from src.contracts.planning import Maneuver, Source, TerminalReason, decode_waypoints
-from src.environment.womd_control.control import Ego
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-)
-from src.training.sac.collector import PendingTransition, collect_step
-from src.training.sac.replay import Replay, Transition
-from src.training.sac.reward import calculate_reward, collision_ttc
-from src.training.sac.teacher import FrenetTeacher
+from autonav.contracts.observation import CoreObservation
+from autonav.contracts.planning import Maneuver, Source, TerminalReason, decode_waypoints
+from autonav.environment.womd_control.control import Ego
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal
+from autonav.training.sac.collector import PendingTransition, collect_step
+from autonav.training.sac.replay import Replay, Transition
+from autonav.training.sac.reward import calculate_reward, collision_ttc
+from autonav.training.sac.teacher import FrenetTeacher
 from tests.environment.test_womd_control import scene
 
 
@@ -203,7 +200,7 @@ def test_teacher_uses_independent_velocity_and_vector_acceleration():
 
 
 def test_raw_policy_action_is_not_reencoded_after_world_rounding():
-    from src.training.sac.policy import proposal_from_action
+    from autonav.training.sac.policy import proposal_from_action
 
     e = SACPlanningEnvironment()
     b = e.reset(scene())

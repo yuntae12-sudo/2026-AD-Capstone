@@ -3,7 +3,7 @@
 import numpy as np
 
 from scripts.audit_sac_replay_coverage import sampling_exposure
-from src.training.sac.replay import Replay
+from autonav.training.sac.replay import Replay
 
 
 def test_exposure_matches_actual_replay_sample_and_final_rng():

@@ -18,8 +18,6 @@ import csv
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 import scripts.recompute_merge_v2_kfm_discriminability as kfm_mod
 import scripts.classify_merge_v2_context_eligibility as elig_mod
 import scripts.assign_merge_v2_decision_tiers as tier_mod

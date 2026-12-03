@@ -5,6 +5,7 @@ This job does not launch online SAC. It stops for diagnosis at the first failed
 gate, retaining all evidence; loss reduction never overrides acceptance gates.
 Run from a fixed revision/worktree. Child logs and atomic status survive the UI.
 """
+from autonav.paths import repository_root
 import argparse
 import fcntl
 import json
@@ -15,7 +16,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 
 
 def main():

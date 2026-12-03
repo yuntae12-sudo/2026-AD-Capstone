@@ -1,7 +1,7 @@
 """Diagnostic current-lane front/rear bounds; unchanged prediction and checks."""
-from src.contracts.planning import Maneuver
-from src.planning.sac_predictive_progress import target_lane_progress_envelope
-from src.planning.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
+from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
 
 
 class CurrentRouteView:

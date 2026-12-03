@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonav-capstone"
+version = "0.1.0"
+description = "WOMD/Waymax Capstone planning and preserved ITS research runtime"
+requires-python = ">=3.10"
+# Existing requirements files own the numerical environment; installation must
+# not resolve/upgrade JAX, Waymax, TensorFlow or the model dependencies.
+dependencies = []
+
+[tool.setuptools]
+package-dir = {"" = "src", "src" = "src", "scripts" = "scripts"}
+packages = ["src", "autonav", "autonav.contracts", "autonav.control", "autonav.control.mpc", "autonav.decision", "autonav.decision.ppo", "autonav.decision.ppo.its_merge", "autonav.environment", "autonav.environment.five_behavior", "autonav.environment.its_merge", "autonav.environment.its_merge.rewards", "autonav.environment.womd_control", "autonav.evaluation", "autonav.integration", "autonav.planning", "autonav.planning.fan", "autonav.planning.frenet", "autonav.planning.references", "autonav.safety", "autonav.scenarios", "autonav.scenarios.merge", "autonav.scenarios.vendor", "autonav.scenarios.vendor.waymo_open_dataset", "autonav.scenarios.vendor.waymo_open_dataset.protos", "autonav.training", "autonav.training.common", "autonav.training.common.tracking", "autonav.training.ppo", "autonav.training.sac", "autonav.visualization", "scripts", "scripts.compat", "scripts.dataset", "scripts.diagnostics", "scripts.evaluation", "scripts.figures", "scripts.figures.capstone_midterm", "scripts.training", "scripts.visualization", "scripts.web"]
+
+[tool.setuptools.package-data]
+autonav = ["_legacy_modules.json"]

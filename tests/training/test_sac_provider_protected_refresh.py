@@ -7,7 +7,7 @@ import pytest
 
 from scripts.sac_provider_protected_refresh import ProviderProtectedSuccessorRefresh, refresh_spec
 from scripts.sac_successor_refresh import SuccessorRefresh
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def base(bank, provider="fixed_keep", *, terminal=False, valid=False):

@@ -11,14 +11,14 @@ from the original WOMD Scenario protobuf.
 """
 
 from __future__ import annotations
+from autonav.paths import repository_root
 
 import json
 import os
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO_ROOT))
+REPO_ROOT = repository_root()
 
 import matplotlib
 
@@ -26,8 +26,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.scenarios.scenario_proto_loader import iter_scenario_protobufs
-from src.visualization import style
+from autonav.scenarios.scenario_proto_loader import iter_scenario_protobufs
+from autonav.visualization import style
 
 
 SCENARIO_ID = "4478de443439b5e4"

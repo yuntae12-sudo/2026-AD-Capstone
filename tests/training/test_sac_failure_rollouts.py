@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from scripts.sac_failure_rollouts import collect_failure_rollouts
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def boundary(tick):

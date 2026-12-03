@@ -4,16 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scripts.sac_failure_analysis import (
-    aggregate,
-    analyze,
-    evaluation_trend,
-    freeze_trace,
-    episode_groups,
-    select_collisions,
-    speed_bucket,
-    summarize_episode,
-)
+from scripts.sac_failure_analysis import aggregate, analyze, evaluation_trend, freeze_trace, episode_groups, select_collisions, speed_bucket, summarize_episode
 
 
 def rows():
@@ -166,10 +157,10 @@ def test_reward_stationarity_warning_requires_paired_validation(tmp_path):
 
 def test_saved_action_replay_verifies_controls_before_contact_attribution():
     from tests.environment.test_womd_control import scene
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.training.sac.collector import collect_step
-    from src.training.sac.teacher import FrenetTeacher
-    from src.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.teacher import FrenetTeacher
+    from autonav.contracts.planning import to_wire
     from scripts.sac_failure_replay import replay_episode
 
     scenario = scene()

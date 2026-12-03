@@ -17,8 +17,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -41,16 +39,16 @@ def main():
     from scripts.sac_diagnostic_sampling import sample_recent, sampling_spec
     from scripts.sac_fixed_policy_continuation import continuation_plan
     from scripts.sac_fixed_policy_critic import critic_evaluation_step
-    from src.contracts.observation import CoreObservation
-    from src.contracts.planning import to_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import Policy, proposal_from_action, tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.runtime import selected_scenes, versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import Policy, proposal_from_action, tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.runtime import selected_scenes, versions, write_report
 
     read = lambda p: json.loads(p.read_text())
     digest = lambda value: hashlib.sha256(value).hexdigest()

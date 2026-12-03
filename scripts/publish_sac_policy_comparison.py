@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Publish existing paired GIFs to the five-mode dashboard; no evaluation."""
+from autonav.paths import repository_root
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 
 
 def main():

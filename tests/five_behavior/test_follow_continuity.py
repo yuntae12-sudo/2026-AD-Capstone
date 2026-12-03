@@ -3,8 +3,8 @@ import json
 from types import SimpleNamespace
 from pathlib import Path
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_command_reference import command_selector
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_command_reference import command_selector
 
 
 def reference(version):

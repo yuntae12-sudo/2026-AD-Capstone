@@ -15,8 +15,6 @@ import sys
 os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -27,18 +25,14 @@ def main():
         raise FileExistsError(args.output)
     import jax, numpy as np
     from flax import serialization
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import tensor_observation
-    from src.training.sac.replay import Replay
-    from src.training.sac.checkpoint import file_hash, save_checkpoint
-    from src.training.sac.runtime import versions, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import tensor_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.checkpoint import file_hash, save_checkpoint
+    from autonav.training.sac.runtime import versions, write_report
     from scripts.sac_experiment_runtime import checkpoint_metadata, runner_hash
-    from scripts.pure_sac_protocol import (
-        protocol_metadata,
-        validate_pure_state,
-        require_synthetic_report,
-    )
+    from scripts.pure_sac_protocol import protocol_metadata, validate_pure_state, require_synthetic_report
 
     checkpoint = args.checkpoint.resolve()
     old = json.loads((checkpoint / "manifest.json").read_text())
@@ -65,11 +59,7 @@ def main():
     ):
         raise ValueError("requires dependency-verified source compatibility evidence")
     # Revalidate compatibility now, rather than trusting a manually edited envelope.
-    from scripts.revalidate_sac_evidence import (
-        require_unchanged_dependencies,
-        FOLDERS,
-        ROOT,
-    )
+    from scripts.revalidate_sac_evidence import require_unchanged_dependencies, FOLDERS, ROOT
     import subprocess
 
     revision = reuse["compatibility_revision"]

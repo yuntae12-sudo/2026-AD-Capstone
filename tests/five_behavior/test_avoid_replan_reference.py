@@ -3,9 +3,9 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego,CheckResult,Trajectory,_reference_kinematics
-from src.planning.sac_pd_reference_v25 import low_speed_constraint_times
-from src.planning.sac_lateral_profile import bounded_lateral_profile
+from autonav.environment.womd_control.control import Ego, CheckResult, Trajectory, _reference_kinematics
+from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.sac_lateral_profile import bounded_lateral_profile
 
 
 @pytest.mark.parametrize('case',json.loads((Path(__file__).parents[1]/'fixtures/avoid_replan_curvature_rate.json').read_text())['cases'])
@@ -29,7 +29,7 @@ def test_recorded_lateral_replan_failure_is_removed_without_changing_actual_anch
 
 def test_mapped_sections_do_not_fill_a_gap_or_extend_a_missing_road():
     from shapely.geometry import Polygon
-    from src.planning.sac_lateral_corridor import lateral_section
+    from autonav.planning.references.sac_lateral_corridor import lateral_section
     a=Polygon([[-10,-2],[10,-2],[10,2],[-10,2]])
     b=Polygon([[-10,4],[10,4],[10,7],[-10,7]])
     normal=np.array([0.,1.])
@@ -40,7 +40,7 @@ def test_mapped_sections_do_not_fill_a_gap_or_extend_a_missing_road():
 
 def test_target_lane_progress_cap_uses_current_predicted_crossing_and_keeps_other_lane_clear():
     from dataclasses import replace
-    from src.planning.sac_pd_reference_v36 import target_lane_progress_limit
+    from autonav.planning.references.sac_pd_reference_v36 import target_lane_progress_limit
     ego=Ego(np.zeros(2),np.array([3.,0.]),np.zeros(2),True,0.,4.,2.)
     other=replace(ego,position=np.array([15.,4.]),velocity=np.zeros(2))
     objects=[other]

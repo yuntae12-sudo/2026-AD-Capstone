@@ -1,5 +1,5 @@
 """Stage B-1.5 Section A4 regression tests for
-src/environment/merge_reference.py's degenerate-blend-window fix.
+src/autonav/environment/its_merge/merge_reference.py's degenerate-blend-window fix.
 
 Synthetic straight-line polylines (no real WOMD data needed -- this
 tests pure geometry, matching the convention used by
@@ -22,11 +22,8 @@ Stage B-1.5:
 
 import numpy as np
 
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.environment.merge_reference import (
-    MIN_SOURCE_BLEND_WINDOW_M,
-    build_merge_reference,
-)
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.environment.its_merge.merge_reference import MIN_SOURCE_BLEND_WINDOW_M, build_merge_reference
 
 
 def _straight_polyline(lane_id, start_xy, end_xy, num_points=10):

@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 from scripts.sac_critic_initialization import zero_critic_action_initialization
-from src.training.sac.learner import initialize, update_checked
-from src.training.sac.networks import Actor, Critic
+from autonav.training.sac.learner import initialize, update_checked
+from autonav.training.sac.networks import Actor, Critic
 from tests.training.test_sac_learning import observation
 
 

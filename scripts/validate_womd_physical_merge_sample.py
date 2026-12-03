@@ -2,6 +2,7 @@
 """Validate a fixed 16-scenario WOMD sample without generating success GIFs."""
 
 from __future__ import annotations
+from autonav.paths import repository_root
 
 import csv
 import json
@@ -10,18 +11,12 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.render_womd_gt_merge_rollouts import lane_xy, load_scenario, track_by_object_id
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.physical_merge_validation import (
-    RoadContext,
-    classify_physical_merge,
-    validate_ego_lateral_entry,
-    validate_target_lane_track,
-)
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.physical_merge_validation import RoadContext, classify_physical_merge, validate_ego_lateral_entry, validate_target_lane_track
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 AUDIT = ROOT / "outputs/womd_gt_merge_audit_20261010"
 OUTPUT = AUDIT / "physical_validation_sample"
 REGRESSION_SCENARIOS = {"a650cfdc29e7cc3f", "c6201759ab89810d"}

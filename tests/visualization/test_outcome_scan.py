@@ -1,21 +1,10 @@
-"""Tests for src.visualization.outcome_scan: outcome_index.csv always
+"""Tests for autonav.visualization.outcome_scan: outcome_index.csv always
 contains every evaluated episode, and default-5-per-outcome /
 --render-all (no cap) selection semantics (docs/ppo/
 PPO_VISUALIZATION_GUIDE.md, PPO Visualization Default-5 Extension)."""
 
-from src.visualization.outcome_scan import (
-    DEFAULT_MAX_PER_OUTCOME,
-    OUTCOME_CATEGORIES,
-    build_outcome_index,
-    select_representative_episodes,
-    write_outcome_index_csv,
-)
-from src.visualization.ppo_rollout import (
-    OUTCOME_COLLISION,
-    OUTCOME_SUCCESS,
-    OUTCOME_TIMEOUT,
-    PPOEpisodeResult,
-)
+from autonav.visualization.outcome_scan import DEFAULT_MAX_PER_OUTCOME, OUTCOME_CATEGORIES, build_outcome_index, select_representative_episodes, write_outcome_index_csv
+from autonav.visualization.ppo_rollout import OUTCOME_COLLISION, OUTCOME_SUCCESS, OUTCOME_TIMEOUT, PPOEpisodeResult
 
 
 def _episode(maneuver_id, outcome, termination_reason=None):
@@ -97,7 +86,7 @@ def test_selection_is_stable_sorted_regardless_of_input_order():
 
     # Both must select the exact same first-5-in-sorted-order maneuvers
     # -- callers are responsible for feeding stable sorted-maneuver_id
-    # order (as scripts/visualize_ppo.py does), but
+    # order (as scripts/visualization/visualize_ppo.py does), but
     # the selection function itself must not depend on incidental list
     # order for two runs fed the SAME already-sorted sequence.
     assert selected_from_sorted["success"]["maneuver_ids"] == sorted_ids[:5]

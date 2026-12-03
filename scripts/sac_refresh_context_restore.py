@@ -57,13 +57,13 @@ Caller owns subsequent sampling/training and must preserve all experiment inputs
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
     from scripts.sac_failure_branches import FailureBranches
     from scripts.sac_failure_complete_path import choose_root
-    from src.contracts.planning import to_wire
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.collector import collect_step
-    from src.training.sac.policy import proposal_from_action
-    from src.training.sac.replay import Replay, pack_observation
-    from src.training.sac.runtime import selected_scenes, versions
+    from autonav.contracts.planning import to_wire
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.policy import proposal_from_action
+    from autonav.training.sac.replay import Replay, pack_observation
+    from autonav.training.sac.runtime import selected_scenes, versions
 
     directory, checkpoint, manifest = map(Path, (directory, checkpoint, manifest))
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()

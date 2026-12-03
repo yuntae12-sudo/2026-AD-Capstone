@@ -7,7 +7,7 @@ state-conditioned, invertible feature map, not repair of the executed action.
 
 import jax.numpy as jnp
 
-from src.training.sac.networks import Critic, observation_speed, require_x64
+from autonav.training.sac.networks import Critic, observation_speed, require_x64
 
 
 def physical_critic_input_copy(raw_u, speed):

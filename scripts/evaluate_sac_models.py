@@ -12,7 +12,6 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 BASELINES = (
     "teacher",
@@ -210,14 +209,9 @@ def main():
     tf.config.set_visible_devices([], "GPU")
     import jax
     from flax import serialization
-    from src.training.sac.runtime import versions
-    from src.training.sac.checkpoint import file_hash
-    from scripts.sac_experiment_runtime import (
-        evaluate,
-        load_model,
-        model_proposer,
-        scripted_proposer,
-    )
+    from autonav.training.sac.runtime import versions
+    from autonav.training.sac.checkpoint import file_hash
+    from scripts.sac_experiment_runtime import evaluate, load_model, model_proposer, scripted_proposer
 
     cpu = jax.devices("cpu")[0]
     device = jax.devices()[0]

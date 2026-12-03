@@ -2,11 +2,11 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego,PDMemory,Trajectory,pd_control,advance
-from src.planning.sac_pd_reference_v11 import pd_bounded_profile
-from src.planning.sac_pd_reference_v27 import rear_clearance_positions
-from src.planning.sac_pd_reference_v28 import traffic_stop_distance
-from src.planning.sac_pd_reference_v30 import virtual_stop_excess
+from autonav.environment.womd_control.control import Ego, PDMemory, Trajectory, pd_control, advance
+from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.sac_pd_reference_v27 import rear_clearance_positions
+from autonav.planning.references.sac_pd_reference_v28 import traffic_stop_distance
+from autonav.planning.references.sac_pd_reference_v30 import virtual_stop_excess
 
 
 def test_clearance_profile_is_met_by_unchanged_pd_and_impossible_bound_fails():

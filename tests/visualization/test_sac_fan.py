@@ -4,9 +4,9 @@ import pytest
 from PIL import Image
 import matplotlib.pyplot as plt
 
-from src.visualization.sac_fan import annotate_fan_episode
-from src.visualization.sac_gif import draw_candidates, render
-from src.planning.sac_fan import FanGeometry
+from autonav.visualization.sac_fan import annotate_fan_episode
+from autonav.visualization.sac_gif import draw_candidates, render
+from autonav.planning.fan.sac_fan import FanGeometry
 from tests.visualization.test_sac_gif import evidence
 
 
@@ -119,7 +119,7 @@ def test_candidate_gif_has_detail_row_and_preserves_physical_timing(tmp_path):
 
 
 def test_stride_does_not_skip_one_tick_recovery_selection(tmp_path, monkeypatch):
-    from src.visualization import sac_gif
+    from autonav.visualization import sac_gif
     data, config, checks = example()
     fan = annotate_fan_episode(data["episodes"][1], checks, config)
     for ep in data["episodes"]:

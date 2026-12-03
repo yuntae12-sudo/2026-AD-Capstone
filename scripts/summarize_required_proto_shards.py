@@ -20,8 +20,6 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 SPLIT_TOTAL_SHARDS = {"training": 1000, "validation": 150}
 
 

@@ -12,8 +12,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def explain_check(environment, trajectory):
     """Observe the original checker calls, returning their outputs unchanged.
@@ -23,7 +21,7 @@ def explain_check(environment, trajectory):
     """
     from unittest.mock import patch
     import numpy as np
-    from src.environment.womd_control import control
+    from autonav.environment.womd_control import control
 
     events = []
     phase = "reference"
@@ -99,18 +97,18 @@ def main():
     import numpy as np
     from flax import serialization
     from scripts.sac_diagnostic_actor import diagnostic_actor
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.runtime import versions, selected_scenes, write_report
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.learner import initialize
-    from src.training.sac.networks import Actor, Critic
-    from src.training.sac.policy import tensor_observation, proposal_from_action
-    from src.training.sac.collector import collect_step
-    from src.training.sac.teacher import FrenetTeacher
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.environment.womd_control.control import Trajectory, advance
-    from src.environment.womd_control.geometry import project, wrap
-    from src.scenarios.womd20 import parse_scenario
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.networks import Actor, Critic
+    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.teacher import FrenetTeacher
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.environment.womd_control.control import Trajectory, advance
+    from autonav.environment.womd_control.geometry import project, wrap
+    from autonav.scenarios.womd20 import parse_scenario
     from scripts.sac_experiment_runtime import model_proposer
 
     version = versions(args.manifest)

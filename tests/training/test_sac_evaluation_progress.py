@@ -5,7 +5,7 @@ import os
 import pytest
 
 from scripts import sac_evaluation_progress as progress
-from scripts import train_sac_hybrid_pilot as runner
+from scripts.training import train_sac_hybrid_pilot as runner
 
 
 def write(path, value):

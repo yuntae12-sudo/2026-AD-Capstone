@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 import numpy as np
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego,Trajectory,_reference_kinematics
-from src.planning.sac_pd_reference import pd_profile
-from src.planning.sac_pd_reference_v6 import StopArrivalReference
-from src.planning.sac_pd_reference_v7 import HorizonResidualReference
+from autonav.contracts.planning import Maneuver
+from autonav.environment.womd_control.control import Ego, Trajectory, _reference_kinematics
+from autonav.planning.references.sac_pd_reference import pd_profile
+from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
+from autonav.planning.references.sac_pd_reference_v7 import HorizonResidualReference
 
 
 def trajectory(points,velocity,acceleration,yaw=0.):
@@ -49,7 +49,7 @@ def test_uniform_residual_gain_avoids_braking_gain_derivative_violation():
 
 
 def test_stop_objective_approaches_goal_without_relaxing_tolerance():
-    from src.planning.sac_pd_reference_v8 import StopApproachReference
+    from autonav.planning.references.sac_pd_reference_v8 import StopApproachReference
     from tests.five_behavior.test_obstruction_binding import context
     from dataclasses import replace
     e,_=context();e.ego=replace(e.ego,velocity=np.array([.585,0.]))
@@ -67,8 +67,8 @@ def test_stop_objective_approaches_goal_without_relaxing_tolerance():
 def test_slow_keep_can_reach_mapped_goal_but_fast_and_stop_reserves_stay():
     from dataclasses import replace
     from tests.five_behavior.test_obstruction_binding import context
-    from src.planning.sac_pd_reference_v9 import EarlyStopReference
-    from src.planning.sac_pd_reference_v10 import MapEndRestartReference
+    from autonav.planning.references.sac_pd_reference_v9 import EarlyStopReference
+    from autonav.planning.references.sac_pd_reference_v10 import MapEndRestartReference
     e,_=context();e._check_objects=lambda:[]
     e.ego=replace(e.ego,position=np.array([97.,0.]),velocity=np.zeros(2))
     e.route=replace(e.route,goal_s=97.8)
@@ -86,9 +86,9 @@ def test_slow_keep_can_reach_mapped_goal_but_fast_and_stop_reserves_stay():
 
 
 def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
-    from src.environment.womd_control.control import PDMemory,pd_control,advance
-    from src.planning.sac_pd_reference import pd_reference_speed
-    from src.planning.sac_pd_reference_v11 import pd_bounded_profile,pd_response_matrices
+    from autonav.environment.womd_control.control import PDMemory, pd_control, advance
+    from autonav.planning.references.sac_pd_reference import pd_reference_speed
+    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
     memory=PDMemory();speed=.1;limit=.3
     first=pd_reference_speed(speed,.4,memory)
     old=pd_profile(speed,0.,.5,first,limit,jerk_budget=16.)
@@ -116,8 +116,8 @@ def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
 
 
 def test_approaching_stop_bounds_pd_with_existing_braking_memory():
-    from src.environment.womd_control.control import PDMemory,pd_control,advance
-    from src.planning.sac_pd_reference_v11 import pd_bounded_profile
+    from autonav.environment.womd_control.control import PDMemory, pd_control, advance
+    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
     # STOP 82b9 tick28 scalar anchor/memory, with the same common PD gains.
     speed=5.27357435550213;acceleration=-.9379547281666913;limit=8.049977519340825
     memory=PDMemory(previous_e_v=-.15630016285553072,filtered_de_v=-.001526344127188771,
@@ -143,7 +143,7 @@ def test_approaching_stop_bounds_pd_with_existing_braking_memory():
 def test_stop_goal_settles_without_accelerating_out_of_dwell_or_leaking_commands():
     from dataclasses import replace
     from tests.five_behavior.test_obstruction_binding import context
-    from src.planning.sac_pd_reference_v14 import StopSettlingReference
+    from autonav.planning.references.sac_pd_reference_v14 import StopSettlingReference
     e,_=context();e._check_objects=lambda:[];e.episode_uid='stop-test';e.command.command_id=2
     e.command.draft.maneuver=Maneuver.STOP;e.command.draft.target_pose_world=np.array([10.99,0.,0.])
     e.settings.update(stop_position_tolerance_m=1.,stop_speed_tolerance_mps=.2,stop_comfort_decel_mps2=2.)

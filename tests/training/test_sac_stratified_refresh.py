@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from scripts.sac_stratified_refresh import StratifiedRefresh, refresh_spec
-from src.contracts.observation import CoreObservation
+from autonav.contracts.observation import CoreObservation
 
 
 def add(bank, i, *, outcome=None, valid=False, bootstrap=None, kind="main"):

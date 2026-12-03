@@ -8,7 +8,7 @@ import pytest
 from flax import serialization
 
 from scripts.sac_diagnostic_actor import diagnostic_actor, actor_factory_hash
-from src.training.sac.networks import Actor, correlation_matrix, sample_action
+from autonav.training.sac.networks import Actor, correlation_matrix, sample_action
 from tests.training.test_sac_learning import observation
 
 
@@ -72,7 +72,7 @@ def test_nonzero_head_roundtrip_and_gradient_match_independent_linear_map():
 
 
 def test_full_learner_restore_and_real_update_preserve_source_state():
-    from src.training.sac.learner import initialize, update_checked
+    from autonav.training.sac.learner import initialize, update_checked
     obs = observation(2)
     candidate = diagnostic_actor(arm())
     baseline = initialize(obs,seed=7,actor=candidate.base)

@@ -2,8 +2,8 @@ from types import SimpleNamespace
 import numpy as np
 import jax
 import jax.numpy as jnp
-from src.environment.five_behavior.mapped_rear import MappedRearIDM
-from src.environment.five_behavior.reactive_rear import BoundedRearIDM
+from autonav.environment.five_behavior.mapped_rear import MappedRearIDM
+from autonav.environment.five_behavior.reactive_rear import BoundedRearIDM
 from tests.five_behavior.test_reactive_rear import state_fixture
 import pytest
 
@@ -48,7 +48,7 @@ def test_jitted_update_keeps_unselected_objects_and_is_finite():
 
 
 def test_recorded_path_is_retained_when_map_cannot_support_extension():
-    from src.environment.five_behavior.mapped_rear import continued_path
+    from autonav.environment.five_behavior.mapped_rear import continued_path
     for log_end,reason in ((30.,'LOG_REACHES_KNOWN_MAP_END'),
                            (10.,'EXTENSION_REJECTED_FOOTPRINT_OUTSIDE_CORRIDOR')):
         scenario=SimpleNamespace(tracks=[SimpleNamespace(id=22,states=[
@@ -70,7 +70,7 @@ def static_case():
 
 
 def test_stationary_geometry_retains_log_but_moving_or_missing_data_still_fails():
-    from src.environment.five_behavior.mapped_rear import continued_path
+    from autonav.environment.five_behavior.mapped_rear import continued_path
     scenario,current,route=static_case()
     path,info=continued_path(scenario,22,current,route)
     assert path is None and info['geometry']=='stationary_log_retained_v1'
@@ -83,8 +83,8 @@ def test_stationary_geometry_retains_log_but_moving_or_missing_data_still_fails(
 
 
 def test_static_attachment_keeps_runtime_and_actor_instead_of_removing_it(monkeypatch):
-    from src.environment.five_behavior import reactive_rear as rear
-    from src.contracts.planning import Maneuver
+    from autonav.environment.five_behavior import reactive_rear as rear
+    from autonav.contracts.planning import Maneuver
     scenario,current,route=static_case()
     state=state_fixture();runtime=object();step=object()
     e=SimpleNamespace(settings={'experimental_traffic':dict(model='mapped_command_rear_idm_v3',

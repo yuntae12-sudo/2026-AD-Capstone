@@ -11,17 +11,10 @@ Stage 3-E).
 import numpy as np
 import pytest
 
-from src.control import vehicle_model
-from src.control.ltv_mpc import LtvMpcController, MpcConfig, load_mpc_config
-from src.control.mpc_cost import CostWeights
-from src.control.mpc_types import (
-    MAX_ACCEL_MPS2,
-    MAX_STEERING_CURVATURE,
-    MPC_DT_S,
-    ControllerState,
-    ControllerStatus,
-    ReferencePoint,
-)
+from autonav.control.mpc import vehicle_model
+from autonav.control.mpc.ltv_mpc import LtvMpcController, MpcConfig, load_mpc_config
+from autonav.control.mpc.mpc_cost import CostWeights
+from autonav.control.mpc.mpc_types import MAX_ACCEL_MPS2, MAX_STEERING_CURVATURE, MPC_DT_S, ControllerState, ControllerStatus, ReferencePoint
 
 HORIZON = 20
 

@@ -2,11 +2,11 @@ import json
 from pathlib import Path
 import numpy as np
 
-from src.planning.sac_fan_selector import HybridFanSelector
-from src.training.sac.hybrid_collection import collect_hybrid_step
-from src.training.sac.policy import proposal_from_action
-from src.training.sac.replay import Replay
-from src.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.planning.fan.sac_fan_selector import HybridFanSelector
+from autonav.training.sac.hybrid_collection import collect_hybrid_step
+from autonav.training.sac.policy import proposal_from_action
+from autonav.training.sac.replay import Replay
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from tests.environment.test_sac_fan_restart import stopped
 from tests.environment.test_womd_control import scene
 

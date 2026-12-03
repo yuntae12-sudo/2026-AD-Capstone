@@ -9,6 +9,7 @@ lane-drop/zipper geometry.
 """
 
 from __future__ import annotations
+from autonav.paths import repository_root
 
 import argparse
 import csv
@@ -20,7 +21,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 DEFAULT_OUTPUT = ROOT / "outputs" / "womd_gt_merge_audit_20261010"
 MANUALLY_CONFIRMED_ON_RAMP: dict[str, str] = {}
 

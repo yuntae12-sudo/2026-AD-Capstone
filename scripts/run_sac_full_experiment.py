@@ -4,6 +4,7 @@
 Never manufactures gate approval or edits source. Any failed dependency/run
 stops with preserved evidence. The initial SAC budget is10000 transitions/seed.
 """
+from autonav.paths import repository_root
 import argparse
 import fcntl
 import hashlib
@@ -15,7 +16,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = repository_root()
 
 
 def main():

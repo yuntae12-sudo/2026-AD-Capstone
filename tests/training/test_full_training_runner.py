@@ -5,16 +5,12 @@ import dataclasses
 import jax
 import numpy as np
 
-from scripts.train_ppo import (
-    FULL_TRAIN_SAMPLING_STRATEGY,
-    deterministic_full_train_batch_ids,
-    make_periodic_checkpoint_callback,
-)
-from src.policies.ppo.state import create_train_state
-from src.scenarios.merge_v2 import MERGE_DATASET_SCHEMA
-from src.training.checkpoint import load_checkpoint
-from src.training.config import load_ppo_config
-from src.training.trainer import resolve_update_maneuvers
+from scripts.training.train_ppo import FULL_TRAIN_SAMPLING_STRATEGY, deterministic_full_train_batch_ids, make_periodic_checkpoint_callback
+from autonav.decision.ppo.its_merge.state import create_train_state
+from autonav.scenarios.merge.merge_v2 import MERGE_DATASET_SCHEMA
+from autonav.training.ppo.checkpoint import load_checkpoint
+from autonav.training.ppo.config import load_ppo_config
+from autonav.training.ppo.trainer import resolve_update_maneuvers
 
 
 def test_full_train_sampler_deterministic_coverage_boundary_and_reshuffle():

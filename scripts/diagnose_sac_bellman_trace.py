@@ -16,8 +16,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -37,14 +35,14 @@ def main():
     from scripts.sac_diagnostic_actor import diagnostic_actor
     from scripts.sac_diagnostic_critic import diagnostic_critic
     from scripts.diagnose_sac_q_values import fork_environment, observation_fingerprint
-    from src.contracts.observation import CoreObservation
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.checkpoint import file_hash
-    from src.training.sac.collector import collect_step
-    from src.training.sac.learner import initialize
-    from src.training.sac.policy import tensor_observation, proposal_from_action
-    from src.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.contracts.observation import CoreObservation
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.training.sac.collector import collect_step
+    from autonav.training.sac.learner import initialize
+    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
 
     read = lambda p: json.loads(p.read_text())
     source = read(args.diagnostic / "report.json")

@@ -8,16 +8,11 @@ import jax
 import jax.numpy as jnp
 import pytest
 
-from src.environment.behavior_action import BehaviorAction
-from src.policies.ppo import distribution, loss
-from src.policies.ppo.networks import (
-    NUM_ACTIONS,
-    OBSERVATION_DIM,
-    build_policy_network,
-    build_value_network,
-)
-from src.policies.ppo.policy import PPOPolicy
-from src.policies.ppo.state import create_train_state
+from autonav.environment.its_merge.behavior_action import BehaviorAction
+from autonav.decision.ppo.its_merge import distribution, loss
+from autonav.decision.ppo.its_merge.networks import NUM_ACTIONS, OBSERVATION_DIM, build_policy_network, build_value_network
+from autonav.decision.ppo.its_merge.policy import PPOPolicy
+from autonav.decision.ppo.its_merge.state import create_train_state
 
 SEED = 0
 

@@ -33,8 +33,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
 TRAIN_EVIDENCE = "data/manifests/evidence_training.jsonl"
 AUGMENTED_EVIDENCE = "data/manifests/training_decision_evidence_augmented.jsonl"
 KFM_OUTPUT = Path("data/manifests/training_kfm_discriminability.csv")

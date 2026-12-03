@@ -1,19 +1,13 @@
-"""Tests for src/environment/termination.py -- the online-causal
+"""Tests for src/autonav/environment/its_merge/termination.py -- the online-causal
 merge-success detector and SUCCESS/FAILURE/TRUNCATION termination
 logic (Stage B-0 Section 6/8)."""
 
 import numpy as np
 import pytest
 
-from src.environment.termination import (
-    MAX_EPISODE_HORIZON_FRAMES,
-    TerminationInputs,
-    TerminationReason,
-    check_online_causal_merge_success,
-    check_termination,
-)
-from src.scenarios.lane_assignment import LaneAssignmentConfig
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
+from autonav.environment.its_merge.termination import MAX_EPISODE_HORIZON_FRAMES, TerminationInputs, TerminationReason, check_online_causal_merge_success, check_termination
+from autonav.scenarios.merge.lane_assignment import LaneAssignmentConfig
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 
 DEFAULT_CONFIG = LaneAssignmentConfig(
     max_lateral_distance_m=2.0,

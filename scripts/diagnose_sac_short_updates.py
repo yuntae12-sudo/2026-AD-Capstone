@@ -17,7 +17,6 @@ os.environ.setdefault("JAX_PLATFORMS", "cuda,cpu")
 os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 VARIANTS = {
     "original": (1.0, False, "direct", False),
@@ -66,21 +65,16 @@ def main():
     import jax
     import numpy as np
     from flax import serialization
-    from src.contracts.observation import CoreObservation
-    from src.training.sac.networks import (
-        Actor,
-        Critic,
-        sample_action,
-        observation_speed,
-    )
-    from src.training.sac.policy import tensor_observation, proposal_from_action
-    from src.training.sac.replay import Replay
-    from src.training.sac.learner import initialize, update
-    from src.training.sac.runtime import versions, selected_scenes, write_report
-    from src.training.sac.checkpoint import file_hash
-    from src.scenarios.womd20 import parse_scenario
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.environment.womd_control.control import Trajectory
+    from autonav.contracts.observation import CoreObservation
+    from autonav.training.sac.networks import Actor, Critic, sample_action, observation_speed
+    from autonav.training.sac.policy import tensor_observation, proposal_from_action
+    from autonav.training.sac.replay import Replay
+    from autonav.training.sac.learner import initialize, update
+    from autonav.training.sac.runtime import versions, selected_scenes, write_report
+    from autonav.training.sac.checkpoint import file_hash
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.environment.womd_control.control import Trajectory
 
     cpu, gpu = jax.devices("cpu")[0], jax.devices("gpu")[0]
     meta = json.loads((args.checkpoint / "manifest.json").read_text())
