@@ -259,7 +259,9 @@ async function renderProjectStatus() {
     $('project-cards').replaceChildren(...[[summary.title,summary.implementation,summary.verification],['확인 시각의 실행 작업',summary.processes,summary.policy]].map(([title,body,note])=>{
       const card=el('article',null,'card');card.append(el('h3',title),el('p',body),el('p',note,'footnote'));return card;
     }));
-    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'');
+    const catalog=status.experiment_catalog;
+    const catalogNote=catalog?.status==='AVAILABLE'?' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.':'';
+    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'')+catalogNote;
   } catch { $('project-work').hidden=true; /* Live run results remain available. */ }
 }
 function mergeEvaluationMedia(d,manifest) {

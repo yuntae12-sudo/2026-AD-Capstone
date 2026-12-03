@@ -1,9 +1,10 @@
-# 프로젝트 Framework — Phase 2
+# 프로젝트 Framework — Phase 3
 
 2026-12-03, `refactor/yuntae_261203`. Phase 1의 패키징 기준은
 `8bb698bb92a66e518da5cb375e1537a2724bbb98`이다. Phase 2에서는 그 위에서 함수·클래스의
 책임과 의존 관계를 나눴다. 알고리즘·설정·연구 원본은 유지한다.
-실험 관리와 삭제 후보 검토는 Phase 3에 남는다.
+Phase 3는 `44b6e1d0b5ca382da112c231b5b3786c219ce786`을 기준으로 실험 연결·실행 명령·삭제 후보를
+정리했다. 현재 인계와 과거 학습의 설정·소스 지문을 구분하며 연구 원본은 같은 위치에 보존한다.
 
 ## 현재 배치
 
@@ -28,6 +29,8 @@ src/autonav/
 ├── io.py                            # JSON/JSONL 입출력
 └── provenance.py                    # 파일 해시·SAC 소스 범위
 scripts/{training,dataset,evaluation,visualization,web,compat}/
+scripts/__main__.py                  # python -m scripts 공통 진입점
+experiments/                         # catalog / 전체 설정·스크립트 inventory
 configs/  tests/  data/  outputs/  docs/  web/  results/  paper/
 ```
 
@@ -39,8 +42,9 @@ Phase 1에서 원래 `src/` 206개 Python 파일과 주요 CLI 20개를 이동�
 Phase 2의 정확한 함수·클래스 위치는 [책임 분리표](phase2-symbol-map.json),
 실행한 검사와 한계는 [Phase 2 기록](../records/framework-phase2-20261203.md)에 있다.
 
-`experiments/` 관리 체계는 Phase 3에서 도입한다. 이번 단계에서 기존 config와 결과를
-이동하거나 중복 등록하지 않는다. `tests/`는 기존 분류·테스트 식별자를 유지하고
+`experiments/`는 주요 기록5개의 설정·모델·manifest·결과·보관 소스를 연결하고,
+설정229개/스크립트263개를 목록화한다. [실험 목록과 갱신 방법](../../experiments/README.md)을 따른다.
+기존 config와 결과는 이동하지 않는다. `tests/`는 기존 분류·테스트 식별자를 유지하고
 각 테스트의 import를 이동표에 맞게 수정했다. 전후 회귀 비교를 위해 물리적인
 테스트 재분류는 보류했다. `tests/test_packaging.py`는 새 패키징·실행 호환성을 검증한다.
 
@@ -95,6 +99,8 @@ SAC/PPO 추론 모듈은 학습·CLI 모듈을 import하지 않는다. 학습은
 
 ```bash
 python -m pip install -e . --no-deps --no-build-isolation
+python -m scripts
+python -m scripts catalog list
 python scripts/training/train_sac_five_behavior.py --help
 python scripts/training/train_ppo.py --help
 python scripts/evaluation/check_ppo_sac_handoff.py --help
@@ -173,6 +179,12 @@ Phase 2의 소스 지문은 새 control/safety/추론/평가 구현을 포함한
 분리된 PD/차량/경로/안전 파일의 해시를 함께 검사한다. 과거 기록은 그 당시 파일 집합을
 유지하고, 새로운 기록의 분리 모듈 누락·변경을 허용하지 않는다.
 
-Phase 3에서는 현재 설정과 과거 비교 실험, 실행 명령과 결과 연결 체계를 정리한다.
-현재는 버전별 reference, 진단 helper, 과거 실행 스크립트를 유지한다.
-이를 미사용 또는 삭제 가능으로 단정하지 않는다.
+Phase 3에서는 현재 설정과 과거 학습·비교를 목록으로 구분하고 공통 명령을 추가했다.
+실제 계산 코드251파일의 내용은 Phase 2와 같다. `python -m scripts`는 명시적으로 고른
+기존 스크립트로 프로세스를 교체하며 인자·CWD·PID/신호 의미를 유지한다.
+[명령별 대응표](../../scripts/README.md)를 참고한다.
+
+0바이트 placeholder4개만 제거했고 버전별 reference, 진단 helper, 과거 실행 스크립트는 유지했다.
+이를 미사용 또는 삭제 가능으로 단정하지 않는다. 캐시·소스 미확인 pyc·개인 부가정보는
+[정리 판단표](../records/framework-cleanup-20261203.md), 실제 검증과 미검증 범위는
+[Phase 3 기록](../records/framework-phase3-20261203.md)에 있다.

@@ -1,0 +1,4026 @@
+{
+  "schema_version": 1,
+  "basis_commit": "44b6e1d0b5ca382da112c231b5b3786c219ce786",
+  "scope": "ALL_TRACKED_CONFIGURATIONS_AND_SCRIPT_MODULES; no-use proof is not inferred from a missing index reference",
+  "configurations": [
+    {
+      "path": "configs/contracts/planning_v3.json",
+      "sha256": "e754f282200b5cc4ce4097fbdcbc8e0b510b63ee2bb759388806bdd5bb84a4fc",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "IMPLEMENTATION_BASELINE_OWNER_DECIDED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/dataset.yaml",
+      "sha256": "171f8cd5b99a31f739756eca257f6d22e1d11a8d54a230fd121d73e77816f423",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/dataset_test.yaml",
+      "sha256": "d27edf5133a533093232135e900f3a104112972f7feec5d409f142e4f3892be4",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/dataset_validation.yaml",
+      "sha256": "afc403768b82e835a255ba6871574f10f214e28bf69ddd0df43b1bc492ba6072",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/datasets/sac_supplemental_evaluation_v1.json",
+      "sha256": "8939d88d9c9166cac8ca489e7989b486505a6074f1378470944ba5a0a766ce1f",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "USER_APPROVED_DEVELOPMENT_EVALUATION_ONLY",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/downstream.yaml",
+      "sha256": "b7753443f2d1a2da2c86c2db4563b120f87c0705d8b3a3ffd8ed51bbc8200ee9",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/pure_sac_v1.json",
+      "sha256": "793bad26e10fe52152f65bdd0028949af39b9af3d51d67c7e2dddb141b456ecf",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_adaptive_v5.json",
+      "sha256": "edafe217fae20fc27a552b286f6b5f267efa1f2b09cec8700a5350e74c01b8f1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_aligned_consistency_trial.json",
+      "sha256": "25f7db5023957bfd15e131c82d9918dd65d5a7b7fee6568d02a35bf4f7fa943e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+      "sha256": "a3864504d63243b5b2f2442d2c19b9c719f51d05c605931af4798a8ba1ec00d3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_balanced_stop_trial.json",
+      "sha256": "f9fe8211854192ef0fc8e2c21ea5146cd93ef3057d3361128d73f829f82bbc0d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v1.json",
+      "sha256": "2cbf938c513d24996c57cd6e27365b256f08b4b2f56f15d582852f65d5112dc2",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v10.json",
+      "sha256": "85ec7cba674b5cca951c3a64104cfb4008049340b1f2bc19b39919f94da82599",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v11.json",
+      "sha256": "efb9eb5e977a00c610b053de03a1c4e505581c60d1eaa8715740eae02b79a560",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v12.json",
+      "sha256": "a653f96a2978a6376747482435fb336f299690849d46f37596527c9687d1379b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v13.json",
+      "sha256": "50ad51f2ba8ffefb523db442a8b7c325f30cfbafea0c53352821e24789a701c6",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v14.json",
+      "sha256": "6651c8fb11ccd6ea6a6debf6de442502fdbcb2ca52247558d30106df67b24b6a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v15.json",
+      "sha256": "2569eb8920f9a0b55986a3553528b5c875c8c9f97422223c3b794d582d387d71",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v16.json",
+      "sha256": "6d67cca39ea4d39db9d90ce2f43faddc66ef54a7504dd720fa09ad696f7e4c48",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v17.json",
+      "sha256": "b1e683a1f2a1bd901b6a6a1b93cef20c68e488fca85b8b006649cd88e27dc87e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v18.json",
+      "sha256": "aff0dca049a445fd1b94c8ec3c3bb53fcbc4dd955355a2e4a1f0ac26a21e6593",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v19.json",
+      "sha256": "306b13c3903fb9c3c90ac0382e8cb742e337504f61d12c3ca916e71c6b06c492",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v2.json",
+      "sha256": "e9d38b391a01b53df48b4ec0b6e50b723af524f217d3d683095983469287e0d1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v20.json",
+      "sha256": "bdffce430ee60f2c3ec4b272d36770ffcc81fe490ea27928577dd06c59714984",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v21.json",
+      "sha256": "8845f8e22b45f5f62b3320cf8df0bc89041d4271e1fbf625d0d961ac5245bb02",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v22.json",
+      "sha256": "70b66a554816c6a0edf5088ca02c51cb29686ee1a233f624a783b8f9fd88dc84",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v23.json",
+      "sha256": "258e9be0debf4d3f87065acf878feddf77f47ee89cc8e0b34b693a7bfc6cf767",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v24.json",
+      "sha256": "f39e8080d4deb624c4a74ec0e029b4db55135dfc07512b1f0b641541179ad70f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v25.json",
+      "sha256": "67b608cc1581929969f86f2700be16ef3f2f1bcbfd5a1f5a60783218d1051865",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v26.json",
+      "sha256": "575e35c559b0396b4b4707f29ce2df6e8e08ca3dca546523aeb8cbb17dc1f890",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v27.json",
+      "sha256": "b492e2c4ec97dc3e3bbb94a22bfe5cc68db338d04bbbcc0c4822ff62e3c8b28f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v28.json",
+      "sha256": "d9e1be804cfd045351e4f4539d9f3d21e7f8a8824dd345b721705296fa53251f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v29.json",
+      "sha256": "8e80631a27fc178afd2bccb1076042a33a8a48fab7669892f3837b12c091053b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v3.json",
+      "sha256": "7f1e16e26aa1296f0a14ce7fa0094b1080dc79444eb344f31f05241596bd9823",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v30.json",
+      "sha256": "2bed396f181ab98a2df9ba6ba2a59ec9ee8147ecbd29bfdb05f31ed1e56501ba",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v31.json",
+      "sha256": "4df8c87836c5537511b418900bb24eaa9b73149a873baed622e0294b571a53a9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v32.json",
+      "sha256": "f800c513c720c9b46d0323dbcad04716046ca583c48c03599675c537b6aac500",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v33.json",
+      "sha256": "e891985c233e4016f22d546b9946d8aa2600fc5a4304de78db95198ffe9e714c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v34.json",
+      "sha256": "4fd7cc9b06b410e2cefa6695ce6ef516c8aabeffabc51c31f721653c9e9cc48f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v35.json",
+      "sha256": "ea0abd3bc7a4071e206410bea1c325501893e6b1d7d26bae13562a21def0ed1d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v36.json",
+      "sha256": "ad346d0ac404c67246e6b2dc412c82aad86b0b18ea8d458ca3717cd5b98430d6",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v37.json",
+      "sha256": "5a2832f9bbb228e1fddca57f1540a93729be35b6fc82d7609e29f1eb1cb9c75b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v4.json",
+      "sha256": "1fb66117662bf16f15464552bb2ee45eb74b65f02974a746ab85cf68f3f04d44",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v5.json",
+      "sha256": "ed8bbedd28686ae99fb88aa51cf829d869b4d51e4ba11d59438be976317a6a4d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v6.json",
+      "sha256": "e2cc263df934967496dc2b3ca08264ff115af872b685fc0811d38c70e8291445",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v7.json",
+      "sha256": "16aef6e5989e72a4956806cdeb5a686b610fb097f7f89fb4d5c16ca5985c337d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v8.json",
+      "sha256": "62ddee573439e818980f0386aea995be874c19d86775e46441aeb50351580ad9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_command_trial_v9.json",
+      "sha256": "a17b1116ee0bcecfcc4c852d7fcf85e5b1cc655aec813b7b9d67c200f31719bb",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_configured_stop_trial.json",
+      "sha256": "b20e32da0932407268a17e721c73ae6f2201d2eb263448ffdd7d55af4eeaa10c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_continued_physics_trial.json",
+      "sha256": "5216954c1d18b529e34ce3cfe60b7769ee68a6c8fe0f6219a02837eacbb9b91d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_current_lane_progress_trial.json",
+      "sha256": "88190d7d6b65090021f28c4422c8a2d6e64717b863b41125e9281eeff3770e39",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_finite_stop_20261201.json",
+      "sha256": "98c1cd9f70531f6e4a9cd1eab87a048cfea791d81ff19db212f87db9ef5847e3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_follow_ray_compare_20261201.json",
+      "sha256": "b817870fc6d8439e2f3a4ccf51b257b18845cfbc8a1647adb576bbd1959c2b0d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_joint_progress_trial.json",
+      "sha256": "cec31231b7bcaee5928db17165862ad0b7028761176d4a49299d2a0b064e4b34",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+      "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+      "classification": "INDEXED",
+      "records": [
+        "preppo-20261202"
+      ],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+      "sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4",
+      "classification": "INDEXED",
+      "records": [
+        "integration1000-20261201"
+      ],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_keep_ray_compare_20261201.json",
+      "sha256": "ed8e5137eb6c5d453dee6a3cf7374e0a945e04b79a4d5ba0a34ffce48fd2dd83",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_linear_consistency_trial.json",
+      "sha256": "945ee34faa6ad3ef52ea241aefa1a578dbccbb6a4cd39b8157544ad98671d8e3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_map_bounded_avoid_trial.json",
+      "sha256": "363e84a479c2f13f18a426b87087f3a049ba22acf6c50c12ccaef018b16a33e4",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_one_step_feasibility_trial.json",
+      "sha256": "bd142b1ea5b620e0b861e4aac8880631caefef87e27c471affec16ff4b46bf30",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_predictive_avoid_trial.json",
+      "sha256": "2c652391454a2a5c14ce9f01c1ed466fefea8309446a8373017abafe06a77dd1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_predictive_physics_trial.json",
+      "sha256": "7f897b31e269ecc7aa2af1ae75033d4d5b6a0a88116776470a27bd81be4c80cf",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+      "sha256": "9d5815ac2475bc4445e236939a8b95d10e4ee7ea3f5dfbbac1845d871721eb9c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_rear_cruise_trial.json",
+      "sha256": "51246a7127fed29437a56003f7d37e60a69ce9b5846be18278bba3bb9a8810d0",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_residual_speed_trial.json",
+      "sha256": "a6a3b8d71df3f0b86bd57d9a9be0a78f8df53ab64ee1fbf5a4010d52ef113c6c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_restart_v3.json",
+      "sha256": "f24d36c49ebd480d46af3215218aadf1b2af82eb84e325077debd058395fe6d1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_restart_v4.json",
+      "sha256": "0020ceb149bbc1e0fdc2be92e141972967d157e8cc23875b728766be68003767",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
+      "sha256": "fb4c75b79823b97d26d0a84a4d41f4f83fbd0b280e7363842324dba7c8146e5a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_trial.json",
+      "sha256": "706cbdf925f44ec91bc2ad1cfc8284f9a0eb69dee5f5a5cd7630804e76489526",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v2.json",
+      "sha256": "3a7c09d1637962247ff8c187eca30bb992a80f8d99f29ce25b67452155475a78",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v3.json",
+      "sha256": "3aaba241675099539e9709fc61bee0e8d0750e8cc569d18ae6f6d6b7f868519f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v4.json",
+      "sha256": "f2accfbded42c14fa01fdd9f8deeaae8d3a8db765159cbd8b1ac8635f6ca3664",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v5.json",
+      "sha256": "e8eec4e93ce795661e3d9adce15e488d1d51c58388887676f597f520e1c5b623",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v6.json",
+      "sha256": "24a733bed754f3819abd7848e910cb93aeeeab296458101226258695f28a36b4",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_corridor_v7.json",
+      "sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290",
+      "classification": "INDEXED",
+      "records": [
+        "mapped1000-bootstrap"
+      ],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_feasibility_trial.json",
+      "sha256": "09592f75b526f1ac1a60d077b472e7687804d983e94fe1d8ded929d586039bf2",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_pd_objective_20261201.json",
+      "sha256": "a2b88004852163619aa04e73f2d9cbe61407cbb10ed8c7aaf55ddbfc35f45285",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_residual_trial.json",
+      "sha256": "9984393117a141b88f5bbcf5d593b887320da06465e844c7d21246f3502150bf",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_stop_rest_objective_trial.json",
+      "sha256": "9f5ea05f384869146e281469c6623c9d7b98b4b74994c6d86477a8acd03944ce",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+      "sha256": "462ada15df4f2872f4582c59f298063ad323a07411930e74a00903a8834f970d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_actor_transfer_v1.json",
+      "sha256": "318296970beae6220f665001bdec8c6471267ead9651e08a1fcf68804fd3f2e7",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_adaptive_v5.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_aligned_consistency_trial.json",
+      "sha256": "945ad9df63b9edcbeb83fed6d2e0583c9c32939218b642c41ee61aac666f1ea1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_aligned_consistency_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_aligned_stop_trial.json",
+      "sha256": "8934cd051070f06927b92b3d3175418d38ca291a471c2f4858113493caa39008",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v24.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_avoid_kinematics_diagnostic_20261201.json",
+      "sha256": "584db60848d496ed70e4a6d968feeb0895e5777fb8fc2bdac3ee9c06badc0bd8",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_balanced_stop_joint_trial.json",
+      "sha256": "7f4fab423710eb1f36fa79c2c165c11cbde4f7ec6a90b1959af43cf7b8676ea6",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_balanced_stop_trial.json",
+        "configs/experiments/sac_five_behavior_boundary_projection_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_binding_only_v2.json",
+      "sha256": "45408c6b52b45eeda05466bc51c4a98a4765985dc694ad6363bb38402ddf5515",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v4.json",
+        "configs/experiments/sac_five_behavior_obstruction_v2.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_binding_only_v3.json",
+      "sha256": "ae52470794e96db1d6bf45d2b78ecf8a150cc4d68d976c7f6f63bee0a7aedaef",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v4.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_boundary_joint_trial.json",
+      "sha256": "abdac979734d983afd3a84877496e90f6450e9a34434f10f603a70abc2322c29",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_boundary_projection_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_boundary_projection_trial.json",
+      "sha256": "05ab0abd61eee2408c8daf579a3731126c374c86a6fed22c384897d53d815e1e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_candidate1000_20261201.json",
+      "sha256": "5c2923dfb915be08ae804d1c0cada18dca582d265e9b77f1d0cc588ecee4096e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "DRAFT_PENDING_COMPARISON_ADOPTION",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v1.json",
+      "sha256": "0ccef64cae74a4bbe481fc4c84e5b5fb210482cca69cde5c937224ff3e08812b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v1.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v10.json",
+      "sha256": "d8db4a873b91e99cd82026b1500078325491be3bd98d4a516c6d9eab64e77d6a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v10.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v11.json",
+      "sha256": "ce767ac0d85077d45e950c0f1488a02ef17d59b7a536f73b4b153cea2ab22357",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v11.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v12.json",
+      "sha256": "5e0aec3a540f12fd4770825b46abc049d0235c93a64c0b87919c2ad8008237f1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v12.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v13.json",
+      "sha256": "b38d628cdae5421733af990328ae1704470832e5bb04cb356783ac62f5272d1b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v13.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v14.json",
+      "sha256": "cd525236e6432c54523e8036e1cea103bb18293bc7a2d15a9a5c9c89b304dce8",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v14.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v15.json",
+      "sha256": "93f041dae09a472f8e27e38115d2f0e1c10087c12d729f775aaf5b2a8e43b808",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v15.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v16.json",
+      "sha256": "c561be474bd7fb224ba4a3ed76423711411bbaa5405f48d5979a7181571c29f7",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v16.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v19.json",
+      "sha256": "3269cd80dc9085594b53f485dba6499763d6a43f7d5de58dd4242297e235dd01",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v19.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v2.json",
+      "sha256": "917b534b17640ba9dc54ada652cd5152d019dfa4916ad45c2844fc906f91451e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v2.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v20.json",
+      "sha256": "add0e2c8b3967b36f3b861ae7bb4beb6c63823801163b6dcd1c0e3e6a2906d4b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v20.json",
+        "configs/experiments/sac_five_behavior_pd10_rear_trend_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v21.json",
+      "sha256": "0c8ea191d4c7bbb4f9d53897a79174353e50fc180a9604fb71293d3581e403d0",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v21.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v22.json",
+      "sha256": "048130edb770c2ca5e60905b5e68d29ffbd8a2d3eaf895a210cfd12ab16fdd2a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v22.json",
+        "configs/experiments/sac_five_behavior_stop_release_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v23.json",
+      "sha256": "86de58880608e5676c07232ac1ab18ba381b104026bf8cf7e7aa4068440fb3f5",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v23.json",
+        "configs/experiments/sac_five_behavior_stop_release_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v24.json",
+      "sha256": "138901131ecd91759bd3a9c0e34060ffd7d0a2d723b9a688ae4743c2ac5f6d98",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v24.json",
+        "configs/experiments/sac_five_behavior_lead_occupancy_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v25.json",
+      "sha256": "c2dd11417433d80b2fce9c4e6094cfb9175b0904c57b29ad20144b9c5725ec6f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v25.json",
+        "configs/experiments/sac_five_behavior_lead_occupancy_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v26.json",
+      "sha256": "07d452062e0cb6d15ac9991cbaf42c8ffba640b9494bd035a49742f00cdec68f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v26.json",
+        "configs/experiments/sac_five_behavior_lead_occupancy_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v27.json",
+      "sha256": "9769f2b0f04603786b85aab3b5112b0413292d54186661057e9cec64d1ab561b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v27.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v28.json",
+      "sha256": "cc3bc813549344f99a9568929a5f12ae0611878b5d2faaefaac5c0a87266d714",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v28.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v29.json",
+      "sha256": "a399ff8c0320ac09055b5cc90df18d2431eaab28eb3dfe70560390e873ff1299",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v29.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v3.json",
+      "sha256": "77efc821aa6cb2754d5b1f57c474b0ecc157b708d053de4f4d9ae70b12306b55",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v3.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v30.json",
+      "sha256": "65901f55c82bee54c6fbfc159e4f39fb2bda5efef21715b616b884577af880f4",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v30.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v31.json",
+      "sha256": "57b50bba2781c7f2af8b954220999daf5c19bad1970a15d5478281c11083eda0",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v31.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v32.json",
+      "sha256": "00339b128d1c258d7c70c2ec772357f212a754f3515b67b1da10bc6b980d6a4d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v32.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v33.json",
+      "sha256": "dba065ae0ed6f49fda6ed788193f7838b2c7afb0a69e8862e80b5f7bb25854aa",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v33.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v34.json",
+      "sha256": "a4a4c8e9a6c4a2dfc63ead74b93eb66925bf67595a325a6195edfc72552a90aa",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v34.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v35.json",
+      "sha256": "90cdd33edb5d44adeda3cfcf32377dea3cf99b885805e3bf386d73b9c3a44fc9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v35.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v36.json",
+      "sha256": "e93e62f817ad8b5ac52492203c2543661f8ff910e9cb82a5f182aab3c1323580",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v36.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v37.json",
+      "sha256": "2d6db37c9948e6a9f4815d3a57955f94369a614feaa6a5e48dbaad398ba1f33e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v37.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v4.json",
+      "sha256": "58835316f675aefed2e61d2d75423a1bd9dc293464cba616cb7c74eeedae242d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v4.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v5.json",
+      "sha256": "f69f154c319da8577a44e2af2da910b72a282f117e8969fe912f8b5ea6dd1f05",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v5.json",
+        "configs/experiments/sac_five_behavior_obstruction_v2.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v6.json",
+      "sha256": "8255a5ce7443a2a0b0d2ebf08cfb369fd903aa7a69ce7fdfcb635cea6d4f7b5a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v6.json",
+        "configs/experiments/sac_five_behavior_obstruction_v2.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v6b.json",
+      "sha256": "85de024195c9c736abb0e2b729e9630ec4c58cf19d0a1e651f245107c76aaec6",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v6.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v7.json",
+      "sha256": "9ea398b71d1182e023239e1a787e736ec81aeedb4d3e9328645612318e4fcb8d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v7.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v8.json",
+      "sha256": "6740e2588624cc7931f319fab8c0c58ca7048ecb8ce460a528b43c37380b1649",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v8.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_command_trial_v9.json",
+      "sha256": "5661218198a59cc7696a7ddae643324dbd84561580e5dda805f51040ccbc4469",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v9.json",
+        "configs/experiments/sac_five_behavior_obstruction_v3.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_configured_stop_trial.json",
+      "sha256": "0637bc46f618a25efad65cbbc3e406e9d9d3864fbf62e331e30c077d03378306",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_configured_stop_trial.json",
+        "configs/experiments/sac_five_behavior_safe_evasion_v2.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_continued_physics_trial.json",
+      "sha256": "ef96552f09b8bfedb93249ebb5c64a46329a6ebc10a3ca80829b395333ea2832",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_continued_physics_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_current_lane_progress_trial.json",
+      "sha256": "5339f8a7138b328be9cc11b962dd5b1d7a7b4cff1997f735bd005e4329393f53",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_current_lane_progress_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_finite_candidate1000_20261201.json",
+      "sha256": "973a6f82cc27b019468e3db2468682d2ae6c4908f93465de4a2431c343345fef",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_finite_stop_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "DRAFT_PENDING_COMPARISON_ADOPTION",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_finite_stop_diagnostic_20261201.json",
+      "sha256": "9e29b6a97bee1111f3575c406361c1a555675882196ded6d7f68151d74e6c76d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_finite_stop_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_follow_ray_diagnostic_20261201.json",
+      "sha256": "be8a585830d51864f81504e6fd5f375da39547c7d98da2a7becd6ff9abc6ed8b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_follow_ray_compare_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_integration_candidate1000_20261201.json",
+      "sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b",
+      "classification": "INDEXED",
+      "records": [
+        "integration1000-20261201"
+      ],
+      "configuration_references": [
+        "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "USER_APPROVED_LIMITED_1000_COMPARISON",
+      "declared_training_permitted": true
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_interpolation_trial.json",
+      "sha256": "c38679a33657a85fd14915f353f513ece786e4a5d6431561f21ac5802eda5921",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_joint_progress_trial.json",
+      "sha256": "33ea674b2778cf8a7c92857184127eeca58292316403c1dadc6018cc4f732f52",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_joint_progress_trial.json",
+        "configs/experiments/sac_five_behavior_boundary_projection_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_joint_v1.json",
+      "sha256": "351673e8a54009e692a726f222bf0c704dc4c770efac627f385d25d249d25e75",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_adaptive_v5.json",
+        "configs/experiments/sac_five_behavior_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_keep_avoid_safety_compare_20261202.json",
+      "sha256": "6989ddf38c8869492fe427ae636513f152448f5b028c7e2f77138bfdc80a4162",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "COMPARISON_ONLY_NOT_ADOPTED",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_keep_follow_diagnostic_20261201.json",
+      "sha256": "1611a90cd3366df2bbad35da2d9f2c5f0d346cfed32418e7c24e2284209a26e3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_keep_ray_diagnostic_20261201.json",
+      "sha256": "f977e31b9f3b18b8570735e7a0c78bb637da294ebe6ace6e667b0c92e09413c1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_keep_ray_compare_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_keep_velocity_20261201.json",
+      "sha256": "6e058a1770a47ec9adc035afa0d5d110a420a61a163badcb4ab59103195e6ad8",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_keep_velocity_diagnostic_20261201.json",
+      "sha256": "b75f5d53669a9244c154dcd98b38d5a90a50e195ad6651fcd3de276f9e6dde4e",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_finite_stop_20261201.json",
+        "configs/experiments/sac_five_behavior_keep_velocity_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_lead_occupancy_trial.json",
+      "sha256": "1d284ffc7486cefe5f7cb1e971b2833ff5d136554ac770a72bd155075d1627f5",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_linear_consistency_trial.json",
+      "sha256": "ae49b33392a07d912071ed31381c4cd51b05f014dfda9c678da5eb42455e11c8",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_linear_consistency_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_map_bounded_avoid_trial.json",
+      "sha256": "40c131cc12baa27974dea5f9477eb670a4294ffa3562224b497020c557ae11da",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_map_bounded_avoid_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_mapped1000_20261130.json",
+      "sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec",
+      "classification": "INDEXED",
+      "records": [
+        "mapped1000-bootstrap"
+      ],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v7.json",
+        "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": true
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_mapped_rear_environment_v1.json",
+      "sha256": "b845fed7e478553a2d8c5d638c3368a2cfc005f5b43c1578f42d9c912e43df04",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json",
+      "sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef",
+      "classification": "INDEXED",
+      "records": [
+        "mapped1000-bootstrap"
+      ],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_mapped_rear_validation_v1.json",
+      "sha256": "16124c6dc04acecca8cf0c1a200abfbdb5ba309c05a1dabb03b56ba4a5cc5338",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v7.json",
+        "configs/experiments/sac_five_behavior_mapped_rear_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_obstruction_v2.json",
+      "sha256": "d6cdacc48f3993063dddfb06636671f663bb07068da35d603ca79bef2b57bf70",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_obstruction_v3.json",
+      "sha256": "c4d9cd4f712e64be76dcd09a5dd3461005fb5600f9b8da62f9db27bf0c077af3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_one_step_feasibility_trial.json",
+      "sha256": "f04e402988414414f796d5cf2b11d39e69fdf7e14e1a0329103993eb8589a829",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_one_step_feasibility_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+      "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+      "classification": "INDEXED",
+      "records": [
+        "preppo-20261202",
+        "integration1000-20261201"
+      ],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_ordered_follow_diagnostic_20261201.json",
+      "sha256": "c30be44bb7906116cce31c89382b5713e98f80acfdaeda04f34dbcb3b8c66065",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v7.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pd10_rear_prediction_trial.json",
+      "sha256": "a3d2f2d045716d2a295151615b3570a22c33484c6761529db8579d49d5e3f2b1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pd10_rear_trend_trial.json",
+      "sha256": "283a558ab2efe691be19e237afcc7b86ea5419ffceb0bb0160587b11ded8fe6a",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pd10_rear_window_trial.json",
+      "sha256": "a0f4f59bd619bfc174accd4c02de957b08519431711b5cafb9f04e8f3ebb1cc0",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pd_kp10_trial.json",
+      "sha256": "ad16a1b3d13e04617cb097a13e7b47aef645877f6460e11b8de4ea6086ca0c8d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pd_objective_trial.json",
+      "sha256": "ad763d0826fb955dcbe9c53c6fddb4946d235ebe152aa6b9479fcf76702059dc",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_aligned_consistency_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pilot1000_execution_fix_v1.json",
+      "sha256": "8265ee83242ba465c49dc2ecbf0feecf5f6b7b61d7a73485e610d83df865587d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pilot1000_pending.json",
+      "sha256": "373a52421f08796df34b476b3ed6f3e8972b73b17ca8d1387b66f75d8853ab47",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_pilot1000_v1.json",
+      "sha256": "4507b157b0d7ee1c80bfcd93cca60751ca7c8903362a8c84775db7cb40e67bff",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": true
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_position_balanced_joint_trial.json",
+      "sha256": "cf60764210dc395098fec6c4bf105939cb63a57b38806200d6efb5d988724760",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_balanced_stop_trial.json",
+        "configs/experiments/sac_five_behavior_position_prediction_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_position_prediction_joint_trial.json",
+      "sha256": "198acb160666663acef2bae2fe7c6f1996fc9d79993201695b36aa9d62eba293",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_position_prediction_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_position_prediction_trial.json",
+      "sha256": "7ed94313a0f642b42941e833c8619ef49e427176e70866a9f78aad8e172bfd4b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_position_progress_joint_trial.json",
+      "sha256": "d9ba5685ab555da516dca58eaf0de69c4d52e5506782cccbfe8155f61b57c02d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_joint_progress_trial.json",
+        "configs/experiments/sac_five_behavior_position_prediction_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_predictive_avoid_trial.json",
+      "sha256": "b5527bda50cfc8e598e90ecefb606540e2a5059e5130be71212cccfaa172ef3d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_avoid_trial.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_predictive_interpolation_trial.json",
+      "sha256": "a6212140397676ba23df3015ffd9bcac8beeb8b5e41d955fed63a018e22f53c9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_avoid_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_predictive_physics_trial.json",
+      "sha256": "6059b8816848c6f0b8e07e00cf5f49a00cfad374dc6c4bca6bb31d14a3a5557f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_physics_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_predictive_stop_geometry_trial.json",
+      "sha256": "f82cd78b4808e5da1286bb9adfb71cead3afc59d1404ee3e7ba249928cbb0fc8",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
+      "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+      "classification": "INDEXED",
+      "records": [
+        "preppo-20261202"
+      ],
+      "configuration_references": [
+        "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "PPO_HANDOFF_CANDIDATE_EVALUATION",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_progress_trial.json",
+      "sha256": "9f23656bed38ba8565c27ba64149e4a809aa45a8c9007864beb20d476d3838b5",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v26.json",
+        "configs/experiments/sac_five_behavior_stop_progress_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive1000_20261128.json",
+      "sha256": "557116f6783da9dca2e5d14c5b6e29961cc1326a5b4a04ca8b627fdc3cac4173",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v7.json",
+        "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_hidden_joint_trial.json",
+      "sha256": "15d68e8ec996ea895a776b8db361c5c75f9b658467cf5ded2976848c36674f66",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_reactive_hidden_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_hidden_trial.json",
+      "sha256": "b060118f3046341f1058111d627fe208db7cea33663829cd63f86a1832b84bc1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json",
+      "sha256": "a540bbfab124cdff1aba91e9023d4d096882ad8acdce48ecf9a49f5d09626ec9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_validation_v4.json",
+      "sha256": "eb5026db7f2dc663c13964bf4ae07f12a5ff1cb8483b98afcba813d479d282cb",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v4.json",
+        "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_validation_v5.json",
+      "sha256": "c0e78e1235acc4c74a96272051f18248e3bf761159389aa571034047f775d03d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v5.json",
+        "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_validation_v6.json",
+      "sha256": "4c0241225ecd8768ce6e8b98882333dc297e38391e16e9b870f66e7aec94f148",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v6.json",
+        "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_validation_v7.json",
+      "sha256": "4e9defe8fc09168dea6022d7801a6616c3d86832fa09b362ebb57642a4afabaa",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v7.json",
+        "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_visible_joint_trial.json",
+      "sha256": "3b797e328653524e903c188f7dfe0ebd511fd5911b28918dee718a17694f54d7",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_reactive_visible_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reactive_visible_trial.json",
+      "sha256": "cd9028df0434ce8f019cbb2458acef4d8033fe9faed5c5524d4c0aff036e7def",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_cruise_trial.json",
+      "sha256": "f2abf10c6bdbae94aa8ec25250552a0f9801899387fde4113e9c9ed8024b6c37",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_rear_cruise_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_motion_only_trial.json",
+      "sha256": "28c0991725caeab14d8b9a827de366d34b6600d69d071ece1858fa9690109ce9",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_residual_speed_trial.json",
+        "configs/experiments/sac_five_behavior_rear_motion_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_motion_progress_trial.json",
+      "sha256": "00e100e546290154012cda2f814d725b0a6f542ff039ef92301e09bf7e8e042c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_current_lane_progress_trial.json",
+        "configs/experiments/sac_five_behavior_rear_motion_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_motion_trial.json",
+      "sha256": "39ff2f206f4cc9517d9e9533c5b1062617f30ee727349cee42d614d42598a111",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_prediction_trial.json",
+      "sha256": "410ec45a0724f113e2eaf31957f5387502bb429afb971b3094153033c3406f23",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v17.json",
+        "configs/experiments/sac_five_behavior_pd10_rear_prediction_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_trend_trial.json",
+      "sha256": "35e8a9acec65bd22f85d043bd3c1e92d4b52772a7b1e7c53820fa94f73a68647",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v18.json",
+        "configs/experiments/sac_five_behavior_pd10_rear_trend_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_rear_window_trial.json",
+      "sha256": "03452c5a97cbed58a7b72f2a346617918a9747a1cfa2ae9e8ae1fb07f8b10511",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v20.json",
+        "configs/experiments/sac_five_behavior_pd10_rear_window_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_reentry_trial.json",
+      "sha256": "4d48c5f77cece9a843d1e9394cfd39d7eafcbe4621d13f174bcefba96570c550",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v23.json",
+        "configs/experiments/sac_five_behavior_lead_occupancy_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_residual_speed_trial.json",
+      "sha256": "3c1246676cead98a452ecdf3c6f2772fc402615891c5fb96a35ecbe21ab2e98c",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_residual_speed_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_safe_evasion_joint_v2.json",
+      "sha256": "bbac28b3b313187f8864724684a24078e681fba6c7f8092d17a85a264b46ebe3",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_safe_evasion_v2.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_safe_evasion_v2.json",
+      "sha256": "24686d609cae03060448ae753191811235e2406155c7e0d01fa65ab4dde2db8d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_binding_log_joint_trial.json",
+      "sha256": "969367c75edc1412aa6c9c1ea21d1889a3a34d6529bda65e5a5f6c0d7a6ee581",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_binding_log_trial.json",
+      "sha256": "0b0ff54efa796bd1ded09669bcb2880a76294c838a186014feb954a1d86b72bd",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_binding_reactive_joint_trial.json",
+      "sha256": "b0092dfc1c593d80d83106994d0222b8996e16a57dcfc61d3e0d47cd5b34458d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json",
+      "sha256": "bfabf507dafd736912e4c7a65dfecbe29ff1cf3569f7fadb499b42d31ebdf16b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_comfort_log_trial.json",
+      "sha256": "c1459dd09ed91c364801e14372de8b8ae96b91d31aa2a9935c9242787d65d002",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_comfort_reactive_trial.json",
+      "sha256": "e15b3741cd4d1150a48808519d8a1b1dfbbc37d82f5ec7ff328678a169c717a0",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_log_trial.json",
+      "sha256": "4c3d397e3ba37c9493a356bc2254352211955bedd46a34b67126d461f3912731",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_log_v2.json",
+      "sha256": "7b331f85d2d883d8c9c884490772fee37fa3be1a514f480379ceffc305d65c02",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v2.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_log_v3.json",
+      "sha256": "b07520d92edd81d5ee0a8ed18f748d71bbf91ef44759c41e2ef539a959fefeda",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v3.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_trial.json",
+      "sha256": "e06375c1ee09613274c556da208523c02b76435578b8c34476a6a2b18014b45f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v2.json",
+      "sha256": "505f76d134d3f1a3974eaade030992edcd356b52dc1d9cb57a9c1245b41fca69",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v2.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v3.json",
+      "sha256": "ef504d70a1be097a85675d759057cd3a34507ee652a6d7f7e536c9c89061f4c4",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_corridor_v3.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_feasibility_log_trial.json",
+      "sha256": "3e49f5c182c218c9dc283743c57fbc841ab7108d36b2e64fb84f4a046aeea904",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_feasibility_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_feasibility_reactive_trial.json",
+      "sha256": "86135bc7bde2421c629722fb336f63d9954e68dd2644d80b0f7725b47814abc1",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_feasibility_trial.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_pd10_trial.json",
+      "sha256": "4ab93d6e132fb6195ca4d89644fd8c47e8213c49c5760882adfe3ffb83cd5f85",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v15.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_pd_diagnostic_20261201.json",
+      "sha256": "2779cd136a6541d8aaf2e7584447ed0e23208ee7d0db84f95bfd05cdd9ba7555",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_pd_objective_20261201.json",
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json"
+      ],
+      "declared_status": "FIXED_MODEL_DIAGNOSTIC_NOT_TRAINING",
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_pose_consistency_trial.json",
+      "sha256": "ffafe6574967f5c49de151b5a83492836ae62944ddbda274876b413d404fdb20",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_progress_trial.json",
+      "sha256": "a0088129fda26f1bdcb94539dec104c9350e68e62f122b4535274ba5c95aafc5",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_release_drive_trial.json",
+      "sha256": "4d1298629faa652ac0d31a3344210311dcee0034f203f45d15862a6c185a9ea6",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v20.json",
+        "configs/experiments/sac_five_behavior_stop_release_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_release_trial.json",
+      "sha256": "2051d433ae65eae6318288efdfe85d7bf08c627ae28ed2505d59ee115d33b86f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "EXPERIMENTAL_NOT_ADOPTED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_reserve_trial.json",
+      "sha256": "c3eb91b69c2e928ccda62d49b9ae03fdd768ece95123fc08ee49d6c65d897069",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v18.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_residual_trial.json",
+      "sha256": "5b4d1383277d630f4775d27b35b1a06685c39a87ea2395f5260538f407ba5815",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_residual_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_rest_objective_trial.json",
+      "sha256": "8a7d3fb80f5468c311db1619f30a2a169180c8c470e39a06388b2a188ed9a568",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_stop_rest_objective_trial.json",
+        "configs/experiments/sac_five_behavior_interpolation_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stop_tracking_trial.json",
+      "sha256": "782689e4e92b493be2969eb106320a29968b857990bcb21d0fbbe7fed410f5e4",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v17.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_stopfix1000_20261128.json",
+      "sha256": "d101eb81d6ee640ceda2a4f48f3364510e27525bf42f465438c6c4bce0f460ca",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_threshold_stop_trial.json",
+      "sha256": "0c6450db5afb19bc82f8de04fe000f13fe56a38589074d39a0bd7f387d143a1d",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_command_trial_v25.json",
+        "configs/experiments/sac_five_behavior_pd_kp10_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_traffic_stop_log_v2.json",
+      "sha256": "4d5b0e4520d763a99f3ff4e39bc4567fa21f30a6f78c927c47c488ba26bb0d19",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+        "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_traffic_stop_reactive_v2.json",
+      "sha256": "3b626df6be265f4ac591ffef64a2af069706ae1a0485daa84b9fca0a7783b56b",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/experiments/sac_five_behavior_v1.json",
+      "sha256": "7de14799439fbc3dfe9e4600e9c64461f7a2fc7de47e4154633be4af424c91ca",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": "IMPLEMENTED_NOT_EXECUTION_VERIFIED",
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/experiments/sac_hybrid_pilot_v1.json",
+      "sha256": "32ea9a3bf9589a8ed84222a0534c2efcdcc27c903eb385ccfb3e8ffaf131a089",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [
+        "configs/experiments/sac_fan_adaptive_v5.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/merge.yaml",
+      "sha256": "a6f15a34e95bafe5da3090e7655db25bb1af86a4579180f47c1906449bbc3e7d",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/merge_v2.yaml",
+      "sha256": "99cdc2a1bd4031672db4df205efd61e8fdc114f4bd000e5dda3226305aa14e34",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/merge_v2_decision_filter.yaml",
+      "sha256": "538c40d6594493ffb3ab40164145f71ab0ba4977edde4c7b64e7d65b97d24375",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/observation.yaml",
+      "sha256": "d90c56462042b578dfa143eb143424523e34e0ab404b654a8c4b84747c7960bb",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/ppo/smoke.yaml",
+      "sha256": "4e711dabac19f4e3981fce9e4052085efc52c4b76c3f432c4e5aafb0620b536c",
+      "classification": "INDEXED",
+      "records": [
+        "its-legacy"
+      ],
+      "configuration_references": [
+        "configs/reward.yaml"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/ppo/train.yaml",
+      "sha256": "730f89c27a242b9dbc3c81b7a57bc7b9803dd7806a4016659ea4be69fb866726",
+      "classification": "INDEXED",
+      "records": [
+        "its-legacy"
+      ],
+      "configuration_references": [
+        "configs/reward.yaml"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/reward.yaml",
+      "sha256": "c1eb3f07599467b4390fa455319218f00b2740c12eb514531de817eedf533c9d",
+      "classification": "SHARED_OR_LEGACY_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/__main__.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/analyze_sac_failures.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/analyze_sac_restart.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/apply_merge_v2_frozen_criteria_to_validation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/assign_merge_v2_decision_tiers.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_merge_v2_decision_relevance.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_merge_v2_safety_geometry.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_branch_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_collection.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_command_feasibility.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_fixed_policy_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_goal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_refresh_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_refresh_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_rejection_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_rejection_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_rejection_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_replay_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_stratified_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_stratified_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_stratified_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_successor_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_successor_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_successor_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_terminal_branch_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_terminal_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_terminal_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_terminal_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/audit_womd_gt_merge_v3_decision.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/augment_merge_v2_source_front_evidence.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/benchmark_womd_control.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/build_merge_decision_canonical_manifest_v2.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/build_merge_manifest.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/build_test_dataset.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/build_v2_target_scenario_ids.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/build_womd_scenario_proto_locator.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/check_ppo_sac_handoff.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/classify_merge_v2_context_eligibility.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/compare_womd_checker.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/compat/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/compat/legacy_runtime.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "legacy"
+    },
+    {
+      "path": "scripts/continue_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/continue_sac_refresh_context.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/continue_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/build_merge_manifest.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/build_test_dataset.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/freeze_test_dataset.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/prepare_womd20.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/reselect_sac_five_behavior.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "dataset"
+    },
+    {
+      "path": "scripts/diagnose_sac_bellman_trace.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_calibrated_actor_direction.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_continuation_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_critic_generalization.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_expected_bellman.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_fixed_policy_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_goal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_online_updates.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_path_rejection.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_pd_replanning.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_precise_continuation_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_q_values.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_q_warmup.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_context_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_context_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_replanning.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "diagnose"
+    },
+    {
+      "path": "scripts/diagnose_sac_short_updates.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_stability.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_td_direction.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/__init__.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_accel_rootcause.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_planner_infeasible.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_wandb_training_history.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/curvature_causality.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/freeze_gate_analysis.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/retrain_progression_analysis.py",
+      "classification": "ITS_DIAGNOSTIC",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/discover_womd_onramp_review.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_checkpoint_progression.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_frozen_validation.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_bounded_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_critic_precision.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_fan_recovery.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_fixed_critic_snapshots.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_models.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_policy_comparison.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluate_sac_short_updates.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/check_ppo_sac_handoff.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "handoff"
+    },
+    {
+      "path": "scripts/evaluation/evaluate_checkpoint_progression.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_frozen_validation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_sac_policy_comparison.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "compare"
+    },
+    {
+      "path": "scripts/extract_merge_scenes.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/extract_merge_v2_evidence.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/fetch_womd_scenario_proto_shards.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/fig01_dataset_scenario.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/fig02_rule_based_baseline.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/fig03_ppo_training.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/fig04_evaluation_framework.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/fig_merge_topview_front_rear_gap.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/figures/capstone_midterm/generate_all.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/fork_sac_warmup.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/freeze_test_dataset.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/inspect_sac_actor_transfer.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/inspect_sac_behavior_contexts.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/inspect_sac_merge_topology.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/migrate_sac_stationary_rear_checkpoint.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/monitor_sac_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/monitor_sac_training.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/observe_sac_five_behavior_timing.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/prepare_sac_fan_visualization.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/prepare_sac_five_behavior_trace.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/prepare_womd20.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/project_catalog.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "catalog"
+    },
+    {
+      "path": "scripts/publish_sac_policy_comparison.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/pure_sac_protocol.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/rebind_sac_development_manifest.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/recompute_merge_v2_kfm_discriminability.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/reconstruct_sac_diagnostic_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/register_sac_supplemental_evaluation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/render_sac_evaluation.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/render_sac_policy_comparison.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/render_sac_short_drive.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/render_womd_gt_merge_rollouts.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/replay_sac_failures.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/reselect_sac_five_behavior.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/revalidate_sac_evidence.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/revalidate_sac_manifest.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/review_sac_capture_metrics.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_pure_sac_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_full_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_initial_capture.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_initialization_trial.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_online.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_pipeline.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/run_sac_pretraining_job.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_bellman_trace.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_branch_reconstruction.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_capture_metrics.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_collection_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_critic_initialization.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_dashboard_data.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_diagnostic_actor.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_diagnostic_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_diagnostic_critic.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_diagnostic_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_drive_context.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_early_moving_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_early_moving_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_evaluation_progress.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_experiment_runtime.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_analysis.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_branches.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_complete_path.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_quota_extension.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_report.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_rollout_budget.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_failure_rollouts.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_five_behavior.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_five_behavior_composition.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_five_behavior_dashboard.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_fixed_policy_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_fixed_policy_critic.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_goal_retention_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_initial_state_capture.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_keep_progress_trial.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_physical_critic.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_provider_protected_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_provider_protected_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_refresh_context_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_refresh_context_provenance.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_refresh_context_restore.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_rejection_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_rejection_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_residual_speed_trial.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_soft_return_bounds.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_stratified_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_stratified_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_successor_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_successor_reconstruction.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_successor_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_target_components.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_terminal_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_terminal_retention_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_terminal_retention_exposure.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/sac_terminal_retention_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/screen_womd_training.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/serve_sac_dashboard.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/smoke_ppo.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/smoke_womd_control.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/summarize_required_proto_shards.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/summarize_sac_q_audit.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/train_ppo.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/train_sac_five_behavior.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/train_sac_hybrid_pilot.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/training/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/training/smoke_ppo.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-smoke"
+    },
+    {
+      "path": "scripts/training/train_ppo.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo"
+    },
+    {
+      "path": "scripts/training/train_sac_five_behavior.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "sac"
+    },
+    {
+      "path": "scripts/training/train_sac_hybrid_pilot.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/update_sac_dashboard.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_pd_fixed_paths.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_sac_bc.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_sac_exploration.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_sac_five_behavior_collection.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_sac_transfer_drive.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/validate_womd_physical_merge_sample.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_early_moving_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_provider_protected_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_rejection_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_stratified_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_successor_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/verify_sac_terminal_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/render_sac_evaluation.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "render-evaluation"
+    },
+    {
+      "path": "scripts/visualization/render_sac_policy_comparison.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "render"
+    },
+    {
+      "path": "scripts/visualization/render_sac_short_drive.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/visualize_ppo.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "visualize-ppo"
+    },
+    {
+      "path": "scripts/visualization/visualize_sac_waymax.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualize_ppo.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualize_sac_waymax.py",
+      "classification": "COMPATIBILITY_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/web/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/web/serve_sac_dashboard.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "web"
+    },
+    {
+      "path": "scripts/web/update_sac_dashboard.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "web-status"
+    }
+  ]
+}

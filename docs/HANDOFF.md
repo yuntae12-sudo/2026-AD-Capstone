@@ -19,6 +19,13 @@ Phase 2에서 PD는 `autonav.control.pd`, 차량 모델은 `autonav.control.vehi
 새 코드와 계측은 실제 구현 모듈을 참조합니다. [Phase 2 검증·남은 범위](records/framework-phase2-20261203.md)를
 확인한 뒤 이어 작업하세요. 팀원 PPO의 최신 구현은 아직 통합하지 않았습니다.
 
+Phase 3부터 `python -m scripts`로 주요 명령을 찾고,
+`python -m scripts catalog show preppo-20261202`로 현재 인계 설정·모델·결과 경로를 확인합니다.
+`python -m scripts catalog verify --require-local`은 기록된 파일의 바이트만 검사합니다.
+모델 실행 호환성/성능 검증은 별도입니다. [실험 목록](../experiments/README.md),
+[실행 명령](../scripts/README.md), [Phase 3 검증과 한계](records/framework-phase3-20261203.md)를 참고하세요.
+현재 인계용 config와 학습 당시 config는 selector가 다르므로 서로 바꾸어 쓰면 안 됩니다.
+
 웹 서버는 사용자가 직접 실행합니다. 이미 실행 중인 서버는 자동 재시작하지 않습니다.
 새 코드 적용 시 해당 웹 터미널에서 기존 서버를 종료한 뒤 실행합니다.
 

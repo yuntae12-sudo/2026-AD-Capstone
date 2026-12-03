@@ -7,6 +7,8 @@
 2026-12-03 Phase 1에서 구현 내용은 유지하고 소스를 `src/autonav/`로 옮겼습니다.
 Phase 2에서는 PD·차량 모델·경로 검사와 SAC 학습·추론·평가를 역할별로 분리했습니다.
 기존 import와 실행 경로는 호환 계층으로 유지합니다.
+Phase 3에서는 `experiments/`에 설정·모델·결과 연결 목록을 만들고,
+`python -m scripts`로 주요 실행 명령을 찾도록 정리했습니다.
 기존 ITS 연구의 **4행동 PPO → Frenet → LTV-MPC**도 별도 경로로 보존합니다.
 
 기존 Conda 환경을 활성화한 뒤 저장소 루트에서 설치합니다. 수치 라이브러리는
@@ -15,6 +17,8 @@ Phase 2에서는 PD·차량 모델·경로 검사와 SAC 학습·추론·평가�
 ```bash
 conda activate its-merge
 python -m pip install -e . --no-deps --no-build-isolation
+python -m scripts
+python -m scripts catalog list
 python scripts/training/train_sac_five_behavior.py --help
 python scripts/training/train_ppo.py --help
 JAX_PLATFORMS=cpu WANDB_MODE=offline python -m pytest tests/ -m 'not slow' -q
@@ -25,6 +29,8 @@ node --test tests/web/*.cjs
 - [인계 가이드](docs/HANDOFF.md) · [협업 규약](docs/onboarding/collaboration.md)
 - [Phase 1 작업·검증 기록](docs/records/framework-phase1-20261203.md)
 - [Phase 2 책임 분리·검증 기록](docs/records/framework-phase2-20261203.md)
+- [현재 인계 후보·과거 실험 연결](experiments/README.md) · [공통 실행 명령](scripts/README.md)
+- [Phase 3 검증 기록](docs/records/framework-phase3-20261203.md) · [파일 정리·삭제 판단](docs/records/framework-cleanup-20261203.md)
 
 과거 체크포인트는 소스 경로와 내용까지 검사합니다. 새 패키지에서 바로 재개하면
 검증에 실패할 수 있습니다. **해시 검사를 유지한 원본 소스 복원 명령**은
@@ -161,7 +167,7 @@ Canonical tracked artifacts (`data/manifests/`):
   limitations)
 
 The sole runtime loader is `load_decision_dataset_maneuver_specs` in
-[src/environment/full_split_evaluator.py](src/environment/full_split_evaluator.py),
+[src/environment/full_split_evaluator.py](src/autonav/environment/its_merge/full_split_evaluator.py),
 which filters by Tier A/B, `dataset_role` CORE/SUPPORT, and
 `merge_context_status == MERGE_CONTEXT_ELIGIBLE`, and enforces
 `MERGE_DATASET_SCHEMA = "merge_decision"`.

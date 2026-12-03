@@ -1,0 +1,82 @@
+# 실험과 실행을 찾는 입구
+
+이 폴더는 기존 설정·모델·결과의 **연결 목록**이다. 원본은 기존 경로에 보존한다.
+현재 인계 후보와 과거 학습·미채택 비교를 구분하며, 목록 등록은 기본 설정 채택이나
+주행 합격·새 학습 승인을 뜻하지 않는다. 소스가 바뀐 과거 모델은 원본 소스에서 실행한다.
+
+## 먼저 사용할 명령
+
+기존 환경에서 저장소를 editable 설치한 뒤 실행한다.
+
+```bash
+python -m scripts                       # 명령 목록만 표시
+python -m scripts catalog list          # 주요 기록 5개
+python -m scripts catalog show preppo-20261202
+python -m scripts catalog verify        # 있는 파일의 hash 검사, 로컬 누락은 별도 표시
+python -m scripts catalog verify --require-local  # 모델·결과 누락도 실패
+python -m scripts catalog inventory     # 전체 설정·스크립트 분류
+```
+
+catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작하지 않는다.
+`verify`의 대상은 주요 기록5개가 연결한 파일이며, 모든 과거 outputs를 검사하는 명령은 아니다.
+`verify`의 `FILES_VERIFIED`는 바이트 검사만 뜻한다. 로컬 파일이 없는 clone에서는
+`LOCAL_MISSING` 개수도 확인한다. 해시가 달라지면 파일을 자동 복구하거나 목록의 hash를
+다시 쓰지 않는다. 실행 호환성은 해당 strict loader의 별도 검사다.
+
+## 주요 연결
+
+| ID | 의미 | 연결 |
+| --- | --- | --- |
+| `preppo-20261202` | 현재 PPO 인계 후보, 성능 미합격 | 고정 모델 → 인계용 설정/manifest → 43조건 개발평가/실패 기록 |
+| `integration1000-20261201` | 위 모델의 학습 당시 기록 | 학습용 설정 → 초기 모델 → learner/replay/manifest → report/plan |
+| `mapped1000-bootstrap` | 기존 loader가 확인하는 초기 Actor | mapped1000 모델·설정·결과와 그 초기 Actor/report |
+| `preppo-comparisons-not-adopted` | 별도 비교, 기본 미채택 | 비교 집계 → 실패 기록 → 보관 소스 4개와 실제 SHA |
+| `its-legacy` | 기존 ITS 4행동 PPO/Frenet/MPC | 유지 중인 설정과 복원 가능한 pickle. 그 설정으로 해당 pickle을 학습했다는 주장은 아님 |
+
+[전체 연결과 해시](catalog.json), [229개 설정·263개 스크립트 목록](inventory.json).
+40개 artifact 항목에는 여러 기록에서 공유하는 파일도 포함된다. 40개 독립 파일/실험을
+뜻하지 않는다. 이 5개 기록은 주요 인계·재현 경로이며 모든 과거 실험의 전수 등록은 아니다.
+
+현재 인계 설정은 `sac_five_behavior_preppo_candidate_20261202.json`, 학습 당시 설정은
+`sac_five_behavior_integration_candidate1000_20261201.json`이다. selector가 다르므로
+합치거나 같은 실행으로 표시하지 않는다. config의 과거 `known_limitations`에는 전체 평가가
+pending이라고 남아 있지만, 이후 `outputs/sac_preppo_20261202/summary.json`에서 43조건 평가가
+완료됐다. config는 동결 입력이므로 수정하지 않고 이 시점 차이를 기록한다.
+
+## 분류의 의미
+
+- `INDEXED`: 주요 기록과 직접 연결된 설정 10개. 모두 현재 기본값이라는 뜻은 아니다.
+- `EXPERIMENT_OPTION_REVIEW_REQUIRED`: 나머지 실험 설정 208개. 현재 후보에 없다는 이유로
+  미사용·폐기·삭제 가능이라고 판단하지 않는다. 원본의 status/training_permitted는 선언값일 뿐
+  이번 작업의 실행 허가가 아니다.
+- `SHARED_OR_LEGACY_CONFIGURATION`: 공통 계약·기존 ITS 등 설정 11개. 기존 경로를 보존한다.
+- 스크립트는 공통 진입점14 / 호환 진입점24 / ITS 진단7 / 기타 연구 진입점156 /
+  helper62로 구분한다. `__main__` guard와 명시적인 진입점 목록에 기반한 탐색 분류이며,
+  156개 각각의 실행 안전성·독립 사용 가능성을 보증하지 않는다.
+
+ITS는 `src/autonav/decision/ppo/its_merge`, `environment/its_merge`, `planning/frenet`,
+`control/mpc` 및 `scripts/diagnostics`로 이미 구분돼 있다. 과거 reference와 진단 코드는
+버전 선택·import·실험 source hash에 쓰이므로 이번에는 이동하거나 삭제하지 않았다.
+
+## 목록을 유지하는 방법
+
+1. 기존 실행의 config/model/report는 동결 입력으로 보존한다. 새 실험은 새 경로·새 ID를 쓴다.
+2. `catalog.json`에 목적·분모·seed·의존 기록과 실제 존재하는 artifact의 상대경로/SHA를 기록한다.
+   원본 결과의 성공·실패를 새로운 평가 결과로 덮어쓰지 않는다.
+3. `storage=repository`는 Git에서 받을 파일, `local`은 별도로 확보할 모델/결과다.
+   개인 절대경로와 원본 binary를 Git에 추가하지 않는다.
+4. 설정·스크립트를 추가했다면 아래 명령으로 목록 후보를 만들고 diff를 검토한다.
+
+```bash
+python experiments/update_inventory.py --output outputs/inventory-review.json
+diff -u experiments/inventory.json outputs/inventory-review.json
+# 검토 후 명시적으로 목록을 갱신한다.
+python experiments/update_inventory.py --output experiments/inventory.json
+python -m scripts catalog verify
+```
+
+생성기는 현재 추적/미추적 비제외 파일에서 목록을 만들며 **catalog의 기존 hash는 갱신하지 않는다.**
+검토용 출력의 부모 폴더는 먼저 준비한다. 목록은 그 기준 시점의 스냅샷이다.
+
+[공통 실행 명령](../scripts/README.md) · [최종 구조](../docs/architecture/framework.md) ·
+[정리/삭제 판단](../docs/records/framework-cleanup-20261203.md)

@@ -1,6 +1,5 @@
 # Dataset
 data/*
-!data/.gitkeep
 
 # data/manifests/ holds both the canonical final MERGE Dataset
 # artifacts (tracked -- they ARE the frozen research decision, not
@@ -8,7 +7,6 @@ data/*
 # inputs are gone) and legacy/regeneratable working files (gitignored).
 !data/manifests/
 data/manifests/*
-!data/manifests/.gitkeep
 !data/manifests/merge_maneuvers.csv
 !data/manifests/merge_decision_manifest.csv
 !data/manifests/merge_split.csv

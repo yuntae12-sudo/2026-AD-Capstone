@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from zoneinfo import ZoneInfo
 
+from scripts.project_catalog import summary as catalog_summary
+
 ROOT = repository_root()
 SCOPE = 'SAC_PROJECT_STATUS'
 FIVE_FILES = (
@@ -110,6 +112,7 @@ def build_status(repo, active=None):
         return result.stdout.strip() if result.returncode == 0 else None
     return dict(scope=SCOPE, checked_at=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(timespec='seconds'),
         branch=git('branch', '--show-current'), head=git('rev-parse', 'HEAD'),
+        experiment_catalog=catalog_summary(repo),
         uncommitted=bool(git('status', '--porcelain')), processes=processes(repo) if active is None else active,
         five_behavior=dict(code_present=len(files) == len(FIVE_FILES), source_sha256=files,
             declared_status=config.get('status'), verification=verification, inventory=inventory,
