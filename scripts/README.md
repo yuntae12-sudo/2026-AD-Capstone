@@ -1,5 +1,48 @@
 # 실행 명령
 
+## 2026-12-04 호환 연결 정리
+
+루트 Python 파일은 `__init__.py`, `__main__.py`, `project_catalog.py` **3개**다.
+호환 연결70개를 제거했다. 실제 기능은 역할별 하위 폴더와 `src/autonav/`에 남아 있다.
+현재 실행은 아래 공통 명령 또는 역할별 파일을 사용한다. 예:
+`python -m scripts diagnose --help`,
+`python scripts/diagnostics/diagnose_sac_replanning.py --help`.
+이전 `scripts/<파일>.py` 실행과 `scripts.<파일>` import는 더 이상 지원하지 않는다.
+`python -m scripts catalog history root-compatibility-20261204`에 파일별 새 위치와
+정리 직전 Git/로컬 소스의 복원 근거가 있다.
+
+과거 실험 문서에 있는 명령은 당시 경로다. 현재 코드를 쓰려면 이동표를 따르고,
+과거 checkpoint·보고서를 같은 소스로 재현하려면 `python -m scripts legacy --help`의
+원본 복원 절차를 사용한다. 현재 코드에 맞춰 과거 소스 해시를 바꾸지 않는다.
+
+## 파일을 찾는 순서
+
+| 하려는 작업 | 먼저 볼 위치 |
+| --- | --- |
+| 학습·실험 실행 조건 검사 | `training/` |
+| 장면 추출·데이터 목록 생성 | `dataset/` |
+| 모델 평가·진행 상태 표시 | `evaluation/` |
+| 실패 원인·주행 진단 | `diagnostics/` |
+| 영상·그림 생성 | `visualization/` |
+| 대시보드 제공·상태 발행 | `web/` |
+| 과거 소스 복원 | `compat/` |
+
+공용 모델 로딩·평가 계산은 `src/autonav/evaluation/sac/`, 정책 추론은
+`src/autonav/planning/sac/`에 있다. 실험 실행 조율과 평가 진행 보고의 구현은 각각
+`training/sac_experiment_runtime.py`, `evaluation/sac_evaluation_progress.py`다.
+실험별 진단은 [diagnostics 안내](diagnostics/README.md)와 실험 목록에서 찾는다.
+새 코드는 실제 구현 위치를 직접 import한다.
+
+## 현재 실행 위치
+
+2026-12-04 추가 이동: 데이터 처리15개, 진단15개, 평가3개, 시각화3개,
+웹 발행·보조3개의 실제 구현을 각각 `dataset/`, `diagnostics/`, `evaluation/`,
+`visualization/`, `web/`로 옮겼다. 공용 계산·보고서5개는 `src/autonav/`에 있다.
+[파일별 새 위치](../docs/architecture/framework-file-moves-20261204.json)를 따른다.
+이 이동 당시의 루트 호환 파일은 이번5단계에서 제거했다.
+새 코드에서는 실제 구현을 import한다. `diagnostics/`에는 기존 ITS 진단과
+Capstone SAC 진단이 함께 있으며 파일 이름·입력 데이터로 구분한다.
+
 기존 환경에서 `python -m pip install -e . --no-deps --no-build-isolation`로 설치한다.
 저장소 루트에서 `python -m scripts`로 명령 목록을 확인한다. 인자·환경 변수·작업 디렉터리와
 종료 신호는 기존 CLI와 같다. 공통 진입점은 별도 장기 프로세스를 만들지 않고 실제
@@ -12,7 +55,7 @@
 | `ppo`, `ppo-smoke` | `scripts/training/{train_ppo,smoke_ppo}.py` | 기존 ITS 4행동 PPO |
 | `handoff` | `scripts/evaluation/check_ppo_sac_handoff.py` | 임시 PPO 공급기 연결 검사 |
 | `compare` | `scripts/evaluation/evaluate_sac_policy_comparison.py` | SAC/Rule 고정 모델 개발평가 |
-| `diagnose` | `scripts/diagnose_sac_replanning.py` | 기존 SAC 재계획 진단 |
+| `diagnose` | `scripts/diagnostics/diagnose_sac_replanning.py` | 기존 SAC 재계획 진단 |
 | `render` | `scripts/visualization/render_sac_policy_comparison.py` | 비교 평가 시각화 |
 | `render-evaluation` | `scripts/visualization/render_sac_evaluation.py` | 기존 hybrid 평가 영상 |
 | `visualize-ppo` | `scripts/visualization/visualize_ppo.py` | ITS PPO 시각화 |
@@ -57,7 +100,7 @@ python -m scripts legacy \
 
 모든 진단 스크립트를 공통 메뉴에 무리하게 넣지 않았다.
 [전체 스크립트 분류](../experiments/inventory.json)에서 기존 경로를 찾고 직접 호출할 수 있다.
-호환 wrapper는 과거 CLI·pickle·소스 보관본 참조 때문에 유지한다.
+루트 CLI wrapper는 제거했다. 과거 소스는 복원 기록으로 찾고, `src.*` 자료형 호환은 별도로 유지한다.
 과거 연구 코드를 이동/삭제하려면 import·설정·실행 명령·hash 의존성과 복원 경로를 먼저 확인한다.
 
 새 일반 실행기는 목적에 맞는 `training/`, `dataset/`, `evaluation/`, `visualization/`, `web/`에 둔다.
@@ -73,3 +116,11 @@ python -m scripts web
 ```
 
 기존 `python scripts/web/serve_sac_dashboard.py`도 동일하다. 같은 포트에 서버를 중복 시작하지 않는다.
+
+## 인자가 없는 데이터 처리기
+
+`dataset/`의 apply_merge_v2_frozen_criteria_to_validation, assign_merge_v2_decision_tiers,
+build_merge_decision_canonical_manifest_v2, classify_merge_v2_context_eligibility,
+freeze_test_dataset, recompute_merge_v2_kfm_discriminability는 기존 인자 없는 배치 처리기다.
+이6개는 `--help`를 처리하지 않는다. 실행 전 소스에 선언된 입력과 출력 경로를 확인한다.
+이번 정리에서는 데이터 처리를 재실행하지 않았고 관련 기능 검사와 소스 보존을 확인했다.

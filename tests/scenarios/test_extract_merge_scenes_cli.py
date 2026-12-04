@@ -1,4 +1,4 @@
-"""Regression test for scripts/extract_merge_scenes.py's scan-summary
+"""Regression test for scripts/dataset/extract_merge_scenes.py's scan-summary
 output-path isolation (Stage C / Phase 1 exit fix).
 
 Stage B found that two separate scan invocations (a training-shard
@@ -14,13 +14,10 @@ always wins, and the fully-default invocation keeps its original
 backward-compatible location.
 """
 
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
 
-from extract_merge_scenes import (
+from scripts.dataset.extract_merge_scenes import (
     DEFAULT_OUTPUT,
     DEFAULT_SUMMARY_DIR,
     resolve_summary_dir,

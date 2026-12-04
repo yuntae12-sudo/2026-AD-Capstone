@@ -6,7 +6,7 @@ from types import SimpleNamespace as NS
 import pytest
 import numpy as np
 
-from scripts.sac_early_moving_refresh import EarlyMovingSuccessorRefresh, refresh_spec
+from scripts.diagnostics.sac_early_moving_refresh import EarlyMovingSuccessorRefresh, refresh_spec
 from autonav.contracts.observation import CoreObservation
 from autonav.contracts.control import Ego
 from tests.training.test_sac_provider_protected_refresh import execute, ids
@@ -126,7 +126,7 @@ def test_capacity_is_bounded_under_command_and_episode_turnover():
 
 
 def test_training_body_changes_only_collector_and_provenance():
-    scripts = Path(__file__).resolve().parents[2] / "scripts"
+    scripts = Path(__file__).resolve().parents[2] / "scripts/diagnostics"
     old = (scripts / "diagnose_sac_provider_protected_refresh.py").read_text()
     new = (scripts / "diagnose_sac_early_moving_refresh.py").read_text()
     new = new.replace("sac_early_moving_refresh", "sac_provider_protected_refresh")

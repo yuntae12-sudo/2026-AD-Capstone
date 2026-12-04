@@ -5,8 +5,8 @@ import copy
 import numpy as np
 import pytest
 
-from scripts.sac_diagnostic_sampling import draw_indices, indices_hash, report_sampling_mode, sample_recent, sampling_spec
-from scripts.audit_sac_replay_coverage import sampling_exposure
+from scripts.diagnostics.sac_diagnostic_sampling import draw_indices, indices_hash, report_sampling_mode, sample_recent, sampling_spec
+from scripts.diagnostics.audit_sac_replay_coverage import sampling_exposure
 from autonav.training.sac.replay import Replay
 
 

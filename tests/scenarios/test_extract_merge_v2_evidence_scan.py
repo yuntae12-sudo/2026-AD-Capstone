@@ -1,5 +1,5 @@
 """Regression coverage for the single-pass, memory-bounded scenario-id
-join used by ``scripts/extract_merge_v2_evidence.py``.
+join used by ``scripts/dataset/extract_merge_v2_evidence.py``.
 
 Was previously O(n^2): one full rescan of the tf_example shard from
 record 0 for every candidate row. Also previously loaded every parsed
@@ -15,7 +15,7 @@ import tensorflow as tf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from scripts.extract_merge_v2_evidence import _build_scenario_id_lookup, _scenario_ids_for_shard
+from scripts.dataset.extract_merge_v2_evidence import _build_scenario_id_lookup, _scenario_ids_for_shard
 from autonav.scenarios.scenario_proto_loader import index_scenario_topologies_for_ids
 
 
@@ -54,7 +54,7 @@ def test_scenario_ids_for_shard_single_pass_stops_at_highest_wanted_index(tmp_pa
             visited.append(record_index)
             yield record_index, scenario_id
 
-    import scripts.extract_merge_v2_evidence as mod
+    import scripts.dataset.extract_merge_v2_evidence as mod
 
     monkeypatch.setattr(mod, "iter_tfexample_scenario_ids", spy)
 
@@ -79,7 +79,7 @@ def test_build_scenario_id_lookup_groups_by_resolved_shard_path(monkeypatch, tmp
         {"source_shard": "shard1", "record_index": "2", "source_split": "training"},
     ]
 
-    import scripts.extract_merge_v2_evidence as mod
+    import scripts.dataset.extract_merge_v2_evidence as mod
 
     def fake_resolve(expansion, source_shard, source_split=None):
         return str({"shard0": shard0, "shard1": shard1}[source_shard])
@@ -149,7 +149,7 @@ def test_numpy_json_encoder_serializes_numpy_bool_and_scalars():
 
     import numpy as np
 
-    from scripts.extract_merge_v2_evidence import _NumpyJSONEncoder
+    from scripts.dataset.extract_merge_v2_evidence import _NumpyJSONEncoder
 
     payload = {
         "flag": np.bool_(True),

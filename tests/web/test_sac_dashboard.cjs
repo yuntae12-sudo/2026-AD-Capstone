@@ -4,9 +4,11 @@ const {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, visibl
 test('source retirement preserves result history and does not imply qualification',()=>{
   assert.equal(catalogNote(undefined),'');
   assert.match(catalogNote({status:'AVAILABLE',records:5}),/성능 합격을 뜻하지 않습니다/);
-  const message=catalogNote({status:'AVAILABLE',records:5,retired_scripts:22});
+  const message=catalogNote({status:'AVAILABLE',records:5,retired_scripts:22,retired_compatibility_files:70});
   assert.match(message,/22개/);assert.match(message,/원본 결과는 보존/);
   assert.match(message,/catalog inventory/);assert.match(message,/catalog history/);
+  assert.match(message,/루트 호환 파일 70개/);
+  assert.match(message,/현재 실행은 python -m scripts/);
 });
 function evaluation(label, goals=0, count=4, state='COMPLETE') {
   return {label, state, summary:{episodes:count, outcomes:{ROUTE_GOAL:goals,COLLISION:count-goals}},

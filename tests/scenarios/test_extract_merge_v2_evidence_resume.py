@@ -1,8 +1,8 @@
 """Regression coverage for the resume/durability contract of
-``scripts/extract_merge_v2_evidence.py``'s output JSONL: append-only
+``scripts/dataset/extract_merge_v2_evidence.py``'s output JSONL: append-only
 writes, skip-already-processed candidates, and progress-file-style
 truncated-final-line recovery (matches
-``scripts/build_womd_scenario_proto_locator.py``'s philosophy: a
+``scripts/dataset/build_womd_scenario_proto_locator.py``'s philosophy: a
 truncated final line is recoverable, a malformed non-final line is
 fatal corruption)."""
 
@@ -14,7 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from scripts.extract_merge_v2_evidence import load_processed_candidates
+from scripts.dataset.extract_merge_v2_evidence import load_processed_candidates
 
 
 def _write_jsonl(path, records):

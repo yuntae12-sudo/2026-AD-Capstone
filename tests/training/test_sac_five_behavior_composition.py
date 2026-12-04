@@ -8,7 +8,7 @@ from urllib.request import urlopen
 
 import pytest
 
-from scripts import sac_five_behavior_composition as stats
+from scripts.diagnostics import sac_five_behavior_composition as stats
 from scripts.web.serve_sac_dashboard import Handler
 
 

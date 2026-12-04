@@ -2,9 +2,9 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from scripts.diagnose_sac_q_values import observation_fingerprint
-from scripts.sac_failure_rollout_budget import collect_fixed_budget_rollouts
-from scripts.sac_failure_quota_extension import collect_quota_then_extension
+from scripts.diagnostics.diagnose_sac_q_values import observation_fingerprint
+from scripts.diagnostics.sac_failure_rollout_budget import collect_fixed_budget_rollouts
+from scripts.diagnostics.sac_failure_quota_extension import collect_quota_then_extension
 from autonav.contracts.observation import CoreObservation
 
 

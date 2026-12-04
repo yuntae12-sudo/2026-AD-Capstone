@@ -39,8 +39,6 @@ def test_inference_import_does_not_initialize_training_or_cli(module):
     ('autonav.environment.womd_control.control', 'autonav.safety.trajectory', 'check_trajectory'),
     ('autonav.training.sac.policy', 'autonav.planning.sac.policy', 'Policy'),
     ('autonav.decision.ppo.its_merge.state', 'autonav.training.ppo.state', 'PPOTrainingState'),
-    ('scripts.sac_diagnostic_actor', 'autonav.planning.sac.actor_factory', 'diagnostic_actor'),
-    ('scripts.sac_residual_speed_trial', 'autonav.planning.references.sac_residual_speed', 'ResidualSpeedBudget'),
 ])
 def test_compatibility_exports_share_implementation_and_class_identity(old, new, symbol):
     assert getattr(importlib.import_module(old), symbol) is getattr(importlib.import_module(new), symbol)

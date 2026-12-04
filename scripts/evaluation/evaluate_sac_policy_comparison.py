@@ -49,7 +49,7 @@ def main():
     from autonav.training.sac.five_behavior import reward_for_tick
     from autonav.planning.sac.policy import Policy, proposal_from_action
     from autonav.provenance import file_hash
-    from scripts.sac_drive_context import drive_context
+    from autonav.evaluation.sac.drive_context import drive_context
 
     run = a.run.resolve()
     saved = read_json(run/'report.json')
@@ -89,9 +89,10 @@ def main():
     report['residual_speed_trial'] = bool(a.residual_speed_trial)
     report['current_lane_bounds_trial'] = bool(a.current_lane_bounds_trial)
     if a.current_lane_bounds_trial:
-        report['current_lane_bounds_trial_sha256'] = file_hash(ROOT/'scripts/sac_keep_progress_trial.py')
+        report['current_lane_bounds_trial_sha256'] = file_hash(ROOT/'scripts/diagnostics/sac_keep_progress_trial.py')
     if a.residual_speed_trial:
-        report['residual_speed_trial_sha256'] = file_hash(ROOT/'scripts/sac_residual_speed_trial.py')
+        report['residual_speed_trial_source'] = 'src/autonav/planning/references/sac_residual_speed.py'
+        report['residual_speed_trial_sha256'] = file_hash(ROOT/report['residual_speed_trial_source'])
     started = time.monotonic()
     write_json(out/'report.json', report)
     try:
@@ -103,10 +104,10 @@ def main():
                 policy = Policy(state.actor, config['seed'], deterministic=True)
                 selector = command_selector(read_json(ROOT/config['selector_configuration']))
                 if a.current_lane_bounds_trial:
-                    from scripts.sac_keep_progress_trial import install_current_lane_bounds
+                    from scripts.diagnostics.sac_keep_progress_trial import install_current_lane_bounds
                     selector.restart = install_current_lane_bounds(selector.restart)
                 if a.residual_speed_trial:
-                    from scripts.sac_residual_speed_trial import ResidualSpeedBudget
+                    from autonav.planning.references.sac_residual_speed import ResidualSpeedBudget
                     selector.restart = ResidualSpeedBudget(selector.restart)
                 supplier = evaluation_supplier(Maneuver(row['mode']))
                 metrics = EpisodeMetrics(row, e, ticks)

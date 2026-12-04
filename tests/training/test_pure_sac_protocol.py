@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts.pure_sac_protocol import expected_updates, protocol_metadata, pure_update, require_synthetic_report, validate_pure_state, validate_pure_evaluation_checkpoint, validate_rule_baseline
-from scripts.evaluate_sac_models import compare
+from scripts.training.pure_sac_protocol import expected_updates, protocol_metadata, pure_update, require_synthetic_report, validate_pure_state, validate_pure_evaluation_checkpoint, validate_rule_baseline
+from scripts.evaluation.evaluate_sac_models import compare
 from tests.training.test_sac_experiment import evaluation
 
 
@@ -57,7 +57,7 @@ def test_pure_recovery_rejects_prefill_bc_and_incorrect_counters():
 
 
 def test_synthetic_entry_requires_exact_cases_and_full_sampling():
-    from scripts.validate_sac_exploration import CASES
+    from scripts.evaluation.validate_sac_exploration import CASES
 
     report = dict(
         versions={"v": 1},
@@ -160,7 +160,7 @@ def test_cli_rejects_bc_input_before_loading_data_or_creating_output(tmp_path):
     result = subprocess.run(
         [
             sys.executable,
-            str(root / "scripts/run_sac_online.py"),
+            str(root / "scripts/training/run_sac_online.py"),
             "--mode",
             "pure-sac",
             "--bc",

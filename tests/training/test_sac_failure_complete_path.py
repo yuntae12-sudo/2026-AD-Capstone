@@ -2,8 +2,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from scripts.sac_failure_complete_path import collect_complete_failure_path
-from scripts.diagnose_sac_q_values import observation_fingerprint
+from scripts.diagnostics.sac_failure_complete_path import collect_complete_failure_path
+from scripts.diagnostics.diagnose_sac_q_values import observation_fingerprint
 from autonav.contracts.observation import CoreObservation
 
 

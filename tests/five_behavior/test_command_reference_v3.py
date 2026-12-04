@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 from autonav.planning.references.sac_command_reference_v2 import longitudinal_profile
-from autonav.planning.references.sac_command_reference_v3 import spatial_residual, stop_approach_speed
+from autonav.planning.references.lateral import spatial_residual
+from autonav.planning.references.longitudinal import stop_approach_speed
 from autonav.planning.fan.sac_fan_restart import _profile_matrices
 from autonav.planning.trajectory import Trajectory
 from autonav.environment.womd_control.environment import SACPlanningEnvironment

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scripts.render_womd_gt_merge_rollouts import lane_xy, load_scenario, track_by_object_id
+from scripts.visualization.render_womd_gt_merge_rollouts import lane_xy, load_scenario, track_by_object_id
 from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 from autonav.scenarios.merge.physical_merge_validation import TrackRole, validate_target_lane_track
 

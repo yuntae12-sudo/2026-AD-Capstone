@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 from flax import serialization
 
-from scripts.sac_fixed_policy_critic import critic_evaluation_step
+from scripts.diagnostics.sac_fixed_policy_critic import critic_evaluation_step
 from autonav.contracts.observation import CoreObservation
 from autonav.training.sac.learner import initialize, update
 from autonav.planning.sac.observation import pack_observation, unpack_observation

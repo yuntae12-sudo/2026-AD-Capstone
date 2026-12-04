@@ -1,5 +1,5 @@
 import pytest
-from scripts.run_sac_initialization_trial import regression_gate
+from scripts.diagnostics.run_sac_initialization_trial import regression_gate
 
 
 def rows(outcomes):

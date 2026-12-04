@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from scripts.diagnose_sac_q_values import fork_environment, probe_ticks, observation_fingerprint
+from scripts.diagnostics.diagnose_sac_q_values import fork_environment, probe_ticks, observation_fingerprint
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from autonav.training.sac.collector import collect_step
 from autonav.planning.sac.policy import proposal_from_action
@@ -61,7 +61,7 @@ def test_probe_schedule_includes_terminal_and_failure_transitions():
 
 
 def test_q_summary_separates_state_ranking_terminal_truth_and_mc_replicates():
-    from scripts.summarize_sac_q_audit import summarize
+    from scripts.diagnostics.summarize_sac_q_audit import summarize
 
     def candidate(q, accepted, terminal=False):
         reward = -20.0 if terminal else -0.01

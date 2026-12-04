@@ -8,8 +8,8 @@ from urllib.request import urlopen
 
 import pytest
 
-from scripts import sac_dashboard_data as data
-from scripts import sac_five_behavior_dashboard as joint
+import scripts.web.sac_dashboard_data as data
+import scripts.web.sac_five_behavior_dashboard as joint
 from scripts.web import serve_sac_dashboard as server_module
 from scripts.web import update_sac_dashboard as project
 

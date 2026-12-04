@@ -6,27 +6,13 @@ render cap. These test argparse/selection wiring directly -- no
 checkpoint/environment/GPU resources needed.
 """
 
-import importlib.util
-import os
-import sys
-
 import pytest
-
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-SCRIPT_PATH = os.path.join(REPO_ROOT, "scripts", "visualize_ppo.py")
-
-
-def _load_module():
-    spec = importlib.util.spec_from_file_location("visualize_ppo", SCRIPT_PATH)
-    module = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, REPO_ROOT)
-    spec.loader.exec_module(module)
-    return module
 
 
 @pytest.fixture(scope="module")
 def cli_module():
-    return _load_module()
+    from scripts.visualization import visualize_ppo
+    return visualize_ppo
 
 
 # ======================================================================

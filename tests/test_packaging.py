@@ -23,7 +23,7 @@ def test_editable_import_and_cli_outside_checkout(tmp_path):
         capture_output=True, text=True, check=True)
     assert str(repository_root()) in result.stdout
     assert result.stdout.rstrip().endswith('5')
-    for relative in ('scripts/train_sac_five_behavior.py', 'scripts/training/train_sac_five_behavior.py'):
+    for relative in ('scripts/training/train_sac_five_behavior.py',):
         result = subprocess.run([sys.executable, str(repository_root()/relative), '--help'],
                                 cwd=tmp_path, env=env, capture_output=True, text=True, check=True)
         assert 'resume' in result.stdout and 'evaluate' in result.stdout
@@ -157,7 +157,7 @@ def test_packaged_historical_runtime_uses_frozen_imports_and_configs(tmp_path):
 @pytest.mark.parametrize('relative', ['scripts/train_sac_five_behavior.py',
                                     'scripts/training/train_sac_five_behavior.py'])
 def test_dashboard_process_identity_accepts_both_entrypoints(monkeypatch, tmp_path, relative):
-    from scripts import sac_five_behavior_dashboard as dashboard
+    import scripts.web.sac_five_behavior_dashboard as dashboard
     root = repository_root()
     monkeypatch.setattr(dashboard, 'process_info', lambda pid: dict(
         state='S', start='123', cwd=root,

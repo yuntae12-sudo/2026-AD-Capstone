@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from scripts.sac_bellman_trace import decompose
+from autonav.evaluation.sac.bellman_trace import decompose
 
 
 def test_terminal_has_no_next_value_or_entropy():

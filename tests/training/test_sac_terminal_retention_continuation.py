@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from scripts.sac_terminal_retention_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
+from scripts.diagnostics.sac_terminal_retention_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
 from autonav.provenance import file_hash
-from scripts.sac_terminal_retention_sampling import sampling_spec
+from scripts.diagnostics.sac_terminal_retention_sampling import sampling_spec
 
 
 @pytest.fixture
@@ -163,7 +163,7 @@ def budget_resume(completed):
 
 
 def test_budget_audit_accepts_only_verified_inherited_and_final_boundaries(budget_resume):
-    from scripts.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
     current, report, rows = budget_resume
     assert validated_budget_end_indices(current, report, rows) == {1, 3}
     report.pop("continuation_history")
@@ -171,7 +171,7 @@ def test_budget_audit_accepts_only_verified_inherited_and_final_boundaries(budge
 
 
 def test_budget_audit_preserves_terminal_sampling_metadata(budget_resume):
-    from scripts.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
     current, report, rows = budget_resume
     assert report["replay_sampling"] == sampling_spec()
     assert validated_budget_end_indices(current, report, rows) == {1, 3}
@@ -182,7 +182,7 @@ def test_budget_audit_preserves_terminal_sampling_metadata(budget_resume):
 
 @pytest.mark.parametrize("damage", ["hash", "prefix", "count", "restart", "missing_hash", "duplicate"])
 def test_budget_audit_rejects_unverified_cutoffs(budget_resume, damage):
-    from scripts.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
     current, report, rows = budget_resume
     entry = report["continuation_history"][0]
     if damage == "hash":

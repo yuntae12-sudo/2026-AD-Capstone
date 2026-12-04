@@ -17,6 +17,7 @@ import os
 os.chdir(root)
 head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 tracked=set(subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],text=True).split('\0')[:-1])
+tracked={p for p in tracked if (root/p).is_file()}
 h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 records=json.loads((root/'experiments/catalog.json').read_text())['records']
 config_paths=sorted(p for p in tracked if p.startswith('configs/') and Path(p).suffix in ('.json','.yaml','.yml'))
@@ -40,6 +41,6 @@ canonical={v[0]:k for k,v in COMMANDS.items()}; entries=[]
 for path in sorted(p for p in tracked|{'scripts/__main__.py','scripts/project_catalog.py'} if p.startswith('scripts/') and p.endswith('.py')):
  text=Path(path).read_text();t=ast.parse(text)
  executable=any(isinstance(n,ast.If) and '__name__' in ast.unparse(n.test) and '__main__' in ast.unparse(n.test) for n in t.body)
- category='COMMON_ENTRYPOINT' if path in canonical else 'ITS_DIAGNOSTIC' if path.startswith('scripts/diagnostics/') else 'COMPATIBILITY_ENTRYPOINT' if 'Compatibility' in text[:300] or 'compatibility' in text[:300] else 'RESEARCH_ENTRYPOINT' if executable else 'SHARED_HELPER'
+ category='COMMON_ENTRYPOINT' if path in canonical else 'COMPATIBILITY_ENTRYPOINT' if 'Compatibility' in text[:300] or 'compatibility' in text[:300] else 'DIAGNOSTIC_ENTRYPOINT' if path.startswith('scripts/diagnostics/') and executable else 'RESEARCH_ENTRYPOINT' if executable else 'SHARED_HELPER'
  entries.append(dict(path=path,classification=category,executable_guard=executable,command=canonical.get(path)))
 args.output.write_text(json.dumps(dict(schema_version=1,basis_commit=head,scope='ALL_TRACKED_CONFIGURATIONS_AND_SCRIPT_MODULES; no-use proof is not inferred from a missing index reference',configurations=configs,scripts=entries),ensure_ascii=False,indent=2)+'\n')

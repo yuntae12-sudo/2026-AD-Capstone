@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from scripts.sac_experiment_runtime import validate_gate_coverage, restore_trace, summarize_episodes
-from scripts.evaluate_sac_models import compare, BASELINES
+from scripts.training.sac_experiment_runtime import validate_gate_coverage, restore_trace, summarize_episodes
+from scripts.evaluation.evaluate_sac_models import compare, BASELINES
 
 
 def gate():
@@ -110,7 +110,7 @@ def test_comparison_requires_paired_seeds_and_preserves_failed_policy_metrics():
 def test_braking_baseline_has_no_dependency_on_an_old_plan():
     from tests.environment.test_womd_control import scene
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
-    from scripts.sac_experiment_runtime import scripted_proposer
+    from scripts.training.sac_experiment_runtime import scripted_proposer
 
     e = SACPlanningEnvironment()
     b = e.reset(scene())

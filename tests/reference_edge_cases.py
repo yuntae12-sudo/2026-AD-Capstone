@@ -67,9 +67,9 @@ def capture():
 
     # Recorded STOP footprint overshoot and static next-anchor feasibility.
     from tests.five_behavior.test_stop_reference_refinement import recorded_case
-    from autonav.planning.references.sac_pd_reference_v30 import reference_stop_excess, virtual_stop_excess
+    from autonav.planning.references.stop import reference_stop_excess, virtual_stop_excess
     from tests.five_behavior.test_next_anchor import CASES, parameters, next_parameters
-    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+    from autonav.planning.references.longitudinal import pd_bounded_profile
     from autonav.planning.references.sac_next_anchor import next_anchor_scope
     data, e, proposal = recorded_case()
     with interpolation_scope(data['interpolation_method']):

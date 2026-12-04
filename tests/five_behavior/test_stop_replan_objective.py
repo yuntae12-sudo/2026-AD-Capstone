@@ -9,8 +9,8 @@ from autonav.contracts.control import PDMemory
 from autonav.planning.interpolation import interpolation_scope, first_knot_velocity_weights
 from autonav.planning.references.sac_conditional_next import conditional_next_scope
 from autonav.planning.references.sac_next_anchor import next_anchor_scope
-from autonav.planning.references.sac_pd_reference import pd_reference_speed
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
+from autonav.planning.references.longitudinal import pd_reference_speed
+from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
 
 
 def replay_straight_model(force_zero):

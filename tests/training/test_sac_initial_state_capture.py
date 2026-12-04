@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.sac_initial_state_capture import capture_first_update
+from scripts.diagnostics.sac_initial_state_capture import capture_first_update
 
 
 def test_capture_preserves_update_inputs_outputs_and_does_not_repeat(tmp_path):

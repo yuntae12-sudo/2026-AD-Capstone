@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from scripts import sac_evaluation_progress as progress
+from scripts.evaluation import sac_evaluation_progress as progress
 from scripts.training import train_sac_hybrid_pilot as runner
 
 

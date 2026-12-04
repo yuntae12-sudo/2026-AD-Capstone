@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from autonav.contracts.control import PDMemory
 from autonav.planning.interpolation import interpolation_scope, first_knot_velocity_weights
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
+from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
 from autonav.planning.references.sac_next_anchor import next_anchor_scope
 
 CASES=json.loads((Path(__file__).parents[1]/'fixtures/stop_next_anchor_13aa.json').read_text())

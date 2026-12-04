@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from scripts.sac_capture_metrics import episode_metrics, summarize
+from autonav.evaluation.sac.capture_metrics import episode_metrics, summarize
 
 
 def trace(scene="a"):

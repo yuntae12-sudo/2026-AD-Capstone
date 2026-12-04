@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from scripts.diagnose_sac_replanning import explain_check
+from scripts.diagnostics.diagnose_sac_replanning import explain_check
 from autonav.safety import trajectory as control
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from autonav.planning.sac.policy import proposal_from_action

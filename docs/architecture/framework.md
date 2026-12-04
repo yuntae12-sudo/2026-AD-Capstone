@@ -1,4 +1,57 @@
-# 프로젝트 Framework — Phase 3
+# 프로젝트 Framework — 정식 구현과 실행 경로
+
+## 2026-12-04 scripts 루트 연구 코드 배치
+
+후속 사용자 요청으로 루트 비호환151개를 전수 분류했다. 패키지·명령 진입점3개는 남기고
+148개를 기존 역할별 폴더로 이동했다(진단132/학습7/평가6/데이터2/웹1).
+이 이동 당시 루트 Python은221→73개, scripts 전체는304개였다. 이후4단계에서
+과거 실행기22개,5단계에서 루트 호환70개를 제거해 현재는 루트3개/전체212개다.
+148개 이동 때 루트 연결 파일을 추가하지 않았으며 현재 호출은 역할별 경로를 사용한다.
+[이동표와 시작 시점 참조](scripts-root-moves-20261204.json),
+[실행 위치 안내](../../scripts/README.md)를 따른다.
+
+`autonav.paths.script_path`는 이름으로 현재 실행 경로를 찾는다. 실험 launcher의 하위 명령,
+웹의 프로세스 발견, 소스 지문 검사가 새 구현을 참조한다. 실행 기록의 과거 경로와 해시는
+보존하며, 과거 소스 재현은 기존 legacy 복원을 사용한다. 연구 알고리즘·기본 설정 채택을
+바꾼 작업이 아니다. 아래 기록의 파일 수·경로는 각 단계 당시 기준이다.
+
+## 2026-12-04 scripts 내부 책임 정리
+
+`scripts/training/sac_experiment_runtime.py`는 특정 실험의 gate·runner 지문·재개 trace를
+관리한다. 공용 로딩·KEEP/FOLLOW 평가는 `evaluation/sac/legacy_runtime.py`,
+Actor 추론은 `planning/sac/legacy_inference.py`로 분리했다(`src/autonav/` 기준).
+평가 함수는 호출자가 전달한 runner 지문을 기록하며 scripts를 import하지 않는다.
+
+웹·영상이 쓰는 표 집계와 곡선 계산은 `evaluation/sac/report_metrics.py`로 공유한다.
+표준 라이브러리만 사용하는 모듈이라 웹 import가 학습 라이브러리를 초기화하지 않는다.
+두 웹 report 모듈 간 양방향 import와 영상→웹 통계 의존성을 제거했다.
+진행 표시의 실제 구현은 `scripts/evaluation/sac_evaluation_progress.py`다.
+두 이전 루트 호환 파일은5단계에서 제거했다. 실제 구현을 직접 import한다.
+
+새 runner·영상 지문은 실제 계산 구현을 포함한다. 이전 모델/보고서의 hash는 바꾸지 않는다.
+학습·평가가 공유하는 collection/initialization/preflight의 추가 분리는 후속 범위다.
+
+## 2026-12-04 추가 파일 배치
+
+사용자 요청에 따라 실행기·웹 보조39개를 `scripts`의 역할별 하위폴더로,
+공용 계산·보고서5개를 `src/autonav`로 옮겼다.
+[정확한 이전/새 경로](framework-file-moves-20261204.json)와
+[변경·검증 기록](../records/framework-file-moves-20261204.md)을 참고한다.
+이동 당시 만든 이전 경로44개의 호환 파일도5단계에서 제거했다. 새 위치를 직접 사용한다.
+알고리즘·임계값·학습 규약은 바꾸지 않았다. 소스 경로와 바이트가 바뀌므로
+과거 checkpoint의 해시를 현재 구현에 맞춰 다시 쓰지 않는다.
+
+발표·포스터 제작4묶음은 로컬 `paper/poster`, `paper/presentation`으로 옮겼다.
+기존 전달물·실험 기록의 과거 경로는 이동표로 해석하며 원본 해시는 보존한다.
+locator 실행 manifest·진행 JSONL은 `outputs/merge_v2_locator/scan_20260922_20260924/`에
+보관하고, 기존 `data/manifests/v2/`의 두 경로는 과거 재개를 위한 상대 symlink로 유지한다.
+이 보관 폴더명은 이번 새 실험 실행 ID가 아니다.
+
+실패 분석의 역방향 의존성을 제거하기 위해 `sac_experiment_runtime.py`의
+`summarize_episodes` 함수만 `evaluation/sac/legacy_metrics.py`로 그대로 옮기고
+기존 위치에서 호환 export한다. 이 파일 배치 단계에서 보류했던 runtime 책임 분리와
+`sac_evaluation_progress.py` 이동은 위의 후속 scripts 정리에서 완료했다.
+삭제 후보 정리는 별도이며 이번 scripts 정리에서도 추가 삭제하지 않았다.
 
 2026-12-03, `refactor/yuntae_261203`. Phase 1의 패키징 기준은
 `8bb698bb92a66e518da5cb375e1537a2724bbb98`이다. Phase 2에서는 그 위에서 함수·클래스의
@@ -28,7 +81,7 @@ src/autonav/
 ├── evaluation/sac/                  # 평가 실행·metrics·진단 사례 선택
 ├── io.py                            # JSON/JSONL 입출력
 └── provenance.py                    # 파일 해시·SAC 소스 범위
-scripts/{training,dataset,evaluation,visualization,web,compat}/
+scripts/{training,dataset,diagnostics,evaluation,visualization,web,compat}/
 scripts/__main__.py                  # python -m scripts 공통 진입점
 experiments/                         # catalog / 전체 설정·스크립트 inventory
 configs/  tests/  data/  outputs/  docs/  web/  results/  paper/
@@ -43,7 +96,7 @@ Phase 2의 정확한 함수·클래스 위치는 [책임 분리표](phase2-symbo
 실행한 검사와 한계는 [Phase 2 기록](../records/framework-phase2-20261203.md)에 있다.
 
 `experiments/`는 주요 기록5개의 설정·모델·manifest·결과·보관 소스를 연결하고,
-설정229개/스크립트263개를 목록화한다. [실험 목록과 갱신 방법](../../experiments/README.md)을 따른다.
+현재 작업 트리의 설정226개/스크립트212개를 목록화한다. [실험 목록과 갱신 방법](../../experiments/README.md)을 따른다.
 기존 config와 결과는 이동하지 않는다. `tests/`는 기존 분류·테스트 식별자를 유지하고
 각 테스트의 import를 이동표에 맞게 수정했다. 전후 회귀 비교를 위해 물리적인
 테스트 재분류는 보류했다. `tests/test_packaging.py`는 새 패키징·실행 호환성을 검증한다.
@@ -66,7 +119,9 @@ Phase 2의 정확한 함수·클래스 위치는 [책임 분리표](phase2-symbo
 | ITS PPO 추론 / 학습 상태·loss | `decision/ppo/its_merge/` / `training/ppo/{state,loss}.py` |
 | manifest·데이터 선택 / 실행 설정·사전 확인 | `scenarios/five_behavior_manifest.py` / `training/sac/{configuration,preflight}.py` |
 | 실행 지문·파일 해시 | `training/sac/provenance.py`, `provenance.py` |
-| Reference 버전 선택·후처리 순서 | `planning/references/registry.py`, `planning/fan/configuration.py` |
+| 현재 명령 경로 생성 본체 | `planning/references/command_reference.py` |
+| 속도·거리 / XY 형상 / 정지 경계 | `planning/references/{longitudinal,lateral,stop}.py` |
+| 과거 비교 옵션 선택·후처리 순서 | `planning/references/registry.py`, `planning/fan/configuration.py` |
 
 SAC/PPO 추론 모듈은 학습·CLI 모듈을 import하지 않는다. 학습은 추론의 공통 신경망을
 사용한다. 평가기는 학습 runner에 의존하지 않지만 기존 collection·초기화·preflight
@@ -76,10 +131,11 @@ SAC/PPO 추론 모듈은 학습·CLI 모듈을 import하지 않는다. 학습은
 
 ## 행동별 Reference를 찾는 순서
 
-먼저 config의 `command_reference`를 `planning/references/registry.py`에서 찾는다.
-등록된 46개 이름은 종전 구현과 연결된다. 추가 옵션의 적용 순서는
-`planning/fan/configuration.py`에 있다. 아래는 탐색 시작점이며 파일을 행동별로
-완전히 독립시켰다는 뜻은 아니다. 공통 기본 클래스와 버전 상속은 유지했다.
+현재 인계 후보는 `planning/fan/configuration.py`에서 정식 `CommandReference`를 선택한다.
+현재 기능을 수정할 때는 위 네 정식 파일을 먼저 본다. `registry.py`의 등록 이름은
+과거 비교 옵션을 유지하며, 그 옵션에서 사용하는 기존 클래스 계보는 보존한다.
+추가 옵션의 적용 순서는 `planning/fan/configuration.py`에 있다. 아래 표는 과거 비교
+구현과 독립 보정 기능을 추적할 때의 위치다. 현재 기본 구현의 수정 위치와 구분한다.
 
 | 행동 | `planning/references/`에서 찾을 파일·키워드 |
 | --- | --- |
@@ -90,7 +146,7 @@ SAC/PPO 추론 모듈은 학습·CLI 모듈을 import하지 않는다. 학습은
 | STOP | `sac_stop_*.py`, `sac_finite_stop_objective.py`, `sac_stationary_suffix.py` |
 
 9개 진단 스크립트의 동일 `select_cases`는 `evaluation/sac/diagnostics.py`로 통합했고,
-`scripts/sac_residual_speed_trial.py`는 기존 canonical 구현을 재사용한다.
+`planning/references/sac_residual_speed.py`를 직접 사용한다.
 비슷해 보이지만 검증 조건·전역 의존성이 다른 audit 함수는 합치지 않았다.
 
 ## 설치와 실행
@@ -107,7 +163,7 @@ python scripts/evaluation/check_ppo_sac_handoff.py --help
 python scripts/web/serve_sac_dashboard.py --help
 ```
 
-기존 `python scripts/train_ppo.py ...` 등 주요 루트 명령도 새 모듈로 연결된다.
+현재 `python -m scripts ppo ...` 또는 `python scripts/training/train_ppo.py ...`를 사용한다. 루트 호환 명령은 종료했다.
 일반 import에 `PYTHONPATH=.`는 필요 없다. config와 output의 상대 CLI 인자는
 기존처럼 실행 디렉터리 기준이므로 작업 명령은 저장소 루트에서 실행한다.
 editable 설치는 저장소 리소스를 자동으로 찾는다. 별도 wheel 설치에서는
@@ -160,7 +216,7 @@ python scripts/compat/legacy_runtime.py \
 
 이것은 **기존 소스의 복원**이다. 새 패키지로 checkpoint를 이관하는 기능은 구현하지 않았다.
 새 패키지의 strict 복원에서 과거 source/factory 해시 불일치가 발생하는 것은 의도된 검증이다.
-기존 루트 CLI wrapper도 이 검사를 우회하지 않는다.
+정식 CLI도 이 검사를 우회하지 않는다.
 
 Phase 2의 소스 지문은 새 control/safety/추론/평가 구현을 포함한다. 경로만 바뀐
 호환 파일을 해시하고 실제 구현 변경을 놓치지 않도록 `sac_source_paths()`를 공용으로 쓴다.
@@ -195,8 +251,8 @@ Phase 3에서는 현재 설정과 과거 학습·비교를 목록으로 구분�
 `CommandReference`다. 38개 버전 클래스의 상속을 현재 실행 경로에서 제거하고,
 목표 속도·거리 계산은 `longitudinal.py`, XY 형상은 `lateral.py`, 정지 경계 계산은
 `stop.py`로 모았다. 후보 보정 순서·설정·안전 기준과 과거 비교 옵션은 유지한다.
-이후 현재 기능 개선은 정식 파일을 수정한다. 과거 버전 파일의 삭제·호환 종료는
-후속 분리 단계에서 다룬다. [수정 위치와 실행 순서](command-reference.md)를 참고한다.
+이후 현재 기능 개선은 정식 파일을 수정한다.5단계에서 공통 계산 소비자를 직접 연결했고,
+비교 설정·직접 클래스 검사에 쓰는 과거 계보39파일은 유지했다. [수정 위치와 실행 순서](command-reference.md)를 참고한다.
 
 
 ## 고정 정책 진단 공통화 — 2026-12-04
@@ -213,3 +269,12 @@ Q/누적 보상 진단의 공통 실행은 `src/autonav/evaluation/sac/policy_di
 과거 전용 실행기22개는 복원 소스·해시 확보 후 제거했고 `catalog history`에서 찾는다.
 모델·데이터·결과와 참조가 남은 비교 옵션은 보존한다.
 [현재/과거 구분 및 소스 복원](current-and-historical.md)을 따른다.
+
+## 호환 연결 정리 — 2026-12-04
+
+루트 wrapper70개를 제거해 scripts 루트 Python은 공통 진입점3개만 남겼다.
+호출자·테스트·실행 안내는 실제 구현 위치를 사용한다. Phase1~3의 과거 호환 유지 기록과 구분하며 현재 CLI 지원 범위는 [scripts 안내](../../scripts/README.md)를 따른다.
+`src.*` 모듈 정체성/직렬화 호환, 원본 소스 복원, 기존 실행 중 프로세스 식별은 유지한다.
+과거 reference39개는 비교 옵션과 직접 클래스 검사의 소비자가 있어 보존한다. 공용 계산만
+필요한22개 호출 파일은 정식 longitudinal/lateral/stop을 직접 참조한다.
+[종료/유지 판단과 검증](../records/compatibility-cleanup-20261204.md)을 참고한다.

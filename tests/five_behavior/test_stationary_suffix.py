@@ -10,7 +10,7 @@ from autonav.safety.trajectory import check_trajectory
 from autonav.scenarios.road_geometry import Route
 from autonav.planning.interpolation import interpolation_scope
 from autonav.planning.references.sac_pd_corridor_lateral import pd_corridor_lateral_profile
-from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.lateral import low_speed_constraint_times
 from autonav.planning.references.sac_linear_model import linear_candidate_scope
 from autonav.planning.references.sac_stationary_suffix import stationary_suffix_scope, stationary_suffix_constraints
 

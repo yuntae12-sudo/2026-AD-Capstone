@@ -252,7 +252,8 @@ function projectSummary(status) {
 function catalogNote(catalog) {
   if(catalog?.status!=='AVAILABLE')return '';
   const history=catalog.retired_scripts?' 과거 전용 실행기 '+catalog.retired_scripts+'개는 개발 목록에서 분리했으며 원본 결과는 보존했습니다. 현재 설정은 python -m scripts catalog inventory, 복원 안내는 python -m scripts catalog history로 확인합니다.':'';
-  return ' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.'+history;
+  const compatibility=catalog.retired_compatibility_files?' 루트 호환 파일 '+catalog.retired_compatibility_files+'개를 정리했습니다. 현재 실행은 python -m scripts 또는 역할별 scripts 하위 경로를 사용합니다.':'';
+  return ' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.'+history+compatibility;
 }
 async function renderProjectStatus() {
   try {

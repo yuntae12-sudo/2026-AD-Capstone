@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from scripts.diagnose_sac_td_direction import episode_suffix, recorded_returns
+from scripts.diagnostics.diagnose_sac_td_direction import episode_suffix, recorded_returns
 
 
 def test_recorded_return_uses_real_tick_discounts_and_no_terminal_bootstrap():

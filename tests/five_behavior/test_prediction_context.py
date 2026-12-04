@@ -1,7 +1,7 @@
 from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
-from scripts.sac_drive_context import checker_prediction_snapshot, plain
+from autonav.evaluation.sac.drive_context import checker_prediction_snapshot, plain
 from autonav.contracts.control import Ego
 
 

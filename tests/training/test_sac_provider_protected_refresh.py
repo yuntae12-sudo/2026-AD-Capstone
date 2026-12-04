@@ -5,8 +5,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from scripts.sac_provider_protected_refresh import ProviderProtectedSuccessorRefresh, refresh_spec
-from scripts.sac_successor_refresh import SuccessorRefresh
+from scripts.diagnostics.sac_provider_protected_refresh import ProviderProtectedSuccessorRefresh, refresh_spec
+from scripts.diagnostics.sac_successor_refresh import SuccessorRefresh
 from autonav.contracts.observation import CoreObservation
 
 
@@ -118,11 +118,11 @@ def test_spec_preserves_capacity_original_actions_and_one_active_path():
 
 
 def test_training_body_diff_is_limited_to_collector_import_and_provenance():
-    scripts = Path(__file__).resolve().parents[2] / "scripts"
+    scripts = Path(__file__).resolve().parents[2] / "scripts/diagnostics"
     old = (scripts / "diagnose_sac_successor_refresh.py").read_text()
     new = (scripts / "diagnose_sac_provider_protected_refresh.py").read_text()
-    new = new.replace("from scripts.sac_provider_protected_refresh import ProviderProtectedSuccessorRefresh as SuccessorRefresh, refresh_spec",
-                      "from scripts.sac_successor_refresh import SuccessorRefresh, refresh_spec")
+    new = new.replace("from scripts.diagnostics.sac_provider_protected_refresh import ProviderProtectedSuccessorRefresh as SuccessorRefresh, refresh_spec",
+                      "from scripts.diagnostics.sac_successor_refresh import SuccessorRefresh, refresh_spec")
     new = new.replace("OWN_PROVIDER_PROTECTED_REFRESH_SAC_COMPARISON", "OWN_SUCCESSOR_REFRESH_SAC_COMPARISON")
     new = new.replace("provider_protected_refresh=refresh_spec()", "successor_refresh=refresh_spec()")
     a, b = ast.parse(old), ast.parse(new)

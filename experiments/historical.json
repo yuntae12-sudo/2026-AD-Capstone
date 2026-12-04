@@ -190,6 +190,511 @@
         "Git and working snapshot are separate source states; original experiment source must come from its frozen artifacts.",
         "PPO/SAC/PD algorithms and retained comparisons are unchanged."
       ]
+    },
+    {
+      "id": "root-compatibility-20261204",
+      "classification": "RETIRED_COMPATIBILITY_SOURCE",
+      "label": "정식 구현으로 직접 연결한 루트 호환 파일70개",
+      "source_commit": "b1eb367cedebab6f1dc074f1c1b394df999daee2",
+      "snapshot": {
+        "path": "outputs/compatibility_cleanup_20261204/worktree-before.tar.gz",
+        "sha256": "3f7d20b731fa685ba7072faa7d4fe04ba404a21dedf8b7dd877ac586d3bf7228",
+        "storage": "local"
+      },
+      "files": [
+        {
+          "path": "scripts/analyze_sac_failures.py",
+          "git_path": "scripts/analyze_sac_failures.py",
+          "sha256": "83b8b543dd57220ef7cbf9b389a57c4a26e08e92cc01d4bb8bc9d81bd3290dad",
+          "git_sha256": "0a5e3f4ea2ba8e2870124d4ed018d8ade316de4fe1e168d30aeed1647d7df070",
+          "replacement": "scripts/diagnostics/analyze_sac_failures.py"
+        },
+        {
+          "path": "scripts/analyze_sac_restart.py",
+          "git_path": "scripts/analyze_sac_restart.py",
+          "sha256": "f9c1d95610699367e8768871ee6276d1515de42de387f3342686ac04c6afa1d5",
+          "git_sha256": "543ce1d7e730e6599e702f8621d69517b09648fbe2fe283bfd9b842bf7d37459",
+          "replacement": "scripts/diagnostics/analyze_sac_restart.py"
+        },
+        {
+          "path": "scripts/apply_merge_v2_frozen_criteria_to_validation.py",
+          "git_path": "scripts/apply_merge_v2_frozen_criteria_to_validation.py",
+          "sha256": "3b4140238b4554665e7e13220e33181cf85618e1da9c7e6ae173b6fbdcbefebf",
+          "git_sha256": "34b3ed559f297bf92fb658f054b3f0d269e95e1444b68af552fbfde6a8e87693",
+          "replacement": "scripts/dataset/apply_merge_v2_frozen_criteria_to_validation.py"
+        },
+        {
+          "path": "scripts/assign_merge_v2_decision_tiers.py",
+          "git_path": "scripts/assign_merge_v2_decision_tiers.py",
+          "sha256": "1648ffd6388e32a3bac83f1d5fa8cbf5e72275c7c4ec4a4b50de21571000b887",
+          "git_sha256": "c4084d44aeb860b266c6519a0466de64fcdb45b8aa58c3c4035c906eba39d6ab",
+          "replacement": "scripts/dataset/assign_merge_v2_decision_tiers.py"
+        },
+        {
+          "path": "scripts/audit_sac_command_feasibility.py",
+          "git_path": "scripts/audit_sac_command_feasibility.py",
+          "sha256": "b08137c50815c304c8344c71dd60b7a3404d3660d14bf9b3a345c8ecd3eb3c91",
+          "git_sha256": "aeccd66c0fe276b27c0eb7f0359bd386a7d85a25a67882c77d872d2ccebb6cd5",
+          "replacement": "scripts/diagnostics/audit_sac_command_feasibility.py"
+        },
+        {
+          "path": "scripts/augment_merge_v2_source_front_evidence.py",
+          "git_path": "scripts/augment_merge_v2_source_front_evidence.py",
+          "sha256": "c51b6989611184b59d5013d8760606a6658dd26570d97f9c31d9b4d007c2e159",
+          "git_sha256": "2fbb282fc9c0ee151814ec1b06f98804e1afc282167a2fbd65a263fc1020ade0",
+          "replacement": "scripts/dataset/augment_merge_v2_source_front_evidence.py"
+        },
+        {
+          "path": "scripts/benchmark_womd_control.py",
+          "git_path": "scripts/benchmark_womd_control.py",
+          "sha256": "aaf1f350ef5b1880eebe833db2bb0e7c8a1e02624d0040185227681feb90051b",
+          "git_sha256": "7e65c36473209c17562f15b3fd8e568df79dbb58b576d7b41c9efbbcebead496",
+          "replacement": "scripts/diagnostics/benchmark_womd_control.py"
+        },
+        {
+          "path": "scripts/build_merge_decision_canonical_manifest_v2.py",
+          "git_path": "scripts/build_merge_decision_canonical_manifest_v2.py",
+          "sha256": "1b3ce5cfce18af0f34435587573698b8101a705f24ca74924cfde6a67cf74519",
+          "git_sha256": "f64eb2d26b9d8c2d84439da4edcf0b44b08dae3549ba5590b3eecf9bbff71dda",
+          "replacement": "scripts/dataset/build_merge_decision_canonical_manifest_v2.py"
+        },
+        {
+          "path": "scripts/build_merge_manifest.py",
+          "git_path": "scripts/build_merge_manifest.py",
+          "sha256": "25a62afd57d3a42c009132f83d75e83fe81caf6870fc16de2d28636fbd9ece95",
+          "git_sha256": "25a62afd57d3a42c009132f83d75e83fe81caf6870fc16de2d28636fbd9ece95",
+          "replacement": "scripts/dataset/build_merge_manifest.py"
+        },
+        {
+          "path": "scripts/build_test_dataset.py",
+          "git_path": "scripts/build_test_dataset.py",
+          "sha256": "8d3af68be66df40087246d66bfd0eb4027a55668bdf108f66066686d3beaca5e",
+          "git_sha256": "8d3af68be66df40087246d66bfd0eb4027a55668bdf108f66066686d3beaca5e",
+          "replacement": "scripts/dataset/build_test_dataset.py"
+        },
+        {
+          "path": "scripts/build_v2_target_scenario_ids.py",
+          "git_path": "scripts/build_v2_target_scenario_ids.py",
+          "sha256": "ad4a98ccf22ee8de8102d80532f306a5db4b0ef73fc74531db1059d11b54691d",
+          "git_sha256": "c8b1990edbca0225a1cf64f3ab0a26e25f282367fcfa86de02ff49de8ce7d7c6",
+          "replacement": "scripts/dataset/build_v2_target_scenario_ids.py"
+        },
+        {
+          "path": "scripts/build_womd_scenario_proto_locator.py",
+          "git_path": "scripts/build_womd_scenario_proto_locator.py",
+          "sha256": "872915a6b48b8bcb0ab5cf794268e907c6c85c9dbca21d42ea0222526282aade",
+          "git_sha256": "3a80869ecfaf88bdf3c9e25ce7d60ebb45d4eb3143c3bcc2f877563c65d514a6",
+          "replacement": "scripts/dataset/build_womd_scenario_proto_locator.py"
+        },
+        {
+          "path": "scripts/check_ppo_sac_handoff.py",
+          "git_path": "scripts/check_ppo_sac_handoff.py",
+          "sha256": "c4916e9292161d9510c3daddc9a22edc3d716324cbad539ace47168c13c5d227",
+          "git_sha256": "c4916e9292161d9510c3daddc9a22edc3d716324cbad539ace47168c13c5d227",
+          "replacement": "scripts/evaluation/check_ppo_sac_handoff.py"
+        },
+        {
+          "path": "scripts/classify_merge_v2_context_eligibility.py",
+          "git_path": "scripts/classify_merge_v2_context_eligibility.py",
+          "sha256": "85eeebe89581561b944930629b56ebf69e07d8f5feece6cf9773d68980e67574",
+          "git_sha256": "321a5efbc41b14f1aec04820a4ed6e4501bd40fd26a3b359e75fbf59bd20af01",
+          "replacement": "scripts/dataset/classify_merge_v2_context_eligibility.py"
+        },
+        {
+          "path": "scripts/compare_womd_checker.py",
+          "git_path": "scripts/compare_womd_checker.py",
+          "sha256": "e9537b2afe57ea45888f90026c1e7f05b21a858e82fe81109a2721afa71c2ff1",
+          "git_sha256": "f357d9700eeed172b23f27a68321e584fd5f7ea6b855133dbe723d5b8fa97c3c",
+          "replacement": "scripts/diagnostics/compare_womd_checker.py"
+        },
+        {
+          "path": "scripts/diagnose_sac_pd_replanning.py",
+          "git_path": "scripts/diagnose_sac_pd_replanning.py",
+          "sha256": "982952b25406ca6d48db19509af06be5995b35a23a289222476f192b6577c0b5",
+          "git_sha256": "a88251c989f31c3e4264076b566ffeb1e0b15fdffef9447fd64da2b88bbaac1a",
+          "replacement": "scripts/diagnostics/diagnose_sac_pd_replanning.py"
+        },
+        {
+          "path": "scripts/diagnose_sac_replanning.py",
+          "git_path": "scripts/diagnose_sac_replanning.py",
+          "sha256": "7ff7503763485aae4426b5e5f76186264d3551a9a813c7856e351e6d1026ad1e",
+          "git_sha256": "f6acae6b21c7f3d83c0c9ebdd6a89b86909c8ac19a5492e0167f4f52ade45587",
+          "replacement": "scripts/diagnostics/diagnose_sac_replanning.py"
+        },
+        {
+          "path": "scripts/evaluate_checkpoint_progression.py",
+          "git_path": "scripts/evaluate_checkpoint_progression.py",
+          "sha256": "f75fa89323e007ad26238e258d689fdba0fcde21c5d3205abeb690c0b2b8ef2f",
+          "git_sha256": "f75fa89323e007ad26238e258d689fdba0fcde21c5d3205abeb690c0b2b8ef2f",
+          "replacement": "scripts/evaluation/evaluate_checkpoint_progression.py"
+        },
+        {
+          "path": "scripts/evaluate_frozen_validation.py",
+          "git_path": "scripts/evaluate_frozen_validation.py",
+          "sha256": "1defdea8444bdde2f6283dfe7e3f76502982ff60a6a03e0b1e188faead581926",
+          "git_sha256": "1defdea8444bdde2f6283dfe7e3f76502982ff60a6a03e0b1e188faead581926",
+          "replacement": "scripts/evaluation/evaluate_frozen_validation.py"
+        },
+        {
+          "path": "scripts/evaluate_sac_fan_recovery.py",
+          "git_path": "scripts/evaluate_sac_fan_recovery.py",
+          "sha256": "ef4b9f4dd6d42449f8e997b8c0b6ccffa58e4000b01c693594d84ac3e8d65b92",
+          "git_sha256": "581c79cc0bf4706bd0d802194645543634eba5b2979ee9ab60e8100da4917dfb",
+          "replacement": "scripts/evaluation/evaluate_sac_fan_recovery.py"
+        },
+        {
+          "path": "scripts/evaluate_sac_models.py",
+          "git_path": "scripts/evaluate_sac_models.py",
+          "sha256": "c4d6d220c7baefaae5a27b551445b78af38727d4e7b5d198908d0fbf6dd00fef",
+          "git_sha256": "7af47239d8bbe6f4ed67159cea98196588b367836e6477fa51174a694f383058",
+          "replacement": "scripts/evaluation/evaluate_sac_models.py"
+        },
+        {
+          "path": "scripts/evaluate_sac_policy_comparison.py",
+          "git_path": "scripts/evaluate_sac_policy_comparison.py",
+          "sha256": "fd22705a4624c3f283966696e388faa7d90cc87703c96e5a4ab92fc7f58660d3",
+          "git_sha256": "fd22705a4624c3f283966696e388faa7d90cc87703c96e5a4ab92fc7f58660d3",
+          "replacement": "scripts/evaluation/evaluate_sac_policy_comparison.py"
+        },
+        {
+          "path": "scripts/evaluate_sac_short_updates.py",
+          "git_path": "scripts/evaluate_sac_short_updates.py",
+          "sha256": "8ee0a853fca46f8107473e887dfcc27b201068d92494e6a15406f39eed965f3e",
+          "git_sha256": "412c3ce745a9326dee013448a2abb06c4e606d857ce734c776d200b6e1b5ed12",
+          "replacement": "scripts/evaluation/evaluate_sac_short_updates.py"
+        },
+        {
+          "path": "scripts/extract_merge_scenes.py",
+          "git_path": "scripts/extract_merge_scenes.py",
+          "sha256": "0b921fa4809a8f116a8a5e77f79d36a9d0061d0df8c108f119ad9386a27f9282",
+          "git_sha256": "aa75cab82a8609fa9e0af9de5c7d875fc8628be5dc4cb43df65a5cf34adc1f9b",
+          "replacement": "scripts/dataset/extract_merge_scenes.py"
+        },
+        {
+          "path": "scripts/extract_merge_v2_evidence.py",
+          "git_path": "scripts/extract_merge_v2_evidence.py",
+          "sha256": "9d5f6bb4f56c18127bddadd8077f4f512c66ecdb51e5bbea887ec4083f6d2c70",
+          "git_sha256": "8790583c49fa841a396254a082553f63942ad39d6ef64d826bc385b230d4432b",
+          "replacement": "scripts/dataset/extract_merge_v2_evidence.py"
+        },
+        {
+          "path": "scripts/fetch_womd_scenario_proto_shards.py",
+          "git_path": "scripts/fetch_womd_scenario_proto_shards.py",
+          "sha256": "17b9ba03ff68cf187fa55c251b72cd90d56340d2c058a76e40f5f9c6119bbeff",
+          "git_sha256": "fe7f78a982201e11101a5413eaf9347165ca1752577e67b595266fc28fe408e6",
+          "replacement": "scripts/dataset/fetch_womd_scenario_proto_shards.py"
+        },
+        {
+          "path": "scripts/freeze_test_dataset.py",
+          "git_path": "scripts/freeze_test_dataset.py",
+          "sha256": "46c2949207eced18439940ec1bac180e4838e92d51413ffd01a84b840d2510cf",
+          "git_sha256": "46c2949207eced18439940ec1bac180e4838e92d51413ffd01a84b840d2510cf",
+          "replacement": "scripts/dataset/freeze_test_dataset.py"
+        },
+        {
+          "path": "scripts/inspect_sac_actor_transfer.py",
+          "git_path": "scripts/inspect_sac_actor_transfer.py",
+          "sha256": "5dadca8dfe5f4eb0d5491ab9164ffbf9b3d601f0d7027916a28dee93cf64c5ca",
+          "git_sha256": "3bb3c64e197f6873ed99c7d59940048c2a083e5654ed460391239a2b64b91839",
+          "replacement": "scripts/diagnostics/inspect_sac_actor_transfer.py"
+        },
+        {
+          "path": "scripts/inspect_sac_behavior_contexts.py",
+          "git_path": "scripts/inspect_sac_behavior_contexts.py",
+          "sha256": "c42c7272ac97602205bf74aeb5fb77aea1f76bd880f0e9a3594149558f581872",
+          "git_sha256": "bdff8cb28aa375ddf49bb71ed7509e5584b02643c44ca485b77db3293447f64c",
+          "replacement": "scripts/diagnostics/inspect_sac_behavior_contexts.py"
+        },
+        {
+          "path": "scripts/inspect_sac_merge_topology.py",
+          "git_path": "scripts/inspect_sac_merge_topology.py",
+          "sha256": "a470db6a23e256ef4e1062979327e0fe1179dbdcbe97ca66ca84f9c02692672b",
+          "git_sha256": "e7463271027149760fcf0a1963d38fd079fc7af2a4eb1e921751ce7805c08ddf",
+          "replacement": "scripts/diagnostics/inspect_sac_merge_topology.py"
+        },
+        {
+          "path": "scripts/prepare_sac_fan_visualization.py",
+          "git_path": "scripts/prepare_sac_fan_visualization.py",
+          "sha256": "bc2d65f29a86cc171c48c0f8438e9f9729dc87c6a6b53ab6836c20952e16d09c",
+          "git_sha256": "f014b912890e988bcbfca579d3eec6cfbcf27dff31c78f657d9dda29ca361dcd",
+          "replacement": "scripts/visualization/prepare_sac_fan_visualization.py"
+        },
+        {
+          "path": "scripts/prepare_sac_five_behavior_trace.py",
+          "git_path": "scripts/prepare_sac_five_behavior_trace.py",
+          "sha256": "447f897a8bf26561e56c1564b8b5d15560dcf1d8033d43ffe7965b039408755e",
+          "git_sha256": "83071dc50af8bff15fe3dbb91a31c3688ceca72b4b9e04d7ce8166b91e29d737",
+          "replacement": "scripts/visualization/prepare_sac_five_behavior_trace.py"
+        },
+        {
+          "path": "scripts/prepare_womd20.py",
+          "git_path": "scripts/prepare_womd20.py",
+          "sha256": "31f06c986d5c0ef31a376a71e08031dc920005dca2d1c299cc15b6f13eb97b00",
+          "git_sha256": "31f06c986d5c0ef31a376a71e08031dc920005dca2d1c299cc15b6f13eb97b00",
+          "replacement": "scripts/dataset/prepare_womd20.py"
+        },
+        {
+          "path": "scripts/publish_sac_policy_comparison.py",
+          "git_path": "scripts/publish_sac_policy_comparison.py",
+          "sha256": "0fb1696404b54d6a7f922824221b36b69e7c013192e277f72a32b8cba5bfddc7",
+          "git_sha256": "4a1c17cb42801f668ad4a3ccc8ee7317864da6c38106b012767f0e4850faadcd",
+          "replacement": "scripts/web/publish_sac_policy_comparison.py"
+        },
+        {
+          "path": "scripts/rebind_sac_development_manifest.py",
+          "git_path": "scripts/rebind_sac_development_manifest.py",
+          "sha256": "bee5be800821ac0921ea2a96e7e7d1ed17a17209239fde121ac975f77d6a3532",
+          "git_sha256": "207e40fe4089d91fc561dd65d2bfc970710e4e85384237588f8711a16c94f77e",
+          "replacement": "scripts/dataset/rebind_sac_development_manifest.py"
+        },
+        {
+          "path": "scripts/recompute_merge_v2_kfm_discriminability.py",
+          "git_path": "scripts/recompute_merge_v2_kfm_discriminability.py",
+          "sha256": "85f63e1b40bac9f16b4391780eacaf00e3e08e4eea3dac7d9d9d15c66398d98b",
+          "git_sha256": "67234ee1f106af9c0b825b05eb28029d365db2b4fed6119c52e8835ecab16cf3",
+          "replacement": "scripts/dataset/recompute_merge_v2_kfm_discriminability.py"
+        },
+        {
+          "path": "scripts/register_sac_supplemental_evaluation.py",
+          "git_path": "scripts/register_sac_supplemental_evaluation.py",
+          "sha256": "00c7ac99e5faf71e26f65eedc1dea6bd48905dd592882213d276b9aa0247e614",
+          "git_sha256": "fe6e72195f17245853d3613c3474ad264a3b25c42248fb476b9ad6f8a4042bc0",
+          "replacement": "scripts/dataset/register_sac_supplemental_evaluation.py"
+        },
+        {
+          "path": "scripts/render_sac_evaluation.py",
+          "git_path": "scripts/render_sac_evaluation.py",
+          "sha256": "a7984b65e07c17a0227f8584fe694d6ddb20e5af2df87880bbb311eee00ba7a1",
+          "git_sha256": "a7984b65e07c17a0227f8584fe694d6ddb20e5af2df87880bbb311eee00ba7a1",
+          "replacement": "scripts/visualization/render_sac_evaluation.py"
+        },
+        {
+          "path": "scripts/render_sac_policy_comparison.py",
+          "git_path": "scripts/render_sac_policy_comparison.py",
+          "sha256": "b418cfb1060a2f0c622f049eecb8378ec32a5f24748d4a246abed4c5e26ae880",
+          "git_sha256": "b418cfb1060a2f0c622f049eecb8378ec32a5f24748d4a246abed4c5e26ae880",
+          "replacement": "scripts/visualization/render_sac_policy_comparison.py"
+        },
+        {
+          "path": "scripts/render_sac_short_drive.py",
+          "git_path": "scripts/render_sac_short_drive.py",
+          "sha256": "84dadc59dc17d00c21c22ae9e429d2ae1b41d3e8deaa8ebba2377d77a92bf399",
+          "git_sha256": "84dadc59dc17d00c21c22ae9e429d2ae1b41d3e8deaa8ebba2377d77a92bf399",
+          "replacement": "scripts/visualization/render_sac_short_drive.py"
+        },
+        {
+          "path": "scripts/render_womd_gt_merge_rollouts.py",
+          "git_path": "scripts/render_womd_gt_merge_rollouts.py",
+          "sha256": "61079122f1dc6fcb5fdf5e4981aa3051c2c5cf201d9327cfc80d94ac632fa137",
+          "git_sha256": "e73375f64ea091bd6d752ff1cef7ccdc98de1d92500437d84ee670407bca04fe",
+          "replacement": "scripts/visualization/render_womd_gt_merge_rollouts.py"
+        },
+        {
+          "path": "scripts/reselect_sac_five_behavior.py",
+          "git_path": "scripts/reselect_sac_five_behavior.py",
+          "sha256": "608d5a58de39e1aae1cd25d283b88100c818624177cbd9778be6f92d837bd52a",
+          "git_sha256": "608d5a58de39e1aae1cd25d283b88100c818624177cbd9778be6f92d837bd52a",
+          "replacement": "scripts/dataset/reselect_sac_five_behavior.py"
+        },
+        {
+          "path": "scripts/sac_bellman_trace.py",
+          "git_path": "scripts/sac_bellman_trace.py",
+          "sha256": "7bacaba268f61055130fa8fe5464dbf39e2fc97d933e2c43704fd0238f5a9cb9",
+          "git_sha256": "063f442904a01a2e20942eed6140dc088fe048007101a38d1c781d1a7fe431f8",
+          "replacement": "src/autonav/evaluation/sac/bellman_trace.py"
+        },
+        {
+          "path": "scripts/sac_capture_metrics.py",
+          "git_path": "scripts/sac_capture_metrics.py",
+          "sha256": "3334e327dab97b7431759b586aaf7157f37974b6ec904a06a25dc2a057e39e88",
+          "git_sha256": "cb18475caa7f406c97f13e0a081fce7466a1e150f85c4c94f94709e216457bb5",
+          "replacement": "src/autonav/evaluation/sac/capture_metrics.py"
+        },
+        {
+          "path": "scripts/sac_dashboard_data.py",
+          "git_path": "scripts/sac_dashboard_data.py",
+          "sha256": "5e24f823effc9c9721349bac7d9a26bf3ea8a98f9a0777c7ce68135596ad6aac",
+          "git_sha256": "038ea21fd91928b10680541b2da47233370a5c2cae331075ff6349a068d025ac",
+          "replacement": "scripts/web/sac_dashboard_data.py"
+        },
+        {
+          "path": "scripts/sac_diagnostic_actor.py",
+          "git_path": "scripts/sac_diagnostic_actor.py",
+          "sha256": "eda2d22419300646412da08d45533e05a6cbdb1dab5be73559205126d8d3aadc",
+          "git_sha256": "eda2d22419300646412da08d45533e05a6cbdb1dab5be73559205126d8d3aadc",
+          "replacement": "src/autonav/planning/sac/actor_factory.py"
+        },
+        {
+          "path": "scripts/sac_diagnostic_critic.py",
+          "git_path": "scripts/sac_diagnostic_critic.py",
+          "sha256": "80e37b41a655440cf31757d15859e0ac8feebb1e9de45a101acf8c0052b5d540",
+          "git_sha256": "80e37b41a655440cf31757d15859e0ac8feebb1e9de45a101acf8c0052b5d540",
+          "replacement": "src/autonav/planning/sac/critic_factory.py"
+        },
+        {
+          "path": "scripts/sac_drive_context.py",
+          "git_path": "scripts/sac_drive_context.py",
+          "sha256": "e5970e484914c06846a169b37bf6dba5d3f8f6354e0fd393f1a98d3fadec6b11",
+          "git_sha256": "bbeb99998b1f35387ed611606477b6760e629c170bf0d38f69e14279db6e5a87",
+          "replacement": "src/autonav/evaluation/sac/drive_context.py"
+        },
+        {
+          "path": "scripts/sac_evaluation_progress.py",
+          "git_path": "scripts/sac_evaluation_progress.py",
+          "sha256": "766ce82570cf5659b68295165725ec986aaec042a1f8a66ff9bab40aa7c4e3e8",
+          "git_sha256": "f21f02fd575618223c4dbdb53372f77d2ec0ac898b042dee3f4470b194bb7221",
+          "replacement": "scripts/evaluation/sac_evaluation_progress.py"
+        },
+        {
+          "path": "scripts/sac_experiment_runtime.py",
+          "git_path": "scripts/sac_experiment_runtime.py",
+          "sha256": "2aeb8a6947845a1268627cdcd2eedd81d3a8f1efec28bc1bb883aefae03ab9c7",
+          "git_sha256": "2679804b93b66332413ce73205c48097f042036a358755a514b784796a20f18c",
+          "replacement": "scripts/training/sac_experiment_runtime.py"
+        },
+        {
+          "path": "scripts/sac_failure_analysis.py",
+          "git_path": "scripts/sac_failure_analysis.py",
+          "sha256": "e0fda77af3886c455a102acd53059a6d6077c0e8b8b7359453bd986c0c097265",
+          "git_sha256": "bb516341d8fb9e3fafb621bb236926a048d165efb1820585b4c725df38893f8a",
+          "replacement": "src/autonav/evaluation/sac/failure_analysis.py"
+        },
+        {
+          "path": "scripts/sac_failure_report.py",
+          "git_path": "scripts/sac_failure_report.py",
+          "sha256": "79ea270e4ad1725a15b56e2846a2e29a07fc3b5a4085b8a1ae6c4981748f3c92",
+          "git_sha256": "b527f0110078aa7c74c0102a32d076d687727547f60ccb85403d3f0569d69606",
+          "replacement": "src/autonav/visualization/sac_failure_report.py"
+        },
+        {
+          "path": "scripts/sac_five_behavior_dashboard.py",
+          "git_path": "scripts/sac_five_behavior_dashboard.py",
+          "sha256": "6bd9ab6ac97150d0d8ec4d3ed9696840b1ea68e9f5495b78f97c6bf3af0411c2",
+          "git_sha256": "8bb4fd35a7335daf59db0f7846fa7c384f71169c3a2887e3dd915a56685864a1",
+          "replacement": "scripts/web/sac_five_behavior_dashboard.py"
+        },
+        {
+          "path": "scripts/sac_physical_critic.py",
+          "git_path": "scripts/sac_physical_critic.py",
+          "sha256": "9fa8336866d705d8c290359e0bedc13d38cf23f208ea19ccc1573f835b8f367c",
+          "git_sha256": "9fa8336866d705d8c290359e0bedc13d38cf23f208ea19ccc1573f835b8f367c",
+          "replacement": "src/autonav/planning/sac/physical_critic.py"
+        },
+        {
+          "path": "scripts/sac_residual_speed_trial.py",
+          "git_path": "scripts/sac_residual_speed_trial.py",
+          "sha256": "01ad7697ccc90badc597bd3607f1f08a325bc924015986b8655f053eacfcfd78",
+          "git_sha256": "01ad7697ccc90badc597bd3607f1f08a325bc924015986b8655f053eacfcfd78",
+          "replacement": "src/autonav/planning/references/sac_residual_speed.py"
+        },
+        {
+          "path": "scripts/screen_womd_training.py",
+          "git_path": "scripts/screen_womd_training.py",
+          "sha256": "03dc3f059ede6b5b946ca902cdeedfac4a94f902de3cf99df6d3835781e4e446",
+          "git_sha256": "e6869e1f76a105311131c805cddf35b733cf745fbbde74ce3ab2d1a30ba62093",
+          "replacement": "scripts/dataset/screen_womd_training.py"
+        },
+        {
+          "path": "scripts/serve_sac_dashboard.py",
+          "git_path": "scripts/serve_sac_dashboard.py",
+          "sha256": "b8135689cb85628bb68104b985916c918097fe686f704a512c121109af8a9ef5",
+          "git_sha256": "b8135689cb85628bb68104b985916c918097fe686f704a512c121109af8a9ef5",
+          "replacement": "scripts/web/serve_sac_dashboard.py"
+        },
+        {
+          "path": "scripts/smoke_ppo.py",
+          "git_path": "scripts/smoke_ppo.py",
+          "sha256": "62649371793f2e84715ff7436b4a5dea2dc2fd6f5f378416f61df9c84d3a602e",
+          "git_sha256": "62649371793f2e84715ff7436b4a5dea2dc2fd6f5f378416f61df9c84d3a602e",
+          "replacement": "scripts/training/smoke_ppo.py"
+        },
+        {
+          "path": "scripts/smoke_womd_control.py",
+          "git_path": "scripts/smoke_womd_control.py",
+          "sha256": "bfc4a382c108c9be85109415ec8db38b06dbabe8fb9e7747e8594b401abd2c36",
+          "git_sha256": "886b9efda5f78a6ce288322065ff62eb05882558dc6dd526d6ddc356d9c89c48",
+          "replacement": "scripts/diagnostics/smoke_womd_control.py"
+        },
+        {
+          "path": "scripts/summarize_required_proto_shards.py",
+          "git_path": "scripts/summarize_required_proto_shards.py",
+          "sha256": "f4b55c87ca53103eafa17488c851626e846058fc2d5f3cc4354db3073ff61019",
+          "git_sha256": "c312e53800c43af52819d48d0d272c832a3f0ce3b6179c70b1941e8fb9f230ef",
+          "replacement": "scripts/dataset/summarize_required_proto_shards.py"
+        },
+        {
+          "path": "scripts/train_ppo.py",
+          "git_path": "scripts/train_ppo.py",
+          "sha256": "a99eae912397cf0fcea5864d8e58c59ec3490e8633e88467f8a30c9e5531030f",
+          "git_sha256": "a99eae912397cf0fcea5864d8e58c59ec3490e8633e88467f8a30c9e5531030f",
+          "replacement": "scripts/training/train_ppo.py"
+        },
+        {
+          "path": "scripts/train_sac_five_behavior.py",
+          "git_path": "scripts/train_sac_five_behavior.py",
+          "sha256": "11e226e13dff39f4fe0f02acc1d765836ed287f9039f32d5058fa7bbc88114ac",
+          "git_sha256": "11e226e13dff39f4fe0f02acc1d765836ed287f9039f32d5058fa7bbc88114ac",
+          "replacement": "scripts/training/train_sac_five_behavior.py"
+        },
+        {
+          "path": "scripts/train_sac_hybrid_pilot.py",
+          "git_path": "scripts/train_sac_hybrid_pilot.py",
+          "sha256": "7a2fa71f78b00deb3f8d4d3038d87531bb0aade6b6ebe4d3cd805bfa5e9fcb55",
+          "git_sha256": "7a2fa71f78b00deb3f8d4d3038d87531bb0aade6b6ebe4d3cd805bfa5e9fcb55",
+          "replacement": "scripts/training/train_sac_hybrid_pilot.py"
+        },
+        {
+          "path": "scripts/update_sac_dashboard.py",
+          "git_path": "scripts/update_sac_dashboard.py",
+          "sha256": "07b5def19c83abfbf491c1bb0e7cb5083fa8264c46eb1057017f17d30ddaf955",
+          "git_sha256": "07b5def19c83abfbf491c1bb0e7cb5083fa8264c46eb1057017f17d30ddaf955",
+          "replacement": "scripts/web/update_sac_dashboard.py"
+        },
+        {
+          "path": "scripts/validate_pd_fixed_paths.py",
+          "git_path": "scripts/validate_pd_fixed_paths.py",
+          "sha256": "43b8510261330bcb63a43e9121a7505fc65810b690b6ed0df0a9ead0d1c77706",
+          "git_sha256": "b20fd6c05302eb0b3cbbd863b72fbde373458d54b9b97268e5800846c4951ffc",
+          "replacement": "scripts/diagnostics/validate_pd_fixed_paths.py"
+        },
+        {
+          "path": "scripts/validate_sac_five_behavior_collection.py",
+          "git_path": "scripts/validate_sac_five_behavior_collection.py",
+          "sha256": "9e8ed89569a49f64da3ec1b5a243a1c1a89af87930a188662f7fe6ec2be0f721",
+          "git_sha256": "16c3c17beefd8f18405e60e302c82da0c4367b8848d9b5a125a3344f935d35a6",
+          "replacement": "scripts/diagnostics/validate_sac_five_behavior_collection.py"
+        },
+        {
+          "path": "scripts/validate_sac_transfer_drive.py",
+          "git_path": "scripts/validate_sac_transfer_drive.py",
+          "sha256": "a44b7971161b09b6c112ed7e48446620a493cfb7c00d6ef8e190ad3abcd1de1c",
+          "git_sha256": "ce394be8d573a590090c2b54d27ca7f5594ea81b54297451c4de48c4033227a9",
+          "replacement": "scripts/diagnostics/validate_sac_transfer_drive.py"
+        },
+        {
+          "path": "scripts/validate_womd_physical_merge_sample.py",
+          "git_path": "scripts/validate_womd_physical_merge_sample.py",
+          "sha256": "68f999e87546e65b2fb05780911715e61afdd0f13184ff226d9df8f9491a6e65",
+          "git_sha256": "0046645bec3ed0f3d15915c813d3c8d6401ae72bd2d9ac0de97c627a71f04313",
+          "replacement": "scripts/diagnostics/validate_womd_physical_merge_sample.py"
+        },
+        {
+          "path": "scripts/visualize_ppo.py",
+          "git_path": "scripts/visualize_ppo.py",
+          "sha256": "f5d068bd063965683ea9aad04c344ec66f22538b163bc177b4cabf7ab55d558a",
+          "git_sha256": "f5d068bd063965683ea9aad04c344ec66f22538b163bc177b4cabf7ab55d558a",
+          "replacement": "scripts/visualization/visualize_ppo.py"
+        },
+        {
+          "path": "scripts/visualize_sac_waymax.py",
+          "git_path": "scripts/visualize_sac_waymax.py",
+          "sha256": "1d6045cf75afa01bd229a473c75281e35d6e8a9f688dfbe93200144358aa5a23",
+          "git_sha256": "1d6045cf75afa01bd229a473c75281e35d6e8a9f688dfbe93200144358aa5a23",
+          "replacement": "scripts/visualization/visualize_sac_waymax.py"
+        }
+      ],
+      "scope": "DEVELOPMENT_SOURCE_NOT_CHECKPOINT_MIGRATION",
+      "reason": "Canonical implementation retained; old CLI/import names retired after consumer migration. Git and local source states differ."
     }
   ]
 }

@@ -53,7 +53,7 @@ restore는 별도 새 폴더에 소스만 복원하며 실험을 실행하지 �
 | `preppo-comparisons-not-adopted` | 별도 비교, 기본 미채택 | 비교 집계 → 실패 기록 → 보관 소스 4개와 실제 SHA |
 | `its-legacy` | 기존 ITS 4행동 PPO/Frenet/MPC | 유지 중인 설정과 복원 가능한 pickle. 그 설정으로 해당 pickle을 학습했다는 주장은 아님 |
 
-[전체 연결과 해시](catalog.json), [229개 설정·263개 스크립트 목록](inventory.json).
+[전체 연결과 해시](catalog.json), [전체 설정·지원 스크립트 목록](inventory.json).
 40개 artifact 항목에는 여러 기록에서 공유하는 파일도 포함된다. 40개 독립 파일/실험을
 뜻하지 않는다. 이 5개 기록은 주요 인계·재현 경로이며 모든 과거 실험의 전수 등록은 아니다.
 
@@ -66,17 +66,23 @@ pending이라고 남아 있지만, 이후 `outputs/sac_preppo_20261202/summary.j
 ## 분류의 의미
 
 - `INDEXED`: 주요 기록과 직접 연결된 설정 10개. 모두 현재 기본값이라는 뜻은 아니다.
-- `EXPERIMENT_OPTION_REVIEW_REQUIRED`: 나머지 실험 설정 208개. 현재 후보에 없다는 이유로
+- `EXPERIMENT_OPTION_REVIEW_REQUIRED`: 나머지 실험 설정 205개. 현재 후보에 없다는 이유로
   미사용·폐기·삭제 가능이라고 판단하지 않는다. 원본의 status/training_permitted는 선언값일 뿐
   이번 작업의 실행 허가가 아니다.
 - `SHARED_OR_LEGACY_CONFIGURATION`: 공통 계약·기존 ITS 등 설정 11개. 기존 경로를 보존한다.
-- 스크립트는 공통 진입점14 / 호환 진입점24 / ITS 진단7 / 기타 연구 진입점156 /
-  helper62로 구분한다. `__main__` guard와 명시적인 진입점 목록에 기반한 탐색 분류이며,
-  156개 각각의 실행 안전성·독립 사용 가능성을 보증하지 않는다.
+- 스크립트는 공통 진입점14 / 호환 진입점0 / 진단 진입점87 / 기타 연구 진입점53 /
+  helper58로 구분한다. `__main__` guard와 명시적인 진입점 목록에 기반한 탐색 분류이며,
+  각각의 실행 안전성·독립 사용 가능성을 보증하지 않는다. 진단 폴더의 helper도 실제
+  실행 guard가 없으면 helper로 분류한다.
+- 2026-12-04 루트 정리에서 연구 구현148개를 역할별 폴더로 이동했다. 당시 총304개였고
+  루트만221→73개로 줄었다. [151개 검토·이동표](../docs/architecture/scripts-root-moves-20261204.json)의
+  참조 목록은 작업 시작 시점의 경로이며 현재 import/명령은 새 위치를 따른다.
 
 ITS는 `src/autonav/decision/ppo/its_merge`, `environment/its_merge`, `planning/frenet`,
-`control/mpc` 및 `scripts/diagnostics`로 이미 구분돼 있다. 과거 reference와 진단 코드는
-버전 선택·import·실험 source hash에 쓰이므로 이번에는 이동하거나 삭제하지 않았다.
+`control/mpc`로 구분돼 있다. `scripts/diagnostics`에는 기존 ITS와 Capstone SAC 진단이
+함께 있다. 2026-12-04 실행기·공용 코드 이동은
+[정확한 이동표](../docs/architecture/framework-file-moves-20261204.json)를 따른다.
+reference 비교 옵션과 과거 실험 source hash는 보존한다. 루트 호환 명령은 종료했고 정식 하위 경로로 실행한다.
 
 ## 목록을 유지하는 방법
 
@@ -100,3 +106,11 @@ python -m scripts catalog verify
 
 [공통 실행 명령](../scripts/README.md) · [최종 구조](../docs/architecture/framework.md) ·
 [정리/삭제 판단](../docs/records/framework-cleanup-20261203.md)
+
+## 루트 호환 연결 종료
+
+5단계에서 호환 파일70개를 제거해 현재 scripts Python은212개, 루트는3개다.
+`catalog history root-compatibility-20261204`는 파일별 정식 구현 위치와 정리 전
+Git/로컬 소스를 연결한다. 실제 기능 삭제22개와 호환 파일 제거70개를 구분한다.
+예: `python -m scripts catalog restore root-compatibility-20261204 --snapshot --output outputs/recovered-root-compatibility`
+는 이 PC의 정리 전 소스를 새 폴더에 복원하며 실행하지 않는다.

@@ -1,4 +1,4 @@
-from scripts.diagnose_sac_critic_generalization import scene_partition
+from scripts.diagnostics.diagnose_sac_critic_generalization import scene_partition
 
 
 def test_scene_partition_keeps_repeats_together_and_fixed_probes_in_fit():

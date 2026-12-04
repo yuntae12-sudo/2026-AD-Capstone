@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.observe_sac_five_behavior_timing import Intervals, Tail, publish_dashboard, summary
+from scripts.web.observe_sac_five_behavior_timing import Intervals, Tail, publish_dashboard, summary
 
 
 def decision(tick=1, uid='a', delta=1, inserted=True):

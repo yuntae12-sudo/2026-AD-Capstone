@@ -1,9 +1,9 @@
 import copy
 import numpy as np
 import pytest
-from scripts.sac_terminal_retention_sampling import draw_indices
-from scripts.sac_diagnostic_sampling import indices_hash
-from scripts.sac_terminal_retention_exposure import sampling_exposure
+from scripts.diagnostics.sac_terminal_retention_sampling import draw_indices
+from scripts.diagnostics.sac_diagnostic_sampling import indices_hash
+from scripts.diagnostics.sac_terminal_retention_exposure import sampling_exposure
 
 
 def fixture():

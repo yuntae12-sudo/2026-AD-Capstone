@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from autonav.contracts.observation import CoreObservation
-from scripts.sac_failure_branches import FailureBranches
+from scripts.diagnostics.sac_failure_branches import FailureBranches
 
 
 class Environment:

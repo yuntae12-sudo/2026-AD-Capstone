@@ -10,7 +10,7 @@ python -m pip install -e . --no-deps --no-build-isolation
 
 새 소스 import는 `autonav.*`, 주요 CLI는 `scripts/training/`, `scripts/dataset/`,
 `scripts/evaluation/`, `scripts/visualization/`, `scripts/web/`에 있습니다.
-이전 루트 CLI는 호환 실행 파일로 유지합니다. [전체 이동표·원본 모델 복원](architecture/framework.md)을
+루트 호환 파일은 정리했습니다. `python -m scripts` 또는 역할별 하위 경로를 사용합니다. [전체 이동표·원본 모델 복원](architecture/framework.md)을
 먼저 확인하세요. 기존 체크포인트에 새 소스 해시를 덮어쓰면 안 됩니다.
 
 Phase 2에서 PD는 `autonav.control.pd`, 차량 모델은 `autonav.control.vehicle_model`,
@@ -116,13 +116,13 @@ cd /home/autonav/2026-AD-Capstone
 
 # Full source index: TFRecord CRC, protobuf parsing and structural validation.
 # Repeating the command resumes shards whose size/mtime and index version match.
-python scripts/prepare_womd20.py index
+python scripts/dataset/prepare_womd20.py index
 
 # Convert the first three scenarios, keeping every source frame and object.
-python scripts/prepare_womd20.py inspect
+python scripts/dataset/prepare_womd20.py inspect
 
 # Replay all frames and render sampled frames as GIFs (default every 5th frame).
-python scripts/prepare_womd20.py replay
+python scripts/dataset/prepare_womd20.py replay
 ```
 
 All outputs default to
@@ -189,7 +189,7 @@ pipeline end-to-end on a tiny slice of TRAIN, without performing any real
 training:
 
 ```bash
-PYTHONPATH=. WANDB_MODE=offline python scripts/smoke_ppo.py \
+PYTHONPATH=. WANDB_MODE=offline python scripts/training/smoke_ppo.py \
     --max-maneuvers 2 --num-updates 2 --max-episode-steps 30
 ```
 
@@ -198,7 +198,7 @@ Writes a checkpoint to `outputs/checkpoints/smoke_seed<seed>_<timestamp>.pkl`.
 ## 6. PPO Training
 
 ```bash
-PYTHONPATH=. python scripts/train_ppo.py \
+PYTHONPATH=. python scripts/training/train_ppo.py \
     --ppo-config configs/ppo/train.yaml \
     --max-maneuvers <N> \
     --num-updates <N> \
@@ -214,7 +214,7 @@ comma-separated maneuver_id list, overrides `--max-maneuvers`),
 ## 7. Resuming Training
 
 ```bash
-PYTHONPATH=. python scripts/train_ppo.py \
+PYTHONPATH=. python scripts/training/train_ppo.py \
     --ppo-config configs/ppo/train.yaml \
     --resume outputs/checkpoints/<checkpoint>.pkl \
     --num-updates <N>
@@ -229,7 +229,7 @@ satisfy this and are not supported for resume.
 ## 8. Visualization
 
 ```bash
-PYTHONPATH=. python scripts/visualize_ppo.py \
+PYTHONPATH=. python scripts/visualization/visualize_ppo.py \
     --checkpoint outputs/checkpoints/<checkpoint>.pkl \
     --scope checkpoint
 ```
@@ -255,22 +255,28 @@ repository or in any config file.
 
 ## 10. Outputs
 
-`outputs/` is generated-artifact-only:
+`outputs/` stores run artifacts, including inputs reused by later evaluation or resume:
 
 ```
 outputs/
-├── checkpoints/       # scripts/train_ppo.py, scripts/smoke_ppo.py
-├── visualizations/    # scripts/visualize_ppo.py
+├── checkpoints/       # scripts/training/train_ppo.py, scripts/training/smoke_ppo.py
+├── visualizations/    # scripts/visualization/visualize_ppo.py
 └── metrics/
 ```
 
-All contents except `.gitkeep` are git-ignored. Nothing under `outputs/`
-is a runtime input to any canonical entrypoint.
+Its local contents are Git-ignored. Checkpoints, selected-scene manifests,
+archived source trees and locator progress can be inputs to later commands.
+Keep them with the corresponding run metadata and hashes; do not treat the
+directory as disposable cache. Raw/shared dataset indexes belong in `data/`,
+while run-bound copies stay with their original experiment.
 
 ## 11. Troubleshooting
 
-- **`ModuleNotFoundError: No module named 'src'`** — prefix the command
-  with `PYTHONPATH=.` (all canonical scripts are invoked this way).
+- **`ModuleNotFoundError: No module named 'src'` or `'autonav'`** — in the
+  active environment, run `python -m pip install -e . --no-deps --no-build-isolation`
+  from the repository root. Current entrypoints use the installed packages;
+  `PYTHONPATH=.` is not required for ordinary imports. Historical checkouts
+  should use the documented legacy runtime instead of mixing old and new code.
 - **`FailedPreconditionError: Failed to allocate scratch buffer for
   device 0`** during tests — usually a leftover process from a previous
   run still holding the GPU. Check `ps aux | grep pytest` (or the
@@ -283,8 +289,8 @@ is a runtime input to any canonical entrypoint.
   instance) for VALIDATION-split resets.
 - **Checkpoint fails to resume with a dataset-schema error** — the
   checkpoint was produced before the final MERGE Dataset contract. Only
-  checkpoints produced by the current `scripts/train_ppo.py`/
-  `scripts/smoke_ppo.py` (schema `merge_decision`) are supported.
+  checkpoints produced by the current `scripts/training/train_ppo.py`/
+  `scripts/training/smoke_ppo.py` (schema `merge_decision`) are supported.
 
 ## 12. Remaining Research Work
 
@@ -292,8 +298,8 @@ is a runtime input to any canonical entrypoint.
   pipeline-verification smoke runs.
 - A formal final rule-based FSM baseline (for comparison against PPO) is
   not implemented.
-- The dataset-construction reproduction chain has not yet been
-  reorganized under a single dedicated `scripts/dataset/` path with
-  fully functional naming; the scripts currently live at the top level
-  of `scripts/` alongside the canonical training/smoke/visualization
-  entrypoints.
+- On 2026-12-04, 15 additional dataset-construction scripts were moved to
+  `scripts/dataset/`; the original root paths remain compatibility entrypoints.
+  Use [the file map](architecture/framework-file-moves-20261204.json) for the
+  current locations. Moving the files does not mean the entire dataset
+  construction chain was re-executed or its research criteria revalidated.

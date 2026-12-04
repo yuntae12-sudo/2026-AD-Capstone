@@ -56,8 +56,10 @@ def main():
     from autonav.training.sac.runtime import versions, selected_scenes, write_report
     from autonav.provenance import file_hash
     from autonav.scenarios.womd20 import parse_scenario
-    from scripts.sac_experiment_runtime import load_model, model_proposer, scripted_proposer
-    from scripts.pure_sac_protocol import protocol_metadata
+    from autonav.evaluation.sac.legacy_runtime import load_model
+    from autonav.planning.sac.legacy_inference import model_proposer
+    from autonav.evaluation.sac.legacy_runtime import scripted_proposer
+    from scripts.training.pure_sac_protocol import protocol_metadata
     from autonav.visualization.sac_rollout import capture, require_paired
     from autonav.visualization.sac_gif import render
 

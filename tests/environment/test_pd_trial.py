@@ -9,8 +9,8 @@ from autonav.planning.trajectory import Trajectory
 from autonav.control.pd import pd_control
 from autonav.control.vehicle_model import advance
 from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
-from autonav.planning.references.sac_pd_reference import pd_reference_speed
-from autonav.planning.references.sac_pd_reference_v11 import pd_response_matrices
+from autonav.planning.references.longitudinal import pd_reference_speed
+from autonav.planning.references.longitudinal import pd_response_matrices
 
 
 @pytest.mark.parametrize('gain',[6.,10.])

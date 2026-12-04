@@ -8,7 +8,7 @@ from autonav.control.pd import pd_control
 from autonav.control.vehicle_model import advance
 from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
 from autonav.planning.references.sac_pd_reference_v36 import target_lane_progress_limit
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 
 
 def environment(speed,other_x,other_speed):

@@ -8,8 +8,8 @@ from autonav.control.pd import pd_control
 from autonav.control.vehicle_model import advance
 from autonav.planning.interpolation import BASELINE, FIVE_POINT, interpolation_scope, current_interpolation
 from autonav.planning.fan.sac_fan_restart import _profile_matrices
-from autonav.planning.references.sac_pd_reference import subdivided_bounds
-from autonav.planning.references.sac_pd_reference_v11 import pd_response_matrices
+from autonav.planning.references.longitudinal import subdivided_bounds
+from autonav.planning.references.longitudinal import pd_response_matrices
 from autonav.planning.references.sac_lateral_profile import _lateral_matrices
 
 

@@ -16,7 +16,8 @@ from autonav.planning.trajectory import Trajectory
 from autonav.scenarios.road_geometry import Route, box, project
 from autonav.planning.interpolation import interpolation_scope
 from autonav.planning.references.sac_pd_reference_v29 import StableRearStopReference
-from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference, virtual_stop_excess, reference_stop_excess
+from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference
+from autonav.planning.references.stop import virtual_stop_excess, reference_stop_excess
 
 
 def recorded_case():

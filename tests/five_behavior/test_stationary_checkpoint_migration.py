@@ -2,7 +2,7 @@ import copy
 import json
 import numpy as np
 import pytest
-from scripts.migrate_sac_stationary_rear_checkpoint import PATCHES, digest, migrate, validate_delta
+from scripts.diagnostics.migrate_sac_stationary_rear_checkpoint import PATCHES, digest, migrate, validate_delta
 
 
 def versions():

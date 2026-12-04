@@ -191,10 +191,13 @@ def summary(root):
     try:
         data = load_catalog(root)
         history = Path(root) / 'experiments/historical.json'
-        retired = sum(len(r['files']) for r in load_history(root)['records']) if history.is_file() else 0
+        records = load_history(root)['records'] if history.is_file() else []
+        retired = sum(len(r['files']) for r in records if r['classification'] != 'RETIRED_COMPATIBILITY_SOURCE')
+        compatibility = sum(len(r['files']) for r in records if r['classification'] == 'RETIRED_COMPATIBILITY_SOURCE')
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return dict(status='UNAVAILABLE', error=str(exc))
     return dict(status='AVAILABLE', records=len(data['records']), retired_scripts=retired,
+                retired_compatibility_files=compatibility,
                 current=[dict(id=r['id'], label=r['label']) for r in data['records']
                          if r['classification'] == 'CURRENT_HANDOFF'],
                 command='python -m scripts catalog inventory',

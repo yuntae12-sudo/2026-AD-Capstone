@@ -2,7 +2,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from scripts.sac_successor_refresh import SuccessorRefresh, refresh_spec
+from scripts.diagnostics.sac_successor_refresh import SuccessorRefresh, refresh_spec
 from autonav.contracts.observation import CoreObservation
 
 

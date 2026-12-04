@@ -13,8 +13,8 @@ from urllib.request import urlopen, Request
 
 import pytest
 
-from scripts import sac_dashboard_data as data
-from scripts import sac_experiment as runner
+import scripts.web.sac_dashboard_data as data
+from scripts.training import sac_experiment as runner
 from scripts.web.serve_sac_dashboard import Handler
 
 
@@ -151,6 +151,11 @@ def test_plan_only_builds_allowlisted_commands_without_output(tmp_path, monkeypa
     assert p["inherited_updates_per_arm"] == 1000
     assert len(p["jobs"]) == 3
     assert all(j["command"][0] == sys.executable for j in p["jobs"])
+    assert [Path(j["command"][1]).relative_to(runner.REPO).as_posix() for j in p["jobs"]] == [
+        'scripts/diagnostics/continue_sac_refresh_context.py',
+        'scripts/diagnostics/audit_sac_refresh_context_continuation.py',
+        'scripts/evaluation/evaluate_sac_short_updates.py',
+    ]
     assert "DO_NOT_EXECUTE" not in str(p)
 
 
@@ -212,7 +217,7 @@ def test_terminal_stop_terminates_child_and_records_stopped(tmp_path):
     (tmp_path / "outputs").mkdir()
     output = tmp_path / "outputs/new"
     code = "\n".join([
-        "from pathlib import Path", "import sys", "from scripts import sac_experiment as r",
+        "from pathlib import Path", "import sys", "from scripts.training import sac_experiment as r",
         f"r.REPO=Path({str(tmp_path)!r})", "r.busy_runs=lambda _: []",
         f"plan=dict(output={str(output)!r}, jobs=[dict(name='wait',command=[sys.executable,'-c','import time; time.sleep(60)'])])",
         "try: r.execute(plan)", "except KeyboardInterrupt: sys.exit(130)",

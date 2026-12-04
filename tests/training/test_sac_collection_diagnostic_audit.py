@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from scripts.sac_collection_diagnostic_audit import audit
+from scripts.diagnostics.sac_collection_diagnostic_audit import audit
 
 
 def report(tmp_path, scope, refresh=False):
@@ -14,10 +14,10 @@ def report(tmp_path, scope, refresh=False):
 
 
 @pytest.mark.parametrize("scope,refresh,module", [
-    ("OWN_TERMINAL_REFRESH_SAC_COMPARISON", True, "scripts.audit_sac_refresh_replay"),
-    ("OWN_GOAL_FAILURE_TERMINAL_RETENTION_SAC_COMPARISON", False, "scripts.audit_sac_terminal_branch_replay"),
-    ("SHORT_ONLINE_SAC_DIAGNOSTIC", False, "scripts.audit_sac_terminal_branch_replay"),
-    ("BOUNDED_ONLINE_SAC_CONTINUATION", False, "scripts.audit_sac_terminal_branch_replay"),
+    ("OWN_TERMINAL_REFRESH_SAC_COMPARISON", True, "scripts.diagnostics.audit_sac_refresh_replay"),
+    ("OWN_GOAL_FAILURE_TERMINAL_RETENTION_SAC_COMPARISON", False, "scripts.diagnostics.audit_sac_terminal_branch_replay"),
+    ("SHORT_ONLINE_SAC_DIAGNOSTIC", False, "scripts.diagnostics.audit_sac_terminal_branch_replay"),
+    ("BOUNDED_ONLINE_SAC_CONTINUATION", False, "scripts.diagnostics.audit_sac_terminal_branch_replay"),
 ])
 def test_each_collection_requires_its_actual_lineage_validator(tmp_path, monkeypatch, scope, refresh, module):
     report(tmp_path, scope, refresh)
@@ -44,6 +44,6 @@ def test_missing_or_mislabeled_refresh_cannot_bypass_validation(tmp_path, scope,
 
 def test_failed_validator_is_not_reported_as_complete(tmp_path, monkeypatch):
     report(tmp_path, "OWN_TERMINAL_REFRESH_SAC_COMPARISON", True)
-    monkeypatch.setattr("scripts.audit_sac_refresh_replay.audit", lambda *args: {"status": "FAILED"})
+    monkeypatch.setattr("scripts.diagnostics.audit_sac_refresh_replay.audit", lambda *args: {"status": "FAILED"})
     with pytest.raises(ValueError, match="did not complete"):
         audit(tmp_path, tmp_path / "manifest.json")

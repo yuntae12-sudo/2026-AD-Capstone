@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from scripts.sac_successor_reconstruction import successor_history_indices
+from scripts.diagnostics.sac_successor_reconstruction import successor_history_indices
 
 
 def records():

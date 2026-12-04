@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from autonav.contracts.control import PDMemory
 from autonav.planning.interpolation import FIVE_POINT, interpolation_scope
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 from autonav.planning.references.sac_pd_viability import one_step_scope, enabled
 
 

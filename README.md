@@ -6,7 +6,7 @@
 
 2026-12-03 Phase 1에서 구현 내용은 유지하고 소스를 `src/autonav/`로 옮겼습니다.
 Phase 2에서는 PD·차량 모델·경로 검사와 SAC 학습·추론·평가를 역할별로 분리했습니다.
-기존 import와 실행 경로는 호환 계층으로 유지합니다.
+`src.*` 자료형 호환과 과거 소스 복원은 유지하며, 실행은 정식 경로를 사용합니다.
 Phase 3에서는 `experiments/`에 설정·모델·결과 연결 목록을 만들고,
 `python -m scripts`로 주요 실행 명령을 찾도록 정리했습니다.
 기존 ITS 연구의 **4행동 PPO → Frenet → LTV-MPC**도 별도 경로로 보존합니다.
@@ -41,7 +41,7 @@ node --test tests/web/*.cjs
 
 아래는 기존 ITS 연구 설명입니다. 당시 결과·명령 기록을 보존하며,
 현재 Capstone 5행동 구현과 혼동하지 않도록 구분합니다. 이전 `src.*` import와 주요
-루트 실행 명령은 호환 경로로 남아 있고, 새 개발은 위 패키지 경로를 사용합니다.
+루트 호환 실행 파일70개는 제거했습니다. `python -m scripts` 또는 역할별 하위 경로로 실행하고, 새 개발은 위 패키지에서 진행합니다.
 
 ## 기존 ITS-Merge-Decision 연구
 
@@ -184,11 +184,11 @@ read the frozen `data/manifests/` artifacts above.
 conda activate its-merge
 
 # Verify the pipeline end-to-end with a tiny smoke run (fresh checkpoint, WANDB offline)
-PYTHONPATH=. WANDB_MODE=offline python scripts/smoke_ppo.py \
+PYTHONPATH=. WANDB_MODE=offline python scripts/training/smoke_ppo.py \
     --max-maneuvers 2 --num-updates 2 --max-episode-steps 30
 
 # Visualize a checkpoint's rollout outcomes
-PYTHONPATH=. python scripts/visualize_ppo.py \
+PYTHONPATH=. python scripts/visualization/visualize_ppo.py \
     --checkpoint outputs/checkpoints/<checkpoint>.pkl --scope checkpoint
 ```
 
@@ -236,8 +236,8 @@ field for backward field-compatibility; it always contributes exactly
 
 ```
 outputs/
-├── checkpoints/       # scripts/train_ppo.py, scripts/smoke_ppo.py
-├── visualizations/     # scripts/visualize_ppo.py
+├── checkpoints/       # scripts/training/train_ppo.py, scripts/training/smoke_ppo.py
+├── visualizations/     # scripts/visualization/visualize_ppo.py
 └── metrics/
 ```
 

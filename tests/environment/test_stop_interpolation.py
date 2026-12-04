@@ -7,7 +7,7 @@ from autonav.contracts.planning import Maneuver
 from autonav.contracts.control import Ego
 from autonav.planning.trajectory import Trajectory
 from autonav.safety.trajectory import _reference_kinematics
-from autonav.planning.references.sac_pd_reference import pd_profile
+from autonav.planning.references.longitudinal import pd_profile
 from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
 from autonav.planning.references.sac_pd_reference_v7 import HorizonResidualReference
 
@@ -91,8 +91,8 @@ def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
     from autonav.contracts.control import PDMemory
     from autonav.control.pd import pd_control
     from autonav.control.vehicle_model import advance
-    from autonav.planning.references.sac_pd_reference import pd_reference_speed
-    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
+    from autonav.planning.references.longitudinal import pd_reference_speed
+    from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
     memory=PDMemory();speed=.1;limit=.3
     first=pd_reference_speed(speed,.4,memory)
     old=pd_profile(speed,0.,.5,first,limit,jerk_budget=16.)
@@ -123,7 +123,7 @@ def test_approaching_stop_bounds_pd_with_existing_braking_memory():
     from autonav.contracts.control import PDMemory
     from autonav.control.pd import pd_control
     from autonav.control.vehicle_model import advance
-    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+    from autonav.planning.references.longitudinal import pd_bounded_profile
     # STOP 82b9 tick28 scalar anchor/memory, with the same common PD gains.
     speed=5.27357435550213;acceleration=-.9379547281666913;limit=8.049977519340825
     memory=PDMemory(previous_e_v=-.15630016285553072,filtered_de_v=-.001526344127188771,

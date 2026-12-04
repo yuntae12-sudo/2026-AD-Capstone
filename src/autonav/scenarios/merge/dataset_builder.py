@@ -4,10 +4,10 @@ This module turns per-scene ``LaneTransition`` + ``MergeDiagnostic`` +
 (for ACCEPT) ``InteractionFeatures`` results (Commits C/D) into one flat,
 serializable row per transition -- a ``CandidateRecord`` -- so the whole
 scanned dataset can be written to a single CSV manifest
-(``scripts/extract_merge_scenes.py``) and later manually reviewed
+(``scripts/dataset/extract_merge_scenes.py``) and later manually reviewed
 (``scripts/dataset/build_merge_manifest.py``). This candidate pool feeds the
 final MERGE Decision Dataset's own construction chain (see
-``scripts/build_v2_target_scenario_ids.py``).
+``scripts/dataset/build_v2_target_scenario_ids.py``).
 
 This module does NOT change any merge-detection or feature-extraction
 logic -- it only calls into ``lane_assignment.py``, ``merge_detector.py``,
@@ -906,7 +906,7 @@ def compute_multi_shard_summary(
     per_shard_scan_counts: Optional[Dict[Tuple[str, str], Dict[str, int]]] = None,
 ) -> Dict:
     """Computes the shard-aware summary shape written by
-    ``scripts/extract_merge_scenes.py`` for a multi-shard scan.
+    ``scripts/dataset/extract_merge_scenes.py`` for a multi-shard scan.
 
     Reuses ``compute_summary_statistics`` for both the ``global``
     section (over all candidates) and each ``per_shard`` entry (over

@@ -18,10 +18,10 @@ import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
 
-import scripts.assign_merge_v2_decision_tiers as tier_mod
-import scripts.classify_merge_v2_context_eligibility as elig_mod
-import scripts.recompute_merge_v2_kfm_discriminability as kfm_mod
-from scripts.build_merge_decision_canonical_manifest_v2 import CANDIDATE_FIELDS, write_csv
+import scripts.dataset.assign_merge_v2_decision_tiers as tier_mod
+import scripts.dataset.classify_merge_v2_context_eligibility as elig_mod
+import scripts.dataset.recompute_merge_v2_kfm_discriminability as kfm_mod
+from scripts.dataset.build_merge_decision_canonical_manifest_v2 import CANDIDATE_FIELDS, write_csv
 
 TEST_DIR = Path("data/manifests/test")
 EVIDENCE = TEST_DIR / "evidence_test.jsonl"

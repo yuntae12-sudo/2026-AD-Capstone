@@ -8,7 +8,7 @@ from autonav.planning.interpolation import BASELINE, FIVE_POINT, interpolation_s
 from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.trajectory import Trajectory
 from autonav.control.pd import pd_control
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 
 CASES=json.loads((Path(__file__).parents[1]/'fixtures/pd_first_reference_objective.json').read_text())
 

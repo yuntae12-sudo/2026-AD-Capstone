@@ -6,10 +6,10 @@ from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.trajectory import Trajectory
 from autonav.control.pd import pd_control
 from autonav.control.vehicle_model import advance
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
-from autonav.planning.references.sac_pd_reference_v27 import rear_clearance_positions
-from autonav.planning.references.sac_pd_reference_v28 import traffic_stop_distance
-from autonav.planning.references.sac_pd_reference_v30 import virtual_stop_excess
+from autonav.planning.references.longitudinal import pd_bounded_profile
+from autonav.planning.references.stop import rear_clearance_positions
+from autonav.planning.references.stop import traffic_stop_distance
+from autonav.planning.references.stop import virtual_stop_excess
 
 
 def test_clearance_profile_is_met_by_unchanged_pd_and_impossible_bound_fails():

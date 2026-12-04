@@ -14,7 +14,7 @@ import time
 
 ROOT = repository_root()
 
-from scripts.sac_evaluation_progress import read_json, write_report, TerminalProgress, job_directory
+from scripts.evaluation.sac_evaluation_progress import read_json, write_report, TerminalProgress, job_directory
 
 SCOPE = 'HYBRID_EVALUATION_COMPARISON_MEDIA'
 COMPARISONS = [
@@ -204,12 +204,13 @@ def prepare(output, stride=2, rule_reference=None):
                              left_label=WEB_LABELS[variants[0]], right_label=WEB_LABELS[variants[-1]]))
     code = {name: sha(ROOT / name) for name in [
         'scripts/visualization/render_sac_evaluation.py', 'src/autonav/visualization/sac_gif.py',
-        'src/autonav/visualization/sac_fan.py', 'src/autonav/visualization/sac_evidence.py']}
+        'src/autonav/visualization/sac_fan.py', 'src/autonav/visualization/sac_evidence.py',
+        'src/autonav/evaluation/sac/report_metrics.py']}
     signature_data = dict(sources=sources, code=code, models=model_hashes, stride=stride,
                           manifest=plan['manifest_sha256'])
     signature = hashlib.sha256(json.dumps(signature_data, sort_keys=True).encode()).hexdigest()
     summaries = []
-    from scripts.sac_dashboard_data import summarize
+    from autonav.evaluation.sac.report_metrics import summarize
     for label, variant in [('rule_reference', 'rule'), ('hybrid', 'after-hybrid')]:
         rows = [dict(scene_id=scene, provider=provider, outcome=episodes[(variant,scene,provider)]['outcome'],
                      **episodes[(variant,scene,provider)]['summary']) for scene,provider in pairs]

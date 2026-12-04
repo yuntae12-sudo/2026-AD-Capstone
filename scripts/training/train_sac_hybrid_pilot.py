@@ -17,7 +17,7 @@ os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE', 'false')
 os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '3')
 ROOT = repository_root()
 
-from scripts import sac_evaluation_progress as evaluation_progress
+from scripts.evaluation import sac_evaluation_progress as evaluation_progress
 
 
 def read(path):
@@ -61,13 +61,13 @@ def build_plan(configuration, output):
     jobs = []
     for label, directory in [('before', output/'before'), ('after', output)]:
         jobs.append(dict(name=f'{label}-unadapted', command=[sys.executable,
-            str(ROOT/'scripts/evaluate_sac_short_updates.py'),'--diagnostic',str(directory),
+            str(ROOT/'scripts/evaluation/evaluate_sac_short_updates.py'),'--diagnostic',str(directory),
             '--manifest',str(manifest),'--variant','online','--labels','updated',
             '--scenes',*config['evaluation_scenes'],'--output',str(output/f'{label}-unadapted-evaluation')]))
         for scene in config['evaluation_scenes']:
             for provider in ['fixed_keep','fixed_follow']:
                 jobs.append(dict(name=f'{label}-hybrid-{scene}-{provider}',command=[sys.executable,
-                    str(ROOT/'scripts/evaluate_sac_fan_recovery.py'),'--diagnostic',str(directory),
+                    str(ROOT/'scripts/evaluation/evaluate_sac_fan_recovery.py'),'--diagnostic',str(directory),
                     '--manifest',str(manifest),'--configuration',str(selector),'--scene',scene,
                     '--provider',provider,'--output',str(output/f'{label}-hybrid-{scene}-{provider}')]))
     return dict(status='PLANNED_NOT_RUNNING', scope=config['scope'], configuration=config,
@@ -325,7 +325,7 @@ def execute(plan, smoke=False):
     from flax import serialization
     from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.planning.sac.critic_factory import diagnostic_critic
-    from scripts.sac_experiment_runtime import model_proposer
+    from autonav.planning.sac.legacy_inference import model_proposer
     from autonav.contracts.observation import CoreObservation
     from autonav.planning.sac.policy import tensor_observation
     from autonav.training.sac.learner import initialize, update, update_checked

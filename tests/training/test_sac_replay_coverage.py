@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from scripts.audit_sac_replay_coverage import sampling_exposure
+from scripts.diagnostics.audit_sac_replay_coverage import sampling_exposure
 from autonav.training.sac.replay import Replay
 
 

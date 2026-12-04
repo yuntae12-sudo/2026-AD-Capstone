@@ -2,14 +2,14 @@
 from copy import deepcopy
 import pytest
 
-from scripts.continue_sac_refresh_context import validate_budget
+from scripts.diagnostics.continue_sac_refresh_context import validate_budget
 
 
 def test_trained_checkpoint_restores_jit_mapping_order_and_scalar_types():
     import jax
     import numpy as np
     from flax import serialization, struct
-    from scripts.continue_sac_refresh_context import restore_trained_learner
+    from scripts.diagnostics.continue_sac_refresh_context import restore_trained_learner
 
     @struct.dataclass
     class State:
@@ -39,7 +39,7 @@ def test_trained_checkpoint_does_not_ignore_incompatible_template():
     import jax
     import numpy as np
     from flax import serialization
-    from scripts.continue_sac_refresh_context import restore_trained_learner
+    from scripts.diagnostics.continue_sac_refresh_context import restore_trained_learner
 
     with pytest.raises(ValueError):
         restore_trained_learner({'required': np.ones(2)},

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from scripts.sac_soft_return_bounds import conditional_return_bounds, entropy_bounds
+from scripts.diagnostics.sac_soft_return_bounds import conditional_return_bounds, entropy_bounds
 
 
 def test_contract_sampler_entropy_is_inside_bounds_at_sigma_extremes():

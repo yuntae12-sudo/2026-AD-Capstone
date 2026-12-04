@@ -1,5 +1,5 @@
 import pytest
-from scripts.revalidate_sac_evidence import require_unchanged_dependencies
+from scripts.evaluation.revalidate_sac_evidence import require_unchanged_dependencies
 
 
 def sources():

@@ -10,7 +10,7 @@ from autonav.safety.types import CheckResult
 from autonav.planning.trajectory import Trajectory
 from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.sac_lateral_profile import bounded_lateral_profile
-from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.lateral import low_speed_constraint_times
 from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference
 
 

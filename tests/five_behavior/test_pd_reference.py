@@ -4,7 +4,7 @@ import pytest
 from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.trajectory import Trajectory
 from autonav.control.pd import pd_control
-from autonav.planning.references.sac_pd_reference import pd_profile, pd_reference_speed
+from autonav.planning.references.longitudinal import pd_profile, pd_reference_speed
 
 
 def trajectory(points,speed=10.,acceleration=0.):
@@ -48,7 +48,7 @@ def test_impossible_stopping_distance_returns_infeasible():
 
 def test_lane_entry_speed_responds_only_to_rear_projected_conflict():
     from dataclasses import replace
-    from autonav.planning.references.sac_pd_reference import lateral_entry_speed
+    from autonav.planning.references.longitudinal import lateral_entry_speed
     ego=Ego(np.zeros(2),np.array([11.,0.]),np.zeros(2),True,0.,5.,2.3)
     actor=replace(ego,position=np.array([-6.,3.6]),velocity=np.array([12.6,-1.]))
     e=NS(ego=ego,route=NS(speed_limit=lambda p:15.),_check_objects=lambda:[actor])
@@ -61,7 +61,7 @@ def test_lane_entry_speed_responds_only_to_rear_projected_conflict():
 
 
 def test_curving_candidate_straightens_before_near_zero_future_speed():
-    from autonav.planning.references.sac_pd_reference import curve_positions
+    from autonav.planning.references.lateral import curve_positions
     from autonav.contracts.planning import Maneuver
     # Regression: a decelerating, almost-aligned vehicle at a finite lane end.
     # Curvature-rate previously exceeded 60 at the slow terminal knot.
@@ -85,7 +85,7 @@ def test_curving_candidate_straightens_before_near_zero_future_speed():
 
 
 def test_finite_route_can_make_avoid_completion_impossible_even_without_body_margin():
-    from scripts.audit_sac_command_feasibility import passing_lower_bound
+    from scripts.diagnostics.audit_sac_command_feasibility import passing_lower_bound
     route=NS(center=np.array([[0.,0.],[50.,0.]]),length=50.)
     assert passing_lower_bound(route,[55.,3.],5.,4.)==pytest.approx(54.5)
     assert passing_lower_bound(route,[30.,3.],5.,4.)<route.length

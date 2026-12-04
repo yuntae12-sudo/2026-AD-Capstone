@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 
 REPO = repository_root()
 
-from scripts.sac_dashboard_data import experiments, inside, snapshot
+from scripts.web.sac_dashboard_data import experiments, inside, snapshot
 
 _PROJECT_CACHE = (None, 0., {})
 
@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("unknown experiment")
                 data = snapshot(available[name], self.outputs)
             elif url.path == '/api/collection':
-                from scripts.sac_five_behavior_composition import snapshot as collection_snapshot
+                from scripts.diagnostics.sac_five_behavior_composition import snapshot as collection_snapshot
                 available = {p.name:p for p in experiments(self.outputs)}
                 name = query.get('id',[''])[0]
                 if name not in available:

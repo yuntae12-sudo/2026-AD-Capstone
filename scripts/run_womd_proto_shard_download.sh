@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Batch launcher for scripts/fetch_womd_scenario_proto_shards.py.
+# Batch launcher for scripts/dataset/fetch_womd_scenario_proto_shards.py.
 #
 # Reads the explicit required-shard-index files produced by
-# scripts/summarize_required_proto_shards.py and downloads them in
+# scripts/dataset/summarize_required_proto_shards.py and downloads them in
 # batches of at most MAX_SHARDS_PER_RUN (enforced inside the fetch
 # script itself -- this launcher never raises or bypasses that guard).
 # No wildcard/--all form exists here or in the fetch script.
@@ -20,7 +20,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 PYTHON_BIN="${PYTHON_BIN:-/home/autonav/miniconda3/envs/its-merge/bin/python}"
-FETCH_SCRIPT="scripts/fetch_womd_scenario_proto_shards.py"
+FETCH_SCRIPT="scripts/dataset/fetch_womd_scenario_proto_shards.py"
 BATCH_SIZE=20
 LOG_DIR="outputs/merge_v2_locator"
 mkdir -p "$LOG_DIR"

@@ -1,4 +1,4 @@
-"""Tests for scripts/summarize_required_proto_shards.py's integrity
+"""Tests for scripts/dataset/summarize_required_proto_shards.py's integrity
 checks and required-shard-set computation."""
 
 import csv
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-import scripts.summarize_required_proto_shards as summarizer
+import scripts.dataset.summarize_required_proto_shards as summarizer
 
 
 def _write_targets(path, rows):

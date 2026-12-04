@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from scripts.sac_branch_reconstruction import branch_history_indices
+from scripts.diagnostics.sac_branch_reconstruction import branch_history_indices
 
 
 def fixture():

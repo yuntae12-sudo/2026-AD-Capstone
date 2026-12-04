@@ -10,9 +10,9 @@ cd "$REPO_ROOT"
 PYTHON_BIN="${PYTHON_BIN:-/home/autonav/miniconda3/envs/its-merge/bin/python}"
 OUTPUT_DIR="outputs/merge_v2_locator"
 TARGET_CSV="data/manifests/v2/target_scenario_ids.csv"
-LOCATOR_SCRIPT="scripts/build_womd_scenario_proto_locator.py"
-RUN_MANIFEST="data/manifests/v2/womd_proto_locator_run_manifest.json"
-PROGRESS_FILE="data/manifests/v2/womd_proto_scan_progress.jsonl"
+LOCATOR_SCRIPT="scripts/dataset/build_womd_scenario_proto_locator.py"
+RUN_MANIFEST="outputs/merge_v2_locator/scan_20260922_20260924/womd_proto_locator_run_manifest.json"
+PROGRESS_FILE="outputs/merge_v2_locator/scan_20260922_20260924/womd_proto_scan_progress.jsonl"
 LOCATOR_OUTPUT="data/manifests/v2/womd_scenario_proto_locator.csv"
 
 if [[ ! -x "$PYTHON_BIN" ]]; then
@@ -66,7 +66,7 @@ manifest = {
     "target_counts": counts,
     "expected_proto_shards": {"training": 1000, "validation": 150},
     "workers": 1,
-    "progress_file": "data/manifests/v2/womd_proto_scan_progress.jsonl",
+    "progress_file": "outputs/merge_v2_locator/scan_20260922_20260924/womd_proto_scan_progress.jsonl",
     "locator_output": "data/manifests/v2/womd_scenario_proto_locator.csv",
     "status": "running",
 }

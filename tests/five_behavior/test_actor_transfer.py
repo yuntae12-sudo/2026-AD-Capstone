@@ -28,8 +28,8 @@ class Learner:
 
 @pytest.fixture
 def transfer(tmp_path, monkeypatch):
-    import scripts.sac_diagnostic_actor as actor_factory
-    import scripts.sac_diagnostic_critic as critic_factory
+    import autonav.planning.sac.actor_factory as actor_factory
+    import autonav.planning.sac.critic_factory as critic_factory
     from autonav.training.sac import learner
     monkeypatch.setattr(actor_factory, 'diagnostic_actor', lambda *a, **kw: None)
     monkeypatch.setattr(critic_factory, 'diagnostic_critic', lambda *a, **kw: None)

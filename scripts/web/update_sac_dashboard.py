@@ -16,7 +16,7 @@ ROOT = repository_root()
 SCOPE = 'SAC_PROJECT_STATUS'
 FIVE_FILES = (
     'configs/experiments/sac_five_behavior_v1.json',
-    'scripts/sac_five_behavior.py',
+    'scripts/diagnostics/sac_five_behavior.py',
     'src/autonav/environment/five_behavior/environment.py',
     'src/autonav/environment/five_behavior/observation.py',
     'src/autonav/training/sac/five_behavior.py',

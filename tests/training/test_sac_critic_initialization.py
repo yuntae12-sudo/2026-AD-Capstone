@@ -3,7 +3,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from scripts.sac_critic_initialization import zero_critic_action_initialization
+from scripts.diagnostics.sac_critic_initialization import zero_critic_action_initialization
 from autonav.training.sac.learner import initialize, update_checked
 from autonav.planning.sac.networks import Actor, Critic
 from tests.training.test_sac_learning import observation

@@ -8,7 +8,7 @@ import sys
 from autonav.paths import repository_root
 
 # Only explicit entrypoints belong here. Research helpers remain importable at
-# their historical locations and are indexed separately in experiments/.
+# their role folders and are indexed separately in experiments/.
 COMMANDS = {
     'catalog': ('scripts/project_catalog.py', '실험·설정 목록과 보존 파일 검사 (읽기 전용)'),
     'sac': ('scripts/training/train_sac_five_behavior.py', '5행동 SAC check/smoke/train/resume/evaluate/status'),
@@ -16,7 +16,7 @@ COMMANDS = {
     'ppo-smoke': ('scripts/training/smoke_ppo.py', '기존 ITS PPO smoke'),
     'handoff': ('scripts/evaluation/check_ppo_sac_handoff.py', '임시 PPO 공급기를 사용한 연결 검사'),
     'compare': ('scripts/evaluation/evaluate_sac_policy_comparison.py', '고정 SAC/Rule 개발 비교 평가'),
-    'diagnose': ('scripts/diagnose_sac_replanning.py', '기존 SAC 재계획 진단'),
+    'diagnose': ('scripts/diagnostics/diagnose_sac_replanning.py', '기존 SAC 재계획 진단'),
     'render': ('scripts/visualization/render_sac_policy_comparison.py', '저장된 비교 평가 시각화'),
     'render-evaluation': ('scripts/visualization/render_sac_evaluation.py', '기존 hybrid 평가 영상'),
     'visualize-ppo': ('scripts/visualization/visualize_ppo.py', '기존 ITS PPO 시각화'),

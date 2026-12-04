@@ -1,4 +1,4 @@
-from scripts.validate_sac_transfer_drive import append_stop_restart
+from scripts.diagnostics.validate_sac_transfer_drive import append_stop_restart
 
 
 def test_two_releases_each_have_their_own_restart():

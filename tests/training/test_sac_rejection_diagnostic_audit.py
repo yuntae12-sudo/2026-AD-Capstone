@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from scripts.sac_rejection_diagnostic_audit import audit
+from scripts.diagnostics.sac_rejection_diagnostic_audit import audit
 
 
 def write_report(tmp_path, scope, **contracts):
@@ -18,7 +18,7 @@ def test_new_history_requires_rejection_lineage_audit(tmp_path, monkeypatch):
         calls.append((directory, manifest))
         return {"status": "COMPLETE", "refresh_steps": 20}
 
-    monkeypatch.setattr("scripts.audit_sac_rejection_replay.audit", validate)
+    monkeypatch.setattr("scripts.diagnostics.audit_sac_rejection_replay.audit", validate)
     result = audit(tmp_path, tmp_path / "manifest.json")
     assert calls == [(tmp_path, tmp_path / "manifest.json")]
     assert result["refresh_steps"] == 20
@@ -31,7 +31,7 @@ def test_historical_validator_is_still_required(tmp_path, monkeypatch):
     def reject(*args):
         raise ValueError("corrupt historical lineage")
 
-    monkeypatch.setattr("scripts.sac_collection_diagnostic_audit.audit", reject)
+    monkeypatch.setattr("scripts.diagnostics.sac_collection_diagnostic_audit.audit", reject)
     with pytest.raises(ValueError, match="corrupt historical lineage"):
         audit(tmp_path, tmp_path / "manifest.json")
 
@@ -51,6 +51,6 @@ def test_missing_mixed_or_mislabeled_contracts_fail(tmp_path, scope, contracts):
 
 def test_noncomplete_audit_cannot_pass(tmp_path, monkeypatch):
     write_report(tmp_path, "OWN_REJECTION_REFRESH_SAC_COMPARISON", rejection_refresh={})
-    monkeypatch.setattr("scripts.audit_sac_rejection_replay.audit", lambda *args: {"status": "FAILED"})
+    monkeypatch.setattr("scripts.diagnostics.audit_sac_rejection_replay.audit", lambda *args: {"status": "FAILED"})
     with pytest.raises(ValueError, match="did not complete"):
         audit(tmp_path, tmp_path / "manifest.json")

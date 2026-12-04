@@ -2,7 +2,7 @@
 from copy import deepcopy
 import pytest
 
-from scripts.sac_refresh_context_restore import validate_cut
+from scripts.diagnostics.sac_refresh_context_restore import validate_cut
 
 
 def main_cut():

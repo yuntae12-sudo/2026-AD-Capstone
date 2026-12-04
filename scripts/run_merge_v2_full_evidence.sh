@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sequential Full MERGE v2 Evidence Extraction launcher: training then
-# validation, using scripts/extract_merge_v2_evidence.py's resume
+# validation, using scripts/dataset/extract_merge_v2_evidence.py's resume
 # contract (append/skip-processed/flush+fsync) so a kill/reboot only
 # costs the in-flight candidate, never the whole run.
 #
@@ -49,7 +49,7 @@ run_split() {
     echo "[$split] review_dir=$review_dir"
   } | tee -a "$log_file"
 
-  if ! CUDA_VISIBLE_DEVICES="" PYTHONPATH=. "$PYTHON_BIN" -u scripts/extract_merge_v2_evidence.py \
+  if ! CUDA_VISIBLE_DEVICES="" PYTHONPATH=. "$PYTHON_BIN" -u scripts/dataset/extract_merge_v2_evidence.py \
       --dataset-config "$dataset_config" \
       --scenario-proto "${proto_paths[@]}" \
       --transitions-csv "$candidates_csv" \

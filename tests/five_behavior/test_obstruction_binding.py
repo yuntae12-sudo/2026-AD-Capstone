@@ -76,7 +76,7 @@ def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
 
 
 def test_stop_arrival_conditions_residual_without_falsifying_measured_anchor():
-    from autonav.planning.references.sac_pd_reference import pd_profile
+    from autonav.planning.references.longitudinal import pd_profile
     from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
     from autonav.planning.trajectory import Trajectory
     # Recorded failure geometry, translated to local coordinates: nonzero

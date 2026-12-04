@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from scripts.sac_failure_analysis import aggregate, analyze, evaluation_trend, freeze_trace, episode_groups, select_collisions, speed_bucket, summarize_episode
+from autonav.evaluation.sac.failure_analysis import aggregate, analyze, evaluation_trend, freeze_trace, episode_groups, select_collisions, speed_bucket, summarize_episode
 
 
 def rows():
@@ -129,7 +129,7 @@ def test_discontinuous_trace_is_not_silently_accepted(tmp_path):
 
 def test_reward_stationarity_warning_requires_paired_validation(tmp_path):
     from tests.training.test_sac_experiment import evaluation
-    from scripts.sac_experiment_runtime import summarize_episodes
+    from scripts.training.sac_experiment_runtime import summarize_episodes
 
     paths = []
     for i in (1, 2):
@@ -161,7 +161,7 @@ def test_saved_action_replay_verifies_controls_before_contact_attribution():
     from autonav.training.sac.collector import collect_step
     from autonav.training.sac.teacher import FrenetTeacher
     from autonav.contracts.planning import to_wire
-    from scripts.sac_failure_replay import replay_episode
+    from scripts.diagnostics.sac_failure_replay import replay_episode
 
     scenario = scene()
     e = SACPlanningEnvironment()

@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.diagnose_sac_branch_q import select_cases
+from scripts.diagnostics.diagnose_sac_branch_q import select_cases
 
 
 def row(provider, reason, kind="failure_branch", terminal=True):
