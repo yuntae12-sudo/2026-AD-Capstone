@@ -1,6 +1,7 @@
 """Unadopted STOP approach profile bounded by the existing PD response."""
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_pd_reference_v11 import PDMapEndRestartReference, pd_bounded_profile
+from autonav.planning.references.sac_pd_reference_v11 import PDMapEndRestartReference
+from autonav.planning.references.longitudinal import pd_bounded_profile
 
 
 class PDStopApproachReference(PDMapEndRestartReference):

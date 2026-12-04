@@ -6,40 +6,10 @@ from autonav.planning.references.sac_command_reference import CommandAwareRefere
 from autonav.planning.references.sac_command_reference_v2 import longitudinal_profile
 
 
-def stop_approach_speed(e):
-    """A stop-line approach must also yield to an intervening lead vehicle.
-
-    This only proposes a speed. All actors and the stop line remain checked by
-    the existing checker, including actors outside this same-corridor filter.
-    """
-    ego=e.ego
-    s,projection,tangent=project(e.route.center,ego.position)
-    normal=np.array([-tangent[1],tangent[0]])
-    lateral=float((ego.position-projection)@normal)
-    desired=min(10.,e.route.speed_limit(ego.position))
-    for actor in e._check_objects():
-        other_s,other_projection,other_tangent=project(e.route.center,actor.position)
-        other_lateral=float((actor.position-other_projection)@np.array([-other_tangent[1],other_tangent[0]]))
-        if other_s<=s or abs(other_lateral-lateral)>(ego.width+actor.width)/2+.3:
-            continue
-        gap=other_s-s-(ego.length+actor.length)/2
-        desired=min(desired,max(0.,float(actor.velocity@tangent)+.5*(gap-3.-1.5*ego.speed)))
-    return desired
+from autonav.planning.references.longitudinal import stop_approach_speed
 
 
-def spatial_residual(residual, points, ego):
-    """At launch, lateral offsets grow with distance rather than elapsed time.
-
-    This changes the submitted action, not Actor weights or its raw proposal.
-    Return to the original residual by 2 m/s, continuously in initial speed.
-    """
-    forward = np.array([np.cos(ego.yaw), np.sin(ego.yaw)])
-    normal = np.array([-forward[1], forward[0]])
-    distance = np.maximum(0., (points-ego.position)@forward)
-    q = np.clip(ego.speed/2., 0., 1.)
-    moving = q**3*(10-15*q+6*q*q)
-    gain = moving+(1-moving)*(1-np.exp(-distance/max(ego.length,1.)))**3
-    return (residual@forward)[:,None]*forward + (gain*(residual@normal))[:,None]*normal
+from autonav.planning.references.lateral import spatial_residual
 
 
 class SpatialCommandReference(CommandAwareReference):

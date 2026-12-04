@@ -1,7 +1,7 @@
 """Explicit trial correcting time/order loss and coordinate-jerk overconstraint."""
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
-from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.longitudinal import pd_bounded_profile
+from autonav.planning.references.lateral import low_speed_constraint_times
 from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference
 from autonav.planning.references.sac_pd_reference_v37 import AvoidBrakingReference
 from autonav.planning.references.sac_pd_corridor_lateral import pd_corridor_lateral_profile

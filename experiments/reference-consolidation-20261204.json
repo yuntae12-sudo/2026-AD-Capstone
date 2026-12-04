@@ -1,0 +1,44 @@
+{
+  "kind": "STRUCTURAL_REFACTOR_NOT_NEW_TRAINING",
+  "stage": 2,
+  "date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "branch": "refactor/yuntae_261203",
+  "baseline_head": "af034f0da09ac9a26bf076a5fdd8affa0d2b67ba",
+  "baseline_uncommitted_status_entries": 489,
+  "candidate": "preppo-20261202",
+  "performance_qualified": false,
+  "checkpoint_migration_performed": false,
+  "record": "docs/records/reference-consolidation-20261204.md",
+  "local_evidence_directory": "outputs/reference_consolidation_20261204",
+  "evidence_sha256": {
+    "behavior-final.json": "784c4e5475eb742965086f74cb56ebc267d14ca95fc360071f7b8115d99cf604",
+    "edges-before.json": "d407ee77b171241307a25f5042a1eeeaf84693dcf3eecf0e9febfeff31ce1dd9",
+    "edges-after.json": "d407ee77b171241307a25f5042a1eeeaf84693dcf3eecf0e9febfeff31ce1dd9",
+    "helper-equivalence.json": "359aeb23fec591116aefa3cc5f51fa4503ac5aa228148eb40ddf401a0e9f19c0",
+    "runtime-dependencies.json": "d39238c2ea224f4ccf8c3bd35d703f64e7647750a3ed175ee11b50fd8fcabe92",
+    "equivalence.json": "7c545e50de08c5d8bf7f0b3f38f277d42d9a01c2665df3782b6c8a35db54d706",
+    "full.xml": "f55a845caed0fbf4415d35c2439dfc39f67e91a21e74aefe28fb448db79f3b0f",
+    "current-reference.xml": "4bd40178390979e5337d808946aefef8cf1925275749211f040a857f448d79bb",
+    "stop-lifecycle.xml": "cd1122bb9a341a0daa148a73697ca99369e5d1283f453c0203ee119cc632953a"
+  },
+  "verification": {
+    "baseline_ticks_exact": 30,
+    "edge_records_exact": 111,
+    "focused_passed": 515,
+    "direct_comparison_passed": 3,
+    "stop_lifecycle_passed": 1,
+    "web_passed": 48,
+    "catalog_hash_matches": 40,
+    "full_passed": 1972,
+    "full_failed": 1,
+    "full_deselected": 3,
+    "known_failure": "tests/training/test_run_training.py::test_run_training_action_stats_only_count_policy_mask_one_rows"
+  },
+  "limits": [
+    "Current handoff reference only; historical registry options retained.",
+    "CPU regression and fixed inputs; no independent driving performance evaluation.",
+    "Full suite collected before three additional comparison/lifecycle tests, which passed separately.",
+    "Original uncommitted changes remain outside the stage commit."
+  ]
+}

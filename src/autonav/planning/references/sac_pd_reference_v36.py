@@ -3,7 +3,7 @@ import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.safety.trajectory import SceneObjects
 from autonav.scenarios.road_geometry import project
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 from autonav.planning.references.sac_pd_reference_v35 import PDEntryReference
 
 

@@ -8,7 +8,7 @@ result still requires the full seven-candidate safety checker.
 import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.planning.references.sac_current_lane_progress import CurrentRouteView
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 from autonav.planning.references.sac_predictive_avoid_reference import MapBoundedAvoidReference
 from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
 

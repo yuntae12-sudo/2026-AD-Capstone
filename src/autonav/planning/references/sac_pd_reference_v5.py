@@ -3,7 +3,7 @@ import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_reference import PDAwareReference
-from autonav.planning.references.sac_command_reference_v3 import stop_approach_speed
+from autonav.planning.references.longitudinal import stop_approach_speed
 
 
 class GoalAwareReference(PDAwareReference):

@@ -3,25 +3,11 @@ import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.safety.trajectory import SceneObjects
 from autonav.scenarios.road_geometry import box, project
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference
 
 
-def rear_clearance_positions(ego,objects):
-    forward=(ego.velocity/ego.speed if ego.speed>=.01
-             else np.array([np.cos(ego.yaw),np.sin(ego.yaw)]))
-    normal=np.array([-forward[1],forward[0]])
-    lower=np.zeros(30)
-    for other in objects:
-        if float((other.position-ego.position)@forward)>=0:continue
-        predicted=SceneObjects([other])
-        corners=box(np.zeros(2),other.yaw,other.length,other.width)
-        along_max=np.max(corners@forward);side=corners@normal
-        for i,t in enumerate(np.arange(1,31)*.1):
-            delta=predicted.positions_at(t)[0]-ego.position;lateral=float(delta@normal)
-            if lateral+side.min()>ego.width/2+.3 or lateral+side.max()<-ego.width/2-.3:continue
-            lower[i]=max(lower[i],float(delta@forward)+along_max+ego.length/2+.3+.005)
-    return lower
+from autonav.planning.references.stop import rear_clearance_positions
 
 
 class RearConstrainedStopReference(ApproachingRearStopReference):

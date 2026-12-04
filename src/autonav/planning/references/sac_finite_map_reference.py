@@ -10,7 +10,7 @@ import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_pd_corridor_lateral import pd_corridor_lateral_profile
-from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.lateral import low_speed_constraint_times
 from autonav.planning.references.sac_stationary_suffix import stationary_suffix_scope
 from autonav.planning.references.sac_next_anchor import next_anchor_scope
 from autonav.planning.references.sac_conditional_next import conditional_next_scope

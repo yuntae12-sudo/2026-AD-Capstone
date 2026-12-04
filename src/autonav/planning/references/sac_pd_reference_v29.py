@@ -1,9 +1,10 @@
 """Traffic STOP uses a stable goal band and feasible rear-clearance speed range."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
-from autonav.planning.references.sac_pd_reference_v27 import rear_clearance_positions
-from autonav.planning.references.sac_pd_reference_v28 import SignedTrafficStopReference, traffic_stop_distance
+from autonav.planning.references.longitudinal import pd_bounded_profile
+from autonav.planning.references.stop import rear_clearance_positions
+from autonav.planning.references.sac_pd_reference_v28 import SignedTrafficStopReference
+from autonav.planning.references.stop import traffic_stop_distance
 
 
 class StableRearStopReference(SignedTrafficStopReference):

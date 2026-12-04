@@ -8,22 +8,7 @@ from autonav.planning.references.sac_lateral_profile import _trajectory, bounded
 from autonav.planning.references.sac_pd_reference_v24 import AlignedStopReference
 
 
-def low_speed_constraint_times(ego,distances):
-    forward=(ego.velocity/ego.speed if ego.speed>=.01
-             else np.array([np.cos(ego.yaw),np.sin(ego.yaw)]))
-    # Nonstationary auxiliary y prevents terminal snapping of the x polynomial.
-    # This trajectory is used only to locate constraint times, never for driving.
-    base=_trajectory(distances,.01*np.arange(1,31)*.1,
-                     [ego.velocity@forward,.01],[ego.acceleration@forward,0.])
-    times=[]
-    for index,c in enumerate(base.coefficients):
-        velocity=c[0,1:]*np.arange(1,6)/.1
-        for threshold in (.0095,.01,.0105,.012,.015,.02):
-            equation=velocity.copy();equation[0]-=threshold
-            for root in np.polynomial.polynomial.polyroots(equation):
-                if abs(root.imag)<1e-8 and 0<=root.real<=1:
-                    times.extend(np.clip((index+root.real)*.1+np.array([-1e-6,0,1e-6]),0,3))
-    return tuple(np.unique(times))
+from autonav.planning.references.lateral import low_speed_constraint_times
 
 
 class ThresholdAlignedStopReference(AlignedStopReference):

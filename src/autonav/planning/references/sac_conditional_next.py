@@ -30,7 +30,7 @@ def enabled():
 
 
 def conditional_profile(p):
-    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
+    from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
     audit = _audit.get()
     token = _audit.set(None)  # Never recursively extend the witness horizon.
     mode, reserve = anchor_solver_state()

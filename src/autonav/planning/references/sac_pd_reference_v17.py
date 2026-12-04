@@ -1,7 +1,7 @@
 """STOP terminal braking and steering during a future low-speed launch trial."""
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_pd_reference import curve_positions
+from autonav.planning.references.lateral import curve_positions
 from autonav.planning.references.sac_pd_reference_v15 import ConservativeStopSettlingReference
 
 

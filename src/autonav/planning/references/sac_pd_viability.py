@@ -27,7 +27,7 @@ def enabled():
 
 
 def refine_static_profile(profile, parameters):
-    from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile, pd_response_matrices
+    from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
     history=_audit.get()
     if history is None:return profile
     p=parameters

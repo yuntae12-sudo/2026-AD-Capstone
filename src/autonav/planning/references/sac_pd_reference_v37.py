@@ -1,7 +1,7 @@
 """Restore ordinary longitudinal candidate authority with lateral constraints."""
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_pd_reference import pd_profile
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_profile
+from autonav.planning.references.longitudinal import pd_bounded_profile
 from autonav.planning.references.sac_pd_reference_v36 import TrafficAwareAvoidReference, target_lane_progress_limit
 
 

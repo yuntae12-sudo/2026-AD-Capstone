@@ -2,7 +2,7 @@
 import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.planning.references.sac_pd_reference_v7 import HorizonResidualReference
-from autonav.planning.references.sac_command_reference_v3 import stop_approach_speed
+from autonav.planning.references.longitudinal import stop_approach_speed
 
 
 class StopApproachReference(HorizonResidualReference):

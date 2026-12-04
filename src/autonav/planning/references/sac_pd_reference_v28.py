@@ -2,13 +2,12 @@
 import numpy as np
 from autonav.contracts.planning import Maneuver
 from autonav.scenarios.road_geometry import project
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
-from autonav.planning.references.sac_pd_reference_v27 import RearConstrainedStopReference, rear_clearance_positions
+from autonav.planning.references.longitudinal import pd_bounded_profile
+from autonav.planning.references.sac_pd_reference_v27 import RearConstrainedStopReference
+from autonav.planning.references.stop import rear_clearance_positions
 
 
-def traffic_stop_distance(e,offset):
-    return max(0.,project(e.route.center,e.command.draft.target_pose_world[:2])[0]
-               -project(e.route.center,e.ego.position)[0]+offset)
+from autonav.planning.references.stop import traffic_stop_distance
 
 
 class SignedTrafficStopReference(RearConstrainedStopReference):

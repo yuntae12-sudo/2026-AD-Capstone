@@ -188,3 +188,12 @@ Phase 3에서는 현재 설정과 과거 학습·비교를 목록으로 구분�
 이를 미사용 또는 삭제 가능으로 단정하지 않는다. 캐시·소스 미확인 pyc·개인 부가정보는
 [정리 판단표](../records/framework-cleanup-20261203.md), 실제 검증과 미검증 범위는
 [Phase 3 기록](../records/framework-phase3-20261203.md)에 있다.
+
+## 정식 경로 생성기 통합 — 2026-12-04
+
+현재 SAC 인계 후보의 경로 생성 본체는 `planning/references/command_reference.py`의
+`CommandReference`다. 38개 버전 클래스의 상속을 현재 실행 경로에서 제거하고,
+목표 속도·거리 계산은 `longitudinal.py`, XY 형상은 `lateral.py`, 정지 경계 계산은
+`stop.py`로 모았다. 후보 보정 순서·설정·안전 기준과 과거 비교 옵션은 유지한다.
+이후 현재 기능 개선은 정식 파일을 수정한다. 과거 버전 파일의 삭제·호환 종료는
+후속 분리 단계에서 다룬다. [수정 위치와 실행 순서](command-reference.md)를 참고한다.

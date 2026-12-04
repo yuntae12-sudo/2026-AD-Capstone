@@ -8,139 +8,29 @@ from autonav.scenarios.road_geometry import project, sample, wrap
 from autonav.planning.fan.sac_fan_restart import _profile_matrices_for
 from autonav.planning.interpolation import current_interpolation, first_knot_velocity_weights
 from autonav.planning.references.sac_command_reference import CommandAwareReference
-from autonav.planning.references.sac_command_reference_v3 import spatial_residual, stop_approach_speed
+from autonav.planning.references.lateral import spatial_residual
+from autonav.planning.references.longitudinal import stop_approach_speed
 
 
-def _split_bezier(points):
-    levels=[points]
-    while len(levels[-1])>1:
-        levels.append((levels[-1][:-1]+levels[-1][1:])*.5)
-    return (np.stack([v[0] for v in levels]),
-            np.stack([v[-1] for v in levels[::-1]]))
+from autonav.planning.references.longitudinal import _split_bezier
 
 
-def subdivided_bounds():
-    return _subdivided_bounds_for(current_interpolation())
+from autonav.planning.references.longitudinal import subdivided_bounds
 
 
-@lru_cache(maxsize=2)
-def _subdivided_bounds_for(method):
-    """Tighter continuous bounds, not a sparse sampling relaxation.
-
-    Four subintervals per polynomial have the same polynomial as the original
-    Bernstein basis. Bounding their control points bounds every time in it.
-    """
-    original=_profile_matrices_for(method);blocks=[];start=0
-    for n in (5,4,3):
-        curves=original[start:start+30*n].reshape(30,n,32);start+=30*n
-        pieces=[]
-        for curve in curves:
-            for half in _split_bezier(curve):
-                pieces.extend(_split_bezier(half))
-        blocks.append(np.concatenate(pieces))
-    return np.concatenate(blocks),tuple(len(b) for b in blocks)
+from autonav.planning.references.longitudinal import _subdivided_bounds_for
 
 
-def pd_reference_speed(speed, desired_acceleration, memory, *, longitudinal_kp=6.0):
-    """Invert the existing unsaturated longitudinal PD equation for one tick."""
-    target=float(np.clip(desired_acceleration,memory.last_a-2.,memory.last_a+2.))
-    target=float(np.clip(target,max(-6.,-speed/.1),6.))
-    if memory.errors_valid:
-        error=(target-.05*memory.filtered_de_v+.5*memory.previous_e_v)/(longitudinal_kp+.5)
-    else:error=target/longitudinal_kp
-    return max(0.,speed+error)
+from autonav.planning.references.longitudinal import pd_reference_speed
 
 
-def pd_profile(speed, acceleration, desired, reference_speed, distance_limit, *, jerk_budget=18.5):
-    """Prefer the executable first velocity, then the remaining speed profile."""
-    m,counts=subdivided_bounds()
-    anchor=m[:,:2]@[speed,acceleration];matrix=m[:,2:]
-    vmax=max(speed,desired)+.5*max(acceleration,0.)**2+.02
-    upper=np.repeat([vmax,max(5.5,acceleration),jerk_budget],counts)
-    lower=np.repeat([min(0.,speed),min(-5.5,acceleration),-jerk_budget],counts)
-    position=0.;velocity=max(speed,0.);target=[]
-    for _ in range(30):
-        wanted=min(desired,np.sqrt(4.*max(0.,distance_limit-position)))
-        a=np.clip(2.*(wanted-velocity),-3.,1.5)
-        v=max(0.,velocity+a*.1);position+=(velocity+v)*.05;velocity=v
-        target.append(position)
-    # 30 positions, 30 absolute-position errors, one first-velocity error.
-    constraints=np.vstack([
-        np.c_[matrix,np.zeros((len(matrix),31))],
-        np.c_[-matrix,np.zeros((len(matrix),31))],
-        np.c_[np.eye(30),-np.eye(30),np.zeros(30)],
-        np.c_[-np.eye(30),-np.eye(30),np.zeros(30)]])
-    rhs=np.r_[upper-anchor,anchor-lower,target,-np.array(target)]
-    first=np.zeros(61);first[:30]=first_knot_velocity_weights();first[-1]=-1.
-    second=-first;second[-1]=-1.
-    constraints=np.r_[constraints,first[None],second[None]]
-    rhs=np.r_[rhs,reference_speed,-reference_speed]
-    cost=np.r_[np.zeros(30),np.full(30,.01),100.]
-    r=linprog(cost,A_ub=constraints,b_ub=rhs,
-              bounds=[(0.,max(0.,distance_limit))]*30+[(0.,None)]*31,method='highs')
-    return r.x[:30] if r.success else None
+from autonav.planning.references.longitudinal import pd_profile
 
 
-def curve_positions(e, distances, *, straight_launch=False, allow_launch_turn=False):
-    """Integrate target-lane steering against the bounded longitudinal profile."""
-    from types import SimpleNamespace
-    ego=e.ego;speed=ego.speed
-    heading=float(np.arctan2(ego.velocity[1],ego.velocity[0])) if speed>=.01 else ego.yaw
-    forward=np.array([np.cos(heading),np.sin(heading)])
-    tr=Trajectory(SimpleNamespace(generated_tick=0,anchor_world_xy=np.zeros(2),anchor_yaw=0.,
-        anchor_velocity_world=np.array([speed,0.]),
-        anchor_acceleration_world=np.array([ego.acceleration@forward,0.]),
-        xy_world=np.c_[distances,np.zeros(30)]))
-    times=np.arange(301)*.01
-    longitudinal=tr.evaluate(times)[:,0];velocities=tr.evaluate(times,1)[:,0]
-    if (e.command.draft.maneuver==Maneuver.STOP or straight_launch) and speed<2. and not allow_launch_turn:
-        # Near rest, steer only after launch: a time-based curvature ramp divided
-        # by a tiny velocity creates a large reconstructed curvature derivative.
-        return ego.position+distances[:,None]*forward,tr.evaluate(np.arange(1,31)*.1,1)[:,0]
-    curvature=float((ego.velocity[0]*ego.acceleration[1]-ego.velocity[1]*ego.acceleration[0])/speed**3) if speed>=.01 else 0.
-    xy=ego.position.copy();points=[]
-    for i,step in enumerate(np.diff(longitudinal),1):
-        s,nearest,tangent=project(e.route.center,xy)
-        lateral=abs(float((xy-nearest)@np.array([-tangent[1],tangent[0]])))
-        preview=2.-.8*min(lateral/2.,1.)
-        target=sample(e.route.center,min(e.route.length,s+max(8.,preview*max(velocities[i],0.))))
-        delta=target-xy
-        wanted=2*np.sin(wrap(np.arctan2(delta[1],delta[0])-heading))/max(np.linalg.norm(delta),1.)
-        # Stop turning before the future speed vanishes. Reconstructing curved
-        # XY knots during a near-zero terminal velocity amplifies tiny finite
-        # differences into curvature-rate violations. This only shapes the
-        # candidate; the full road/heading/physics checks still decide validity.
-        q=float(np.clip((velocities[i]-1.)/2.,0.,1.))
-        wanted*=q**3*(10-15*q+6*q*q)
-        limit=min(.15,2./max(velocities[i]**2,1.))
-        wanted=np.clip(wanted,-limit,limit)
-        new_k=float(np.clip(wanted,curvature-.0003,curvature+.0003))
-        new_heading=heading+(curvature+new_k)*.5*step
-        xy+=step*np.array([np.cos((heading+new_heading)*.5),np.sin((heading+new_heading)*.5)])
-        heading,curvature=new_heading,new_k
-        if i%10==0:points.append(xy.copy())
-    return np.array(points),tr.evaluate(np.arange(1,31)*.1,1)[:,0]
+from autonav.planning.references.lateral import curve_positions
 
 
-def lateral_entry_speed(e, desired):
-    """Do not plan to brake into a faster rear vehicle's projected entry.
-
-    This is a candidate speed objective, not an override of the commanded lane
-    or any collision check. It uses the current snapshot and CV prediction only.
-    """
-    ego=e.ego;forward=np.array([np.cos(ego.yaw),np.sin(ego.yaw)])
-    normal=np.array([-forward[1],forward[0]])
-    ids=[]
-    for actor in e._check_objects():
-        delta=actor.position-ego.position;behind=float(delta@forward)
-        if not -15.<behind<0.:continue
-        lateral=delta@normal+np.arange(0.,3.01,.1)*float((actor.velocity-ego.velocity)@normal)
-        if np.min(abs(lateral))>(ego.width+actor.width)/2+.3:continue
-        actor_speed=float(actor.velocity@forward)
-        if actor_speed>desired:
-            desired=min(15.,e.route.speed_limit(ego.position),actor_speed+.5)
-            ids.append(actor.object_id if hasattr(actor,'object_id') else None)
-    return desired,ids
+from autonav.planning.references.longitudinal import lateral_entry_speed
 
 
 class PDAwareReference(CommandAwareReference):

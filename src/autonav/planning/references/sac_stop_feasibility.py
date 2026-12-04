@@ -10,8 +10,8 @@ from autonav.contracts.planning import Maneuver
 from autonav.scenarios.road_geometry import project
 from autonav.planning.references.sac_current_lane_progress import CurrentRouteView
 from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
-from autonav.planning.references.sac_pd_reference import pd_reference_speed
-from autonav.planning.references.sac_pd_reference_v11 import pd_bounded_profile
+from autonav.planning.references.longitudinal import pd_reference_speed
+from autonav.planning.references.longitudinal import pd_bounded_profile
 
 
 class StopFeasibilityReference:

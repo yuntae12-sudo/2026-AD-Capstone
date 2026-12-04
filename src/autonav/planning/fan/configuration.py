@@ -1,4 +1,4 @@
-"""Build a fan selector from versioned references and ordered modifiers."""
+"""Build the current command reference or an explicit historical comparison."""
 
 from autonav.contracts.planning import Maneuver
 from importlib import import_module
@@ -20,12 +20,13 @@ def command_selector(configuration):
         if spec is None:
             raise ValueError('unknown command reference version')
         module, name, missing_restart = spec
-        reference_type = getattr(import_module(module), name)
         if selector.restart is None:
             raise ValueError(missing_restart)
         if keep_bounds:
-            from autonav.planning.references.sac_keep_forecast_reference import KeepForecastReference
-            reference_type = KeepForecastReference
+            from autonav.planning.references.command_reference import CommandReference
+            reference_type = CommandReference
+        else:
+            reference_type = getattr(import_module(module), name)
         selector.restart = reference_type(selector.restart)
     if configuration.get('post_lateral_follow'):
         if (configuration['post_lateral_follow']!='retain_physical_route_v1'

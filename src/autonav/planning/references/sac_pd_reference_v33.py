@@ -2,7 +2,7 @@
 from autonav.contracts.planning import Maneuver
 from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference
 from autonav.planning.references.sac_corridor_lateral import corridor_lateral_profile
-from autonav.planning.references.sac_pd_reference_v25 import low_speed_constraint_times
+from autonav.planning.references.lateral import low_speed_constraint_times
 
 
 class CorridorLateralReference(RefinedCandidateReference):
