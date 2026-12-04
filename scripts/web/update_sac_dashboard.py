@@ -112,13 +112,20 @@ def ppo_sac_runs(repo):
         episodes = report.get('episodes', [])
         actions = sum((Counter(r.get('ppo_decisions', {})) for r in episodes), Counter())
         actions.update((report.get('current_episode') or {}).get('ppo_decisions', {}))
+        current = report.get('current_episode') or {}
+        executed = sum((Counter(r.get('executed_decisions', {})) for r in episodes), Counter())
+        shadow = sum((Counter(r.get('shadow_ppo_predictions', {})) for r in episodes), Counter())
+        executed.update(current.get('executed_decisions', {}))
+        shadow.update(current.get('shadow_ppo_predictions', {}))
         found.append(dict(name=directory.name, status=state, process_alive=alive,
             denominator=report.get('denominator', {}), completed_episodes=len(report.get('episodes', [])),
             finished_episodes=sum(bool(r.get('episode_finished')) for r in episodes),
             physical_ticks=report.get('physical_ticks', 0), current_episode=report.get('current_episode'),
             ppo_decisions=dict(actions), outcomes=dict(Counter(r['outcome'] for r in episodes)),
             max_ticks_per_episode=report.get('max_ticks_per_episode', 0),
-            performance_qualified=False, training_updates=0, forced_actions=False,
+            performance_qualified=False, training_updates=0, forced_actions=bool(report.get('forced_actions', False)),
+            diagnostic=bool(report.get('diagnostic_plan')),
+            executed_decisions=dict(executed), shadow_ppo_predictions=dict(shadow),
             report_path=str(path.relative_to(repo / 'outputs')), modified=path.stat().st_mtime))
     return sorted(found, key=lambda r: r['modified'], reverse=True)
 

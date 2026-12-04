@@ -72,13 +72,13 @@ PPO가 첫 행동부터 직접 선택한다. 이전 SAC 평가의 강제 초기 
 python -m scripts ppo-sac prepare --output outputs/ppo_sac_inputs_check
 ```
 
-대표3조건부터 시작하는 실제 주행 명령:
+정렬된 앞3조건부터 시작하는 실제 주행 명령(5행동 대표 샘플링이 아님):
 
 ```bash
 python -m scripts ppo-sac run --limit 3 --output outputs/ppo_sac_development_first3
 ```
 
-대표 결과를 검토한 후 전체 개발 패널을 실행한다.
+첫3조건 결과를 검토한 후 전체 개발 패널을 실행한다.
 
 ```bash
 python -m scripts ppo-sac run --output outputs/ppo_sac_development_all20
@@ -93,6 +93,48 @@ python -m scripts ppo-sac run --output outputs/ppo_sac_development_all20
 - `decisions.jsonl`: 실제 PPO 호출 시점의 token·mask·logits·value·선택.
 - `ticks.jsonl`: 갱신 token, 실행 명령, SAC raw action/경로, selector, 검사·fallback·HOLD·종료 사유.
 - 새 학습0. `COMPLETE`는 명시한 개발 평가 실행 완료이며 성능 합격을 뜻하지 않는다.
+
+### 행동 선택 원인 분리
+
+`configs/experiments/ppo_sac_behavior_diagnostic.json`은 고유4조건/4raw 장면을9회
+반복한다. 첫11e6/start62는 KEEP·FOLLOW·PPO, 기존 MERGE(a7ca/start10)·
+AVOID(738b/start2)·STOP(82b9/start2) 성공 조건은 초기 행동 지정과 PPO를 비교한다.
+독립 test가 아니며 반복 횟수를 독립 장면 수로 세지 않는다.
+
+KEEP/FOLLOW 비교는 각 선택 경계에서 지정 행동을 사용한다. FOLLOW가 이후 허용되지
+않으면 KEEP을 사용하고 이유를 기록하며, 첫 선택부터 불가능하면 오류로 중단한다.
+INITIAL_MERGE/AVOID/STOP은 첫 선택만 지정하고 이후 PPO에 맡긴다. 기존
+COMMITTED/HOLD와 mask는 그대로 따른다. 과거 규칙 공급기의 전체 행동열 재현이 아니다.
+
+초기 후보·slot 연결·PPO 점수만 확인(환경 reset/추론, 물리 step0):
+
+```bash
+python -m scripts ppo-sac prepare \
+  --diagnostic-plan configs/experiments/ppo_sac_behavior_diagnostic.json \
+  --inspect-initial --output outputs/ppo_sac_behavior_diagnostic_ready
+```
+
+위 준비 결과는 `PREPARED_NOT_RUN`이고 `initial_observation_audit`에 고유4조건의
+예측을 저장한다. 실제9회 비교는 사용자가 별도로 실행한다:
+
+```bash
+python -m scripts ppo-sac run \
+  --diagnostic-plan configs/experiments/ppo_sac_behavior_diagnostic.json \
+  --output outputs/ppo_sac_behavior_diagnostic_run
+```
+
+이미 존재하는 output은 새 이름으로 바꾼다. `--limit`와 진단 계획은 함께 쓰지 않는다.
+진단 실행은 각 case 종료 시 터미널에 결과를 출력하고 매 tick 보고서를 갱신한다.
+첫3조건의 기존 모델·환경·selector·seed0·CPU를 유지하며 새 학습은 없다.
+PPO 가중치/마스크/안전 기준을 바꾸지 않는다.
+
+`decisions.jsonl`은 case_id·supplier·실제 action·PPO 예측·강제 여부와 후보 생성/관측
+연결 상태를 기록한다. report의 `ppo_decisions`는 실제 실행한 PPO 선택,
+`shadow_ppo_predictions`는 지정 선택 시 실행하지 않은 PPO 예측,
+`executed_decisions`는 모든 실행 선택이다. `ticks.jsonl`은 진단에 한해 현재 주변차,
+명령 수락 후 검사기 예측 객체, 자차 전후 상태와 실제 제어를 추가 기록한다.
+대시보드는9회/고유4조건/원본4장면과 강제 비교 포함을 구분한다. backend 변경 반영은
+사용자가 웹 터미널에서 `python scripts/web/serve_sac_dashboard.py`로 재시작한다.
 
 팀원 PPO의 원본17조건은 별도 manifest다. 현재 outputs/data의 raw .pb 6,066개 내용 해시 검사에서9조건의 경로를
 확보했으며8조건은 추가 raw 파일 위치가 필요하다. 전체17조건 재현을 완료했다고

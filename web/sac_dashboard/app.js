@@ -258,6 +258,9 @@ function catalogNote(catalog) {
 function ppoSacSummary(run) {
   const d=run.denominator||{};
   const states={PREPARED_NOT_RUN:'입력 준비 · 주행 미실행',RUNNING:'평가 실행 중',COMPLETE:'평가 실행 완료',BUDGET_LIMIT:'틱 예산 종료 · 미완료 장면 포함',INTERRUPTED:'중단',INTERRUPTED_NO_PROCESS:'프로세스 없음 · 중단',FAILED:'실패'};
+  if(run.diagnostic)return {title:'PPO + SAC 행동 비교 · '+run.name,
+    body:(states[run.status]||run.status)+' · 처리 '+(run.completed_episodes||0)+'/'+(d.planned_episodes||0)+'회 · 고유 '+(d.selected_conditions||0)+'조건 / 원본 '+(d.unique_scenes||0)+'장면 · 자연 종료 '+(run.finished_episodes||0)+'회 · '+(run.physical_ticks||0)+'틱',
+    note:'행동 지정 비교 포함 · 반복 실행은 독립 장면이 아님 · 학습 0 · 개발 validation · 성능 합격 미판정. 실제 PPO 선택 '+JSON.stringify(run.ppo_decisions||{})+' · 지정 선택 때 PPO 예측(미실행) '+JSON.stringify(run.shadow_ppo_predictions||{})+' · 종료 사유 '+JSON.stringify(run.outcomes||{})};
   return {title:'PPO + SAC · '+run.name,
     body:(states[run.status]||run.status)+' · 처리 '+(run.completed_episodes||0)+'/'+(d.selected_conditions||0)+'조건 · 원본 '+(d.unique_scenes||0)+'장면 · 자연 종료 '+(run.finished_episodes||0)+'조건 · '+(run.physical_ticks||0)+'틱',
     note:'실제 PPO 선택 · 강제 초기 행동 없음 · 학습 0 · 개발 validation · 성능 합격 미판정. '+

@@ -110,6 +110,68 @@ def test_development_panel_deduplicates_modes_and_rejects_missing_raw(tmp_path):
         select_rows(path)
 
 
+def test_diagnostic_cases_keep_condition_identity_and_reject_missing_or_duplicate():
+    from autonav.evaluation.ppo_sac import diagnostic_rows, DIAGNOSTIC_SCOPE
+    row = dict(scene_id='scene', start_frame=62, raw_sha256='raw')
+    cases = [dict(case_id='keep', scene_id='scene', start_frame=62, supplier='KEEP'),
+             dict(case_id='ppo', scene_id='scene', start_frame=62, supplier='PPO')]
+    spec = dict(scope=DIAGNOSTIC_SCOPE, training_permitted=False, cases=cases)
+    rows = diagnostic_rows([row], spec)
+    assert len(rows) == 2 and len({(r['raw_sha256'], r['start_frame']) for r in rows}) == 1
+    with pytest.raises(ValueError, match='unique'):
+        diagnostic_rows([row], dict(spec, cases=[cases[0], cases[0]]))
+    with pytest.raises(ValueError, match='one development'):
+        diagnostic_rows([row], dict(spec, cases=[dict(cases[0], start_frame=63)]))
+    with pytest.raises(ValueError, match='supplier'):
+        diagnostic_rows([row], dict(spec, cases=[dict(cases[0], supplier='UNMASK_STOP')]))
+
+
+def test_diagnostic_override_never_unmasks_and_initial_override_expires():
+    from autonav.evaluation.ppo_sac import diagnostic_action
+    mask = [True, False, False, False, False]
+    with pytest.raises(ValueError, match='unavailable'):
+        diagnostic_action(0, mask, 'FOLLOW', 0)
+    assert diagnostic_action(0, mask, 'FOLLOW', 1) == (0, True, 'FOLLOW_UNAVAILABLE_KEEP')
+    with pytest.raises(ValueError, match='unavailable'):
+        diagnostic_action(0, mask, 'INITIAL_MERGE', 0)
+    assert diagnostic_action(0, mask, 'INITIAL_MERGE', 1) == (0, False, 'PPO')
+    assert diagnostic_action(0, [True] * 5, 'INITIAL_MERGE', 0) == (2, True, 'DIAGNOSTIC_INITIAL_MERGE')
+
+
+def test_diagnostic_records_separate_shadow_prediction_and_execution(policies):
+    from autonav.evaluation.ppo_sac import drive_episode
+    e, boundary, selector = environment()
+    ticks, decisions = io.StringIO(), io.StringIO()
+    row = dict(scene_id=e.token.scene_id, start_frame=0, raw_sha256='synthetic',
+        group_id='synthetic', source_modes=[], case_id='forced-keep', supplier='KEEP', diagnostic=True)
+    result = drive_episode(e, boundary, *policies, selector, row, ticks, decisions, max_ticks=2)
+    ds = [json.loads(line) for line in decisions.getvalue().splitlines()]
+    ts = [json.loads(line) for line in ticks.getvalue().splitlines()]
+    assert result['ppo_decisions'] == {} and result['forced_initial_action']
+    assert sum(result['shadow_ppo_predictions'].values()) == len(ds)
+    assert result['executed_decisions'] == {'KEEP': len(ds)}
+    assert all(d['forced'] and d['action'] == 'KEEP' and d['availability']['KEEP'] == 'AVAILABLE' for d in ds)
+    assert ts[0]['checker_objects_before'] and ts[0]['ego_before'] and ts[0]['actual_control']
+    assert not result['episode_finished'] and result['outcome'] == 'BUDGET_LIMIT'
+
+
+def test_diagnostic_observation_capture_does_not_change_two_tick_execution(policies):
+    from autonav.evaluation.ppo_sac import drive_episode
+    results = []
+    for diagnostic in (False, True):
+        e, boundary, selector = environment()
+        ticks, decisions = io.StringIO(), io.StringIO()
+        row = dict(scene_id=e.token.scene_id, start_frame=0, raw_sha256='synthetic',
+            group_id='synthetic', source_modes=[], diagnostic=diagnostic)
+        summary = drive_episode(e, boundary, *policies, selector, row, ticks, decisions, max_ticks=2)
+        results.append((summary, [json.loads(line) for line in ticks.getvalue().splitlines()]))
+    assert results[0][0] == results[1][0]
+    for a, b in zip(results[0][1], results[1][1]):
+        assert (a['source'], a['check_reason']) == (b['source'], b['check_reason'])
+        np.testing.assert_array_equal(a['proposal']['xy_world'], b['proposal']['xy_world'])
+        np.testing.assert_array_equal(a['selection']['anchor_world_xy'], b['selection']['anchor_world_xy'])
+
+
 def test_interrupted_runner_preserves_partial_progress_and_frozen_inputs(tmp_path, monkeypatch):
     """Exercise report failure handling with a mocked simulator, no driving run."""
     from autonav.evaluation import ppo_sac as runner

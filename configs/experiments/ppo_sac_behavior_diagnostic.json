@@ -1,0 +1,16 @@
+{
+  "scope": "PPO_SAC_BEHAVIOR_DIAGNOSTIC",
+  "training_permitted": false,
+  "note": "Four development raw scenes, nine repeated episodes. KEEP/FOLLOW are prescribed at each decision boundary; unavailable FOLLOW falls back to KEEP after the first decision. INITIAL_* prescribes only the first decision, then uses PPO with unchanged lifecycle/masks. PPO predictions on prescribed decisions are shadow predictions, not executed PPO choices. No independent test or default policy change.",
+  "cases": [
+    {"case_id": "11e6-keep", "scene_id": "11e688db089d222", "start_frame": 62, "supplier": "KEEP"},
+    {"case_id": "11e6-follow", "scene_id": "11e688db089d222", "start_frame": 62, "supplier": "FOLLOW"},
+    {"case_id": "11e6-ppo", "scene_id": "11e688db089d222", "start_frame": 62, "supplier": "PPO"},
+    {"case_id": "a7ca-merge", "scene_id": "a7ca30004525fc17", "start_frame": 10, "supplier": "INITIAL_MERGE"},
+    {"case_id": "a7ca-ppo", "scene_id": "a7ca30004525fc17", "start_frame": 10, "supplier": "PPO"},
+    {"case_id": "738b-avoid", "scene_id": "738b41cf13a785f8", "start_frame": 2, "supplier": "INITIAL_AVOID"},
+    {"case_id": "738b-ppo", "scene_id": "738b41cf13a785f8", "start_frame": 2, "supplier": "PPO"},
+    {"case_id": "82b9-stop", "scene_id": "82b9452d05eb833a", "start_frame": 2, "supplier": "INITIAL_STOP"},
+    {"case_id": "82b9-ppo", "scene_id": "82b9452d05eb833a", "start_frame": 2, "supplier": "PPO"}
+  ]
+}

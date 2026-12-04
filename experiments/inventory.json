@@ -58,6 +58,15 @@
       "declared_training_permitted": null
     },
     {
+      "path": "configs/experiments/ppo_sac_behavior_diagnostic.json",
+      "sha256": "37fe898a10579080f3568f13653af2a0707dab87d0ed4d25491e4156599bf23f",
+      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
       "path": "configs/experiments/ppo_sac_development.json",
       "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
       "classification": "CURRENT_HANDOFF_CONFIGURATION",
