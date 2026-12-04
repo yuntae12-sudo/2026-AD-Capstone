@@ -5,6 +5,72 @@
   "scope": "CURATED_INDEX_NOT_ALL_EXPERIMENTS_NOT_NEW_ADOPTION",
   "records": [
     {
+      "id": "ppo-sac-integration-20261204",
+      "label": "실제 PPO+SAC 고정 모델 통합 · 주행 평가 준비",
+      "classification": "CURRENT_HANDOFF",
+      "scope": "CPU 고정 입력 동등성 검증; 실제 WOMD 결합 주행/독립 test 미실행",
+      "training_permitted": false,
+      "performance_qualified": false,
+      "depends_on": [
+        "preppo-20261202"
+      ],
+      "runtime": {
+        "strategy": "EXPLICIT_INFERENCE_MIGRATION_NOT_TRAINING_RESUME",
+        "command": "python -m scripts ppo-sac",
+        "delivery_commit": "a21d463ecdbee8e373cf8a54bf30334074aabfe2"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/experiments/ppo_sac_development.json",
+          "storage": "repository",
+          "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459"
+        },
+        {
+          "role": "ppo_artifact_specification",
+          "path": "configs/ppo/five_behavior_inference.json",
+          "storage": "repository",
+          "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de"
+        },
+        {
+          "role": "sac_inference_migration",
+          "path": "experiments/sac-inference-migration.json",
+          "storage": "repository",
+          "sha256": "3acab92a740b34713e69fbb647f50a7fe49f34a49fed8c6c8416cf654d9ac149"
+        },
+        {
+          "role": "ppo_model",
+          "path": "outputs/deliveries/ppo_best021_20261204/package/checkpoint/state.msgpack",
+          "storage": "local",
+          "sha256": "6e223e378171e42893ba53291174005ca1e7c744fbf3fddbdfaad02a1ea7a114"
+        },
+        {
+          "role": "ppo_metadata",
+          "path": "outputs/deliveries/ppo_best021_20261204/package/checkpoint/metadata.json",
+          "storage": "local",
+          "sha256": "86fd4cc9965f952986d341f9ffb657081e7b7de03a8c6797e637614862cc75a8"
+        },
+        {
+          "role": "original_zip",
+          "path": "outputs/deliveries/ppo_best021_20261204/PPO_best021_five_behavior_20261204.zip",
+          "storage": "local",
+          "sha256": "f7044b3fe13c11ee6f357a9569dce39a7a703d177d9e7257fd675551bfca2190"
+        },
+        {
+          "role": "inference_parity",
+          "path": "outputs/ppo_sac_integration_20261204/inference-parity.json",
+          "storage": "local",
+          "sha256": "2e9f4b87217b25dba0fce57545856e8f5adc6b7f62f57759a49fa60bd09568e9"
+        },
+        {
+          "role": "expanded_ppo_parity",
+          "path": "outputs/ppo_sac_integration_20261204/expanded-ppo-parity.json",
+          "storage": "local",
+          "sha256": "3f78f1574579cf0ca18670b1d0501ac45cc493de581878add852eac11dd06a71"
+        }
+      ]
+    },
+    {
       "id": "preppo-20261202",
       "label": "현재 PPO 인계 후보 · 주행 합격 아님",
       "classification": "CURRENT_HANDOFF",

@@ -1,0 +1,7 @@
+{
+  "model_id": "ppo-best021",
+  "state_sha256": "6e223e378171e42893ba53291174005ca1e7c744fbf3fddbdfaad02a1ea7a114",
+  "metadata_sha256": "86fd4cc9965f952986d341f9ffb657081e7b7de03a8c6797e637614862cc75a8",
+  "source_commit": "a21d463ecdbee8e373cf8a54bf30334074aabfe2",
+  "performance_qualified": false
+}

@@ -175,3 +175,18 @@ Git으로 관리한다. 기존 Framework의 상위 폴더 구조와 책임을 �
 공통 계산은 정식 `planning/references/{longitudinal,lateral,stop}.py`를 참조한다.
 과거 클래스 비교는 명시적 registry 옵션/회귀 검사에 한정한다. `src.*` 자료형 정체성,
 직렬화와 원본 checkpoint 소스 복원은 별도 호환 계약이므로 CLI 정리와 함께 지우지 않는다.
+
+### PPO 전달 통합의 Git 방식 예외 (2026-12-04 사용자 확정)
+
+사용자가 승인한 PPO best021 전달 통합 계획은 순서대로 진행하되 **단계별 중간 커밋·푸시를 하지 않는다**.
+전체 구현·검증이 끝나면 이번 통합에 관련된 변경을 한 번의 한국어 커밋·푸시로 반영한다.
+전달 브랜치 이력은 보존하고 기존 미커밋 작업은 섞지 않는다. 단계별 검증·결과 기록은
+계속 수행하며 새 학습·안전 기준 변경·main 직접 반영은 허용 범위에 포함하지 않는다.
+
+5행동 PPO는 `src/autonav/decision/ppo/{networks,policy}.py`, 결합 평가는
+`src/autonav/evaluation/ppo_sac.py`를 발전시킨다. 모델 이름·원본 해시는 `configs/ppo/`,
+SAC의 명시적 추론 이관 근거는 `experiments/sac-inference-migration.json`에 둔다.
+기존 ITS4행동 PPO와 원본 학습 재개는 독립적으로 유지한다. 추론 소스가 바뀌어
+hash 검사에 실패하면 해시만 바꿔 통과시키지 않고 원본과의 동일 입력 출력을 다시 검증한다.
+실제 PPO 자발적 행동 선택, 강제5행동 계약 검사, 주행 성능을 구분한다.
+같은 raw scene/start를 행동 라벨별로 반복해 독립 장면 수를 늘리지 않는다.

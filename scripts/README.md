@@ -54,6 +54,8 @@ Capstone SAC 진단이 함께 있으며 파일 이름·입력 데이터로 구�
 | `sac` | `scripts/training/train_sac_five_behavior.py` | 5행동 학습·평가·상태 |
 | `ppo`, `ppo-smoke` | `scripts/training/{train_ppo,smoke_ppo}.py` | 기존 ITS 4행동 PPO |
 | `handoff` | `scripts/evaluation/check_ppo_sac_handoff.py` | 임시 PPO 공급기 연결 검사 |
+| `ppo-check` | `scripts/evaluation/check_ppo_policy.py` | 실제5행동 PPO 단일 관측 추론 |
+| `ppo-sac` | `scripts/evaluation/evaluate_ppo_sac.py` | 고정 PPO+SAC 개발 평가 준비/실행 |
 | `compare` | `scripts/evaluation/evaluate_sac_policy_comparison.py` | SAC/Rule 고정 모델 개발평가 |
 | `diagnose` | `scripts/diagnostics/diagnose_sac_replanning.py` | 기존 SAC 재계획 진단 |
 | `render` | `scripts/visualization/render_sac_policy_comparison.py` | 비교 평가 시각화 |

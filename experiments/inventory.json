@@ -58,6 +58,21 @@
       "declared_training_permitted": null
     },
     {
+      "path": "configs/experiments/ppo_sac_development.json",
+      "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
+      "classification": "CURRENT_HANDOFF_CONFIGURATION",
+      "records": [
+        "ppo-sac-integration-20261204"
+      ],
+      "configuration_references": [
+        "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+        "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+        "configs/ppo/five_behavior_inference.json"
+      ],
+      "declared_status": "PREPARED_NOT_RUN",
+      "declared_training_permitted": false
+    },
+    {
       "path": "configs/experiments/pure_sac_v1.json",
       "sha256": "793bad26e10fe52152f65bdd0028949af39b9af3d51d67c7e2dddb141b456ecf",
       "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
@@ -2408,6 +2423,17 @@
       "declared_training_permitted": null
     },
     {
+      "path": "configs/ppo/five_behavior_inference.json",
+      "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de",
+      "classification": "CURRENT_HANDOFF_CONFIGURATION",
+      "records": [
+        "ppo-sac-integration-20261204"
+      ],
+      "configuration_references": [],
+      "declared_status": "FIXED_POLICY_CANDIDATE",
+      "declared_training_permitted": false
+    },
+    {
       "path": "configs/ppo/smoke.yaml",
       "sha256": "4e711dabac19f4e3981fce9e4052085efc52c4b76c3f432c4e5aafb0620b536c",
       "classification": "INDEXED",
@@ -3405,6 +3431,12 @@
       "command": null
     },
     {
+      "path": "scripts/evaluation/check_ppo_policy.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-check"
+    },
+    {
       "path": "scripts/evaluation/check_ppo_sac_handoff.py",
       "classification": "COMMON_ENTRYPOINT",
       "executable_guard": true,
@@ -3421,6 +3453,12 @@
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_ppo_sac.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-sac"
     },
     {
       "path": "scripts/evaluation/evaluate_sac_bounded_returns.py",

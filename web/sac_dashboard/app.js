@@ -255,6 +255,14 @@ function catalogNote(catalog) {
   const compatibility=catalog.retired_compatibility_files?' 루트 호환 파일 '+catalog.retired_compatibility_files+'개를 정리했습니다. 현재 실행은 python -m scripts 또는 역할별 scripts 하위 경로를 사용합니다.':'';
   return ' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.'+history+compatibility;
 }
+function ppoSacSummary(run) {
+  const d=run.denominator||{};
+  const states={PREPARED_NOT_RUN:'입력 준비 · 주행 미실행',RUNNING:'평가 실행 중',COMPLETE:'평가 실행 완료',BUDGET_LIMIT:'틱 예산 종료 · 미완료 장면 포함',INTERRUPTED:'중단',INTERRUPTED_NO_PROCESS:'프로세스 없음 · 중단',FAILED:'실패'};
+  return {title:'PPO + SAC · '+run.name,
+    body:(states[run.status]||run.status)+' · 처리 '+(run.completed_episodes||0)+'/'+(d.selected_conditions||0)+'조건 · 원본 '+(d.unique_scenes||0)+'장면 · 자연 종료 '+(run.finished_episodes||0)+'조건 · '+(run.physical_ticks||0)+'틱',
+    note:'실제 PPO 선택 · 강제 초기 행동 없음 · 학습 0 · 개발 validation · 성능 합격 미판정. '+
+      'PPO 결정 '+JSON.stringify(run.ppo_decisions||{})+' · 종료 사유 '+JSON.stringify(run.outcomes||{})};
+}
 async function renderProjectStatus() {
   try {
     const status=await get('/api/project');
@@ -265,6 +273,12 @@ async function renderProjectStatus() {
     $('project-cards').replaceChildren(...[[summary.title,summary.implementation,summary.verification],['확인 시각의 실행 작업',summary.processes,summary.policy]].map(([title,body,note])=>{
       const card=el('article',null,'card');card.append(el('h3',title),el('p',body),el('p',note,'footnote'));return card;
     }));
+    for(const run of status.ppo_sac_runs||[]){
+      const view=ppoSacSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','평가 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
     const catalog=status.experiment_catalog;
     $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'')+catalogNote(catalog);
   } catch { $('project-work').hidden=true; /* Live run results remain available. */ }
@@ -396,4 +410,4 @@ $('show-fan').addEventListener('click', () => { $('video-period').value='fan'; i
 $('learning-details').addEventListener('toggle', () => {if ($('learning-details').open) renderCharts();});
 document.querySelector('nav a[href="#learning"]').addEventListener('click', () => {$('learning-details').open = true;});
 }
-if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary,catalogNote};
+if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary,catalogNote,ppoSacSummary};

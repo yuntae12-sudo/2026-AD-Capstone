@@ -1,5 +1,20 @@
 # 프로젝트 Framework — 정식 구현과 실행 경로
 
+## 2026-12-04 실제 PPO와 SAC 추론 통합
+
+5행동 PPO는 `src/autonav/decision/ppo/{networks,policy}.py`의 정식 구현을 수정한다.
+모델별 이름은 `configs/ppo/five_behavior_inference.json`에서 선택한다. 기존 ITS4행동
+PPO는 별도 `its_merge/`에 유지한다. 실행은 `python -m scripts ppo-check`,
+`python -m scripts ppo-sac prepare/run`, 공용 조율은 `src/autonav/evaluation/ppo_sac.py`다.
+PPO→새 token→SAC→7후보→PD 연결은 기존 `integration/ppo_sac.py`를 그대로 사용한다.
+
+SAC의 원본 소스 복원/학습 재개와 현재 추론 이관은 별개다.
+`planning/sac/inference_checkpoint.py`는 명시한 원본 manifest·가중치와 현재 추론
+소스 hash/파라미터 구조를 확인한다. 이관 근거는 `experiments/sac-inference-migration.json`에
+있으며 현재 구현이 바뀌면 원본과의 출력 비교를 다시 수행한다. 원본 해시를 덮어쓰지 않는다.
+[모델 위치·실행·검증 범위](../onboarding/ppo-best021-handoff.md)를 따른다.
+아래 파일 수와 미통합 표기는 각 작업 당시의 이력이다.
+
 ## 2026-12-04 scripts 루트 연구 코드 배치
 
 후속 사용자 요청으로 루트 비호환151개를 전수 분류했다. 패키지·명령 진입점3개는 남기고

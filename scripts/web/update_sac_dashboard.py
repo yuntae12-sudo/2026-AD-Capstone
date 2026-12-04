@@ -51,6 +51,7 @@ def processes(repo):
              'sac_experiment.py': {'run': 'training'},
              'run_sac_online.py': 'training', 'run_pure_sac_experiment.py': 'training',
              'evaluate_sac_models.py': 'evaluation', 'evaluate_sac_fan_recovery.py': 'evaluation',
+             'evaluate_ppo_sac.py': {'run': 'evaluation'},
              'render_sac_evaluation.py': 'render'}
     for directory in Path('/proc').glob('[0-9]*'):
         try:
@@ -77,6 +78,49 @@ def source_matches(repo, report):
         if not path.is_relative_to(repo) or not path.is_file() or digest(path) != expected:
             return False
     return True
+
+
+def ppo_sac_runs(repo):
+    """Discover frozen-model evaluations without importing numerical code."""
+    from collections import Counter
+    from scripts.web.sac_five_behavior_dashboard import process_info
+    found = []
+    for directory in (repo / 'outputs').iterdir():
+        if not directory.is_dir() or directory.is_symlink():
+            continue
+        path = directory / 'report.json'
+        report = read(path)
+        if report.get('scope') != 'FROZEN_PPO_SAC_DEVELOPMENT_VALIDATION':
+            continue
+        alive = False
+        info = process_info(report.get('pid'))
+        if info and info['state'] != 'Z' and str(report.get('process_start_ticks')) == info['start']:
+            args = info['argv']
+            try:
+                index = next(i for i, a in enumerate(args) if Path(a).name == 'evaluate_ppo_sac.py')
+                target = next((a.split('=', 1)[1] for a in args[index:] if a.startswith('--output=')), None)
+                if target is None:
+                    target = args[args.index('--output', index) + 1]
+                alive = (args[index + 1] == 'run' and
+                         (info['cwd'] / args[index]).resolve() == (repo / 'scripts/evaluation/evaluate_ppo_sac.py').resolve() and
+                         (info['cwd'] / target).resolve() == directory.resolve())
+            except (StopIteration, ValueError, IndexError):
+                pass
+        state = report.get('status', 'UNKNOWN')
+        if state == 'RUNNING' and not alive:
+            state = 'INTERRUPTED_NO_PROCESS'
+        episodes = report.get('episodes', [])
+        actions = sum((Counter(r.get('ppo_decisions', {})) for r in episodes), Counter())
+        actions.update((report.get('current_episode') or {}).get('ppo_decisions', {}))
+        found.append(dict(name=directory.name, status=state, process_alive=alive,
+            denominator=report.get('denominator', {}), completed_episodes=len(report.get('episodes', [])),
+            finished_episodes=sum(bool(r.get('episode_finished')) for r in episodes),
+            physical_ticks=report.get('physical_ticks', 0), current_episode=report.get('current_episode'),
+            ppo_decisions=dict(actions), outcomes=dict(Counter(r['outcome'] for r in episodes)),
+            max_ticks_per_episode=report.get('max_ticks_per_episode', 0),
+            performance_qualified=False, training_updates=0, forced_actions=False,
+            report_path=str(path.relative_to(repo / 'outputs')), modified=path.stat().st_mtime))
+    return sorted(found, key=lambda r: r['modified'], reverse=True)
 
 
 def build_status(repo, active=None):
@@ -113,6 +157,7 @@ def build_status(repo, active=None):
     return dict(scope=SCOPE, checked_at=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(timespec='seconds'),
         branch=git('branch', '--show-current'), head=git('rev-parse', 'HEAD'),
         experiment_catalog=catalog_summary(repo),
+        ppo_sac_runs=ppo_sac_runs(repo),
         uncommitted=bool(git('status', '--porcelain')), processes=processes(repo) if active is None else active,
         five_behavior=dict(code_present=len(files) == len(FIVE_FILES), source_sha256=files,
             declared_status=config.get('status'), verification=verification, inventory=inventory,

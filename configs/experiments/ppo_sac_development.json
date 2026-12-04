@@ -1,0 +1,11 @@
+{
+  "scope": "FROZEN_PPO_SAC_DEVELOPMENT_VALIDATION",
+  "training_permitted": false,
+  "seed": 0,
+  "environment_configuration": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+  "selector_configuration": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+  "ppo_specification": "configs/ppo/five_behavior_inference.json",
+  "sac_migration": "experiments/sac-inference-migration.json",
+  "performance_qualified": false,
+  "note": "현재 SAC 인계 후보의 환경/selector 유지. 실제 PPO masked argmax와 SAC deterministic mean 사용. 강제 초기 행동 없음. 독립 test 또는 최종 성능 합격을 뜻하지 않음."
+}

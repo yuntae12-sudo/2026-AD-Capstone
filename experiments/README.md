@@ -2,7 +2,8 @@
 
 이 폴더는 기존 설정·모델·결과의 **연결 목록**이다. 원본은 기존 경로에 보존한다.
 현재 인계 후보와 과거 학습·미채택 비교를 구분하며, 목록 등록은 기본 설정 채택이나
-주행 합격·새 학습 승인을 뜻하지 않는다. 소스가 바뀐 과거 모델은 원본 소스에서 실행한다.
+주행 합격·새 학습 승인을 뜻하지 않는다. 과거 학습 재개는 원본 소스에서 실행한다.
+현재 추론 이관이 검증된 모델은 별도 이관 profile과 정식 추론 로더를 사용한다.
 
 ## 먼저 사용할 명령
 
@@ -10,7 +11,8 @@
 
 ```bash
 python -m scripts                       # 명령 목록만 표시
-python -m scripts catalog list          # 주요 기록 5개
+python -m scripts catalog list          # 주요 기록 6개
+python -m scripts catalog show ppo-sac-integration-20261204
 python -m scripts catalog show preppo-20261202
 python -m scripts catalog verify        # 있는 파일의 hash 검사, 로컬 누락은 별도 표시
 python -m scripts catalog verify --require-local  # 모델·결과 누락도 실패
@@ -20,7 +22,7 @@ python -m scripts catalog history       # 과거 전용 소스와 복원 근거
 ```
 
 catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작하지 않는다.
-`verify`의 대상은 주요 기록5개가 연결한 파일이며, 모든 과거 outputs를 검사하는 명령은 아니다.
+`verify`의 대상은 주요 기록6개가 연결한 파일이며, 모든 과거 outputs를 검사하는 명령은 아니다.
 `verify`의 `FILES_VERIFIED`는 바이트 검사만 뜻한다. 로컬 파일이 없는 clone에서는
 `LOCAL_MISSING` 개수도 확인한다. 해시가 달라지면 파일을 자동 복구하거나 목록의 hash를
 다시 쓰지 않는다. 실행 호환성은 해당 strict loader의 별도 검사다.
@@ -28,7 +30,7 @@ catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작�
 
 ## 현재 개발과 과거 소스 구분
 
-`catalog inventory`는 현재 인계 설정3개와 공통 명령14개를 먼저 보여준다.
+`catalog inventory`는 현재 인계/결합 추론 설정5개와 공통 명령16개를 먼저 보여준다.
 전체 설정·지원 도구는 `catalog inventory --all`, 현재 폴더에서 제거한 과거 전용
 진단 실행기22개의 기록과 복원 근거는 `catalog history`로 확인한다.
 
@@ -47,6 +49,7 @@ restore는 별도 새 폴더에 소스만 복원하며 실험을 실행하지 �
 
 | ID | 의미 | 연결 |
 | --- | --- | --- |
+| `ppo-sac-integration-20261204` | 실제 PPO+SAC 고정 모델 추론 통합, 주행 미평가 | PPO 원본→정식 정책·SAC 명시적 추론 이관→개발 평가 준비 |
 | `preppo-20261202` | 현재 PPO 인계 후보, 성능 미합격 | 고정 모델 → 인계용 설정/manifest → 43조건 개발평가/실패 기록 |
 | `integration1000-20261201` | 위 모델의 학습 당시 기록 | 학습용 설정 → 초기 모델 → learner/replay/manifest → report/plan |
 | `mapped1000-bootstrap` | 기존 loader가 확인하는 초기 Actor | mapped1000 모델·설정·결과와 그 초기 Actor/report |

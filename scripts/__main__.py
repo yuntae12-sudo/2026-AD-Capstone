@@ -15,6 +15,8 @@ COMMANDS = {
     'ppo': ('scripts/training/train_ppo.py', '기존 ITS 4행동 PPO 학습'),
     'ppo-smoke': ('scripts/training/smoke_ppo.py', '기존 ITS PPO smoke'),
     'handoff': ('scripts/evaluation/check_ppo_sac_handoff.py', '임시 PPO 공급기를 사용한 연결 검사'),
+    'ppo-check': ('scripts/evaluation/check_ppo_policy.py', '5행동 PPO 고정 모델 단일 관측 추론'),
+    'ppo-sac': ('scripts/evaluation/evaluate_ppo_sac.py', '실제 PPO+SAC 고정 모델 개발 평가 prepare/run'),
     'compare': ('scripts/evaluation/evaluate_sac_policy_comparison.py', '고정 SAC/Rule 개발 비교 평가'),
     'diagnose': ('scripts/diagnostics/diagnose_sac_replanning.py', '기존 SAC 재계획 진단'),
     'render': ('scripts/visualization/render_sac_policy_comparison.py', '저장된 비교 평가 시각화'),

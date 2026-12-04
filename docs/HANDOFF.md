@@ -1,5 +1,16 @@
 # Handoff Guide
 
+## 2026-12-04 실제 PPO 추론 통합
+
+5행동 PPO 정식 구현은 `autonav.decision.ppo.{networks,policy}`, 연결은
+`autonav.integration.ppo_sac`, 결합 평가 조율은 `autonav.evaluation.ppo_sac`다.
+`python -m scripts ppo-check`와 `python -m scripts ppo-sac prepare/run`으로 실행한다.
+[현재 실행 안내·모델 위치·검증 한계](onboarding/ppo-best021-handoff.md)를 먼저 읽는다.
+원본 SAC의 엄격 학습 재개와 별개로 `experiments/sac-inference-migration.json`에
+명시한 가중치/구현만 추론 이관했다. 신경망·보상·안전 기준은 유지했다.
+PPO/SAC 고정 입력 CPU 추론 비교 통과는 실제 결합 주행 성능 합격을 뜻하지 않는다.
+아래의 “팀원 PPO 미통합”은 해당 날짜의 과거 상태다.
+
 ## 2026-12-03 구조 변경 후 시작 방법
 
 기존 `its-merge` 환경에서 저장소 루트 기준으로 한 번 설치합니다.
