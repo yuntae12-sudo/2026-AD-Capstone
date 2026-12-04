@@ -1,0 +1,269 @@
+{
+  "checkpoint_sha256": "6e223e378171e42893ba53291174005ca1e7c744fbf3fddbdfaad02a1ea7a114",
+  "seed": 0,
+  "policy": "masked_argmax",
+  "recording_group_independence": "UNVERIFIED",
+  "ppo_sac_integrated_drive": "NOT_RUN_NO_LOCAL_SAC_CHECKPOINT",
+  "panels": {
+    "original17": {
+      "metrics": {
+        "scenes": 17,
+        "goals": 9,
+        "collisions": 5,
+        "offroads": 0,
+        "outcomes": {
+          "COLLISION": 5,
+          "ROUTE_GOAL": 9,
+          "TASK_LOST": 2,
+          "RECORD_END": 1
+        },
+        "intervention_ratio": 0.12695924764890282,
+        "emergency_ratio": 0.11128526645768025,
+        "stationary_ratio": 0.1590909090909091,
+        "mean_progress_m": 54.24027621309591
+      },
+      "panel_sha256": "79c96d90c747b897c60980dc44a0e50a0857bb617b98793fe32ef5112f77fc96",
+      "conditions": [
+        {
+          "scene_id": "14a8a9565a0771ca",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "15219b94d2b36669",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "22a504c8e79dc7ba",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "3a2f6ab553964b44",
+          "start_frame": 26,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "44e8d06c8d688674",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "50c22a38642e593c",
+          "start_frame": 2,
+          "terminal_reason": "TASK_LOST"
+        },
+        {
+          "scene_id": "57eb0840351f6cdc",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "702f16b2a7fd982",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "734a50af6596916c",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "738b41cf13a785f8",
+          "start_frame": 2,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "83c142d159860844",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "882b182e44e28596",
+          "start_frame": 104,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "8a4fba3463c6c62d",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "8b4c1e7e09f5f4c3",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "a7ca30004525fc17",
+          "start_frame": 10,
+          "terminal_reason": "TASK_LOST"
+        },
+        {
+          "scene_id": "ba716e118f9e08e1",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "cf5192235ece3389",
+          "start_frame": 2,
+          "terminal_reason": "ROUTE_GOAL"
+        }
+      ],
+      "source_report_sha256": "9662ee43aa467cf82f8fb9805e623a03fe12bfe320843681f09e62fa39d9a16e",
+      "reproduced_report_sha256": "af78fa38aa462cb0c360dbc2f3ac0a4f9ae5b8d45214277b0c16fe8fda18442d",
+      "reproduced": true
+    },
+    "supplemental10": {
+      "metrics": {
+        "scenes": 10,
+        "goals": 1,
+        "collisions": 3,
+        "offroads": 0,
+        "outcomes": {
+          "RECORD_END": 6,
+          "COLLISION": 3,
+          "ROUTE_GOAL": 1
+        },
+        "intervention_ratio": 0.30960264900662254,
+        "emergency_ratio": 0.277317880794702,
+        "stationary_ratio": 0.6920529801324503,
+        "mean_progress_m": 28.178902203180133
+      },
+      "parent_panel_sha256": "6ee5f1f99e8072562656da9d5abf01fbf2ef60046cf795d197376633f52266ab",
+      "conditions": [
+        {
+          "scene_id": "242df053e13a4af1",
+          "start_frame": 121,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "459d012774b697a4",
+          "start_frame": 2,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "48501c33b59ea342",
+          "start_frame": 90,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "7803cba1f5ab8b26",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "91bcb65c6f011795",
+          "start_frame": 114,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "97b4ea875c19179",
+          "start_frame": 18,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "a2fa15481217706c",
+          "start_frame": 42,
+          "terminal_reason": "ROUTE_GOAL"
+        },
+        {
+          "scene_id": "cc96054bde3cfb35",
+          "start_frame": 66,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "cf4e37406aca3ec5",
+          "start_frame": 42,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "fed6dd1630439894",
+          "start_frame": 42,
+          "terminal_reason": "RECORD_END"
+        }
+      ],
+      "reproduced": false
+    },
+    "heldout12": {
+      "metrics": {
+        "scenes": 12,
+        "goals": 0,
+        "collisions": 9,
+        "offroads": 0,
+        "outcomes": {
+          "COLLISION": 9,
+          "RECORD_END": 3
+        },
+        "intervention_ratio": 0.4034334763948498,
+        "emergency_ratio": 0.3133047210300429,
+        "stationary_ratio": 0.6506437768240343,
+        "mean_progress_m": 24.974337096617408
+      },
+      "panel_sha256": "a5941889ddecaf44ee49a7271b4a97b1f8d10c168d6aabb182330973f9e1ae59",
+      "conditions": [
+        {
+          "scene_id": "28347f8ed76cdf19",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "320e9229fb46d90d",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "46f4bbe0ebdcbfde",
+          "start_frame": 2,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "5510d6a966ccc52f",
+          "start_frame": 2,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "5a8536d72d429b2d",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "5cdf72917859993b",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "6eb6afd8d29745d1",
+          "start_frame": 62,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "72ea04baf7602c11",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "957ae13cf0660c8b",
+          "start_frame": 28,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "9cf62f4f44fa5f81",
+          "start_frame": 62,
+          "terminal_reason": "RECORD_END"
+        },
+        {
+          "scene_id": "c64b1d68140c27fa",
+          "start_frame": 62,
+          "terminal_reason": "COLLISION"
+        },
+        {
+          "scene_id": "d00d5b91f493d493",
+          "start_frame": 2,
+          "terminal_reason": "COLLISION"
+        }
+      ],
+      "reproduced": false
+    }
+  }
+}
