@@ -99,6 +99,10 @@ The new PPO–SAC–PD interface foundation is documented separately in
 Its initial fixed-provider control loop and smoke command are described in
 [the 20-second WOMD control guide](docs/architecture/womd-control.md).
 
+For the five-behavior best 021 delivery, see the
+[PPO handoff guide](docs/onboarding/ppo-best021-handoff.md) and
+[model card](docs/models/ppo-best021.md).
+
 ## 5. Dataset
 
 The final MERGE Dataset is built from real WOMD logged scenes: 10 TRAIN
