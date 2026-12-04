@@ -205,3 +205,11 @@ Q/누적 보상 진단의 공통 실행은 `src/autonav/evaluation/sac/policy_di
 사례·이력·환경 복사·할인 계산은 같은 폴더 `diagnostics.py`를 수정한다.
 실험별 실행기는 출처 검사를 선택하는 진입점이며 같은 계산을 복사하지 않는다.
 범위·기존 미커밋 이동과의 관계·재현은 [진단 구조 안내](policy-diagnostics.md)를 따른다.
+
+
+## 현재·과거 개발 경로 분리 — 2026-12-04
+
+현재 설정과 공통 명령은 `python -m scripts catalog inventory`로 먼저 찾는다.
+과거 전용 실행기22개는 복원 소스·해시 확보 후 제거했고 `catalog history`에서 찾는다.
+모델·데이터·결과와 참조가 남은 비교 옵션은 보존한다.
+[현재/과거 구분 및 소스 복원](current-and-historical.md)을 따른다.

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "sac-diagnostics-202611",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "11월 SAC 수치·고정 정책·재수집 비교 전용 실행기",
+      "source_commit": "b1c4421fae1fe14c24482cd5f470573b01a289e4",
+      "snapshot": {
+        "path": "outputs/historical_separation_20261204/worktree-before.tar.gz",
+        "sha256": "7e35f1114b16a68f60d381707a88d011488758674e90e8a17e06cfebb316e96b",
+        "storage": "local",
+        "description": "Pre-retirement working source including earlier uncommitted changes; differs from committed layout and original checkpoint runtime."
+      },
+      "files": [
+        {
+          "path": "scripts/diagnostics/diagnose_sac_stability.py",
+          "git_path": "scripts/diagnose_sac_stability.py",
+          "sha256": "57e6396bdeca0cb16140e1d245aea6c7c6e99ea996864970b79dfe9387fbc62b",
+          "git_sha256": "57e6396bdeca0cb16140e1d245aea6c7c6e99ea996864970b79dfe9387fbc62b",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_short_updates.py",
+          "git_path": "scripts/diagnose_sac_short_updates.py",
+          "sha256": "e79bf032c57d813511ed81c5c48efbb5b2348928ab7aebc594d4871abd626131",
+          "git_sha256": "e79bf032c57d813511ed81c5c48efbb5b2348928ab7aebc594d4871abd626131",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_path_rejection.py",
+          "git_path": "scripts/diagnose_sac_path_rejection.py",
+          "sha256": "d9e1267fd4e54fe7aef9d59b62b8708ab65278be436a2fac553e74e7583a5fef",
+          "git_sha256": "daef45817684d62315b67c525730d344cd0953de9a5ed47094329ca09057bfd0",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_calibrated_actor_direction.py",
+          "git_path": "scripts/diagnose_sac_calibrated_actor_direction.py",
+          "sha256": "31ba366a908db27df1d17416dbd73b8c63a1063ffe281699d2b6f18d7c8d9f78",
+          "git_sha256": "8c67a7f16cef26986f4f763cf8375d49ee962ceec4da1595fca84fb807be63e5",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_continuation_returns.py",
+          "git_path": "scripts/diagnose_sac_continuation_returns.py",
+          "sha256": "1d441b89be6db8e2ebb8b03713e3a56afe0c590fcaba7836c6ec8cbc404ecc73",
+          "git_sha256": "e5c56b2df4b012203c3dec3be72ccb78108f5598e20b3e4d23256f1cf10fe57b",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_expected_bellman.py",
+          "git_path": "scripts/diagnose_sac_expected_bellman.py",
+          "sha256": "3e6c6354091d661310cbb5466a34000b982b121f54ee484a86a3e772934fc45d",
+          "git_sha256": "ceb331b1326d2ca3009f9d4a93d78fe4fab11537553e53ad7490caf03d9d71e0",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_fixed_policy_returns.py",
+          "git_path": "scripts/diagnose_sac_fixed_policy_returns.py",
+          "sha256": "512bc15f6b687ff0e9e0130a565b8959a913d691417f793d916d17c9bcdf96c9",
+          "git_sha256": "d48fbcb6a0e8e51ddb842fbef6a550b562425df16769167b148b2c5bdbb63614",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_precise_continuation_returns.py",
+          "git_path": "scripts/diagnose_sac_precise_continuation_returns.py",
+          "sha256": "44b50b5a3b5ef7f98ba94941774abd2d5b749d1baa96761406c545ccd7c1c2be",
+          "git_sha256": "5c9866e8d7721df492ef90c777a6ae82fca0b2173d6700271ef0236a002dfe2b",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_refresh_branch_q.py",
+          "git_path": "scripts/diagnose_sac_refresh_branch_q.py",
+          "sha256": "1ef1c11cb65cacdfa5ed68c12c511d3ee200cd5b040b1b4675694e95f1430781",
+          "git_sha256": "415f19e3271170b6d2c66c8c8a5a13faa3ac44381d865776cbaeca809a136b02",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_refresh_soft_returns.py",
+          "git_path": "scripts/diagnose_sac_refresh_soft_returns.py",
+          "sha256": "20201cd8784517664bfdd8d92bb274e8a6a3d5d45f92f48a0d1cd447d97a0f39",
+          "git_sha256": "eb99a5357ae152301628cd362fbb83c93f1824324a371ff96c4af50b9da44042",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_rejection_branch_q.py",
+          "git_path": "scripts/diagnose_sac_rejection_branch_q.py",
+          "sha256": "4ef7da7980b0f6daed440bc1fde4ead0cd5a5f578ca6846d8944139ae90f21c8",
+          "git_sha256": "a4f142da29c1b34a1bd2a95932bf74d78586d79c4ae182b5cff91a32b1bc1610",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_rejection_soft_returns.py",
+          "git_path": "scripts/diagnose_sac_rejection_soft_returns.py",
+          "sha256": "a2b383d2b188c0105c5157ccd5125712f2740a2e217abfe154f44e74e2088527",
+          "git_sha256": "1a269a366fc594c3bb879507b3f0f8bc2f336b3898ba982e9a3a31aa1ea9b712",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_stratified_branch_q.py",
+          "git_path": "scripts/diagnose_sac_stratified_branch_q.py",
+          "sha256": "20fb08552bcfaf7527c681125a931cbc28aa645f88703a66c416d4e8fdd7b4b0",
+          "git_sha256": "da73c33c9da1841e66209664f5c081a337435bc14b7288309bde3eee47f37d57",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_stratified_soft_returns.py",
+          "git_path": "scripts/diagnose_sac_stratified_soft_returns.py",
+          "sha256": "b9e1b6c6f498dd9d081a1392a3b9da0994a1d4aa64ed6445ea0f95892b7c9225",
+          "git_sha256": "40492946861aabc8110529e20f495e355b01cb93202abae0ff1eef1d5a74e73c",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_terminal_branch_q.py",
+          "git_path": "scripts/diagnose_sac_terminal_branch_q.py",
+          "sha256": "5fab8dcd9f2b39dfdd5ed4bbee8828518fae6e93bb00f9ea8bb3294387d8dad3",
+          "git_sha256": "872cac37486a0244a3cc3b7ad20d341d2a726200c832dba7da745eba11f598d8",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_terminal_soft_returns.py",
+          "git_path": "scripts/diagnose_sac_terminal_soft_returns.py",
+          "sha256": "ab614943b34940c5f93700f728b0d6bdb6211eedd8b4284c3c4a882c9765dfd0",
+          "git_sha256": "497b3f7f1047abbe278ace3ad9edda5aa35be2bbb0f9966f417c07dd9d8d74d1",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_refresh_coverage.py",
+          "git_path": "scripts/audit_sac_refresh_coverage.py",
+          "sha256": "db74b1586e20bf9615a590c836b9015aeb52f1bfe652a142e4467ed881177732",
+          "git_sha256": "52f114d64107109f90e3a007190c62fcf88b647d5397860dd335e1f4c6d9d826",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_rejection_coverage.py",
+          "git_path": "scripts/audit_sac_rejection_coverage.py",
+          "sha256": "fc46edd818b294883a24ea1b0a72f42dc9d1f91429d97859f02a23d17185455c",
+          "git_sha256": "e55995a1cad484dd9e609e2916e1440507fbad2cdc95db441682a6542ad5c629",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_stratified_coverage.py",
+          "git_path": "scripts/audit_sac_stratified_coverage.py",
+          "sha256": "d68bda88153f45710c992101136a2e15a01facdc91d450236557fbabe68aeb02",
+          "git_sha256": "a5abeef84b50dcb4e0e055e8bebd4ccc51674c3ed04f91482ec45396539a26e1",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_terminal_coverage.py",
+          "git_path": "scripts/audit_sac_terminal_coverage.py",
+          "sha256": "631dddfa0bddef3e7e808768f8ac3f8d09b830b0d5d5affaf2661aaa7f15928d",
+          "git_sha256": "044c117d764d49c9c9cbe6365685c54bbcb3c8c81d638446a793f0cd8c0253ce",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_goal_retention.py",
+          "git_path": "scripts/audit_sac_goal_retention.py",
+          "sha256": "02ad8e6960093d181e56519bf758237be15bae7e37dc474be0e94100190510ee",
+          "git_sha256": "fd19f51ea2910bba7a09ae4709ea9c737e3dbefc2bbb58ab2f3074120254f6f6",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_terminal_retention.py",
+          "git_path": "scripts/audit_sac_terminal_retention.py",
+          "sha256": "16d3eb50e850f5c7bd0b6faad26f91b71f14c1cf0ba85170fd511550712043b2",
+          "git_sha256": "ef188152cebaf484a6869b19a6449a19079253dba2b452897dd24f95a6c6b84e",
+          "reason": "Historical fixed-policy/refresh comparison driver; no current Python consumer outside the path discovery map."
+        }
+      ],
+      "evidence_records": [
+        "docs/records/sac-stability-20261117.md",
+        "docs/records/sac-short-update-20261118.md",
+        "docs/records/sac-final-failure-20261118.md",
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "local_results": [
+        "outputs/sac_stability_20261117",
+        "outputs/sac_short_updates_20261118",
+        "outputs/sac_fixed_policy_critic_20261120",
+        "outputs/sac_fixed_policy_critic_continuation_20261120",
+        "outputs/sac_terminal_refresh_diagnostics100_20261120",
+        "outputs/sac_rejection_refresh_comparison1000_20261120",
+        "outputs/sac_stratified_refresh_comparison1000_20261121",
+        "outputs/sac_own_terminal_retention_1000_20261120"
+      ],
+      "limits": [
+        "Restores development source only; no model, raw dataset, environment install or execution.",
+        "Git and working snapshot are separate source states; original experiment source must come from its frozen artifacts.",
+        "PPO/SAC/PD algorithms and retained comparisons are unchanged."
+      ]
+    }
+  ]
+}

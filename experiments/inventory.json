@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "basis_commit": "44b6e1d0b5ca382da112c231b5b3786c219ce786",
+  "basis_commit": "b1c4421fae1fe14c24482cd5f470573b01a289e4",
   "scope": "ALL_TRACKED_CONFIGURATIONS_AND_SCRIPT_MODULES; no-use proof is not inferred from a missing index reference",
   "configurations": [
     {
@@ -2541,12 +2541,6 @@
       "command": null
     },
     {
-      "path": "scripts/audit_sac_goal_retention.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/audit_sac_provider_protected_coverage.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
@@ -2583,21 +2577,9 @@
       "command": null
     },
     {
-      "path": "scripts/audit_sac_refresh_coverage.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/audit_sac_refresh_replay.py",
       "classification": "SHARED_HELPER",
       "executable_guard": false,
-      "command": null
-    },
-    {
-      "path": "scripts/audit_sac_rejection_coverage.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
       "command": null
     },
     {
@@ -2614,12 +2596,6 @@
     },
     {
       "path": "scripts/audit_sac_replay_coverage.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/audit_sac_stratified_coverage.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -2667,19 +2643,7 @@
       "command": null
     },
     {
-      "path": "scripts/audit_sac_terminal_coverage.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/audit_sac_terminal_refresh.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/audit_sac_terminal_retention.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -2829,18 +2793,6 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_calibrated_actor_direction.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_continuation_returns.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_critic_generalization.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
@@ -2865,19 +2817,7 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_expected_bellman.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_fixed_policy_critic.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_fixed_policy_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -2895,19 +2835,7 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_path_rejection.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_pd_replanning.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_precise_continuation_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -2943,12 +2871,6 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_refresh_branch_q.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_refresh_context_branch_q.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
@@ -2961,25 +2883,7 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_refresh_soft_returns.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_rejection_branch_q.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_rejection_refresh.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_rejection_soft_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -2991,37 +2895,13 @@
       "command": "diagnose"
     },
     {
-      "path": "scripts/diagnose_sac_short_updates.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_soft_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_stability.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_stratified_branch_q.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_stratified_refresh.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_stratified_soft_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null
@@ -3051,12 +2931,6 @@
       "command": null
     },
     {
-      "path": "scripts/diagnose_sac_terminal_branch_q.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
       "path": "scripts/diagnose_sac_terminal_refresh.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
@@ -3064,12 +2938,6 @@
     },
     {
       "path": "scripts/diagnose_sac_terminal_retention.py",
-      "classification": "RESEARCH_ENTRYPOINT",
-      "executable_guard": true,
-      "command": null
-    },
-    {
-      "path": "scripts/diagnose_sac_terminal_soft_returns.py",
       "classification": "RESEARCH_ENTRYPOINT",
       "executable_guard": true,
       "command": null

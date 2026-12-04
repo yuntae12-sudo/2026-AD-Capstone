@@ -1,6 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, visibleMedia, mediaPeriod, chooseRun,mergeEvaluationMedia,projectSummary} = require('../../web/sac_dashboard/app.js');
+const {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, visibleMedia, mediaPeriod, chooseRun,mergeEvaluationMedia,projectSummary,catalogNote} = require('../../web/sac_dashboard/app.js');
+test('source retirement preserves result history and does not imply qualification',()=>{
+  assert.equal(catalogNote(undefined),'');
+  assert.match(catalogNote({status:'AVAILABLE',records:5}),/성능 합격을 뜻하지 않습니다/);
+  const message=catalogNote({status:'AVAILABLE',records:5,retired_scripts:22});
+  assert.match(message,/22개/);assert.match(message,/원본 결과는 보존/);
+  assert.match(message,/catalog inventory/);assert.match(message,/catalog history/);
+});
 function evaluation(label, goals=0, count=4, state='COMPLETE') {
   return {label, state, summary:{episodes:count, outcomes:{ROUTE_GOAL:goals,COLLISION:count-goals}},
     episodes:Array.from({length:count},(_,i)=>({scene_id:'scene'+Math.floor(i/2),provider:i%2?'fixed_follow':'fixed_keep'}))};

@@ -14,7 +14,9 @@ python -m scripts catalog list          # 주요 기록 5개
 python -m scripts catalog show preppo-20261202
 python -m scripts catalog verify        # 있는 파일의 hash 검사, 로컬 누락은 별도 표시
 python -m scripts catalog verify --require-local  # 모델·결과 누락도 실패
-python -m scripts catalog inventory     # 전체 설정·스크립트 분류
+python -m scripts catalog inventory     # 현재 인계 설정·공통 명령
+python -m scripts catalog inventory --all  # 전체 설정·지원 도구
+python -m scripts catalog history       # 과거 전용 소스와 복원 근거
 ```
 
 catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작하지 않는다.
@@ -22,6 +24,24 @@ catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작�
 `verify`의 `FILES_VERIFIED`는 바이트 검사만 뜻한다. 로컬 파일이 없는 clone에서는
 `LOCAL_MISSING` 개수도 확인한다. 해시가 달라지면 파일을 자동 복구하거나 목록의 hash를
 다시 쓰지 않는다. 실행 호환성은 해당 strict loader의 별도 검사다.
+
+
+## 현재 개발과 과거 소스 구분
+
+`catalog inventory`는 현재 인계 설정3개와 공통 명령14개를 먼저 보여준다.
+전체 설정·지원 도구는 `catalog inventory --all`, 현재 폴더에서 제거한 과거 전용
+진단 실행기22개의 기록과 복원 근거는 `catalog history`로 확인한다.
+
+```bash
+python -m scripts catalog verify-history sac-diagnostics-202611 --require-local
+python -m scripts catalog restore sac-diagnostics-202611 --output outputs/recovered-git
+python -m scripts catalog restore sac-diagnostics-202611 --snapshot --output outputs/recovered-worktree
+```
+
+restore는 별도 새 폴더에 소스만 복원하며 실험을 실행하지 않는다. Git 버전과 로컬
+미커밋 보관본은 다른 소스 상태다. 모델 당시 소스·가중치·데이터·환경은 별도로 확보한다.
+현재 모델 호환성이나 성능 합격을 의미하지 않는다. 원본 결과는 보존한다.
+[현재/과거 코드 안내](../docs/architecture/current-and-historical.md)를 따른다.
 
 ## 주요 연결
 

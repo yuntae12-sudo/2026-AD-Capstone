@@ -249,6 +249,11 @@ function projectSummary(status) {
     verification, policy:'5행동 SAC 학습·성능은 아직 확인되지 않았습니다.',
     processes:status.processes?.length ? status.processes.map(p=>({training:'학습',evaluation:'평가',render:'GIF 변환',verification:'실행 검증',inventory:'장면 점검'}[p.role]||p.role)+' PID '+p.pid).join(' · ') : '확인 시각에 학습·평가·변환 작업 없음'};
 }
+function catalogNote(catalog) {
+  if(catalog?.status!=='AVAILABLE')return '';
+  const history=catalog.retired_scripts?' 과거 전용 실행기 '+catalog.retired_scripts+'개는 개발 목록에서 분리했으며 원본 결과는 보존했습니다. 현재 설정은 python -m scripts catalog inventory, 복원 안내는 python -m scripts catalog history로 확인합니다.':'';
+  return ' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.'+history;
+}
 async function renderProjectStatus() {
   try {
     const status=await get('/api/project');
@@ -260,8 +265,7 @@ async function renderProjectStatus() {
       const card=el('article',null,'card');card.append(el('h3',title),el('p',body),el('p',note,'footnote'));return card;
     }));
     const catalog=status.experiment_catalog;
-    const catalogNote=catalog?.status==='AVAILABLE'?' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.':'';
-    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'')+catalogNote;
+    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'')+catalogNote(catalog);
   } catch { $('project-work').hidden=true; /* Live run results remain available. */ }
 }
 function mergeEvaluationMedia(d,manifest) {
@@ -391,4 +395,4 @@ $('show-fan').addEventListener('click', () => { $('video-period').value='fan'; i
 $('learning-details').addEventListener('toggle', () => {if ($('learning-details').open) renderCharts();});
 document.querySelector('nav a[href="#learning"]').addEventListener('click', () => {$('learning-details').open = true;});
 }
-if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary};
+if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary,catalogNote};
