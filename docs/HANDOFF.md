@@ -1,5 +1,11 @@
 # Handoff Guide
 
+2026-12-05: 기존 ITS 4행동 PPO/Frenet/MPC 개발과 현재 경로 지원을 종료했다.
+현재 작업은 5행동 PPO·SAC·PD이며 [최신 실행 안내](onboarding/ppo-best021-handoff.md)를 따른다.
+아래 ITS 설치·학습 명령은 과거 기록이다. 복원은
+`python -m scripts catalog history its-retirement-20261205`와
+[퇴역 기록](records/its-retirement-20261205.md)을 참고한다.
+
 ## 2026-12-04 실제 PPO 추론 통합
 
 5행동 PPO 정식 구현은 `autonav.decision.ppo.{networks,policy}`, 연결은

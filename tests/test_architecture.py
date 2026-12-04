@@ -23,7 +23,7 @@ def test_package_does_not_import_cli_scripts():
 
 @pytest.mark.parametrize('module', [
     'autonav.planning.sac.inference',
-    'autonav.decision.ppo.its_merge.policy',
+    'autonav.decision.ppo.policy',
 ])
 def test_inference_import_does_not_initialize_training_or_cli(module):
     subprocess.run([sys.executable, '-c',
@@ -38,7 +38,6 @@ def test_inference_import_does_not_initialize_training_or_cli(module):
     ('autonav.environment.womd_control.control', 'autonav.planning.trajectory', 'Trajectory'),
     ('autonav.environment.womd_control.control', 'autonav.safety.trajectory', 'check_trajectory'),
     ('autonav.training.sac.policy', 'autonav.planning.sac.policy', 'Policy'),
-    ('autonav.decision.ppo.its_merge.state', 'autonav.training.ppo.state', 'PPOTrainingState'),
 ])
 def test_compatibility_exports_share_implementation_and_class_identity(old, new, symbol):
     assert getattr(importlib.import_module(old), symbol) is getattr(importlib.import_module(new), symbol)

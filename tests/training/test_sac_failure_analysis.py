@@ -128,8 +128,7 @@ def test_discontinuous_trace_is_not_silently_accepted(tmp_path):
 
 
 def test_reward_stationarity_warning_requires_paired_validation(tmp_path):
-    from tests.training.test_sac_experiment import evaluation
-    from scripts.training.sac_experiment_runtime import summarize_episodes
+    from autonav.evaluation.sac.legacy_metrics import summarize_episodes
 
     paths = []
     for i in (1, 2):
@@ -159,17 +158,16 @@ def test_saved_action_replay_verifies_controls_before_contact_attribution():
     from tests.environment.test_womd_control import scene
     from autonav.environment.womd_control.environment import SACPlanningEnvironment
     from autonav.training.sac.collector import collect_step
-    from autonav.training.sac.teacher import FrenetTeacher
+    from autonav.environment.womd_control.environment import scripted_proposal
     from autonav.contracts.planning import to_wire
     from scripts.diagnostics.sac_failure_replay import replay_episode
 
     scenario = scene()
     e = SACPlanningEnvironment()
     b = e.reset(scenario, provider_spec="fixed_keep", seed=0)
-    teacher = FrenetTeacher()
     trace = []
     for _ in range(2):
-        step = collect_step(e, b, lambda env, t: teacher.propose(env, t).proposal)
+        step = collect_step(e, b, scripted_proposal)
         r, b = step.result, step.boundary
         trace.append(
             dict(
@@ -195,3 +193,34 @@ def test_saved_action_replay_verifies_controls_before_contact_attribution():
     trace[-1]["actual_control"]["acceleration_mps2"] += 1
     with pytest.raises(ValueError, match="divergence"):
         replay_episode(trace, scenario, 0)
+
+
+def evaluation(policy, seed):
+    from autonav.evaluation.sac.legacy_metrics import summarize_episodes
+    episodes = [
+        dict(
+            scene_id="scene",
+            provider=f"fixed_{b.lower()}",
+            behavior=b,
+            ticks=10,
+            accepted=5,
+            events={"COLLISION": 1},
+            sources={"NEW": 5, "EMERGENCY": 5},
+            return_training=-20.0,
+            stationary_ticks=8,
+            tracking_count=0,
+            tracking_position_squared=0.0,
+            outcome="COLLISION",
+        )
+        for b in ("KEEP", "FOLLOW")
+    ]
+    return dict(
+        scope="VALIDATION_PERFORMANCE",
+        status="COMPLETE",
+        qualified=True,
+        versions={"v": 1},
+        policy=policy,
+        seed=seed,
+        episodes=episodes,
+        by_behavior=summarize_episodes(episodes),
+    )

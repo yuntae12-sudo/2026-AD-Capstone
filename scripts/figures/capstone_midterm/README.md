@@ -1,5 +1,9 @@
 # Capstone Midterm Figures
 
+2026-12-05: 아래는 과거 중간 발표 제작 기록이다. ITS를 실행하는 그림 생성기와
+`generate_all.py`는 퇴역했으며 `catalog history its-retirement-20261205`로 복원한다.
+저장 CSV를 다시 그리는 `fig03_ppo_training.py`와 기존 제작 결과는 유지한다.
+
 Four figures for the "04. 현재까지 진행 내용" section of the capstone
 midterm report. All figures are generated from real repository
 data/code only -- no synthetic numbers or placeholder trajectories.

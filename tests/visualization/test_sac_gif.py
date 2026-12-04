@@ -7,13 +7,12 @@ from autonav.visualization.sac_rollout import capture, frame_at, require_paired
 from autonav.visualization.sac_gif import render, selected_ticks, transform
 from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from autonav.training.sac.collector import collect_step
-from autonav.training.sac.teacher import FrenetTeacher
+from autonav.environment.womd_control.environment import scripted_proposal
 from tests.environment.test_womd_control import scene
 
 
 def test_capture_preserves_actual_controller_and_checker():
-    teacher = FrenetTeacher()
-    propose = lambda e, token: teacher.propose(e, token).proposal
+    propose = scripted_proposal
     captured = capture(scene(), "fixed_keep", propose, "test", max_ticks=2)
     e = SACPlanningEnvironment()
     b = e.reset(scene(), provider_spec="fixed_keep")

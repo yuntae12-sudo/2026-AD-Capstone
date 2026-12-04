@@ -165,3 +165,31 @@ def test_bc_sac_update_terminal_target_and_checkpoint(tmp_path, monkeypatch):
     b, _ = update_checked(restored, batch)
     for av, bv in zip(jax.tree_util.tree_leaves(a), jax.tree_util.tree_leaves(b)):
         np.testing.assert_array_equal(av, bv)
+
+
+def test_cold_actor_can_take_finite_sac_update_without_bc():
+    import jax
+    from autonav.training.sac.learner import initialize, update_checked
+    from tests.training.test_sac_learning import observation
+
+    obs = observation()
+    state = initialize(obs, seed=0)
+    batch = dict(
+        observation=obs,
+        next_observation=obs,
+        raw_u=np.zeros((2, 30, 2), np.float64),
+        reward=np.array([0.1, -20.0]),
+        delta_ticks=np.ones(2, np.int32),
+        bootstrap=np.array([True, False]),
+        teacher_accepted=np.zeros(2, bool),
+    )
+    after, metrics = update_checked(state, batch)
+    assert int(after.bc_updates) == 0 and int(after.updates) == 1
+    assert all(np.isfinite(np.asarray(v)).all() for v in metrics.values())
+    assert any(
+        not np.array_equal(a, b)
+        for a, b in zip(
+            jax.tree_util.tree_leaves(state.actor.params),
+            jax.tree_util.tree_leaves(after.actor.params),
+        )
+    )

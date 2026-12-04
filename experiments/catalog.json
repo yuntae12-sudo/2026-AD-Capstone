@@ -361,30 +361,25 @@
     },
     {
       "id": "its-legacy",
-      "label": "보존된 ITS 4행동 PPO/Frenet/MPC",
-      "classification": "LEGACY_RUNTIME",
-      "scope": "기존 실행 경로의 설정과 복원 가능한 모델. 아래 train.yaml이 해당 pickle의 학습 설정이라는 주장은 아님.",
+      "label": "개발 종료한 ITS 4행동 PPO/Frenet/MPC 복원 기록",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "scope": "현재 실행 미지원. 퇴역 직전 소스와 설정은 historical의 its-retirement-20261205로 복원. 모델 학습 당시 소스 일치/실행 호환/성능은 별도 검증.",
       "depends_on": [],
       "artifacts": [
-        {
-          "role": "maintained_runtime_configuration",
-          "path": "configs/ppo/train.yaml",
-          "storage": "repository",
-          "sha256": "730f89c27a242b9dbc3c81b7a57bc7b9803dd7806a4016659ea4be69fb866726"
-        },
-        {
-          "role": "smoke_configuration",
-          "path": "configs/ppo/smoke.yaml",
-          "storage": "repository",
-          "sha256": "4e711dabac19f4e3981fce9e4052085efc52c4b76c3f432c4e5aafb0620b536c"
-        },
         {
           "role": "legacy_model",
           "path": "outputs/checkpoints/full_seed0_step000017.pkl",
           "storage": "local",
           "sha256": "eab142f3e75e58e5617f1360529ebf0983e727616d7aa0c7fbbab8c5b5961e2a"
+        },
+        {
+          "role": "retired_source_archive",
+          "path": "outputs/its_retirement_20261205/source-before.tar.gz",
+          "storage": "local",
+          "sha256": "b1cd97ca85ce9aa2f9a064495c59065b43bc5cc26088672063ad91537ff41bf1"
         }
-      ]
+      ],
+      "source_history_id": "its-retirement-20261205"
     }
   ]
 }

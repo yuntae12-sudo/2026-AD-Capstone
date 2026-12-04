@@ -44,12 +44,16 @@ def test_importing_package_does_not_initialize_jax():
         'assert "jax" not in sys.modules; assert "tensorflow" not in sys.modules'], check=True)
 
 
-def test_old_ppo_package_does_not_overwrite_new_parent_package():
+def test_current_ppo_sac_aliases_work_without_retired_its_packages():
     subprocess.run([sys.executable, '-c',
-        'import importlib; old=importlib.import_module("src.policies.ppo.networks"); '
-        'from autonav.decision import ppo; '
-        'assert ppo.__name__ == "autonav.decision.ppo"; '
-        'assert old is importlib.import_module("autonav.decision.ppo.its_merge.networks")'], check=True)
+        'import importlib; from autonav.decision.ppo.policy import FiveBehaviorPolicy; '
+        'from src.training.sac.policy import Policy; '
+        'from autonav.planning.sac.policy import Policy as CurrentPolicy; '
+        'assert Policy is CurrentPolicy; '
+        'assert importlib.util.find_spec("autonav.decision.ppo.its_merge") is None; '
+        'assert importlib.util.find_spec("autonav.control.mpc") is None'], check=True)
+
+
 
 
 def test_original_source_restore_rejects_tampering(tmp_path):
@@ -75,21 +79,6 @@ def test_original_source_restore_rejects_tampering(tmp_path):
         prepare(tmp_path, commit)
 
 
-def test_version_sources_cover_relocated_reference_helpers(tmp_path):
-    from autonav.training.sac.runtime import versions
-    manifest = tmp_path/'manifest.json'
-    manifest.write_text('{}')
-    # Independent reconstruction of the original hash algorithm at new paths.
-    root = repository_root()
-    paths = [root/'src/autonav'/name for name in ('paths.py', 'io.py', 'provenance.py')]
-    for folder in ('contracts', 'scenarios', 'environment/womd_control', 'environment/five_behavior',
-                   'training/sac', 'planning', 'control', 'safety', 'evaluation/sac'):
-        paths.extend((root/'src/autonav'/folder).rglob('*.py'))
-    assert root/'src/autonav/planning/references/sac_pd_reference_v37.py' in paths
-    digest = hashlib.sha256()
-    for p in sorted(paths):
-        digest.update(str(p.relative_to(root)).encode()+b'\0'+p.read_bytes())
-    assert versions(manifest)['code_sha256'] == digest.hexdigest()
 
 
 def test_checkpoint_source_reconstruction_requires_exact_bytes(tmp_path):

@@ -294,6 +294,109 @@ case 종료마다 터미널에 결과를 출력하며 중간 report/JSONL도 저
 고정KEEP/FOLLOW/PPO 차이와 성공 장면의 초기지정/PPO 결과를 대조하고 비상 구간의
 실패 표본/주변차 예측/PD 감속을 조사한다. 기본 채택·학습·커밋·푸시는 이번 수행하지 않았다.
 
+## 2026-12-05 01:25 KST — 행동 비교 9회 종료 분석
+
+사용자 실행은 00:53:45.926~01:18:30.223 KST, PID241830, CPU/seed0,
+`outputs/ppo_sac_behavior_diagnostic_run/`의 COMPLETE이다. 고유4raw/4조건을
+9회 비교했고 1,058물리tick, 목표 도달7회/TASK_LOST2회, 실제 충돌·이탈 이벤트0.
+9회 모두 episode 종료이며 tick 예산 소진을 완료로 바꾼 것이 아니다. 독립 test가
+아니고 7/9를 독립 장면 성공률로 사용하지 않는다. 새 학습0/성능 합격 아님.
+
+| case | 결과 | tick | 검사 거부 tick | NEW / REUSED / EMERGENCY | 행동 완료 |
+| --- | --- | ---: | ---: | --- | --- |
+| 11e6-keep | ROUTE_GOAL | 93 | 1 | 92 / 1 / 0 | 해당 없음 |
+| 11e6-follow | ROUTE_GOAL | 102 | 5 | 97 / 0 / 5 | 해당 없음 |
+| 11e6-ppo | ROUTE_GOAL | 102 | 5 | 97 / 0 / 5 | 해당 없음 |
+| a7ca-merge | TASK_LOST | 64 | 0 | 64 / 0 / 0 | MERGE1 |
+| a7ca-ppo | TASK_LOST | 64 | 0 | 64 / 0 / 0 | 없음 |
+| 738b-avoid | ROUTE_GOAL | 130 | 0 | 130 / 0 / 0 | AVOID1 |
+| 738b-ppo | ROUTE_GOAL | 129 | 0 | 129 / 0 / 0 | 없음 |
+| 82b9-stop | ROUTE_GOAL | 187 | 2 | 185 / 2 / 0 | STOP1 |
+| 82b9-ppo | ROUTE_GOAL | 187 | 2 | 185 / 2 / 0 | STOP1 |
+
+KEEP/FOLLOW는 선택 경계마다 지정하고 FOLLOW 후보가 없으면 KEEP으로 간다.
+MERGE/AVOID/STOP은 첫 선택만 지정하고 이후 PPO와 기존 행동 lifecycle을 따른다.
+실제 PPO135결정=FOLLOW76/KEEP58/STOP1, 지정 시 실행하지 않은 shadow43결정은
+FOLLOW16/KEEP26/STOP1이다. 강제 실행을 PPO가 자발적으로 선택했다고 세지 않는다.
+
+### 확인한 원인과 미확정 범위
+
+1. **11e6 비상 제어는 FOLLOW 실행 경로에서 재현된다.** FOLLOW 지정/PPO의102tick
+   자차 전후 상태·실제 제어·원본 SAC proposal 좌표·경로 출처·검사 결과·종료/이벤트가
+   정확히 같다(UUID/실행 시간 등 식별 메타데이터 제외). tick19~23에서 중심/±0.2m
+   후보는 충돌 예측, ±0.4/0.6m는 이탈 예측으로 모두 거부되고 -6m/s² 제동이 실행됐다.
+   저장된 중심 후보를 동일 보간으로 재구성해 첫 실패 위치 오차0으로 재현했고,
+   같은 검사기 객체 예측·차체 margin0.3m·거리/다각형 검사를 적용했다. **5tick 모두
+   충돌 예측 상대는 뒤차488**이며 FOLLOW 대상 앞차486이 아니다. 최초 뒤차는21.50m
+   뒤에서15.84m/s, 자차11.68m/s; 2.912초 뒤 예측 충돌이다. 실제 충돌 발생과 구분한다.
+   `src/autonav/planning/references/longitudinal.py:284`의 일반 KEEP에는 후방 예측
+   최소 진행량 제약이 있으나 일반 FOLLOW 분기에는 없다. KEEP tick19에서 이 제약은
+   active/feasible(rear1/front1, 3초 최소31.33m), FOLLOW는inactive였다. 생성/검사 간
+   차이가 확인됐으며 FOLLOW 제약 보완의 효과는 아직 동일 상태 비교로 검증하지 않았다.
+   PPO가 FOLLOW를 선택한 이유와, 선택된 FOLLOW 경로가 거부되는 이유를 분리한다.
+   모델 단독 결함/잘못된 예측/개선 효과를 이 분석만으로 확정하지 않는다.
+
+2. **a7ca TASK_LOST는 합류 미선택 때문이 아니라 FOLLOW 대상의 일시 관측 공백이다.**
+   MERGE 지정에서는 MERGE1회를 완료했다. 두 실행 모두 이후 FOLLOW 대상id2가
+   raw frame71까지 유효하고72~74에서invalid,75에서 다시valid였다(원본pb 해시 확인).
+   `environment/womd_control/environment.py:478`은 마지막 관측 후2tick까지만 추정하고,
+   `_advance`는3번째 부재 tick64(frame74)에 TASK_LOST를 종료 판정한다. 직전 PPO
+   재선택은tick60, 다음 예정tick65(frame75)보다 먼저 종료됐다. 두 경우 검사 거부·
+   비상 제어·실제 충돌 이벤트는0. 이는 특정3frame 관측 공백과 현재 대상 유실/재선택
+   계약의 결합이지 WOMD 전체 수량 부족을 입증하지 않는다. 유실 허용기간 증가나
+   다른 행동 자동 전환은 기존 계약 변경 여부를 먼저 검토해야 하며 이번에는 변경0.
+
+3. **738b는 AVOID 지정도, PPO의 FOLLOW도 목표에 도달했다.** AVOID는1회 완료하고
+  130tick, PPO는FOLLOW로129tick. 두 경우 검사 거부·비상0. AVOID를 고르지 않았다는
+   사실은 확인되지만 이 장면에서 오판/성능 열화라고 결론내릴 근거는 없다. 행동을
+   반드시 다양하게 선택해야 하는지와 주행 목적 달성은 다른 평가 기준이다.
+
+4. **82b9는 PPO가 STOP을 자발적으로 선택·완료했다.** 초기STOP 지정/PPO의187tick
+   상태·실제 제어·원본 proposal 등 위 비교 항목이 정확히 같다. 각각 경로 재사용2tick,
+   비상0으로 목표 도달. STOP 연결 자체가 막혔다는 가설은 이 조건에서 배제된다.
+
+### 코드·모델·검증 근거
+
+실행 기준은 report의 HEAD `95977eccf6942e09b0c944c3725a6f8bcda79ae9`+당시 미커밋.
+분석 현재는 `refactor/yuntae_261203`/HEAD `01788d6f7f9ec5960538d7f26a075d8914b7d3f8`.
+실행 보고서의 소스270개와 입력11개의 SHA256을 현재 파일과 대조해 모두 일치했다.
+이번 분석 기록은 이 HEAD 위 미커밋이며 구현·모델·안전/종료 규약 변경0, commit/push0.
+PPO state SHA256 `6e223e378171e42893ba53291174005ca1e7c744fbf3fddbdfaad02a1ea7a114`,
+SAC learner SHA256 `d624af1e333147e20219358919c6cd3626bfee67f42dcef3707053c659e10699`.
+설정/override는 위 준비 명령과 동일한 diagnostic plan, max_ticks0(추가 예산 제한 없음).
+manifest/모델 경로와 원본 데이터 식별자는 실행 report의 rows/input_sha256을 보존한다.
+
+이번 실행 명령:
+
+```bash
+/home/autonav/miniconda3/envs/its-merge/bin/python outputs/ppo_sac_behavior_diagnostic_analysis/analyze.py
+```
+
+저장 로그/원본pb 읽기·해시·정확 일치·실패 표본 재구성 assertions 통과. 산출물은
+로컬 `outputs/ppo_sac_behavior_diagnostic_analysis/{analyze.py,analysis.json,dashboard.json}`.
+분석 초안은 candidate xy만 교체해 raw_u 불일치 ContractError가 발생했으며, 좌표를
+정식 encode_waypoints로 다시 인코딩해 바로잡았다. 외부 waymo_open_dataset import도
+설치되어 있지 않아 실패 후 저장소의 vendored protobuf로 수정했다. 실행기 실패가 아닌
+분석 스크립트 준비 오류이며 설치/원본 수정0. 대시보드 기존 backend `ppo_sac_runs`를
+실제 보고서에 적용해 COMPLETE/9회 종료/4조건/1,058tick/프로세스 종료/강제·실제PPO
+분리 집계 일치를 확인했다. 웹 코드 변경·HTTP 화면 검사·서버 재시작0.
+새 평가/학습·전체pytest·독립test는 미실행(저장된 결과 분석만 수행).
+
+기록 마감 시 작업 트리에 별도 소스 정리 변경이 유입된 것을 확인했다. 위270/11 일치는
+분석 스크립트가 통과한 시점의 결과다. 이후 재대조에서는 소스66개 변경/삭제,
+입력11개는 계속 일치했다(`concurrent-changes.json`). 이번 원인 근거인 longitudinal/
+womd_control/trajectory 코드는 변경 목록에 없다. 다른 작업 변경은 수정/복원하지 않았다.
+현재 재실행은 전체 소스 일치 assertion에서 멈출 수 있으므로 실행 당시 보관 소스와
+분석 기록을 사용해야 하며 report 해시를 갱신해 통과시키지 않는다. 전체 diff 검사는
+다른 변경의 `tests/test_framework_moves.py:63` EOF 빈 줄을 보고했다. 이번 기록 파일만
+대상으로 한 `git diff --check -- docs/records/ppo-sac-integration-20261204.md`는 통과했다.
+
+**다음 제안:** FOLLOW의 후방 예측 제약과 기존 전방 간격 제약을 같은 상태에서 비교하고,
+대상3frame 유실/2tick 추정/5tick 재선택의 계약을 문서와 대조한다. 규약 변경이 필요하면
+변경 전후/실험 영향을 제시해 사용자 동의 후 구현한다. 그 뒤 같은4조건 비교를 회귀로
+재실행하고, MERGE/AVOID 선택 적절성은 행동 필요성이 명확한 조건에서 별도 평가한다.
+WOMD 추가 수집·PPO 재학습을 먼저 해야 한다는 결론은 아직 근거가 부족하다.
+
 ## 남은 사용자 실행과 제한 (통합 완료 당시 계획)
 
 사용자 실행 순서/명령은 [실행 안내](../onboarding/ppo-best021-handoff.md)를 따른다.
@@ -306,3 +409,17 @@ case 종료마다 터미널에 결과를 출력하며 중간 report/JSONL도 저
 검색을 수행하지 않았다. `scene-content-search.json`에 범위/목록, `ppo-scene-paths.json`에
 scene_id→경로를 남겼다. 원본17조건 전체 재현과 현재 GPU 성능은 주장하지 않는다.
 팀원 PPO+Frenet17/10/12조건 과거 성능 기록과 현재 PPO+SAC 결과는 분리한다.
+
+
+## 구조 정리 이후 재현 기준 (2026-12-05)
+
+위 01:25 KST 분석은 별도 작업에서 저장한 기록으로 보존했다. 구조 정리 작업에서는
+같은 완료 report의 COMPLETE/9회/1058틱/ROUTE_GOAL7/TASK_LOST2와 입력 보존을
+확인했다. 실패 원인 분석과 구조 변경의 동일 입력 검증을 혼동하지 않는다.
+
+이후 [ITS 퇴역 작업](its-retirement-20261205.md)에서 옛 실행 소스66개를 제거했으므로
+보고서의 소스270개를 현재 checkout 전체와 대조하면 의도한 차이가 난다.
+원본 해시를 갱신하지 말고 정리 직전 Git `01788d6` 또는
+`outputs/its_retirement_20261205/source-before.tar.gz`의 소스로 분석을 재현한다.
+현재 핵심 실행 소스104개는 그대로이며 PPO/SAC 고정 입력 추론과5행동30틱의 출력이
+정확히 일치함을 별도로 검증했다. 모델·입력·완료 결과는 보존했다.

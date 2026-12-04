@@ -5,8 +5,8 @@
 루트 Python 파일은 `__init__.py`, `__main__.py`, `project_catalog.py` **3개**다.
 호환 연결70개를 제거했다. 실제 기능은 역할별 하위 폴더와 `src/autonav/`에 남아 있다.
 현재 실행은 아래 공통 명령 또는 역할별 파일을 사용한다. 예:
-`python -m scripts diagnose --help`,
-`python scripts/diagnostics/diagnose_sac_replanning.py --help`.
+`python -m scripts ppo-sac --help`,
+`python scripts/evaluation/evaluate_ppo_sac.py --help`.
 이전 `scripts/<파일>.py` 실행과 `scripts.<파일>` import는 더 이상 지원하지 않는다.
 `python -m scripts catalog history root-compatibility-20261204`에 파일별 새 위치와
 정리 직전 Git/로컬 소스의 복원 근거가 있다.
@@ -28,8 +28,9 @@
 | 과거 소스 복원 | `compat/` |
 
 공용 모델 로딩·평가 계산은 `src/autonav/evaluation/sac/`, 정책 추론은
-`src/autonav/planning/sac/`에 있다. 실험 실행 조율과 평가 진행 보고의 구현은 각각
-`training/sac_experiment_runtime.py`, `evaluation/sac_evaluation_progress.py`다.
+`src/autonav/planning/sac/`에 있다. 현재 결합 실행 조율은 `src/autonav/evaluation/ppo_sac.py`, SAC 학습 실행은
+`src/autonav/training/sac/five_behavior_runner.py`에 있다. 저장된 과거 평가 진행 보고는
+`evaluation/sac_evaluation_progress.py`로 읽는다.
 실험별 진단은 [diagnostics 안내](diagnostics/README.md)와 실험 목록에서 찾는다.
 새 코드는 실제 구현 위치를 직접 import한다.
 
@@ -40,8 +41,8 @@
 `visualization/`, `web/`로 옮겼다. 공용 계산·보고서5개는 `src/autonav/`에 있다.
 [파일별 새 위치](../docs/architecture/framework-file-moves-20261204.json)를 따른다.
 이 이동 당시의 루트 호환 파일은 이번5단계에서 제거했다.
-새 코드에서는 실제 구현을 import한다. `diagnostics/`에는 기존 ITS 진단과
-Capstone SAC 진단이 함께 있으며 파일 이름·입력 데이터로 구분한다.
+새 코드에서는 실제 구현을 import한다. 2026-12-05 옛 ITS와 그 실행부에 의존하는
+과거 SAC 실행기를 퇴역 처리했다. `catalog history its-retirement-20261205`로 복원한다.
 
 기존 환경에서 `python -m pip install -e . --no-deps --no-build-isolation`로 설치한다.
 저장소 루트에서 `python -m scripts`로 명령 목록을 확인한다. 인자·환경 변수·작업 디렉터리와
@@ -52,15 +53,12 @@ Capstone SAC 진단이 함께 있으며 파일 이름·입력 데이터로 구�
 | --- | --- | --- |
 | `catalog` | `scripts/project_catalog.py` | 기록 목록·파일 hash 검사 (읽기 전용) |
 | `sac` | `scripts/training/train_sac_five_behavior.py` | 5행동 학습·평가·상태 |
-| `ppo`, `ppo-smoke` | `scripts/training/{train_ppo,smoke_ppo}.py` | 기존 ITS 4행동 PPO |
 | `handoff` | `scripts/evaluation/check_ppo_sac_handoff.py` | 임시 PPO 공급기 연결 검사 |
 | `ppo-check` | `scripts/evaluation/check_ppo_policy.py` | 실제5행동 PPO 단일 관측 추론 |
 | `ppo-sac` | `scripts/evaluation/evaluate_ppo_sac.py` | 고정 PPO+SAC 개발 평가 준비/실행 |
 | `compare` | `scripts/evaluation/evaluate_sac_policy_comparison.py` | SAC/Rule 고정 모델 개발평가 |
-| `diagnose` | `scripts/diagnostics/diagnose_sac_replanning.py` | 기존 SAC 재계획 진단 |
 | `render` | `scripts/visualization/render_sac_policy_comparison.py` | 비교 평가 시각화 |
 | `render-evaluation` | `scripts/visualization/render_sac_evaluation.py` | 기존 hybrid 평가 영상 |
-| `visualize-ppo` | `scripts/visualization/visualize_ppo.py` | ITS PPO 시각화 |
 | `dataset` | `scripts/dataset/reselect_sac_five_behavior.py` | 데이터 재선정 |
 | `legacy` | `scripts/compat/legacy_runtime.py` | 과거 소스 복원·실행 |
 | `web`, `web-status` | `scripts/web/{serve_sac_dashboard,update_sac_dashboard}.py` | 서버 직접 실행·개발 상태 저장 |
@@ -73,7 +71,7 @@ python -m scripts sac status --output outputs/sac_five_behavior_integration_cand
 python -m scripts catalog show preppo-20261202
 python -m scripts catalog verify preppo-20261202 --require-local
 python -m scripts compare --help
-python -m scripts diagnose --help
+python -m scripts ppo-check --help
 python -m scripts render --help
 ```
 
@@ -106,7 +104,7 @@ python -m scripts legacy \
 과거 연구 코드를 이동/삭제하려면 import·설정·실행 명령·hash 의존성과 복원 경로를 먼저 확인한다.
 
 새 일반 실행기는 목적에 맞는 `training/`, `dataset/`, `evaluation/`, `visualization/`, `web/`에 둔다.
-`scripts/diagnostics/`의 기존 ITS 분석과 Capstone 진단을 혼동하지 않는다.
+현재 진단과 과거 복원 실행을 구분한다. 버전별 Python 복사본을 추가하지 않는다.
 재사용 계산은 `src/autonav/`에 두고 그 패키지에서 scripts를 import하지 않는다.
 새 주요 진입점은 `scripts/__main__.py`의 명시적 목록과 필요시
 `autonav.paths.ENTRYPOINT_GROUPS` 및 프로세스 감지 검사를 함께 갱신한다.

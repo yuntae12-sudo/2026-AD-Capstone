@@ -1,10 +1,18 @@
 # 프로젝트 Framework — 정식 구현과 실행 경로
 
+## 2026-12-05 ITS 개발 종료 반영
+
+현재 정식 구현은 5행동 PPO·SAC·PD다. ITS 전용 구현과 이를 사용하는 과거 실행 경로는
+Git/로컬 보관본으로 복원하고 현재 패키지·메뉴에서는 제거했다. 데이터·체크포인트·결과는 보존한다.
+현재 사용 기능을 찾는 위치는 아래 「현재 배치」와 [실행 안내](../../scripts/README.md)를 따른다.
+퇴역 파일·검증·복원 명령은 [작업 기록](../records/its-retirement-20261205.md)에 있다.
+과거 reference 계보와 남은 중복 진단 정리는 아직 완료되지 않았다.
+
 ## 2026-12-04 실제 PPO와 SAC 추론 통합
 
 5행동 PPO는 `src/autonav/decision/ppo/{networks,policy}.py`의 정식 구현을 수정한다.
 모델별 이름은 `configs/ppo/five_behavior_inference.json`에서 선택한다. 기존 ITS4행동
-PPO는 별도 `its_merge/`에 유지한다. 실행은 `python -m scripts ppo-check`,
+PPO는 통합 당시 별도 `its_merge/`에 두었고, 2026-12-05 개발 종료에 따라 제거했다. 실행은 `python -m scripts ppo-check`,
 `python -m scripts ppo-sac prepare/run`, 공용 조율은 `src/autonav/evaluation/ppo_sac.py`다.
 PPO→새 token→SAC→7후보→PD 연결은 기존 `integration/ppo_sac.py`를 그대로 사용한다.
 
@@ -81,16 +89,14 @@ src/autonav/
 ├── contracts/                       # 관측·행동·경로 및 Ego/PD 상태 계약
 ├── scenarios/                       # WOMD·manifest·도로 기하, ITS merge/vendor
 ├── environment/
-│   ├── its_merge/rewards/            # 기존 ITS 환경·보상
 │   ├── womd_control/                 # 제어 환경·관측·검증 연결
 │   └── five_behavior/                # Capstone 5행동 환경
-├── decision/ppo/its_merge/           # 기존 ITS 4행동 PPO, 팀원 5행동 PPO와 별개
+├── decision/ppo/                    # 현재 5행동 PPO networks/policy
 ├── planning/                        # trajectory/interpolation, SAC 추론·신경망
-│   └── {frenet,fan,references}/      # ITS Frenet / Seven-Fan / 버전별 reference
+│   └── {fan,references}/             # Seven-Fan / 정식 경로 및 정리할 과거 reference
 ├── control/                         # pd.py / vehicle_model.py / tracking.py
-│   └── mpc/                         # 기존 ITS LTV-MPC
 ├── integration/                     # 외부 PPO와 SAC 연결 계약
-├── training/{ppo,sac,common}/        # 학습 상태·loss·update·runner·preflight
+├── training/sac/                    # SAC 학습 상태·update·runner·preflight
 ├── visualization/
 ├── safety/                          # 경로 검사·검사 결과
 ├── evaluation/sac/                  # 평가 실행·metrics·진단 사례 선택
@@ -111,7 +117,7 @@ Phase 2의 정확한 함수·클래스 위치는 [책임 분리표](phase2-symbo
 실행한 검사와 한계는 [Phase 2 기록](../records/framework-phase2-20261203.md)에 있다.
 
 `experiments/`는 주요 기록5개의 설정·모델·manifest·결과·보관 소스를 연결하고,
-현재 작업 트리의 설정226개/스크립트212개를 목록화한다. [실험 목록과 갱신 방법](../../experiments/README.md)을 따른다.
+2026-12-05 작업 트리의 설정224개/스크립트103개를 목록화한다. [실험 목록과 갱신 방법](../../experiments/README.md)을 따른다.
 기존 config와 결과는 이동하지 않는다. `tests/`는 기존 분류·테스트 식별자를 유지하고
 각 테스트의 import를 이동표에 맞게 수정했다. 전후 회귀 비교를 위해 물리적인
 테스트 재분류는 보류했다. `tests/test_packaging.py`는 새 패키징·실행 호환성을 검증한다.

@@ -10,7 +10,6 @@ from autonav.environment.womd_control.environment import SACPlanningEnvironment,
 from autonav.training.sac.collector import PendingTransition, collect_step
 from autonav.training.sac.replay import Replay, Transition
 from autonav.training.sac.reward import calculate_reward, collision_ttc
-from autonav.training.sac.teacher import FrenetTeacher
 from tests.environment.test_womd_control import scene
 
 
@@ -68,11 +67,10 @@ def test_reward_snapshot_failure_precedence_and_follow_stopping():
     )
 
 
-def test_teacher_roundtrip_same_actual_boundary_and_rejected_raw_replay():
+def test_collection_roundtrip_same_actual_boundary_and_rejected_raw_replay():
     e = SACPlanningEnvironment()
     b = e.reset(scene())
-    teacher = FrenetTeacher()
-    proposed = teacher.propose(e, b.token).proposal
+    proposed = scripted_proposal(e, b.token)
     np.testing.assert_allclose(
         decode_waypoints(
             proposed.raw_u,
@@ -85,8 +83,8 @@ def test_teacher_roundtrip_same_actual_boundary_and_rejected_raw_replay():
         atol=1e-10,
     )
     replay = Replay(4)
-    first = collect_step(e, b, teacher.propose, replay, teacher=True)
-    assert first.transition.teacher_accepted
+    first = collect_step(e, b, scripted_proposal, replay)
+    assert not first.transition.teacher_accepted
     np.testing.assert_array_equal(
         first.transition.next_observation.flatten(),
         first.boundary.sac_observation.flatten(),
@@ -173,30 +171,6 @@ def test_pending_forced_ticks_discount_and_final_observation():
     assert invalid.append(reward, result, b) is None and invalid.closed
 
 
-def test_teacher_uses_independent_velocity_and_vector_acceleration():
-    e = SACPlanningEnvironment()
-    b = e.reset(scene())
-    teacher = FrenetTeacher()
-    teacher.propose(e, b.token)
-    ego = replace(
-        e.ego,
-        velocity=np.array([5.0, 1.0]),
-        acceleration=np.array([2.0, -0.4]),
-        yaw=0.7,
-    )
-    f = teacher.anchor(ego)
-    r, v, a, n, dn, ddn = teacher.frame(f.s)
-    np.testing.assert_allclose(r + f.d * n, ego.position, atol=1e-6)
-    np.testing.assert_allclose(
-        (v + f.d * dn) * f.s_d + n * f.d_d, ego.velocity, atol=1e-12
-    )
-    reconstructed = (
-        (v + f.d * dn) * f.s_dd
-        + n * f.d_dd
-        + (a + f.d * ddn) * f.s_d**2
-        + 2 * dn * f.s_d * f.d_d
-    )
-    np.testing.assert_allclose(reconstructed, ego.acceleration, atol=1e-12)
 
 
 def test_raw_policy_action_is_not_reencoded_after_world_rounding():
@@ -207,14 +181,13 @@ def test_raw_policy_action_is_not_reencoded_after_world_rounding():
     raw = np.random.default_rng(42).normal(0, 0.001, (30, 2)).astype(np.float64)
     proposal = proposal_from_action(e, b.token, raw)
     np.testing.assert_array_equal(proposal.raw_u, raw)
-    teacher = FrenetTeacher()
-    first = teacher.propose(e, b.token).proposal
+    first = proposal_from_action(e, b.token, raw)
     log = e._state.log_trajectory
     e._state = e._state.replace(
         log_trajectory=log.replace(x=log.x.at[:, e.frame + 1 :].set(9999))
     )
     np.testing.assert_array_equal(
-        teacher.propose(e, b.token).proposal.xy_world, first.xy_world
+        proposal_from_action(e, b.token, raw).xy_world, first.xy_world
     )
 
 

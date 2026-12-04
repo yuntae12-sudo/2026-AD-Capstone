@@ -8,11 +8,9 @@ from PIL import Image
 
 from scripts.visualization import render_sac_evaluation as exporter
 from scripts.evaluation import sac_evaluation_progress as progress
-from scripts.training import train_sac_hybrid_pilot as runner
 from autonav.visualization import sac_gif
 from autonav.visualization.sac_evidence import require_comparable
 from tests.visualization.test_sac_gif import evidence
-from tests.training.test_sac_evaluation_progress import coordinator, finish_fixture_job
 
 
 def test_three_policy_comparison_preserves_shared_initial_state():
@@ -133,35 +131,34 @@ def test_split_runtime_media_evidence_cannot_omit_or_hide_changed_pd(tmp_path, m
         exporter.shared_runtime_evidence(sources)
 
 
-def test_evaluate_runs_media_only_after_all_jobs_finish(tmp_path, monkeypatch):
-    output,_=coordinator(tmp_path,monkeypatch)
-    monkeypatch.setattr(runner,'run_evaluation_job',finish_fixture_job)
-    calls=[]
-    def media(directory,*args):
-        state=json.loads((directory/'evaluation-progress.json').read_text())
-        assert state['status']=='COMPLETE' and len(state['jobs'])==14
-        calls.append(directory)
-    monkeypatch.setattr(runner,'render_gifs',media)
-    runner.evaluate(output)
-    assert calls==[output]
-    runner.evaluate(output)
-    assert calls==[output,output]  # completed evaluation is reused, not rerun
+def test_retired_source_requires_archived_proof_instead_of_skipping_validation(tmp_path, monkeypatch):
+    monkeypatch.setattr(exporter, 'ROOT', tmp_path)
+    required = set(exporter.SPLIT_COMMON_FILES) | {
+        'src/autonav/environment/womd_control/environment.py',
+        'src/autonav/environment/womd_control/control.py',
+        'src/autonav/environment/womd_control/validation.py',
+        'src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py',
+    }
+    sources = {}
+    for name in required:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'frozen source')
+        sources[name] = exporter.sha(path)
+    retired = 'src/autonav/training/sac/teacher.py'
+    (tmp_path / retired).unlink()
+    shared, changed = exporter.shared_runtime_evidence(sources)
+    assert changed == [retired] and shared[retired] == sources[retired]
+    assert not exporter.archived_runtime_matches(tmp_path, sources, {}, 'manifest', shared)
 
 
-def test_render_wrapper_uses_saved_python_and_does_not_launch_evaluation(tmp_path, monkeypatch):
-    output,_=coordinator(tmp_path,monkeypatch)
-    (output/'evaluation-progress.json').write_text(json.dumps(dict(status='COMPLETE',jobs=[])))
-    calls=[]
-    monkeypatch.setattr(runner.subprocess,'run',lambda command,**kwargs:calls.append(command))
-    runner.render_gifs(output,stride=3)
-    assert len(calls)==1 and calls[0][1].endswith('render_sac_evaluation.py')
-    assert '--stride' in calls[0] and '3' in calls[0]
-    assert 'evaluate_sac' not in ' '.join(calls[0])
-    assert json.loads((output/'evaluation-progress.json').read_text())['media_status']=='COMPLETE'
+
+
 
 
 def test_read_only_monitor_follows_gif_stage_after_evaluation(tmp_path,monkeypatch):
-    output,_=coordinator(tmp_path,monkeypatch)
+    output = tmp_path / "saved-evaluation"
+    output.mkdir()
     (output/'evaluation-progress.json').write_text(json.dumps(dict(status='COMPLETE',jobs=[])))
     state=dict(scope=exporter.SCOPE,status='COMPLETE',title='GIF 생성',unit='프레임',job_unit='영상',
         completed_jobs=18,total_jobs=18,completed_episodes=100,total_episodes=100,progress_fraction=1.,

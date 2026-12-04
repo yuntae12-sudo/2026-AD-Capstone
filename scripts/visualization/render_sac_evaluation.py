@@ -74,7 +74,8 @@ def shared_runtime_evidence(source_hashes):
                              'src/autonav/control/', 'src/autonav/safety/'))
                 or name in SPLIT_COMMON_FILES
                 or name in ('src/autonav/training/sac/reward.py', 'src/autonav/training/sac/teacher.py')):
-            if sha(ROOT / name) != expected:
+            # Retired sources require the same archived proof as changed bytes.
+            if not (ROOT / name).is_file() or sha(ROOT / name) != expected:
                 changed.append(name)
             shared[name] = expected
     required = {

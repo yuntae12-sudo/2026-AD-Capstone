@@ -1,15 +1,17 @@
 # 2026-AD-Capstone
 
 현재 개발 대상은 **PPO → SAC → Seven-Fan → PD → Waymax**입니다.
-팀원 PPO의 최신 구현은 아직 합류하지 않았습니다. 현재 5행동 연결 검사는 임시 PPO
-입력을 사용하며 실제 팀원 PPO 통합·주행 성능 검증과 구분합니다.
+팀원의 5행동 PPO 추론을 통합했으며 `python -m scripts ppo-sac`로 SAC와 결합 평가합니다.
+통합 실행 확인과 주행 성능 합격은 별개이며 현재 모델은 개발 평가 후보입니다.
 
 2026-12-03 Phase 1에서 구현 내용은 유지하고 소스를 `src/autonav/`로 옮겼습니다.
 Phase 2에서는 PD·차량 모델·경로 검사와 SAC 학습·추론·평가를 역할별로 분리했습니다.
 `src.*` 자료형 호환과 과거 소스 복원은 유지하며, 실행은 정식 경로를 사용합니다.
 Phase 3에서는 `experiments/`에 설정·모델·결과 연결 목록을 만들고,
 `python -m scripts`로 주요 실행 명령을 찾도록 정리했습니다.
-기존 ITS 연구의 **4행동 PPO → Frenet → LTV-MPC**도 별도 경로로 보존합니다.
+2026-12-05 기존 ITS의 **4행동 PPO → Frenet → LTV-MPC** 개발을 종료하고 전용
+코드·설정을 현재 경로에서 제거했습니다. 당시 소스는 Git과
+`python -m scripts catalog history its-retirement-20261205`로 복원합니다. 모델·결과는 보존합니다.
 
 기존 Conda 환경을 활성화한 뒤 저장소 루트에서 설치합니다. 수치 라이브러리는
 기존 requirements와 설치 환경을 유지합니다.
@@ -20,7 +22,7 @@ python -m pip install -e . --no-deps --no-build-isolation
 python -m scripts
 python -m scripts catalog list
 python scripts/training/train_sac_five_behavior.py --help
-python scripts/training/train_ppo.py --help
+python -m scripts ppo-sac --help
 JAX_PLATFORMS=cpu WANDB_MODE=offline python -m pytest tests/ -m 'not slow' -q
 node --test tests/web/*.cjs
 ```
@@ -35,13 +37,15 @@ node --test tests/web/*.cjs
 과거 체크포인트는 소스 경로와 내용까지 검사합니다. 새 패키지에서 바로 재개하면
 검증에 실패할 수 있습니다. **해시 검사를 유지한 원본 소스 복원 명령**은
 [호환 실행 안내](docs/architecture/framework.md#과거-체크포인트와-실행)를 따릅니다.
-`configs/`, `data/`, 기존 `outputs/`의 위치와 원본은 유지합니다.
+현재 설정은 `configs/`, 데이터는 `data/`, 모델·결과는 `outputs/`에 둡니다.
+삭제된 ITS 전용 설정은 위 복원 기록에서 찾습니다.
 
 ---
 
 아래는 기존 ITS 연구 설명입니다. 당시 결과·명령 기록을 보존하며,
-현재 Capstone 5행동 구현과 혼동하지 않도록 구분합니다. 이전 `src.*` import와 주요
-루트 호환 실행 파일70개는 제거했습니다. `python -m scripts` 또는 역할별 하위 경로로 실행하고, 새 개발은 위 패키지에서 진행합니다.
+현재 Capstone 5행동 구현과 혼동하지 않도록 구분합니다. 아래 ITS 명령·폴더는
+현재 checkout에서 실행하는 안내가 아닙니다. 현재 자료형에 필요한 `src.*` 호환은 유지하며,
+퇴역한 ITS import와 실행 명령은 복원된 당시 소스에서만 사용합니다.
 
 ## 기존 ITS-Merge-Decision 연구
 
@@ -174,7 +178,7 @@ Canonical tracked artifacts (`data/manifests/`):
   limitations)
 
 The sole runtime loader is `load_decision_dataset_maneuver_specs` in
-[src/environment/full_split_evaluator.py](src/autonav/environment/its_merge/full_split_evaluator.py),
+[src/environment/full_split_evaluator.py](docs/records/its-retirement-20261205.md),
 which filters by Tier A/B, `dataset_role` CORE/SUPPORT, and
 `merge_context_status == MERGE_CONTEXT_ELIGIBLE`, and enforces
 `MERGE_DATASET_SCHEMA = "merge_decision"`.

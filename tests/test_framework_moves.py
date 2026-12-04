@@ -12,7 +12,8 @@ import pytest
 from autonav.paths import entrypoint_paths, repository_root
 
 ROOT = repository_root()
-MOVES = json.loads((ROOT / 'docs/architecture/framework-file-moves-20261204.json').read_text())['code_moves']
+RETIRED = {f['path'] for r in json.loads((ROOT / 'experiments/historical.json').read_text())['records'] for f in r['files']}
+MOVES = [m for m in json.loads((ROOT / 'docs/architecture/framework-file-moves-20261204.json').read_text())['code_moves'] if m['new'] not in RETIRED]
 
 
 def module(path):
@@ -27,7 +28,7 @@ def test_canonical_module_is_the_implementation(move):
     assert Path(current.__file__).resolve() == ROOT / move['new']
 
 
-@pytest.mark.parametrize('name', ['diagnose_sac_replanning.py', 'build_womd_scenario_proto_locator.py',
+@pytest.mark.parametrize('name', ['build_womd_scenario_proto_locator.py',
                                  'prepare_sac_five_behavior_trace.py', 'publish_sac_policy_comparison.py'])
 def test_moved_cli_preserves_help_outside_checkout(tmp_path, name):
     move = next(m for m in MOVES if Path(m['old']).name == name)
@@ -59,9 +60,3 @@ def test_core_package_has_no_direct_cli_dependency():
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                      else [node.module or ''] if isinstance(node, ast.ImportFrom) else [])
             assert not any(n == 'scripts' or n.startswith('scripts.') for n in names), path
-
-
-def test_legacy_summary_export_preserves_function_identity():
-    from scripts.training.sac_experiment_runtime import summarize_episodes as old
-    from autonav.evaluation.sac.legacy_metrics import summarize_episodes as current
-    assert old is current

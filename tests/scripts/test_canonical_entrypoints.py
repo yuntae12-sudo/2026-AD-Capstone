@@ -13,11 +13,16 @@ def test_current_consumers_do_not_import_retired_root_adapters():
     root = repository_root()
     records = json.loads((root / 'experiments/historical.json').read_text())['records']
     record = next(r for r in records if r['id'] == 'root-compatibility-20261204')
+    historical_sources = {f['path'] for r in records
+                          if r['classification'] != 'RETIRED_COMPATIBILITY_SOURCE'
+                          for f in r['files']}
     retired = {r['path'].removesuffix('.py').replace('/', '.') for r in record['files']}
     retired |= {Path(r['path']).stem for r in record['files']}
+    retired |= {p.removeprefix('src/').removesuffix('.py').replace('/', '.')
+                for p in historical_sources if p.endswith('.py')}
     for item in record['files']:
         assert not (root / item['path']).exists()
-        assert (root / item['replacement']).is_file()
+        assert (root / item['replacement']).is_file() or item['replacement'] in historical_sources
     for folder in ('src/autonav', 'scripts', 'tests'):
         for path in (root / folder).rglob('*.py'):
             for node in ast.walk(ast.parse(path.read_text())):
@@ -45,6 +50,8 @@ def test_current_helpers_do_not_load_historical_reference_classes():
 
 def test_dashboard_distinguishes_retired_drivers_from_compatibility_adapters():
     result = summary(repository_root())
-    assert result['retired_scripts'] == 22
+    # 22 older diagnostic drivers + 111 ITS-dependent scripts; source/tests/configs
+    # in the same recovery record must not inflate the executable-script count.
+    assert result['retired_scripts'] == 133
     assert result['retired_compatibility_files'] == 70
     assert result['verified'] is False

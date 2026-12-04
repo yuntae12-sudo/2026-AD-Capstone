@@ -13,10 +13,9 @@ ROOT = repository_root()
 
 
 @pytest.mark.parametrize('relative', [
-    'scripts/diagnostics/diagnose_sac_online_updates.py',
-    'scripts/training/sac_experiment.py',
-    'scripts/evaluation/validate_sac_exploration.py',
-    'scripts/dataset/revalidate_sac_manifest.py',
+    'scripts/evaluation/evaluate_ppo_sac.py',
+    'scripts/training/train_sac_five_behavior.py',
+    'scripts/dataset/reselect_sac_five_behavior.py',
     'scripts/web/observe_sac_five_behavior_timing.py',
 ])
 def test_relocated_command_help_works_outside_checkout(relative, tmp_path):

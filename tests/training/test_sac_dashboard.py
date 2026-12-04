@@ -14,7 +14,6 @@ from urllib.request import urlopen, Request
 import pytest
 
 import scripts.web.sac_dashboard_data as data
-from scripts.training import sac_experiment as runner
 from scripts.web.serve_sac_dashboard import Handler
 
 
@@ -123,125 +122,22 @@ def test_snapshot_displays_current_and_reused_separately(tmp_path):
     assert d["evaluations"][0]["summary"]["success_rate"] is None
 
 
-def fixture_plan(tmp_path, monkeypatch):
-    monkeypatch.setattr(runner, "REPO", tmp_path)
-    preset = tmp_path / "outputs/preset"
-    source = tmp_path / "outputs/source"
-    checkpoint = tmp_path / "outputs/checkpoint"
-    manifest = tmp_path / "manifest.json"
-    write(source / "report.json", dict(status="COMPLETE", updates=1000, inherited_online_updates=0,
-          inherited_self_warmup=5000, new_transitions=1000,
-          scope="OWN_EARLY_MOVING_REFRESH_SAC_COMPARISON", early_moving_refresh={}))
-    for name in ("online-learner.msgpack", "replay.npz", "ticks.jsonl", "updates.jsonl",
-                 "initial-learner.msgpack", "initial-state-audit.json"):
-        (source / name).touch()
-    write(checkpoint / "manifest.json", {})
-    write(manifest, {})
-    write(preset / "decision.json", dict(scope="MANUAL_REFRESH_CONTINUATION", seed=0,
-          models={"candidate1000": str(source)}, cohorts={"candidate1000": []}, all_validation_pairs=[],
-          jobs=[dict(name="candidate-train10000", command=["DO_NOT_EXECUTE", "--checkpoint", str(checkpoint),
-                                                         "--manifest", str(manifest)])]))
-    return preset, tmp_path / "outputs/new_run"
 
 
-def test_plan_only_builds_allowlisted_commands_without_output(tmp_path, monkeypatch):
-    preset, output = fixture_plan(tmp_path, monkeypatch)
-    p = runner.build_plan(preset, output, "candidate", 1200, sys.executable)
-    assert not output.exists()
-    assert p["inherited_updates_per_arm"] == 1000
-    assert len(p["jobs"]) == 3
-    assert all(j["command"][0] == sys.executable for j in p["jobs"])
-    assert [Path(j["command"][1]).relative_to(runner.REPO).as_posix() for j in p["jobs"]] == [
-        'scripts/diagnostics/continue_sac_refresh_context.py',
-        'scripts/diagnostics/audit_sac_refresh_context_continuation.py',
-        'scripts/evaluation/evaluate_sac_short_updates.py',
-    ]
-    assert "DO_NOT_EXECUTE" not in str(p)
 
 
-@pytest.mark.parametrize("updates", [1000, 10001, -1])
-def test_budget_restrictions_preserved(tmp_path, monkeypatch, updates):
-    preset, output = fixture_plan(tmp_path, monkeypatch)
-    with pytest.raises(ValueError):
-        runner.build_plan(preset, output, "candidate", updates, sys.executable)
 
 
-def test_refuses_output_overwrite(tmp_path, monkeypatch):
-    preset, output = fixture_plan(tmp_path, monkeypatch)
-    output.mkdir()
-    with pytest.raises(ValueError):
-        runner.build_plan(preset, output, "candidate", 1200, sys.executable)
 
 
-def test_refuses_live_job_before_creating_run(tmp_path, monkeypatch):
-    (tmp_path / "outputs").mkdir()
-    monkeypatch.setattr(runner, "REPO", tmp_path)
-    monkeypatch.setattr(runner, "busy_runs", lambda _: ["existing_live_run"])
-    output = tmp_path / "outputs/new"
-    with pytest.raises(ValueError, match="existing_live_run"):
-        runner.execute(dict(output=str(output)))
-    assert not output.exists()
 
 
-def test_busy_detection_includes_live_child_with_dead_parent(tmp_path, monkeypatch):
-    write(tmp_path / "run/status.json", dict(pid=1, jobs=[dict(pid=2, name="train")]))
-    monkeypatch.setattr(runner, "live", lambda row: row.get("pid") == 2)
-    assert runner.busy_runs(tmp_path) == [str(tmp_path / "run") + " / train"]
 
 
-def test_failure_stops_pipeline_and_records_exit(tmp_path, monkeypatch):
-    (tmp_path / "outputs").mkdir()
-    monkeypatch.setattr(runner, "REPO", tmp_path)
-    monkeypatch.setattr(runner, "busy_runs", lambda _: [])
-    output = tmp_path / "outputs/new"
-    marker = tmp_path / "must_not_exist"
-    plan = dict(output=str(output), jobs=[dict(name="first", command=[sys.executable, "-c", "raise SystemExit(7)"]),
-        dict(name="second", command=[sys.executable, "-c", f"from pathlib import Path; Path({str(marker)!r}).touch()"] )])
-    with pytest.raises(RuntimeError, match="exit 7"):
-        runner.execute(plan)
-    status = data.read_json(output / "status.json")
-    assert status["status"] == "FAILED" and status["jobs"][0]["exit_code"] == 7
-    assert not marker.exists()
 
 
-def test_completed_process_is_pending_review_not_policy_success(tmp_path, monkeypatch):
-    (tmp_path / "outputs").mkdir()
-    monkeypatch.setattr(runner, "REPO", tmp_path)
-    monkeypatch.setattr(runner, "busy_runs", lambda _: [])
-    output = tmp_path / "outputs/new"
-    runner.execute(dict(output=str(output), jobs=[dict(name="noop", command=[sys.executable, "-c", "pass"])]))
-    assert data.read_json(output / "status.json")["status"] == "COMPLETE_PENDING_REVIEW"
 
 
-def test_terminal_stop_terminates_child_and_records_stopped(tmp_path):
-    (tmp_path / "outputs").mkdir()
-    output = tmp_path / "outputs/new"
-    code = "\n".join([
-        "from pathlib import Path", "import sys", "from scripts.training import sac_experiment as r",
-        f"r.REPO=Path({str(tmp_path)!r})", "r.busy_runs=lambda _: []",
-        f"plan=dict(output={str(output)!r}, jobs=[dict(name='wait',command=[sys.executable,'-c','import time; time.sleep(60)'])])",
-        "try: r.execute(plan)", "except KeyboardInterrupt: sys.exit(130)",
-    ])
-    process = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.DEVNULL,
-                               stderr=subprocess.PIPE, env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[2])})
-    try:
-        deadline = time.monotonic() + 8
-        job = None
-        while time.monotonic() < deadline:
-            jobs = data.read_json(output / "status.json").get("jobs", [])
-            if jobs and jobs[0].get("pid"):
-                job = jobs[0]
-                break
-            time.sleep(.03)
-        assert job is not None
-        process.send_signal(signal.SIGTERM)
-        assert process.wait(timeout=12) == 130
-        assert data.read_json(output / "status.json")["status"] == "STOPPED"
-        assert not runner.live(job)
-    finally:
-        if process.poll() is None:
-            process.kill()
-            process.wait()
 
 
 def test_http_is_read_only_and_restricts_files(tmp_path):

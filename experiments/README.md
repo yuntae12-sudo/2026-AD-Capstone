@@ -30,9 +30,9 @@ catalog 명령들은 모델을 로드하거나 학습·평가·서버를 시작�
 
 ## 현재 개발과 과거 소스 구분
 
-`catalog inventory`는 현재 인계/결합 추론 설정5개와 공통 명령16개를 먼저 보여준다.
+`catalog inventory`는 현재 인계/결합 추론 설정5개와 공통 명령12개를 먼저 보여준다.
 전체 설정·지원 도구는 `catalog inventory --all`, 현재 폴더에서 제거한 과거 전용
-진단 실행기22개의 기록과 복원 근거는 `catalog history`로 확인한다.
+퇴역한 실행기·구현·설정의 기록과 복원 근거는 `catalog history`로 확인한다.
 
 ```bash
 python -m scripts catalog verify-history sac-diagnostics-202611 --require-local
@@ -54,7 +54,7 @@ restore는 별도 새 폴더에 소스만 복원하며 실험을 실행하지 �
 | `integration1000-20261201` | 위 모델의 학습 당시 기록 | 학습용 설정 → 초기 모델 → learner/replay/manifest → report/plan |
 | `mapped1000-bootstrap` | 기존 loader가 확인하는 초기 Actor | mapped1000 모델·설정·결과와 그 초기 Actor/report |
 | `preppo-comparisons-not-adopted` | 별도 비교, 기본 미채택 | 비교 집계 → 실패 기록 → 보관 소스 4개와 실제 SHA |
-| `its-legacy` | 기존 ITS 4행동 PPO/Frenet/MPC | 유지 중인 설정과 복원 가능한 pickle. 그 설정으로 해당 pickle을 학습했다는 주장은 아님 |
+| `its-legacy` | 개발 종료한 ITS 4행동 PPO/Frenet/MPC | 당시 소스·설정은 `its-retirement-20261205`로 복원. 원본 pickle 보존. 학습 당시 소스 일치나 현재 실행 호환은 미검증 |
 
 [전체 연결과 해시](catalog.json), [전체 설정·지원 스크립트 목록](inventory.json).
 40개 artifact 항목에는 여러 기록에서 공유하는 파일도 포함된다. 40개 독립 파일/실험을
@@ -72,7 +72,7 @@ pending이라고 남아 있지만, 이후 `outputs/sac_preppo_20261202/summary.j
 - `EXPERIMENT_OPTION_REVIEW_REQUIRED`: 나머지 실험 설정 205개. 현재 후보에 없다는 이유로
   미사용·폐기·삭제 가능이라고 판단하지 않는다. 원본의 status/training_permitted는 선언값일 뿐
   이번 작업의 실행 허가가 아니다.
-- `SHARED_OR_LEGACY_CONFIGURATION`: 공통 계약·기존 ITS 등 설정 11개. 기존 경로를 보존한다.
+- `SHARED_OR_LEGACY_CONFIGURATION`: 공통 계약·데이터 등 설정. ITS 전용 YAML은 퇴역 기록으로 복원한다.
 - 스크립트는 공통 진입점14 / 호환 진입점0 / 진단 진입점87 / 기타 연구 진입점53 /
   helper58로 구분한다. `__main__` guard와 명시적인 진입점 목록에 기반한 탐색 분류이며,
   각각의 실행 안전성·독립 사용 가능성을 보증하지 않는다. 진단 폴더의 helper도 실제
@@ -81,9 +81,9 @@ pending이라고 남아 있지만, 이후 `outputs/sac_preppo_20261202/summary.j
   루트만221→73개로 줄었다. [151개 검토·이동표](../docs/architecture/scripts-root-moves-20261204.json)의
   참조 목록은 작업 시작 시점의 경로이며 현재 import/명령은 새 위치를 따른다.
 
-ITS는 `src/autonav/decision/ppo/its_merge`, `environment/its_merge`, `planning/frenet`,
-`control/mpc`로 구분돼 있다. `scripts/diagnostics`에는 기존 ITS와 Capstone SAC 진단이
-함께 있다. 2026-12-04 실행기·공용 코드 이동은
+ITS는 2026-12-05 사용자 결정에 따라 현재 개발 경로에서 제거했다.
+`historical.json`의 `its-retirement-20261205`는 제거한 구현·실행기·설정·전용 테스트의
+정확한 Git 경로/해시와 로컬 소스 보관본을 연결한다. 공용 기능과 모델·결과는 유지한다. 2026-12-04 실행기·공용 코드 이동은
 [정확한 이동표](../docs/architecture/framework-file-moves-20261204.json)를 따른다.
 reference 비교 옵션과 과거 실험 source hash는 보존한다. 루트 호환 명령은 종료했고 정식 하위 경로로 실행한다.
 

@@ -695,6 +695,1903 @@
       ],
       "scope": "DEVELOPMENT_SOURCE_NOT_CHECKPOINT_MIGRATION",
       "reason": "Canonical implementation retained; old CLI/import names retired after consumer migration. Git and local source states differ."
+    },
+    {
+      "id": "its-retirement-20261205",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "개발 종료한 ITS 4행동 PPO·Frenet·MPC와 전용 실행 경로",
+      "source_commit": "01788d6f7f9ec5960538d7f26a075d8914b7d3f8",
+      "snapshot": {
+        "path": "outputs/its_retirement_20261205/source-before.tar.gz",
+        "sha256": "b1cd97ca85ce9aa2f9a064495c59065b43bc5cc26088672063ad91537ff41bf1",
+        "storage": "local",
+        "description": "퇴역 직전 소스·설정·테스트. 과거 모델의 학습 당시 소스와 별도이며 원본 모델/데이터/결과는 보존."
+      },
+      "files": [
+        {
+          "path": "configs/downstream.yaml",
+          "git_path": "configs/downstream.yaml",
+          "sha256": "b7753443f2d1a2da2c86c2db4563b120f87c0705d8b3a3ffd8ed51bbc8200ee9",
+          "git_sha256": "b7753443f2d1a2da2c86c2db4563b120f87c0705d8b3a3ffd8ed51bbc8200ee9",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "configs/observation.yaml",
+          "git_path": "configs/observation.yaml",
+          "sha256": "d90c56462042b578dfa143eb143424523e34e0ab404b654a8c4b84747c7960bb",
+          "git_sha256": "d90c56462042b578dfa143eb143424523e34e0ab404b654a8c4b84747c7960bb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "configs/ppo/smoke.yaml",
+          "git_path": "configs/ppo/smoke.yaml",
+          "sha256": "4e711dabac19f4e3981fce9e4052085efc52c4b76c3f432c4e5aafb0620b536c",
+          "git_sha256": "4e711dabac19f4e3981fce9e4052085efc52c4b76c3f432c4e5aafb0620b536c",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "configs/ppo/train.yaml",
+          "git_path": "configs/ppo/train.yaml",
+          "sha256": "730f89c27a242b9dbc3c81b7a57bc7b9803dd7806a4016659ea4be69fb866726",
+          "git_sha256": "730f89c27a242b9dbc3c81b7a57bc7b9803dd7806a4016659ea4be69fb866726",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "configs/reward.yaml",
+          "git_path": "configs/reward.yaml",
+          "sha256": "c1eb3f07599467b4390fa455319218f00b2740c12eb514531de817eedf533c9d",
+          "git_sha256": "c1eb3f07599467b4390fa455319218f00b2740c12eb514531de817eedf533c9d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/dataset/revalidate_sac_manifest.py",
+          "git_path": "scripts/dataset/revalidate_sac_manifest.py",
+          "sha256": "ee64285cb11da2ad66c79970f32406844a6af8e87775ffde95e4d625c63b9794",
+          "git_sha256": "ee64285cb11da2ad66c79970f32406844a6af8e87775ffde95e4d625c63b9794",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/analyze_accel_rootcause.py",
+          "git_path": "scripts/diagnostics/analyze_accel_rootcause.py",
+          "sha256": "b4c765812df3c20f587eb6cfea5bd7d4360f2910abfea78110cde2939ce15038",
+          "git_sha256": "b4c765812df3c20f587eb6cfea5bd7d4360f2910abfea78110cde2939ce15038",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/analyze_planner_infeasible.py",
+          "git_path": "scripts/diagnostics/analyze_planner_infeasible.py",
+          "sha256": "20a6fd4dfe028ca6244d02b302e78c9741a6c95ba8a7a7d428b9ee3dca23a0da",
+          "git_sha256": "20a6fd4dfe028ca6244d02b302e78c9741a6c95ba8a7a7d428b9ee3dca23a0da",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/analyze_sac_failures.py",
+          "git_path": "scripts/diagnostics/analyze_sac_failures.py",
+          "sha256": "a5eee7878af60788e6e00a0e5f74d765776f5a4b17d1d63b3289e6e93d61ed50",
+          "git_sha256": "a5eee7878af60788e6e00a0e5f74d765776f5a4b17d1d63b3289e6e93d61ed50",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_early_moving_coverage.py",
+          "git_path": "scripts/diagnostics/audit_sac_early_moving_coverage.py",
+          "sha256": "321efe46822177ab25cc629a2e3a7da26d1aba23eaafd5d2e63e74c198773bd5",
+          "git_sha256": "321efe46822177ab25cc629a2e3a7da26d1aba23eaafd5d2e63e74c198773bd5",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_early_moving_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_early_moving_refresh.py",
+          "sha256": "63a6793956a9742da8409a36ff7f4ad2885c1ef2b01497ae8ba50d130bef4f52",
+          "git_sha256": "63a6793956a9742da8409a36ff7f4ad2885c1ef2b01497ae8ba50d130bef4f52",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_early_moving_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_early_moving_replay.py",
+          "sha256": "4e2f901de668b05ec1b7566024162a0d6a1e3293e96b1884ca9bfd90b5f93b50",
+          "git_sha256": "4e2f901de668b05ec1b7566024162a0d6a1e3293e96b1884ca9bfd90b5f93b50",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_provider_protected_coverage.py",
+          "git_path": "scripts/diagnostics/audit_sac_provider_protected_coverage.py",
+          "sha256": "3ead830a3eb1024dadd165f5d1e8e3816d8a02115547aec2b01d5ad2c13d0595",
+          "git_sha256": "3ead830a3eb1024dadd165f5d1e8e3816d8a02115547aec2b01d5ad2c13d0595",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_provider_protected_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_provider_protected_refresh.py",
+          "sha256": "0bb485ee389e27e0dd752f874657b1a40aafe8c132da9623fe7241906fe4d141",
+          "git_sha256": "0bb485ee389e27e0dd752f874657b1a40aafe8c132da9623fe7241906fe4d141",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_provider_protected_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_provider_protected_replay.py",
+          "sha256": "f1bf7fc13e77b46ef6b6a9d5dfbc216a8ecdfdd00c075486578d5b236c33ffbc",
+          "git_sha256": "f1bf7fc13e77b46ef6b6a9d5dfbc216a8ecdfdd00c075486578d5b236c33ffbc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_refresh_context_continuation.py",
+          "git_path": "scripts/diagnostics/audit_sac_refresh_context_continuation.py",
+          "sha256": "f3536d0e5154ed72deff6ca9f95f27dae3160fe641ff8b909bc101d74fce5fd2",
+          "git_sha256": "f3536d0e5154ed72deff6ca9f95f27dae3160fe641ff8b909bc101d74fce5fd2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_refresh_context_coverage.py",
+          "git_path": "scripts/diagnostics/audit_sac_refresh_context_coverage.py",
+          "sha256": "9e5bbd9241e570edaa3a842d172bfb2d6992a31eef5ddb5a3dbda1497c0fe9e8",
+          "git_sha256": "9e5bbd9241e570edaa3a842d172bfb2d6992a31eef5ddb5a3dbda1497c0fe9e8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_refresh_context_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_refresh_context_replay.py",
+          "sha256": "bdfb4b1634cd40b7df4bdd8be7a44b6cce819819d75e59c56496c8190993d415",
+          "git_sha256": "bdfb4b1634cd40b7df4bdd8be7a44b6cce819819d75e59c56496c8190993d415",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_refresh_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_refresh_replay.py",
+          "sha256": "e75266f9dd87deb69290d350208abc88c8f64fdb9941a83ab8057b45cbb89ecc",
+          "git_sha256": "e75266f9dd87deb69290d350208abc88c8f64fdb9941a83ab8057b45cbb89ecc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_rejection_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_rejection_refresh.py",
+          "sha256": "ac441856ec05cc9df59a016070516dc683d7502e20af38d93de8b34cc8deea3f",
+          "git_sha256": "ac441856ec05cc9df59a016070516dc683d7502e20af38d93de8b34cc8deea3f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_rejection_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_rejection_replay.py",
+          "sha256": "ee5248661e4a38259d17e0f9b9b1f2499e39d79d5c07a72056c4b28ff37c09fc",
+          "git_sha256": "ee5248661e4a38259d17e0f9b9b1f2499e39d79d5c07a72056c4b28ff37c09fc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_replay_coverage.py",
+          "git_path": "scripts/diagnostics/audit_sac_replay_coverage.py",
+          "sha256": "4cb8ba8fa3f83c12740e4e50320d81a3f2ae831d5165ae3c8611ee37a46c99e3",
+          "git_sha256": "4cb8ba8fa3f83c12740e4e50320d81a3f2ae831d5165ae3c8611ee37a46c99e3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_stratified_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_stratified_refresh.py",
+          "sha256": "909edf6e08518ea11da3d10627cc2cb6fa5f9f2266f77067810ec8a69ce9a3a4",
+          "git_sha256": "909edf6e08518ea11da3d10627cc2cb6fa5f9f2266f77067810ec8a69ce9a3a4",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_stratified_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_stratified_replay.py",
+          "sha256": "8b06a3d677e9c2a3f8d8955e80a19316c6fd06d8b180941c724b6e7efa978881",
+          "git_sha256": "8b06a3d677e9c2a3f8d8955e80a19316c6fd06d8b180941c724b6e7efa978881",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_successor_coverage.py",
+          "git_path": "scripts/diagnostics/audit_sac_successor_coverage.py",
+          "sha256": "b0940be09f7161972bc4feb3d530b5c9ead657de1f03b841373076544ef004c2",
+          "git_sha256": "b0940be09f7161972bc4feb3d530b5c9ead657de1f03b841373076544ef004c2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_successor_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_successor_refresh.py",
+          "sha256": "71451980177e1c962c0c5ae0d27fe669a6c7a8c818ec53ef85cf9a0f4bba0823",
+          "git_sha256": "71451980177e1c962c0c5ae0d27fe669a6c7a8c818ec53ef85cf9a0f4bba0823",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_successor_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_successor_replay.py",
+          "sha256": "9a0e973ead3f405ee6502290f094a7b4fa598c738294506b21a51baa9ae49d22",
+          "git_sha256": "9a0e973ead3f405ee6502290f094a7b4fa598c738294506b21a51baa9ae49d22",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_terminal_continuation.py",
+          "git_path": "scripts/diagnostics/audit_sac_terminal_continuation.py",
+          "sha256": "06bde6f1fd9d154b6ff8c0583f91bddf440c1af8a81232189ea58074ee76a604",
+          "git_sha256": "06bde6f1fd9d154b6ff8c0583f91bddf440c1af8a81232189ea58074ee76a604",
+          "reason": "과거 종료 유지 실험 드라이버의 현재 파일 해시를 요구하는 전용 audit. 드라이버와 함께 복원."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_terminal_refresh.py",
+          "git_path": "scripts/diagnostics/audit_sac_terminal_refresh.py",
+          "sha256": "8e935cc723d4efd4fcf19cd079c718f02249c100a4de9c3194f8ba1ac19e0781",
+          "git_sha256": "8e935cc723d4efd4fcf19cd079c718f02249c100a4de9c3194f8ba1ac19e0781",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/continue_sac_fixed_policy_critic.py",
+          "git_path": "scripts/diagnostics/continue_sac_fixed_policy_critic.py",
+          "sha256": "dc23ccf1266b6db860c38da870b183d7840f7c0cb18207407aa9543d5ccdab5e",
+          "git_sha256": "dc23ccf1266b6db860c38da870b183d7840f7c0cb18207407aa9543d5ccdab5e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/continue_sac_refresh_context.py",
+          "git_path": "scripts/diagnostics/continue_sac_refresh_context.py",
+          "sha256": "d96139e40c29120c8e0ec14e39424f2ede96e67e1ab0fa0fd6b12d96f43d1996",
+          "git_sha256": "d96139e40c29120c8e0ec14e39424f2ede96e67e1ab0fa0fd6b12d96f43d1996",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/continue_sac_terminal_retention.py",
+          "git_path": "scripts/diagnostics/continue_sac_terminal_retention.py",
+          "sha256": "d5c355698cc8d2a40395818c6becabed1752201f298686359cee40e675367ba9",
+          "git_sha256": "d5c355698cc8d2a40395818c6becabed1752201f298686359cee40e675367ba9",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/curvature_causality.py",
+          "git_path": "scripts/diagnostics/curvature_causality.py",
+          "sha256": "1fa42686f968404b490f6480feb429b954d8585dabed9d3e8f5b83ee82466c2e",
+          "git_sha256": "1fa42686f968404b490f6480feb429b954d8585dabed9d3e8f5b83ee82466c2e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_bellman_trace.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_bellman_trace.py",
+          "sha256": "1e34cc20f935a4369a66cbd115fc2e07505fc9b05da2b98dfb82f928d6757751",
+          "git_sha256": "1e34cc20f935a4369a66cbd115fc2e07505fc9b05da2b98dfb82f928d6757751",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_branch_q.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_branch_q.py",
+          "sha256": "b03e14d86b3a2e5bf733e8837f80655ad55eb9dce03aff0c58fa0e4978050cc8",
+          "git_sha256": "b03e14d86b3a2e5bf733e8837f80655ad55eb9dce03aff0c58fa0e4978050cc8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_critic_generalization.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_critic_generalization.py",
+          "sha256": "f56f685ee579011833c61146c87a67238517e291e7dfebad941f212a5ad40022",
+          "git_sha256": "f56f685ee579011833c61146c87a67238517e291e7dfebad941f212a5ad40022",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_early_moving_branch_q.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_early_moving_branch_q.py",
+          "sha256": "640aeb50a01e4602eb1abcdda0087047537de9db18f225c702e5feea79c9c46b",
+          "git_sha256": "640aeb50a01e4602eb1abcdda0087047537de9db18f225c702e5feea79c9c46b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_early_moving_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_early_moving_refresh.py",
+          "sha256": "10f1f15441db01dc2f8c587fa1f71c0d535d9c2084b4c93e9c59fe092279fc8d",
+          "git_sha256": "10f1f15441db01dc2f8c587fa1f71c0d535d9c2084b4c93e9c59fe092279fc8d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_early_moving_soft_returns.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_early_moving_soft_returns.py",
+          "sha256": "5fbcc721e77fc1c0c8a1a87261634b280a2467a4f16ca88f5ac18b08e92033d5",
+          "git_sha256": "5fbcc721e77fc1c0c8a1a87261634b280a2467a4f16ca88f5ac18b08e92033d5",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_fixed_policy_critic.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_fixed_policy_critic.py",
+          "sha256": "53c85840b5b43b613692398cbad3d79c6a09039974c35d3a39e8883970ca21d2",
+          "git_sha256": "53c85840b5b43b613692398cbad3d79c6a09039974c35d3a39e8883970ca21d2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_goal_retention.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_goal_retention.py",
+          "sha256": "697bd1a4c4c6e71ccba4509611e6c3ae8a92aa52ad5a6029886026996af2c63a",
+          "git_sha256": "697bd1a4c4c6e71ccba4509611e6c3ae8a92aa52ad5a6029886026996af2c63a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_online_updates.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_online_updates.py",
+          "sha256": "5a659e721c62d1f8fa4eea465fa6d57e2ed66f7a12e3ddf32a06164352a4cac3",
+          "git_sha256": "5a659e721c62d1f8fa4eea465fa6d57e2ed66f7a12e3ddf32a06164352a4cac3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_provider_protected_branch_q.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_provider_protected_branch_q.py",
+          "sha256": "69926c96edc15889a292b3da7f79fc909d5e00a04d902952c7879363e915fb31",
+          "git_sha256": "69926c96edc15889a292b3da7f79fc909d5e00a04d902952c7879363e915fb31",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_provider_protected_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_provider_protected_refresh.py",
+          "sha256": "c00cdcc7757b037e9ecd9fbddeb4fce7d8d85fefcdb0ad0f384f247d80b4379a",
+          "git_sha256": "c00cdcc7757b037e9ecd9fbddeb4fce7d8d85fefcdb0ad0f384f247d80b4379a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_provider_protected_soft_returns.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_provider_protected_soft_returns.py",
+          "sha256": "8e4db5d4119694b9af45403bfaa7a8f63650af83e5faa5f9b76c0a947d5032dd",
+          "git_sha256": "8e4db5d4119694b9af45403bfaa7a8f63650af83e5faa5f9b76c0a947d5032dd",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_q_values.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_q_values.py",
+          "sha256": "20273e49e6acf234b597fbba6c74a689c7d8460792d1bd54a578dfa126d85ad2",
+          "git_sha256": "20273e49e6acf234b597fbba6c74a689c7d8460792d1bd54a578dfa126d85ad2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_q_warmup.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_q_warmup.py",
+          "sha256": "3f95298c9404907cdceb04b17a6d21cff2b0783eb4ef49e80a75e9aba2a6217f",
+          "git_sha256": "3f95298c9404907cdceb04b17a6d21cff2b0783eb4ef49e80a75e9aba2a6217f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_refresh_context_branch_q.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_refresh_context_branch_q.py",
+          "sha256": "c12eb642a3e4963c5ec7eb1bb2d0fb304f90725730630648e48556211383b406",
+          "git_sha256": "c12eb642a3e4963c5ec7eb1bb2d0fb304f90725730630648e48556211383b406",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_refresh_context_soft_returns.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_refresh_context_soft_returns.py",
+          "sha256": "7722e8c3003912a5c20b7e7554aa2faf0d8860a74cf7ab89021947de74713953",
+          "git_sha256": "7722e8c3003912a5c20b7e7554aa2faf0d8860a74cf7ab89021947de74713953",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_rejection_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_rejection_refresh.py",
+          "sha256": "e7c58978d6c7cf3d2fd4b7c7095e7815d6b1fcd880af3df48af1ce2231bb398b",
+          "git_sha256": "e7c58978d6c7cf3d2fd4b7c7095e7815d6b1fcd880af3df48af1ce2231bb398b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_replanning.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_replanning.py",
+          "sha256": "fee2f2c292f4c454dc3d593a78e326c3bdb224d0df5a1e20cc42995e799075c5",
+          "git_sha256": "fee2f2c292f4c454dc3d593a78e326c3bdb224d0df5a1e20cc42995e799075c5",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_soft_returns.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_soft_returns.py",
+          "sha256": "d6ec03692c0900f492f70b43edb0c2812993d4db7a1d1e797b6f706be49f5d3b",
+          "git_sha256": "d6ec03692c0900f492f70b43edb0c2812993d4db7a1d1e797b6f706be49f5d3b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_stratified_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_stratified_refresh.py",
+          "sha256": "392ed0d04056cb4b01da1a5e26238ab5773703e2eaa8e04424794526113906ac",
+          "git_sha256": "392ed0d04056cb4b01da1a5e26238ab5773703e2eaa8e04424794526113906ac",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_successor_branch_q.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_successor_branch_q.py",
+          "sha256": "b9955b16df6809f0fca5426d970bdcb13c8b9a24b84f1e5ce80c186876a8a567",
+          "git_sha256": "b9955b16df6809f0fca5426d970bdcb13c8b9a24b84f1e5ce80c186876a8a567",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_successor_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_successor_refresh.py",
+          "sha256": "2418c912af01b19c25b8b3611ae5cbdf5d3dceb9ff3edde215018909a04c5516",
+          "git_sha256": "2418c912af01b19c25b8b3611ae5cbdf5d3dceb9ff3edde215018909a04c5516",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_successor_soft_returns.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_successor_soft_returns.py",
+          "sha256": "38e2c3f097b4c44211037ce280cd48a36b26753e0691f2ecb769188497e3ad7d",
+          "git_sha256": "38e2c3f097b4c44211037ce280cd48a36b26753e0691f2ecb769188497e3ad7d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_td_direction.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_td_direction.py",
+          "sha256": "635b6b28b468e7d98cde76c6823c5021c22b9fc798d4e74c8b8fc458880065e8",
+          "git_sha256": "635b6b28b468e7d98cde76c6823c5021c22b9fc798d4e74c8b8fc458880065e8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_terminal_refresh.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_terminal_refresh.py",
+          "sha256": "f960167db1c41779ff58f0d3de8d7c2785c9de109ae40b0e6bd3816d339809d6",
+          "git_sha256": "f960167db1c41779ff58f0d3de8d7c2785c9de109ae40b0e6bd3816d339809d6",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_terminal_retention.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_terminal_retention.py",
+          "sha256": "8a7e31381a058535a7542aa5c2019ea26f09d618829a96f15cbe83ec159df9af",
+          "git_sha256": "8a7e31381a058535a7542aa5c2019ea26f09d618829a96f15cbe83ec159df9af",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/fork_sac_warmup.py",
+          "git_path": "scripts/diagnostics/fork_sac_warmup.py",
+          "sha256": "7933e2f5d1a055d59bc5fb54249411809942e487de96a8a06778024be13a7bdf",
+          "git_sha256": "7933e2f5d1a055d59bc5fb54249411809942e487de96a8a06778024be13a7bdf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/reconstruct_sac_diagnostic_replay.py",
+          "git_path": "scripts/diagnostics/reconstruct_sac_diagnostic_replay.py",
+          "sha256": "b0cc8a1c7c1d710cdfacd0a76d1ce4c25bdb6c250fddeb584f9e3ca5479a2536",
+          "git_sha256": "b0cc8a1c7c1d710cdfacd0a76d1ce4c25bdb6c250fddeb584f9e3ca5479a2536",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/replay_sac_failures.py",
+          "git_path": "scripts/diagnostics/replay_sac_failures.py",
+          "sha256": "7809affdaa9e1ed60fae3bfeaa270e7ea9b12a2e1486e51fd4224e781d64f90a",
+          "git_sha256": "7809affdaa9e1ed60fae3bfeaa270e7ea9b12a2e1486e51fd4224e781d64f90a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/run_sac_initialization_trial.py",
+          "git_path": "scripts/diagnostics/run_sac_initialization_trial.py",
+          "sha256": "f963ab2e35bbdb7c2eb81846d883d597fb90e8f415a5515b072435ee74304a66",
+          "git_sha256": "f963ab2e35bbdb7c2eb81846d883d597fb90e8f415a5515b072435ee74304a66",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_collection_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_collection_diagnostic_audit.py",
+          "sha256": "a8d5f9c5a402c4e5c8bfd7d8e7f314765ff54fc3fff1c2e12c2dfa7902995214",
+          "git_sha256": "a8d5f9c5a402c4e5c8bfd7d8e7f314765ff54fc3fff1c2e12c2dfa7902995214",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_early_moving_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_early_moving_diagnostic_audit.py",
+          "sha256": "8cdec308a26363f2c1fab8b559adf378efe1e31caf49e096ccfa7d0e0d49df0f",
+          "git_sha256": "8cdec308a26363f2c1fab8b559adf378efe1e31caf49e096ccfa7d0e0d49df0f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_early_moving_refresh.py",
+          "git_path": "scripts/diagnostics/sac_early_moving_refresh.py",
+          "sha256": "b12627aa473e9c6dddb43898b008efd89bf6b9c781f9d794ff96f32dce1f8797",
+          "git_sha256": "b12627aa473e9c6dddb43898b008efd89bf6b9c781f9d794ff96f32dce1f8797",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_branches.py",
+          "git_path": "scripts/diagnostics/sac_failure_branches.py",
+          "sha256": "c8fdfab6872908e1b0507cb8e4cecf7d58b5938721013f6281b0e80b8fc99234",
+          "git_sha256": "c8fdfab6872908e1b0507cb8e4cecf7d58b5938721013f6281b0e80b8fc99234",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_complete_path.py",
+          "git_path": "scripts/diagnostics/sac_failure_complete_path.py",
+          "sha256": "898aef4bb17c3367a614d9b8267b5caebe2f2c419385496991f853c8d6cabebb",
+          "git_sha256": "898aef4bb17c3367a614d9b8267b5caebe2f2c419385496991f853c8d6cabebb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_quota_extension.py",
+          "git_path": "scripts/diagnostics/sac_failure_quota_extension.py",
+          "sha256": "2ffc87186affd23d692eda93d3bc153448d0bce1059dc88e6913f4feece18d80",
+          "git_sha256": "2ffc87186affd23d692eda93d3bc153448d0bce1059dc88e6913f4feece18d80",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_rollout_budget.py",
+          "git_path": "scripts/diagnostics/sac_failure_rollout_budget.py",
+          "sha256": "2c18e6562dc1f5d8bb38ef7e7399eead74c123429e6fa1afd7063123a1664420",
+          "git_sha256": "2c18e6562dc1f5d8bb38ef7e7399eead74c123429e6fa1afd7063123a1664420",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_rollouts.py",
+          "git_path": "scripts/diagnostics/sac_failure_rollouts.py",
+          "sha256": "650e22f8f6968cdd8b3b9e34db01e6fa18420facad3353e835a1d5a287ab8701",
+          "git_sha256": "650e22f8f6968cdd8b3b9e34db01e6fa18420facad3353e835a1d5a287ab8701",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_five_behavior.py",
+          "git_path": "scripts/diagnostics/sac_five_behavior.py",
+          "sha256": "c736ea887430d8872ed1686a8bc2460aa199f46e40668e6bd4aea30ea1615f58",
+          "git_sha256": "c736ea887430d8872ed1686a8bc2460aa199f46e40668e6bd4aea30ea1615f58",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_provider_protected_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_provider_protected_diagnostic_audit.py",
+          "sha256": "d0a97459739e824424ffc3c4ee4af497a5a5ec3e770769cb3d5cd66c9e240438",
+          "git_sha256": "d0a97459739e824424ffc3c4ee4af497a5a5ec3e770769cb3d5cd66c9e240438",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_provider_protected_refresh.py",
+          "git_path": "scripts/diagnostics/sac_provider_protected_refresh.py",
+          "sha256": "bba8f4bfce7117ff0963a53d067f984664cf21ed13085f69d10d8e0d8e03446a",
+          "git_sha256": "bba8f4bfce7117ff0963a53d067f984664cf21ed13085f69d10d8e0d8e03446a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_refresh_context_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_refresh_context_diagnostic_audit.py",
+          "sha256": "86470552d634a8b980ea92e165107b7dc2d7434bef2f98fa63a088187196c228",
+          "git_sha256": "86470552d634a8b980ea92e165107b7dc2d7434bef2f98fa63a088187196c228",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_refresh_context_provenance.py",
+          "git_path": "scripts/diagnostics/sac_refresh_context_provenance.py",
+          "sha256": "48cd6429a03384f0c38a8bc4e4f05b63fbb142b7c238482a5452c50b2e668501",
+          "git_sha256": "48cd6429a03384f0c38a8bc4e4f05b63fbb142b7c238482a5452c50b2e668501",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_refresh_context_restore.py",
+          "git_path": "scripts/diagnostics/sac_refresh_context_restore.py",
+          "sha256": "c0a6ed17d252076dd037e3e1e7211b31114f4494eb39ed8a101c7990dd0c8c40",
+          "git_sha256": "c0a6ed17d252076dd037e3e1e7211b31114f4494eb39ed8a101c7990dd0c8c40",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_rejection_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_rejection_diagnostic_audit.py",
+          "sha256": "1afa5567895584889dfe3621ab84b87fc1d6eb0b6384cca83b8d30bb6bd470c2",
+          "git_sha256": "1afa5567895584889dfe3621ab84b87fc1d6eb0b6384cca83b8d30bb6bd470c2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_rejection_refresh.py",
+          "git_path": "scripts/diagnostics/sac_rejection_refresh.py",
+          "sha256": "007008cd7a0890a806aad266924c5d5489ff9f7660ec8b8b24b8c862c6f06c97",
+          "git_sha256": "007008cd7a0890a806aad266924c5d5489ff9f7660ec8b8b24b8c862c6f06c97",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_stratified_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_stratified_diagnostic_audit.py",
+          "sha256": "2048f874a52a60c44c75c34b0b552c2bda9081a47b6c779bd0d0707e9975a980",
+          "git_sha256": "2048f874a52a60c44c75c34b0b552c2bda9081a47b6c779bd0d0707e9975a980",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_stratified_refresh.py",
+          "git_path": "scripts/diagnostics/sac_stratified_refresh.py",
+          "sha256": "fdc6470bac7c5d490dbd8c55139f090fbe5d1662b9c47569b080b8548f593a0e",
+          "git_sha256": "fdc6470bac7c5d490dbd8c55139f090fbe5d1662b9c47569b080b8548f593a0e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_successor_diagnostic_audit.py",
+          "git_path": "scripts/diagnostics/sac_successor_diagnostic_audit.py",
+          "sha256": "95df8365eb0ad34182c34a0d1f47e9cb82ab7a41fe422e01e56a4c5cdf09c612",
+          "git_sha256": "95df8365eb0ad34182c34a0d1f47e9cb82ab7a41fe422e01e56a4c5cdf09c612",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_successor_refresh.py",
+          "git_path": "scripts/diagnostics/sac_successor_refresh.py",
+          "sha256": "6b5cb6b6afcfe809bbd1a9380492796eb6d94ced3cfc2417026564d42379781b",
+          "git_sha256": "6b5cb6b6afcfe809bbd1a9380492796eb6d94ced3cfc2417026564d42379781b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/sac_terminal_refresh.py",
+          "git_path": "scripts/diagnostics/sac_terminal_refresh.py",
+          "sha256": "44b0d56b3726a41c9a5a3b3be6bbe751148c8c2e85dcb5316d3c3f9ea399d480",
+          "git_sha256": "44b0d56b3726a41c9a5a3b3be6bbe751148c8c2e85dcb5316d3c3f9ea399d480",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_early_moving_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_early_moving_execution.py",
+          "sha256": "8819a14542dc371dd96191710a852ed45b77fcf037c53c72582255d4f07de1bf",
+          "git_sha256": "8819a14542dc371dd96191710a852ed45b77fcf037c53c72582255d4f07de1bf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_provider_protected_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_provider_protected_execution.py",
+          "sha256": "430952968530190bcc9b12deb5a85847b0e02c7f0750b2fe0af088caf1ca79c8",
+          "git_sha256": "430952968530190bcc9b12deb5a85847b0e02c7f0750b2fe0af088caf1ca79c8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_rejection_refresh_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_rejection_refresh_execution.py",
+          "sha256": "7ce61ec936626a38a8c7f630e7848f4809c1d217fb71eba938b9f95c9c8e61a9",
+          "git_sha256": "7ce61ec936626a38a8c7f630e7848f4809c1d217fb71eba938b9f95c9c8e61a9",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_stratified_refresh_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_stratified_refresh_execution.py",
+          "sha256": "cccf266a3b197153ffac71ad5e12114259a9b429e108c192f5f1850dbe0593eb",
+          "git_sha256": "cccf266a3b197153ffac71ad5e12114259a9b429e108c192f5f1850dbe0593eb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_successor_refresh_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_successor_refresh_execution.py",
+          "sha256": "ec3ec1b9a44c1582d1775240e99f1a944c889c4d4fd8614328980580b10a5fb3",
+          "git_sha256": "ec3ec1b9a44c1582d1775240e99f1a944c889c4d4fd8614328980580b10a5fb3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/diagnostics/verify_sac_terminal_refresh_execution.py",
+          "git_path": "scripts/diagnostics/verify_sac_terminal_refresh_execution.py",
+          "sha256": "cd5f5d131cb46832f50deaaee87bf1a0122c48dd89ea700916d56ef85e645ebc",
+          "git_sha256": "cd5f5d131cb46832f50deaaee87bf1a0122c48dd89ea700916d56ef85e645ebc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/evaluate_checkpoint_progression.py",
+          "git_path": "scripts/evaluation/evaluate_checkpoint_progression.py",
+          "sha256": "b50abedeb841bff48e0c27d2409c7a411ae104017780f4b7c6526ca9ecc2c929",
+          "git_sha256": "b50abedeb841bff48e0c27d2409c7a411ae104017780f4b7c6526ca9ecc2c929",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/evaluate_frozen_validation.py",
+          "git_path": "scripts/evaluation/evaluate_frozen_validation.py",
+          "sha256": "ce5aab9af552d883fd66c24d4927f086ea9aaf0a23b87e1b7912d4588b6f99f7",
+          "git_sha256": "ce5aab9af552d883fd66c24d4927f086ea9aaf0a23b87e1b7912d4588b6f99f7",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/evaluate_sac_fan_recovery.py",
+          "git_path": "scripts/evaluation/evaluate_sac_fan_recovery.py",
+          "sha256": "581c79cc0bf4706bd0d802194645543634eba5b2979ee9ab60e8100da4917dfb",
+          "git_sha256": "581c79cc0bf4706bd0d802194645543634eba5b2979ee9ab60e8100da4917dfb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/evaluate_sac_models.py",
+          "git_path": "scripts/evaluation/evaluate_sac_models.py",
+          "sha256": "f1f874cb8be416ee510ffa48bb3532996ce8251ff9979634cefcc4589e68bd3b",
+          "git_sha256": "f1f874cb8be416ee510ffa48bb3532996ce8251ff9979634cefcc4589e68bd3b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/evaluate_sac_short_updates.py",
+          "git_path": "scripts/evaluation/evaluate_sac_short_updates.py",
+          "sha256": "c5624acf2a84e2e2a07955491d01b6f26face317c4b2626122d1cb4213c82e7c",
+          "git_sha256": "c5624acf2a84e2e2a07955491d01b6f26face317c4b2626122d1cb4213c82e7c",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/revalidate_sac_evidence.py",
+          "git_path": "scripts/evaluation/revalidate_sac_evidence.py",
+          "sha256": "5f1f5caa8c315f3cd5d63fca574999ce2cb45a532aad7f0f62f9cef8a0bff877",
+          "git_sha256": "5f1f5caa8c315f3cd5d63fca574999ce2cb45a532aad7f0f62f9cef8a0bff877",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/validate_sac_bc.py",
+          "git_path": "scripts/evaluation/validate_sac_bc.py",
+          "sha256": "21c66ea7e3aae2547ba83d03a6520fd9cc567db3e19a81c065f7f0e0343ae192",
+          "git_sha256": "21c66ea7e3aae2547ba83d03a6520fd9cc567db3e19a81c065f7f0e0343ae192",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/evaluation/validate_sac_exploration.py",
+          "git_path": "scripts/evaluation/validate_sac_exploration.py",
+          "sha256": "97c96ca59f4ef70f3659362d1eae9a74156eb137aa3736c0d289a58d67f7a968",
+          "git_sha256": "97c96ca59f4ef70f3659362d1eae9a74156eb137aa3736c0d289a58d67f7a968",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/fig01_dataset_scenario.py",
+          "git_path": "scripts/figures/capstone_midterm/fig01_dataset_scenario.py",
+          "sha256": "a2ff8d7628b20bec754496e8b393d97c66b3d92a89e5879256a6bae1f1a50b03",
+          "git_sha256": "a2ff8d7628b20bec754496e8b393d97c66b3d92a89e5879256a6bae1f1a50b03",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/fig02_rule_based_baseline.py",
+          "git_path": "scripts/figures/capstone_midterm/fig02_rule_based_baseline.py",
+          "sha256": "becc6cc1f8081f2cf5530c0bc33a99999cc278743e1514cbd245b9a04e5170c7",
+          "git_sha256": "becc6cc1f8081f2cf5530c0bc33a99999cc278743e1514cbd245b9a04e5170c7",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/fig04_evaluation_framework.py",
+          "git_path": "scripts/figures/capstone_midterm/fig04_evaluation_framework.py",
+          "sha256": "ab74294bcaf3cceb41b5432d22b15c507391919fe8e21fdae04d58bb3d7818e7",
+          "git_sha256": "ab74294bcaf3cceb41b5432d22b15c507391919fe8e21fdae04d58bb3d7818e7",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/fig_merge_topview_front_rear_gap.py",
+          "git_path": "scripts/figures/capstone_midterm/fig_merge_topview_front_rear_gap.py",
+          "sha256": "d5e7ce6d1e1cc9b0af956e149d762c7faba690cc1aa1eac522008e1dccbe3d5f",
+          "git_sha256": "d5e7ce6d1e1cc9b0af956e149d762c7faba690cc1aa1eac522008e1dccbe3d5f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/generate_all.py",
+          "git_path": "scripts/figures/capstone_midterm/generate_all.py",
+          "sha256": "d1293a85ee65b884631bf9a8d1c885c614f712542745d80f64785d3945e7cc18",
+          "git_sha256": "d1293a85ee65b884631bf9a8d1c885c614f712542745d80f64785d3945e7cc18",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/pure_sac_protocol.py",
+          "git_path": "scripts/training/pure_sac_protocol.py",
+          "sha256": "d14a8adcfdc98632367d37f864b74b228f7ed5a4f9d3b35c92ea1fd5c05fee08",
+          "git_sha256": "d14a8adcfdc98632367d37f864b74b228f7ed5a4f9d3b35c92ea1fd5c05fee08",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/run_pure_sac_experiment.py",
+          "git_path": "scripts/training/run_pure_sac_experiment.py",
+          "sha256": "49b57ead8d8a13df7a49a0394ee7aa3a601679fc32a85f96941f52e473d14edc",
+          "git_sha256": "49b57ead8d8a13df7a49a0394ee7aa3a601679fc32a85f96941f52e473d14edc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/run_sac_full_experiment.py",
+          "git_path": "scripts/training/run_sac_full_experiment.py",
+          "sha256": "5822016bd39e5d0aa54d7ad02de39c0aaea533c6fba23ccfb102273315d45a78",
+          "git_sha256": "5822016bd39e5d0aa54d7ad02de39c0aaea533c6fba23ccfb102273315d45a78",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/run_sac_online.py",
+          "git_path": "scripts/training/run_sac_online.py",
+          "sha256": "06c1b1ce4af6b30dd56414a4507890e38096d5e9ffe5d6cc2aa55def7a231b10",
+          "git_sha256": "06c1b1ce4af6b30dd56414a4507890e38096d5e9ffe5d6cc2aa55def7a231b10",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/run_sac_pipeline.py",
+          "git_path": "scripts/training/run_sac_pipeline.py",
+          "sha256": "1033e7eb6e51abf1cc37e62ec633b8a272e3c24467708216c1f2bc2f7cbf5962",
+          "git_sha256": "1033e7eb6e51abf1cc37e62ec633b8a272e3c24467708216c1f2bc2f7cbf5962",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/run_sac_pretraining_job.py",
+          "git_path": "scripts/training/run_sac_pretraining_job.py",
+          "sha256": "3fe143aa7c577217bfcfbf76d1cdae2a9b180ac35fea94a2d2e5071503240a69",
+          "git_sha256": "3fe143aa7c577217bfcfbf76d1cdae2a9b180ac35fea94a2d2e5071503240a69",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/sac_experiment.py",
+          "git_path": "scripts/training/sac_experiment.py",
+          "sha256": "bb9fd39ee57717ce5a7063fc7a4b07b944336914a3d9f2723224ea49d850463f",
+          "git_sha256": "bb9fd39ee57717ce5a7063fc7a4b07b944336914a3d9f2723224ea49d850463f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/sac_experiment_runtime.py",
+          "git_path": "scripts/training/sac_experiment_runtime.py",
+          "sha256": "1cb1f001560909c9c27c2e2ffb580728a6bfb943c0f438656eb5526fe95b97e0",
+          "git_sha256": "1cb1f001560909c9c27c2e2ffb580728a6bfb943c0f438656eb5526fe95b97e0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/smoke_ppo.py",
+          "git_path": "scripts/training/smoke_ppo.py",
+          "sha256": "f02dcce4d20be4c0c606a9dff9a9d37229d472807abdb8971d8c988243d9c9e6",
+          "git_sha256": "f02dcce4d20be4c0c606a9dff9a9d37229d472807abdb8971d8c988243d9c9e6",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/train_ppo.py",
+          "git_path": "scripts/training/train_ppo.py",
+          "sha256": "6b44aa9471fda70685142abd846639bf7a7558ba800a2f0fd0c269bfa24a8e7c",
+          "git_sha256": "6b44aa9471fda70685142abd846639bf7a7558ba800a2f0fd0c269bfa24a8e7c",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/training/train_sac_hybrid_pilot.py",
+          "git_path": "scripts/training/train_sac_hybrid_pilot.py",
+          "sha256": "22291f0706eb90079c311b0add95d6709f5ba66778678945a345b62fdd257648",
+          "git_sha256": "22291f0706eb90079c311b0add95d6709f5ba66778678945a345b62fdd257648",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/visualization/visualize_ppo.py",
+          "git_path": "scripts/visualization/visualize_ppo.py",
+          "sha256": "9e06eff8460374f81a164b43bad4f414f615d863c8246165e96fce2b1f9ad804",
+          "git_sha256": "9e06eff8460374f81a164b43bad4f414f615d863c8246165e96fce2b1f9ad804",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "scripts/visualization/visualize_sac_waymax.py",
+          "git_path": "scripts/visualization/visualize_sac_waymax.py",
+          "sha256": "601041d4fec054ddd4014dacfdfb0eea10dfeb3ab2db3a9d28e11e5acc5aae11",
+          "git_sha256": "601041d4fec054ddd4014dacfdfb0eea10dfeb3ab2db3a9d28e11e5acc5aae11",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/__init__.py",
+          "git_path": "src/autonav/control/mpc/__init__.py",
+          "sha256": "420588c33a0cb0e88d80d07a30bba6226b4692e38a511526e411a5f220378032",
+          "git_sha256": "420588c33a0cb0e88d80d07a30bba6226b4692e38a511526e411a5f220378032",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/constraints.py",
+          "git_path": "src/autonav/control/mpc/constraints.py",
+          "sha256": "3c368d16c776ea474adae2f4d64b6ba3626a0dfca0dd5b8717f3634cd73df701",
+          "git_sha256": "3c368d16c776ea474adae2f4d64b6ba3626a0dfca0dd5b8717f3634cd73df701",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/linearization.py",
+          "git_path": "src/autonav/control/mpc/linearization.py",
+          "sha256": "d8e4507c2b9199c92c2e9059718c41efd7f4a293b755fe4b15b2eeeec2f6892f",
+          "git_sha256": "d8e4507c2b9199c92c2e9059718c41efd7f4a293b755fe4b15b2eeeec2f6892f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/ltv_mpc.py",
+          "git_path": "src/autonav/control/mpc/ltv_mpc.py",
+          "sha256": "34a0307ed59f626a74820fa1357a35025fe7ee7c385ed106920b04e7732cc6a8",
+          "git_sha256": "34a0307ed59f626a74820fa1357a35025fe7ee7c385ed106920b04e7732cc6a8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/mpc_cost.py",
+          "git_path": "src/autonav/control/mpc/mpc_cost.py",
+          "sha256": "b451bcf6c2f42667988b9a67887e0a9a28d9879b623c1dc2de1d5276f1e16b5e",
+          "git_sha256": "b451bcf6c2f42667988b9a67887e0a9a28d9879b623c1dc2de1d5276f1e16b5e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/mpc_types.py",
+          "git_path": "src/autonav/control/mpc/mpc_types.py",
+          "sha256": "83476bcd352ef1a90aba5f49c060b436d249158d7fc05ecc81cf24bb3d4ef07b",
+          "git_sha256": "83476bcd352ef1a90aba5f49c060b436d249158d7fc05ecc81cf24bb3d4ef07b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/control/mpc/vehicle_model.py",
+          "git_path": "src/autonav/control/mpc/vehicle_model.py",
+          "sha256": "346272bc73a65b14c85fd80d51dab46db5c308467579c170a27d2777b2837932",
+          "git_sha256": "346272bc73a65b14c85fd80d51dab46db5c308467579c170a27d2777b2837932",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/__init__.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/__init__.py",
+          "sha256": "781b45870452c17277dda4f7d4bffbe11c4784736838608596cc9f2c2ac9ba21",
+          "git_sha256": "781b45870452c17277dda4f7d4bffbe11c4784736838608596cc9f2c2ac9ba21",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/distribution.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/distribution.py",
+          "sha256": "d0153f4ca1674f167df61be8bd10937a49c45a654d58baeb33efc291b9534169",
+          "git_sha256": "d0153f4ca1674f167df61be8bd10937a49c45a654d58baeb33efc291b9534169",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/loss.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/loss.py",
+          "sha256": "47fc3784d9772b184d1724945feca2efaaa6b9c719c0d4c1b65c5151e6f52de2",
+          "git_sha256": "47fc3784d9772b184d1724945feca2efaaa6b9c719c0d4c1b65c5151e6f52de2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/networks.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/networks.py",
+          "sha256": "e0de215236d39d0c5446847bd59de69a40d6ffd79ebe6152eacfbf8b51caae9d",
+          "git_sha256": "e0de215236d39d0c5446847bd59de69a40d6ffd79ebe6152eacfbf8b51caae9d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/policy.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/policy.py",
+          "sha256": "68ccff24ab62cc44c0333d3a02e120fc2d6a74d553a990bbd9abd2341c4a154e",
+          "git_sha256": "68ccff24ab62cc44c0333d3a02e120fc2d6a74d553a990bbd9abd2341c4a154e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/decision/ppo/its_merge/state.py",
+          "git_path": "src/autonav/decision/ppo/its_merge/state.py",
+          "sha256": "61206f83fbf7f13efb1a32d993e4fa4705eccfc43e0c4b1368a7e4fea2b679da",
+          "git_sha256": "61206f83fbf7f13efb1a32d993e4fa4705eccfc43e0c4b1368a7e4fea2b679da",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/__init__.py",
+          "git_path": "src/autonav/environment/its_merge/__init__.py",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/behavior_action.py",
+          "git_path": "src/autonav/environment/its_merge/behavior_action.py",
+          "sha256": "7a717c153a243cab5c5ac051567f64983bb7bd793316a75365f9e2440c3d672e",
+          "git_sha256": "7a717c153a243cab5c5ac051567f64983bb7bd793316a75365f9e2440c3d672e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/common_downstream.py",
+          "git_path": "src/autonav/environment/its_merge/common_downstream.py",
+          "sha256": "8de57d30d3562af5c50699f701969c35bc393f8ae512b425944a4a38e17e0b50",
+          "git_sha256": "8de57d30d3562af5c50699f701969c35bc393f8ae512b425944a4a38e17e0b50",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/dataset_split.py",
+          "git_path": "src/autonav/environment/its_merge/dataset_split.py",
+          "sha256": "07c2c86e2954bab8501d84be726cee15a9a869e62e8487930b06b9eba853a023",
+          "git_sha256": "07c2c86e2954bab8501d84be726cee15a9a869e62e8487930b06b9eba853a023",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/decision_state.py",
+          "git_path": "src/autonav/environment/its_merge/decision_state.py",
+          "sha256": "006bc91711c2b743a968e20e7840c5230332c45dfcfca653ebac42c157a56703",
+          "git_sha256": "006bc91711c2b743a968e20e7840c5230332c45dfcfca653ebac42c157a56703",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/decision_window.py",
+          "git_path": "src/autonav/environment/its_merge/decision_window.py",
+          "sha256": "264ef4b0e03a00e6db2424377233090d24104ffa7922a47ddecc742b6094023a",
+          "git_sha256": "264ef4b0e03a00e6db2424377233090d24104ffa7922a47ddecc742b6094023a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/episode_context.py",
+          "git_path": "src/autonav/environment/its_merge/episode_context.py",
+          "sha256": "68a386fbcd364e6309c1ad1391d1668988f122f4e3cd0df2d81f46121b46e2cf",
+          "git_sha256": "68a386fbcd364e6309c1ad1391d1668988f122f4e3cd0df2d81f46121b46e2cf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/fsm_policy.py",
+          "git_path": "src/autonav/environment/its_merge/fsm_policy.py",
+          "sha256": "9a7018eeba98b780be8097b4f5914cbdb82b90753e9f355f3beb0fff8809f538",
+          "git_sha256": "9a7018eeba98b780be8097b4f5914cbdb82b90753e9f355f3beb0fff8809f538",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/full_split_evaluator.py",
+          "git_path": "src/autonav/environment/its_merge/full_split_evaluator.py",
+          "sha256": "b19f571cebc9318e47cbcf071a1c870e352e0cea0685d414e64bfbdd6b95847b",
+          "git_sha256": "b19f571cebc9318e47cbcf071a1c870e352e0cea0685d414e64bfbdd6b95847b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/low_level_controller.py",
+          "git_path": "src/autonav/environment/its_merge/low_level_controller.py",
+          "sha256": "c5c7e0a8ff39576a88189000d95572fc31b4e31c2370c21d3f0f84496a0c106b",
+          "git_sha256": "c5c7e0a8ff39576a88189000d95572fc31b4e31c2370c21d3f0f84496a0c106b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/merge_environment.py",
+          "git_path": "src/autonav/environment/its_merge/merge_environment.py",
+          "sha256": "1a0a28ac4552a365c427e11bdde9ab2e16f6a0bde2c152ddef4149137dfd729d",
+          "git_sha256": "1a0a28ac4552a365c427e11bdde9ab2e16f6a0bde2c152ddef4149137dfd729d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/merge_reference.py",
+          "git_path": "src/autonav/environment/its_merge/merge_reference.py",
+          "sha256": "92fa6b2179977a7e69b2e3cc888f88d591f5497d899a724c76e136cc5c628972",
+          "git_sha256": "92fa6b2179977a7e69b2e3cc888f88d591f5497d899a724c76e136cc5c628972",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/observation_builder.py",
+          "git_path": "src/autonav/environment/its_merge/observation_builder.py",
+          "sha256": "8d55cc5c8c9fafd90817fec91413113082467d51638e75e3c885f64a7d377cde",
+          "git_sha256": "8d55cc5c8c9fafd90817fec91413113082467d51638e75e3c885f64a7d377cde",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/rewards/__init__.py",
+          "git_path": "src/autonav/environment/its_merge/rewards/__init__.py",
+          "sha256": "654f2681a1ed9cc0fee3235b1cb767996be48ab54754065db7dd17d7329b83e0",
+          "git_sha256": "654f2681a1ed9cc0fee3235b1cb767996be48ab54754065db7dd17d7329b83e0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/rewards/merge_reward.py",
+          "git_path": "src/autonav/environment/its_merge/rewards/merge_reward.py",
+          "sha256": "71191e92b44ee065656fc5325aaddff0f9e360f973ac0210e0f7b476491baf7f",
+          "git_sha256": "71191e92b44ee065656fc5325aaddff0f9e360f973ac0210e0f7b476491baf7f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/rewards/reward_wrapper.py",
+          "git_path": "src/autonav/environment/its_merge/rewards/reward_wrapper.py",
+          "sha256": "fe5949041434199adc9f53b9868bd51c6f57bb74106c6b046cdc48ca1974b87f",
+          "git_sha256": "fe5949041434199adc9f53b9868bd51c6f57bb74106c6b046cdc48ca1974b87f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/termination.py",
+          "git_path": "src/autonav/environment/its_merge/termination.py",
+          "sha256": "d09a798fc88d1d5cd1feaa4b2f98a3da8a46af1c766337c5c5facbc99050d0bc",
+          "git_sha256": "d09a798fc88d1d5cd1feaa4b2f98a3da8a46af1c766337c5c5facbc99050d0bc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/environment/its_merge/trivial_policies.py",
+          "git_path": "src/autonav/environment/its_merge/trivial_policies.py",
+          "sha256": "cf7a62a8d63088e2684b5a1ab4bbb312dd8404a9dded3cbc4cba462d7fef268e",
+          "git_sha256": "cf7a62a8d63088e2684b5a1ab4bbb312dd8404a9dded3cbc4cba462d7fef268e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/evaluation/sac/legacy_runtime.py",
+          "git_path": "src/autonav/evaluation/sac/legacy_runtime.py",
+          "sha256": "aab87e5dbbf66edac6dd30613f62a24a723283b4e28e359502a726cf7d23d1d1",
+          "git_sha256": "aab87e5dbbf66edac6dd30613f62a24a723283b4e28e359502a726cf7d23d1d1",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/evaluation/sac/policy_diagnostics.py",
+          "git_path": "src/autonav/evaluation/sac/policy_diagnostics.py",
+          "sha256": "52d58d832f730fb7a280bbbdc329feca2d9dae8837c77e61e35c3c700e820db1",
+          "git_sha256": "52d58d832f730fb7a280bbbdc329feca2d9dae8837c77e61e35c3c700e820db1",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/__init__.py",
+          "git_path": "src/autonav/planning/frenet/__init__.py",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/candidate_evaluator.py",
+          "git_path": "src/autonav/planning/frenet/candidate_evaluator.py",
+          "sha256": "945aa3b67450b1846ae3082159bbdeef2d6ca0fac9f338703c3b802941c482a1",
+          "git_sha256": "945aa3b67450b1846ae3082159bbdeef2d6ca0fac9f338703c3b802941c482a1",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/candidate_generator.py",
+          "git_path": "src/autonav/planning/frenet/candidate_generator.py",
+          "sha256": "a02dfe29bbd70aa4e5367fc5aec87b8e9fe7d94e08aa12adba97367ed9666f0d",
+          "git_sha256": "a02dfe29bbd70aa4e5367fc5aec87b8e9fe7d94e08aa12adba97367ed9666f0d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/frenet_planner.py",
+          "git_path": "src/autonav/planning/frenet/frenet_planner.py",
+          "sha256": "46e6567fb7b4c1aa2314ad866181af92beccd478afc1fb859765b3a41c0e2925",
+          "git_sha256": "46e6567fb7b4c1aa2314ad866181af92beccd478afc1fb859765b3a41c0e2925",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/frenet_transform.py",
+          "git_path": "src/autonav/planning/frenet/frenet_transform.py",
+          "sha256": "d37f918f1a0d56919fc788c9ac4039750f7a2612a6e3142a104be3806b2caa96",
+          "git_sha256": "d37f918f1a0d56919fc788c9ac4039750f7a2612a6e3142a104be3806b2caa96",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/frenet_types.py",
+          "git_path": "src/autonav/planning/frenet/frenet_types.py",
+          "sha256": "e2c914c08919b95c0a6d5caea812a9de17acf9287de9c6781164618fef35c5c0",
+          "git_sha256": "e2c914c08919b95c0a6d5caea812a9de17acf9287de9c6781164618fef35c5c0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/polynomial.py",
+          "git_path": "src/autonav/planning/frenet/polynomial.py",
+          "sha256": "bd100c07d401106b0f57dfc8364cf9429258f64c0e9a3408ec3b6f4baa945f1b",
+          "git_sha256": "bd100c07d401106b0f57dfc8364cf9429258f64c0e9a3408ec3b6f4baa945f1b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/planning/frenet/reference.py",
+          "git_path": "src/autonav/planning/frenet/reference.py",
+          "sha256": "1e60aca7f75ec936033deffe8cffeeae7041d76aa5674cdd21d62f602188d186",
+          "git_sha256": "1e60aca7f75ec936033deffe8cffeeae7041d76aa5674cdd21d62f602188d186",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/__init__.py",
+          "git_path": "src/autonav/training/common/__init__.py",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/progress_reporter.py",
+          "git_path": "src/autonav/training/common/progress_reporter.py",
+          "sha256": "b308020ca838191456c4525e40abba821c6e21b89cbbba83b174b7b93c2e6b03",
+          "git_sha256": "b308020ca838191456c4525e40abba821c6e21b89cbbba83b174b7b93c2e6b03",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/provenance.py",
+          "git_path": "src/autonav/training/common/provenance.py",
+          "sha256": "bc6e38f21a60bdd70fdf344b242389cf5af7a75f9c9f89beba09527f5824c32e",
+          "git_sha256": "bc6e38f21a60bdd70fdf344b242389cf5af7a75f9c9f89beba09527f5824c32e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/run_manifest.py",
+          "git_path": "src/autonav/training/common/run_manifest.py",
+          "sha256": "e4bcc58bdf1629af5aadf9a28c5f9f6b44d8c1c7a6a9c4d04088a658320b52fa",
+          "git_sha256": "e4bcc58bdf1629af5aadf9a28c5f9f6b44d8c1c7a6a9c4d04088a658320b52fa",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/seeding.py",
+          "git_path": "src/autonav/training/common/seeding.py",
+          "sha256": "fb0c70dbaf00f6fa1904f3313478e4839eadfe05b851f393fd6d76ef0b8a8b0b",
+          "git_sha256": "fb0c70dbaf00f6fa1904f3313478e4839eadfe05b851f393fd6d76ef0b8a8b0b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/tracking/__init__.py",
+          "git_path": "src/autonav/training/common/tracking/__init__.py",
+          "sha256": "621c7ab676513accfc93f98900615c6b0327a4963adfe38c2184f60972e956f9",
+          "git_sha256": "621c7ab676513accfc93f98900615c6b0327a4963adfe38c2184f60972e956f9",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/common/tracking/wandb_logger.py",
+          "git_path": "src/autonav/training/common/tracking/wandb_logger.py",
+          "sha256": "9226460802b6cddad456e357fff4e4b30e3ae02b6bce75d142c3feccabb8f525",
+          "git_sha256": "9226460802b6cddad456e357fff4e4b30e3ae02b6bce75d142c3feccabb8f525",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/__init__.py",
+          "git_path": "src/autonav/training/ppo/__init__.py",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/checkpoint.py",
+          "git_path": "src/autonav/training/ppo/checkpoint.py",
+          "sha256": "07baf5e81893c8ca86be670f7e28ff976cc6446e6545eb1de5ac392baaa6687e",
+          "git_sha256": "07baf5e81893c8ca86be670f7e28ff976cc6446e6545eb1de5ac392baaa6687e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/config.py",
+          "git_path": "src/autonav/training/ppo/config.py",
+          "sha256": "df686a574a08f0160cc5d0865457a71b2e50ba3f1e3fe352ccee1373db090c78",
+          "git_sha256": "df686a574a08f0160cc5d0865457a71b2e50ba3f1e3fe352ccee1373db090c78",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/gae.py",
+          "git_path": "src/autonav/training/ppo/gae.py",
+          "sha256": "fb96cef67766976e6aebb9e7ff0736c211f319953ef3e57169116eec2d4a7b2a",
+          "git_sha256": "fb96cef67766976e6aebb9e7ff0736c211f319953ef3e57169116eec2d4a7b2a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/loss.py",
+          "git_path": "src/autonav/training/ppo/loss.py",
+          "sha256": "8b477009d8b2ebcd4cb492f3e9b13722cebbcecf030c921809401f2691896c6e",
+          "git_sha256": "8b477009d8b2ebcd4cb492f3e9b13722cebbcecf030c921809401f2691896c6e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/rollout.py",
+          "git_path": "src/autonav/training/ppo/rollout.py",
+          "sha256": "bddeb9e51d381735fb8e8091da1e0f21e09a1835e221b601a76185ee8b1f8c2e",
+          "git_sha256": "bddeb9e51d381735fb8e8091da1e0f21e09a1835e221b601a76185ee8b1f8c2e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/state.py",
+          "git_path": "src/autonav/training/ppo/state.py",
+          "sha256": "4b749e589f8d24e7f9f408b2967c2830598e2bf90f9216bb24bf18c9a48df7a7",
+          "git_sha256": "4b749e589f8d24e7f9f408b2967c2830598e2bf90f9216bb24bf18c9a48df7a7",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/ppo/trainer.py",
+          "git_path": "src/autonav/training/ppo/trainer.py",
+          "sha256": "a1081cfff8728825ea0a02dbeb66fabee50de2994441436b6f865e9f28def375",
+          "git_sha256": "a1081cfff8728825ea0a02dbeb66fabee50de2994441436b6f865e9f28def375",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/sac/runtime.py",
+          "git_path": "src/autonav/training/sac/runtime.py",
+          "sha256": "47b12b648cf482f9135ae45773972f2aaf769861ad708df9ed32e4728296f070",
+          "git_sha256": "47b12b648cf482f9135ae45773972f2aaf769861ad708df9ed32e4728296f070",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/training/sac/teacher.py",
+          "git_path": "src/autonav/training/sac/teacher.py",
+          "sha256": "735de754111e1289a6c2efec07c3687d79ee403e0c75c6e79eaf73aef5d4bfc2",
+          "git_sha256": "735de754111e1289a6c2efec07c3687d79ee403e0c75c6e79eaf73aef5d4bfc2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/episode_summary.py",
+          "git_path": "src/autonav/visualization/episode_summary.py",
+          "sha256": "1f7edf2191647fd6982a642685184f6ff2ec90d321b7a8fc3d7dae84e0e9368e",
+          "git_sha256": "1f7edf2191647fd6982a642685184f6ff2ec90d321b7a8fc3d7dae84e0e9368e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/manifest.py",
+          "git_path": "src/autonav/visualization/manifest.py",
+          "sha256": "995f5cc4f35b0d107a02c3a35135209ffc1d41a14dcae30e7ae9b8845be8a219",
+          "git_sha256": "995f5cc4f35b0d107a02c3a35135209ffc1d41a14dcae30e7ae9b8845be8a219",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/outcome_scan.py",
+          "git_path": "src/autonav/visualization/outcome_scan.py",
+          "sha256": "ee4607ce885e1e51c26d44cb7de456801d4d6478819fcbcaa4de3a309177f5e0",
+          "git_sha256": "ee4607ce885e1e51c26d44cb7de456801d4d6478819fcbcaa4de3a309177f5e0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/ppo_checkpoint_policy.py",
+          "git_path": "src/autonav/visualization/ppo_checkpoint_policy.py",
+          "sha256": "f6d6649a3a371d91c211c44093b86d731a3debdab4f1dec1fd0217e6ea00dedf",
+          "git_sha256": "f6d6649a3a371d91c211c44093b86d731a3debdab4f1dec1fd0217e6ea00dedf",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/ppo_rollout.py",
+          "git_path": "src/autonav/visualization/ppo_rollout.py",
+          "sha256": "f4e17b3af2242a56fc18c938a5df9e79249fdf922d8368cd7aa8fc9685164732",
+          "git_sha256": "f4e17b3af2242a56fc18c938a5df9e79249fdf922d8368cd7aa8fc9685164732",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/render.py",
+          "git_path": "src/autonav/visualization/render.py",
+          "sha256": "4b4a6036c7f8e5884325ce7e8c8adcd676cbdbf8f176fe576eebefc8d41bf542",
+          "git_sha256": "4b4a6036c7f8e5884325ce7e8c8adcd676cbdbf8f176fe576eebefc8d41bf542",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/style.py",
+          "git_path": "src/autonav/visualization/style.py",
+          "sha256": "54d03810d20c6295cd47707430392e41d101d454c8af5c272b5d985ece5f137f",
+          "git_sha256": "54d03810d20c6295cd47707430392e41d101d454c8af5c272b5d985ece5f137f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "src/autonav/visualization/trace_writer.py",
+          "git_path": "src/autonav/visualization/trace_writer.py",
+          "sha256": "f5eda3f5a6cc1c43dd8f09234a58789f5830520fb2f7fa004d3c2fa4026124cc",
+          "git_sha256": "f5eda3f5a6cc1c43dd8f09234a58789f5830520fb2f7fa004d3c2fa4026124cc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/control/test_linearization.py",
+          "git_path": "tests/control/test_linearization.py",
+          "sha256": "4e5731e1771ef596b48601e4d43f74bc563f4205227720a7f318a72304a00772",
+          "git_sha256": "4e5731e1771ef596b48601e4d43f74bc563f4205227720a7f318a72304a00772",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/control/test_ltv_mpc.py",
+          "git_path": "tests/control/test_ltv_mpc.py",
+          "sha256": "de135b4d75bfbc5e06df8d8a40d1f600ade921c516545317dd6e01a52b3b96c5",
+          "git_sha256": "de135b4d75bfbc5e06df8d8a40d1f600ade921c516545317dd6e01a52b3b96c5",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/control/test_vehicle_model.py",
+          "git_path": "tests/control/test_vehicle_model.py",
+          "sha256": "2177ef3adca127653553f38ae0c216621444f0cc360cb645184bccb83c010ef2",
+          "git_sha256": "2177ef3adca127653553f38ae0c216621444f0cc360cb645184bccb83c010ef2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_behavior_action.py",
+          "git_path": "tests/environment/test_behavior_action.py",
+          "sha256": "21feb4a049d3871836af488ea9bb440b3580717a2e59b1a3a12b292f82ee05f8",
+          "git_sha256": "21feb4a049d3871836af488ea9bb440b3580717a2e59b1a3a12b292f82ee05f8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_common_downstream.py",
+          "git_path": "tests/environment/test_common_downstream.py",
+          "sha256": "5a72d4c9556740ee4a850b51a837cedc374aeaa9c7fdca6020753042bef0a0dd",
+          "git_sha256": "5a72d4c9556740ee4a850b51a837cedc374aeaa9c7fdca6020753042bef0a0dd",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_common_state_freeze.py",
+          "git_path": "tests/environment/test_common_state_freeze.py",
+          "sha256": "1ea150f5f7c4b51ddc8a72d185d5b1979d166420676077e7b632e27015dc9dbd",
+          "git_sha256": "1ea150f5f7c4b51ddc8a72d185d5b1979d166420676077e7b632e27015dc9dbd",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_decision_dataset_runtime_adapter.py",
+          "git_path": "tests/environment/test_decision_dataset_runtime_adapter.py",
+          "sha256": "8dec45578e3f68fbb18b3b26d21c3f1d42ac6a5dc78cf3dae35d2bf6aff2f60f",
+          "git_sha256": "8dec45578e3f68fbb18b3b26d21c3f1d42ac6a5dc78cf3dae35d2bf6aff2f60f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_decision_state.py",
+          "git_path": "tests/environment/test_decision_state.py",
+          "sha256": "a7703ddd591d1e37ce3dae408012a256170692a9c0a6d1adf607aba645a6b168",
+          "git_sha256": "a7703ddd591d1e37ce3dae408012a256170692a9c0a6d1adf607aba645a6b168",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_decision_window.py",
+          "git_path": "tests/environment/test_decision_window.py",
+          "sha256": "7b85da572b62f2fe4555df45a6e38f665f705ee884c57b7bf14457dd38d0a053",
+          "git_sha256": "7b85da572b62f2fe4555df45a6e38f665f705ee884c57b7bf14457dd38d0a053",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_follow_causality.py",
+          "git_path": "tests/environment/test_follow_causality.py",
+          "sha256": "f3e39dadafc3048a388479875f8f2ab0f817fcb28c5441330258e396cd8fa400",
+          "git_sha256": "f3e39dadafc3048a388479875f8f2ab0f817fcb28c5441330258e396cd8fa400",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_fsm_policy.py",
+          "git_path": "tests/environment/test_fsm_policy.py",
+          "sha256": "b26faa6682c8d8bbe148d496439345e005057945ed3b5ca0d5197e402083fdb0",
+          "git_sha256": "b26faa6682c8d8bbe148d496439345e005057945ed3b5ca0d5197e402083fdb0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_fsm_real_environment.py",
+          "git_path": "tests/environment/test_fsm_real_environment.py",
+          "sha256": "c6f9f358b673e21837d1f44b48aaaf6c81952b6926b0a811622bd02af1ed1d3a",
+          "git_sha256": "c6f9f358b673e21837d1f44b48aaaf6c81952b6926b0a811622bd02af1ed1d3a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_merge_environment.py",
+          "git_path": "tests/environment/test_merge_environment.py",
+          "sha256": "c03db6b94dd7d55df7e496bfa4ad8cd0c96405c9f9c304343de744cb41dcd58b",
+          "git_sha256": "c03db6b94dd7d55df7e496bfa4ad8cd0c96405c9f9c304343de744cb41dcd58b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_merge_environment_frenet_mpc.py",
+          "git_path": "tests/environment/test_merge_environment_frenet_mpc.py",
+          "sha256": "f82ede3fd7a9eb7141718b0cc6af07494b76e2983f3462bcf22e66f7c8583e29",
+          "git_sha256": "f82ede3fd7a9eb7141718b0cc6af07494b76e2983f3462bcf22e66f7c8583e29",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_merge_reference.py",
+          "git_path": "tests/environment/test_merge_reference.py",
+          "sha256": "9509d05d0936d7d0f9b933ec9d45ef80de3e41ed41c290e83dde746943e1e782",
+          "git_sha256": "9509d05d0936d7d0f9b933ec9d45ef80de3e41ed41c290e83dde746943e1e782",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_observation_builder.py",
+          "git_path": "tests/environment/test_observation_builder.py",
+          "sha256": "97a683abf1d8f019a6f6021b2b8843914ad2e9515dc2f80cc5c78a70f2a75c79",
+          "git_sha256": "97a683abf1d8f019a6f6021b2b8843914ad2e9515dc2f80cc5c78a70f2a75c79",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_success_requires_commitment.py",
+          "git_path": "tests/environment/test_success_requires_commitment.py",
+          "sha256": "47bef4b4e8c06db2feec38660154fc1a91c14d16c962e8452891e87b733e526a",
+          "git_sha256": "47bef4b4e8c06db2feec38660154fc1a91c14d16c962e8452891e87b733e526a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_termination.py",
+          "git_path": "tests/environment/test_termination.py",
+          "sha256": "ef3fb91e18516975ba041834ea07890e0e84d569bb577bb304732fb13a948530",
+          "git_sha256": "ef3fb91e18516975ba041834ea07890e0e84d569bb577bb304732fb13a948530",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/environment/test_test_dataset_split.py",
+          "git_path": "tests/environment/test_test_dataset_split.py",
+          "sha256": "eed8a531a0204d7252b6b4fc2114262124db3d3cab714a2915b4f86cc6df6ee1",
+          "git_sha256": "eed8a531a0204d7252b6b4fc2114262124db3d3cab714a2915b4f86cc6df6ee1",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_candidate_evaluator.py",
+          "git_path": "tests/planning/test_candidate_evaluator.py",
+          "sha256": "4fcfb0b31d1dcb771adce3f756008681e0a7acfde0cb1023ffc0d3db3c615827",
+          "git_sha256": "4fcfb0b31d1dcb771adce3f756008681e0a7acfde0cb1023ffc0d3db3c615827",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_candidate_generator.py",
+          "git_path": "tests/planning/test_candidate_generator.py",
+          "sha256": "b441ffbcbe9708d85ea29f60bd107e6a4a80adcfbbbca7164748527b4734ee65",
+          "git_sha256": "b441ffbcbe9708d85ea29f60bd107e6a4a80adcfbbbca7164748527b4734ee65",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_frenet_planner.py",
+          "git_path": "tests/planning/test_frenet_planner.py",
+          "sha256": "e40de355a95e491e100176c6c8dfd57d1dcc931c4b4d836ceb0c84212972272e",
+          "git_sha256": "e40de355a95e491e100176c6c8dfd57d1dcc931c4b4d836ceb0c84212972272e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_frenet_transform.py",
+          "git_path": "tests/planning/test_frenet_transform.py",
+          "sha256": "995167a4d72a6db6002806f5347357c14ed2744afdc799ced7d7772996117192",
+          "git_sha256": "995167a4d72a6db6002806f5347357c14ed2744afdc799ced7d7772996117192",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_frenet_types.py",
+          "git_path": "tests/planning/test_frenet_types.py",
+          "sha256": "2d7af8c6aabb479de6a1e4d555a027d122ab8ca4d1c2503f0438132e7b71afbe",
+          "git_sha256": "2d7af8c6aabb479de6a1e4d555a027d122ab8ca4d1c2503f0438132e7b71afbe",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_polynomial.py",
+          "git_path": "tests/planning/test_polynomial.py",
+          "sha256": "341032c6ceac9bd7e2d7113b3c944111d88bec55aa2e20b60874b3f9e7de9d96",
+          "git_sha256": "341032c6ceac9bd7e2d7113b3c944111d88bec55aa2e20b60874b3f9e7de9d96",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/planning/test_reference.py",
+          "git_path": "tests/planning/test_reference.py",
+          "sha256": "63077191d8cb7a48dbfe23ef36167d71c543fab3bd4499dc942c7fb8546a1743",
+          "git_sha256": "63077191d8cb7a48dbfe23ef36167d71c543fab3bd4499dc942c7fb8546a1743",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/policies/test_imports.py",
+          "git_path": "tests/policies/test_imports.py",
+          "sha256": "cff324836832d7e65ede73e1acf645ed5665f88e22ba71d59b0db557cf423f96",
+          "git_sha256": "cff324836832d7e65ede73e1acf645ed5665f88e22ba71d59b0db557cf423f96",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/policies/test_ppo_core.py",
+          "git_path": "tests/policies/test_ppo_core.py",
+          "sha256": "b9d28df5ff7e1390f37e1f813baa7b6977a38a2baa9954346fc3931f142d94dc",
+          "git_sha256": "b9d28df5ff7e1390f37e1f813baa7b6977a38a2baa9954346fc3931f142d94dc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/rewards/test_imports.py",
+          "git_path": "tests/rewards/test_imports.py",
+          "sha256": "f5f0ac4a86c68b6179d85c03c854c309dbc26a5105321e4b5560152579763d4b",
+          "git_sha256": "f5f0ac4a86c68b6179d85c03c854c309dbc26a5105321e4b5560152579763d4b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/rewards/test_merge_reward.py",
+          "git_path": "tests/rewards/test_merge_reward.py",
+          "sha256": "9f102eadd593b0a45fc6cfe0ffaf3106b0a252d0e8dccaf0c75af35959ce3eda",
+          "git_sha256": "9f102eadd593b0a45fc6cfe0ffaf3106b0a252d0e8dccaf0c75af35959ce3eda",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/scripts/test_evaluate_checkpoint_progression.py",
+          "git_path": "tests/scripts/test_evaluate_checkpoint_progression.py",
+          "sha256": "dca4a65c8cbbf3beac8d4d70f5113275651639bb8680bf1ecb76c0e121437b17",
+          "git_sha256": "dca4a65c8cbbf3beac8d4d70f5113275651639bb8680bf1ecb76c0e121437b17",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/scripts/test_evaluate_frozen_validation.py",
+          "git_path": "tests/scripts/test_evaluate_frozen_validation.py",
+          "sha256": "7b968920f6f27afff695dcfa72ea624c6a3d8b1c5d1a5b61a26539b78c1e5e25",
+          "git_sha256": "7b968920f6f27afff695dcfa72ea624c6a3d8b1c5d1a5b61a26539b78c1e5e25",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/scripts/test_train_ppo_progress_wiring.py",
+          "git_path": "tests/scripts/test_train_ppo_progress_wiring.py",
+          "sha256": "cc4925de64a71bbf2aa0200b19d1a4b73f679b7a19cb8abfba7ec94d69d8d02b",
+          "git_sha256": "cc4925de64a71bbf2aa0200b19d1a4b73f679b7a19cb8abfba7ec94d69d8d02b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/tracking/test_wandb_logger.py",
+          "git_path": "tests/tracking/test_wandb_logger.py",
+          "sha256": "9341fd61f78cbc5af1e32c4af094b779c84b5d2a5695c259d50bd5913780982f",
+          "git_sha256": "9341fd61f78cbc5af1e32c4af094b779c84b5d2a5695c259d50bd5913780982f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/tracking/test_wandb_reward_v1.py",
+          "git_path": "tests/tracking/test_wandb_reward_v1.py",
+          "sha256": "647ecc4633c60f43638f9217a47cbaddce1bc3f29b183f6d99ecf68cd3fa95dd",
+          "git_sha256": "647ecc4633c60f43638f9217a47cbaddce1bc3f29b183f6d99ecf68cd3fa95dd",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_checkpoint.py",
+          "git_path": "tests/training/test_checkpoint.py",
+          "sha256": "3b21d5f66bf6649d6659c0c1f59e6182335c2c459146e10f8e4648e78f1a101b",
+          "git_sha256": "3b21d5f66bf6649d6659c0c1f59e6182335c2c459146e10f8e4648e78f1a101b",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_config.py",
+          "git_path": "tests/training/test_config.py",
+          "sha256": "c2c81bbdf75b7a457b990dcee5cb1403ca266e51d8fb62c273ed7316779d1466",
+          "git_sha256": "c2c81bbdf75b7a457b990dcee5cb1403ca266e51d8fb62c273ed7316779d1466",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_full_training_runner.py",
+          "git_path": "tests/training/test_full_training_runner.py",
+          "sha256": "c12855c213b6adeed83fe918992a2faae4139256399ca3bd98d49dfc7e9317bd",
+          "git_sha256": "c12855c213b6adeed83fe918992a2faae4139256399ca3bd98d49dfc7e9317bd",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_gae.py",
+          "git_path": "tests/training/test_gae.py",
+          "sha256": "638df8665a40c093e37cd26eb90f1963c0cf98bf5db75bd2ba125a95f67ed5f3",
+          "git_sha256": "638df8665a40c093e37cd26eb90f1963c0cf98bf5db75bd2ba125a95f67ed5f3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_imports.py",
+          "git_path": "tests/training/test_imports.py",
+          "sha256": "2bc5d3d28eb34c62838e3bff1bf2e6f3196164bd7498a0eaf16bc05565bedc40",
+          "git_sha256": "2bc5d3d28eb34c62838e3bff1bf2e6f3196164bd7498a0eaf16bc05565bedc40",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_pre_p6_hardening.py",
+          "git_path": "tests/training/test_pre_p6_hardening.py",
+          "sha256": "b50b0c67e025c4bf867105812faac5381e4fd379789b12b4587b9795e9c28ecc",
+          "git_sha256": "b50b0c67e025c4bf867105812faac5381e4fd379789b12b4587b9795e9c28ecc",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_progress_reporter.py",
+          "git_path": "tests/training/test_progress_reporter.py",
+          "sha256": "cc3f5c83b81a1be3a625eef7b61ffbf437a99d85a83a2fcf67db8e632ee57884",
+          "git_sha256": "cc3f5c83b81a1be3a625eef7b61ffbf437a99d85a83a2fcf67db8e632ee57884",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_pure_sac_protocol.py",
+          "git_path": "tests/training/test_pure_sac_protocol.py",
+          "sha256": "63a0954fc7fb2ad9a53afc5bdcdfe4bbd9078d19c8815f60ee8835cfac64e0bb",
+          "git_sha256": "63a0954fc7fb2ad9a53afc5bdcdfe4bbd9078d19c8815f60ee8835cfac64e0bb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_rollout.py",
+          "git_path": "tests/training/test_rollout.py",
+          "sha256": "047b25b44ede84f7974ebc8e63252610a9e2d53a159ba3e65aee0c29a48cf5ca",
+          "git_sha256": "047b25b44ede84f7974ebc8e63252610a9e2d53a159ba3e65aee0c29a48cf5ca",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_run_manifest.py",
+          "git_path": "tests/training/test_run_manifest.py",
+          "sha256": "305e75b476bbd6ae61e9dfe3243bddfeb686c89f395110ccff78268f14c66e63",
+          "git_sha256": "305e75b476bbd6ae61e9dfe3243bddfeb686c89f395110ccff78268f14c66e63",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_run_training.py",
+          "git_path": "tests/training/test_run_training.py",
+          "sha256": "8beee8b9973cf57c666b7cb452debe2301b963c3107484b50a6b54e8143c081d",
+          "git_sha256": "8beee8b9973cf57c666b7cb452debe2301b963c3107484b50a6b54e8143c081d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_branch_q.py",
+          "git_path": "tests/training/test_sac_branch_q.py",
+          "sha256": "c9a4a04a545df37c76780d3ba4f5f10f48a11b7591868da64533923a14aaadd0",
+          "git_sha256": "c9a4a04a545df37c76780d3ba4f5f10f48a11b7591868da64533923a14aaadd0",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_collection_diagnostic_audit.py",
+          "git_path": "tests/training/test_sac_collection_diagnostic_audit.py",
+          "sha256": "a3edf0edc67126eef6a3cb042fa93d7287d92380b02128bfa47a48091136a460",
+          "git_sha256": "a3edf0edc67126eef6a3cb042fa93d7287d92380b02128bfa47a48091136a460",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_critic_generalization.py",
+          "git_path": "tests/training/test_sac_critic_generalization.py",
+          "sha256": "3e80e1f2460345781f70834b8a06880d0333b3d3494d36704084398a93dc2b28",
+          "git_sha256": "3e80e1f2460345781f70834b8a06880d0333b3d3494d36704084398a93dc2b28",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_diagnostic_sampling.py",
+          "git_path": "tests/training/test_sac_diagnostic_sampling.py",
+          "sha256": "1764d135bfd62506a557df6ae229ccf33e7d9feddfd8031fab74158637e61c1d",
+          "git_sha256": "1764d135bfd62506a557df6ae229ccf33e7d9feddfd8031fab74158637e61c1d",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_early_moving_diagnostics.py",
+          "git_path": "tests/training/test_sac_early_moving_diagnostics.py",
+          "sha256": "07632d403c211d1edc1a722ed3b874a35ea3e8733c2c74b34a50a57b9de0b14e",
+          "git_sha256": "07632d403c211d1edc1a722ed3b874a35ea3e8733c2c74b34a50a57b9de0b14e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_early_moving_refresh.py",
+          "git_path": "tests/training/test_sac_early_moving_refresh.py",
+          "sha256": "df0b04ef0c4e87ea40c63c7cf6b3ee4199b27df5e71d276e916f0603a5db7903",
+          "git_sha256": "df0b04ef0c4e87ea40c63c7cf6b3ee4199b27df5e71d276e916f0603a5db7903",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_evaluation_progress.py",
+          "git_path": "tests/training/test_sac_evaluation_progress.py",
+          "sha256": "5c02bd3f67e6e13de2675f862e05c5ee9a1fc9491f4c96d714ab686433011517",
+          "git_sha256": "5c02bd3f67e6e13de2675f862e05c5ee9a1fc9491f4c96d714ab686433011517",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_evidence_compatibility.py",
+          "git_path": "tests/training/test_sac_evidence_compatibility.py",
+          "sha256": "53357161f2084c436fdf2b956272b2418794e7f681adaef5899ec1ef2e382689",
+          "git_sha256": "53357161f2084c436fdf2b956272b2418794e7f681adaef5899ec1ef2e382689",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_experiment.py",
+          "git_path": "tests/training/test_sac_experiment.py",
+          "sha256": "11cd9532a3f686faaf0912aaa0e2db69acf72a1a6affb8b323f054ce35e91720",
+          "git_sha256": "11cd9532a3f686faaf0912aaa0e2db69acf72a1a6affb8b323f054ce35e91720",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_failure_branches.py",
+          "git_path": "tests/training/test_sac_failure_branches.py",
+          "sha256": "9fd27c15cc22c5093ea8ec0a2edfd28aff3965eb50ec9a55a88d177d1de82ef3",
+          "git_sha256": "9fd27c15cc22c5093ea8ec0a2edfd28aff3965eb50ec9a55a88d177d1de82ef3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_failure_complete_path.py",
+          "git_path": "tests/training/test_sac_failure_complete_path.py",
+          "sha256": "20bddd6e0f5a9807d94608931c1996f61bf554f30b2789340f357aac7b4987d1",
+          "git_sha256": "20bddd6e0f5a9807d94608931c1996f61bf554f30b2789340f357aac7b4987d1",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_failure_quota_extension.py",
+          "git_path": "tests/training/test_sac_failure_quota_extension.py",
+          "sha256": "3c229fbbde35ef81bbfe4c2812aa26d204540d4d40de6ccf7c9371798aec33b3",
+          "git_sha256": "3c229fbbde35ef81bbfe4c2812aa26d204540d4d40de6ccf7c9371798aec33b3",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_failure_rollout_budget.py",
+          "git_path": "tests/training/test_sac_failure_rollout_budget.py",
+          "sha256": "224f60bd17c28371801745da950b494fdcf1b64b6ec73c04e300bb4e95bd26ed",
+          "git_sha256": "224f60bd17c28371801745da950b494fdcf1b64b6ec73c04e300bb4e95bd26ed",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_failure_rollouts.py",
+          "git_path": "tests/training/test_sac_failure_rollouts.py",
+          "sha256": "aab178320eec2f3c9005f3bd742812e9068c8c653e6ed85f8b8fca8bd3883775",
+          "git_sha256": "aab178320eec2f3c9005f3bd742812e9068c8c653e6ed85f8b8fca8bd3883775",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_hybrid_pilot_plan.py",
+          "git_path": "tests/training/test_sac_hybrid_pilot_plan.py",
+          "sha256": "fabe9d500cc9f41e915edb7d7a2b0c774f3a05ebb5c1a2a44f329749da693f46",
+          "git_sha256": "fabe9d500cc9f41e915edb7d7a2b0c774f3a05ebb5c1a2a44f329749da693f46",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_hybrid_pilot_readiness.py",
+          "git_path": "tests/training/test_sac_hybrid_pilot_readiness.py",
+          "sha256": "3f5a60f718a761977d1b94ff895b89045ce89880b64a3ab2fe351499f450233a",
+          "git_sha256": "3f5a60f718a761977d1b94ff895b89045ce89880b64a3ab2fe351499f450233a",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_initialization_trial.py",
+          "git_path": "tests/training/test_sac_initialization_trial.py",
+          "sha256": "d10d36ae6d126e15c88e8a01f57f27855240dce5ca2c3d94ada1ddb7ca239666",
+          "git_sha256": "d10d36ae6d126e15c88e8a01f57f27855240dce5ca2c3d94ada1ddb7ca239666",
+          "reason": "추가 동적 실행기 의존: 퇴역한 초기화 실험 전용 검증."
+        },
+        {
+          "path": "tests/training/test_sac_policy_diagnostics.py",
+          "git_path": "tests/training/test_sac_policy_diagnostics.py",
+          "sha256": "59e8a532d7ce45b49ec36aac235044ab59f5a511f9e900d1f6b5ad513c718068",
+          "git_sha256": "59e8a532d7ce45b49ec36aac235044ab59f5a511f9e900d1f6b5ad513c718068",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_provider_protected_diagnostics.py",
+          "git_path": "tests/training/test_sac_provider_protected_diagnostics.py",
+          "sha256": "80acdd1807af3ed196da261372b0d93641a5230fb58ac9bfa449142c0dc97dd4",
+          "git_sha256": "80acdd1807af3ed196da261372b0d93641a5230fb58ac9bfa449142c0dc97dd4",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_provider_protected_refresh.py",
+          "git_path": "tests/training/test_sac_provider_protected_refresh.py",
+          "sha256": "6f2b6174ac68802ba819aa42768fd366dfc9b62aab13d0c09608c87d0b399274",
+          "git_sha256": "6f2b6174ac68802ba819aa42768fd366dfc9b62aab13d0c09608c87d0b399274",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_q_diagnostic.py",
+          "git_path": "tests/training/test_sac_q_diagnostic.py",
+          "sha256": "ada988b138b051f526031ce4a3000c57df4e0a2d6f95bfc7311e0c89377eb51e",
+          "git_sha256": "ada988b138b051f526031ce4a3000c57df4e0a2d6f95bfc7311e0c89377eb51e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_recovery.py",
+          "git_path": "tests/training/test_sac_recovery.py",
+          "sha256": "242001d61e3de0e851383f69892b53d5553969909a5c36223850c86ba26a0775",
+          "git_sha256": "242001d61e3de0e851383f69892b53d5553969909a5c36223850c86ba26a0775",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_refresh_context_continuation.py",
+          "git_path": "tests/training/test_sac_refresh_context_continuation.py",
+          "sha256": "e9bfdf0859b2d50752ef5653b6249af1c8b066693b8f91f269f17ab465de4de8",
+          "git_sha256": "e9bfdf0859b2d50752ef5653b6249af1c8b066693b8f91f269f17ab465de4de8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_refresh_context_diagnostics.py",
+          "git_path": "tests/training/test_sac_refresh_context_diagnostics.py",
+          "sha256": "8eb14175f156c83b1388a43b11f3db7362a12fae45c51e9e2527b72210323f4e",
+          "git_sha256": "8eb14175f156c83b1388a43b11f3db7362a12fae45c51e9e2527b72210323f4e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_refresh_context_restore.py",
+          "git_path": "tests/training/test_sac_refresh_context_restore.py",
+          "sha256": "286b376f7d4858b176e89a2365f9b050c596e31036a1bcdd5078d4272947a784",
+          "git_sha256": "286b376f7d4858b176e89a2365f9b050c596e31036a1bcdd5078d4272947a784",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_rejection_diagnostic_audit.py",
+          "git_path": "tests/training/test_sac_rejection_diagnostic_audit.py",
+          "sha256": "6b4c78a88703d53e4b983d6aa993246802455a0e5ff262b89fd4ce0531c21305",
+          "git_sha256": "6b4c78a88703d53e4b983d6aa993246802455a0e5ff262b89fd4ce0531c21305",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_rejection_refresh.py",
+          "git_path": "tests/training/test_sac_rejection_refresh.py",
+          "sha256": "7afe1646f4ca1ec04a902c7830bb681c22b1685bb5c90d1ef90d327e7c29cc03",
+          "git_sha256": "7afe1646f4ca1ec04a902c7830bb681c22b1685bb5c90d1ef90d327e7c29cc03",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_replanning_diagnostic.py",
+          "git_path": "tests/training/test_sac_replanning_diagnostic.py",
+          "sha256": "3dd421068f8fcfe178162ae9f80afeb621aa14d01a87bf31c857a2187c047995",
+          "git_sha256": "3dd421068f8fcfe178162ae9f80afeb621aa14d01a87bf31c857a2187c047995",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_replay_coverage.py",
+          "git_path": "tests/training/test_sac_replay_coverage.py",
+          "sha256": "191c0ea7a2e4df661478758e6f34df16f1db295fcee2d184d2fdb647801b7a32",
+          "git_sha256": "191c0ea7a2e4df661478758e6f34df16f1db295fcee2d184d2fdb647801b7a32",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_stratified_diagnostic_audit.py",
+          "git_path": "tests/training/test_sac_stratified_diagnostic_audit.py",
+          "sha256": "7001a2dc75f93e1777dccb2e5febd8c5e1a8cd9b5dfcff9ddd98fbcc6cc1e7cb",
+          "git_sha256": "7001a2dc75f93e1777dccb2e5febd8c5e1a8cd9b5dfcff9ddd98fbcc6cc1e7cb",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_stratified_refresh.py",
+          "git_path": "tests/training/test_sac_stratified_refresh.py",
+          "sha256": "e4099b74d9c64c7bf86a6f05730504e5dc650f6e76f0a4462ed865aff1bca8a5",
+          "git_sha256": "e4099b74d9c64c7bf86a6f05730504e5dc650f6e76f0a4462ed865aff1bca8a5",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_successor_diagnostic_audit.py",
+          "git_path": "tests/training/test_sac_successor_diagnostic_audit.py",
+          "sha256": "4c28b30d9de07506c79f10b0baf8fed4f67c6216215d041c3071ca4638e17573",
+          "git_sha256": "4c28b30d9de07506c79f10b0baf8fed4f67c6216215d041c3071ca4638e17573",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_successor_refresh.py",
+          "git_path": "tests/training/test_sac_successor_refresh.py",
+          "sha256": "97095bf61187f16a67b0aa29092f3d28a8e6057b0da63ea0d09d24e86eb5662f",
+          "git_sha256": "97095bf61187f16a67b0aa29092f3d28a8e6057b0da63ea0d09d24e86eb5662f",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_td_direction.py",
+          "git_path": "tests/training/test_sac_td_direction.py",
+          "sha256": "f9fdee3972a1cfeb2856b42b0377f23812fd84efe55c8a63c0d2abf628c354d7",
+          "git_sha256": "f9fdee3972a1cfeb2856b42b0377f23812fd84efe55c8a63c0d2abf628c354d7",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_sac_terminal_refresh.py",
+          "git_path": "tests/training/test_sac_terminal_refresh.py",
+          "sha256": "3ee846acac5eda2970b7bf32bd0add6df9d766cd3d4bac8373c51a57db85d112",
+          "git_sha256": "3ee846acac5eda2970b7bf32bd0add6df9d766cd3d4bac8373c51a57db85d112",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/training/test_trainer.py",
+          "git_path": "tests/training/test_trainer.py",
+          "sha256": "27acc18ef87a2fd13a4fc82371474583cb426af92f744c6390d0d298cc12935e",
+          "git_sha256": "27acc18ef87a2fd13a4fc82371474583cb426af92f744c6390d0d298cc12935e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/visualization/test_outcome_scan.py",
+          "git_path": "tests/visualization/test_outcome_scan.py",
+          "sha256": "7ff720b8e0183b11af2775d461d3f7e6211207abc45b6c2ecb8c72101cbc278e",
+          "git_sha256": "7ff720b8e0183b11af2775d461d3f7e6211207abc45b6c2ecb8c72101cbc278e",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/visualization/test_ppo_rollout.py",
+          "git_path": "tests/visualization/test_ppo_rollout.py",
+          "sha256": "425c4c1109cd066f0ca10f148b9f391173c9c73bb6258add5b7b756a00fa8aa8",
+          "git_sha256": "425c4c1109cd066f0ca10f148b9f391173c9c73bb6258add5b7b756a00fa8aa8",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/visualization/test_trace_and_manifest.py",
+          "git_path": "tests/visualization/test_trace_and_manifest.py",
+          "sha256": "5b786660b4d4bef8441451d4c8e8b022330093f7f8aad61e98e14cd167eca1ed",
+          "git_sha256": "5b786660b4d4bef8441451d4c8e8b022330093f7f8aad61e98e14cd167eca1ed",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/visualization/test_visualize_cli.py",
+          "git_path": "tests/visualization/test_visualize_cli.py",
+          "sha256": "9ae2e4a14cfe62a6c91b00efb36672f28764b9f230f7f8c3ea1a2faaf6018773",
+          "git_sha256": "9ae2e4a14cfe62a6c91b00efb36672f28764b9f230f7f8c3ea1a2faaf6018773",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        },
+        {
+          "path": "tests/visualization/test_visualize_decision_dataset_compatibility.py",
+          "git_path": "tests/visualization/test_visualize_decision_dataset_compatibility.py",
+          "sha256": "505edcba95c088698e684e21becdc9781aab8a3bd2d33ec1ec6a16a80e1764f2",
+          "git_sha256": "505edcba95c088698e684e21becdc9781aab8a3bd2d33ec1ec6a16a80e1764f2",
+          "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
+        }
+      ]
     }
   ]
 }

@@ -15,35 +15,8 @@ ROOT = repository_root()
 
 
 
-def test_evaluation_cli_adds_runner_provenance_without_changing_arguments(monkeypatch):
-    from scripts.training import sac_experiment_runtime as runner
-    calls = []
-    monkeypatch.setattr(runner, 'runner_hash', lambda: 'runner-fingerprint')
-    monkeypatch.setattr(runner, 'evaluate_legacy', lambda *args, **kwargs: calls.append((args, kwargs)))
-    runner.evaluate('manifest', 'output', 'policy', smoke=True, training_evidence={'original': True})
-    assert calls == [(('manifest', 'output', 'policy'), dict(
-        runner_sha256='runner-fingerprint', smoke=True, training_evidence={'original': True}))]
 
 
-@pytest.mark.parametrize('changed', ['src/autonav/evaluation/sac/legacy_runtime.py',
-                                    'src/autonav/planning/sac/legacy_inference.py',
-                                    'scripts/training/sac_experiment_runtime.py'])
-def test_runner_fingerprint_covers_real_implementations(tmp_path, monkeypatch, changed):
-    from scripts.training import sac_experiment_runtime as runner
-    names = ('scripts/training/sac_experiment_runtime.py', 'scripts/training/run_sac_online.py',
-             'scripts/evaluation/evaluate_sac_models.py', 'scripts/training/pure_sac_protocol.py',
-             'src/autonav/evaluation/sac/legacy_runtime.py',
-             'src/autonav/evaluation/sac/legacy_metrics.py',
-             'src/autonav/planning/sac/legacy_inference.py', 'configs/experiments/pure_sac_v1.json')
-    for name in names:
-        dest = tmp_path/name
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT/name, dest)
-    monkeypatch.setattr(runner, 'repository_root', lambda: tmp_path)
-    before = runner.runner_hash()
-    with (tmp_path/changed).open('a') as stream:
-        stream.write('\n# modified implementation\n')
-    assert runner.runner_hash() != before
 
 
 def test_report_calculations_do_not_initialize_learning_runtime(tmp_path):
@@ -57,7 +30,7 @@ def test_report_calculations_do_not_initialize_learning_runtime(tmp_path):
 
 
 def test_training_and_visualization_do_not_import_web_adapters():
-    paths = [ROOT/'scripts/training/sac_experiment.py']
+    paths = []
     for folder in ('training', 'visualization'):
         paths.extend((ROOT/'scripts'/folder).rglob('*.py'))
     for p in paths:
