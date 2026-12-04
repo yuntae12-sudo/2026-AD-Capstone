@@ -1042,18 +1042,6 @@
       "declared_training_permitted": false
     },
     {
-      "path": "configs/experiments/sac_five_behavior_command_trial_v25.json",
-      "sha256": "c2dd11417433d80b2fce9c4e6094cfb9175b0904c57b29ad20144b9c5725ec6f",
-      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
-      "records": [],
-      "configuration_references": [
-        "configs/experiments/sac_fan_command_trial_v25.json",
-        "configs/experiments/sac_five_behavior_lead_occupancy_trial.json"
-      ],
-      "declared_status": null,
-      "declared_training_permitted": false
-    },
-    {
       "path": "configs/experiments/sac_five_behavior_command_trial_v26.json",
       "sha256": "07d452062e0cb6d15ac9991cbaf42c8ffba640b9494bd035a49742f00cdec68f",
       "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
@@ -2097,18 +2085,6 @@
       "declared_training_permitted": false
     },
     {
-      "path": "configs/experiments/sac_five_behavior_stop_corridor_comfort_reactive_trial.json",
-      "sha256": "e15b3741cd4d1150a48808519d8a1b1dfbbc37d82f5ec7ff328678a169c717a0",
-      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
-      "records": [],
-      "configuration_references": [
-        "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
-        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
-      ],
-      "declared_status": null,
-      "declared_training_permitted": false
-    },
-    {
       "path": "configs/experiments/sac_five_behavior_stop_corridor_log_trial.json",
       "sha256": "4c3d397e3ba37c9493a356bc2254352211955bedd46a34b67126d461f3912731",
       "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
@@ -2140,18 +2116,6 @@
       "configuration_references": [
         "configs/experiments/sac_fan_stop_corridor_v3.json",
         "configs/experiments/sac_five_behavior_stop_binding_log_trial.json"
-      ],
-      "declared_status": null,
-      "declared_training_permitted": false
-    },
-    {
-      "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_trial.json",
-      "sha256": "e06375c1ee09613274c556da208523c02b76435578b8c34476a6a2b18014b45f",
-      "classification": "EXPERIMENT_OPTION_REVIEW_REQUIRED",
-      "records": [],
-      "configuration_references": [
-        "configs/experiments/sac_fan_stop_corridor_trial.json",
-        "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json"
       ],
       "declared_status": null,
       "declared_training_permitted": false
