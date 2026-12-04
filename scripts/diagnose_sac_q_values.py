@@ -5,9 +5,7 @@ No replay, learner update, threshold change, or policy selection in production.
 """
 
 import argparse
-import copy
 from dataclasses import asdict
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,16 +16,7 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
-def fork_environment(environment):
-    """Share immutable JAX snapshots/read-only geometry; isolate mutable ledgers.
-
-    Diagnostic-only for the current KEEP/FOLLOW environment. The parent rollout
-    is independently replayed against saved frames to detect branch interference.
-    """
-    branch = copy.copy(environment)
-    branch.ledger = copy.deepcopy(environment.ledger)
-    branch._step_cache = environment._step_cache.copy()
-    return branch
+from autonav.evaluation.sac.diagnostics import fork_environment
 
 
 def probe_ticks(frames):
@@ -44,15 +33,7 @@ def probe_ticks(frames):
     return sorted(t for t in ticks if t >= 0)
 
 
-def observation_fingerprint(core):
-    """All policy features/field masks/item masks, including failure feedback."""
-    from autonav.planning.sac.observation import pack_observation
-
-    digest = hashlib.sha256()
-    for array in pack_observation(core):
-        digest.update(str((array.dtype.str, array.shape)).encode())
-        digest.update(array.tobytes())
-    return digest.hexdigest()
+from autonav.evaluation.sac.diagnostics import observation_fingerprint
 
 
 def main():
