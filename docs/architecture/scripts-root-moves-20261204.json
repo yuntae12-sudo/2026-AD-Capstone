@@ -1,0 +1,2571 @@
+{
+  "basis_commit": "cf172a39038f0a610b0526c37f4984480c5f4f57",
+  "status": "uncommitted",
+  "entries": [
+    {
+      "path": "scripts/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Project package.",
+      "references": [
+        "docs/architecture/framework.md",
+        "docs/architecture/phase1-file-map.json",
+        "tests/test_packaging.py"
+      ],
+      "new": "scripts/__init__.py",
+      "decision": "KEEP_PACKAGE_ENTRY",
+      "reason": "패키지 또는 공통 명령 진입점"
+    },
+    {
+      "path": "scripts/__main__.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "One command menu for existing entrypoints; imports no numerical runtime.",
+      "references": [
+        "docs/architecture/framework.md",
+        "docs/records/framework-phase3-20261203.md",
+        "experiments/update_inventory.py",
+        "scripts/README.md",
+        "tests/scripts/test_project_catalog.py"
+      ],
+      "new": "scripts/__main__.py",
+      "decision": "KEEP_PACKAGE_ENTRY",
+      "reason": "패키지 또는 공통 명령 진입점"
+    },
+    {
+      "path": "scripts/audit_merge_v2_decision_relevance.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Analysis-only DECISION RELEVANCE audit for TRAIN MERGE v2 evidence.\n\nDistinguishes \"topology-valid MERGE\" (the existing v2 automatic_decision)\nfrom \"does this scene actually pose a PPO behavior-decision problem\" --\ni.e. would KEEP/FOLLOW/MERGE/STOP plausibly have different values in\ndifferent states, or is one action (usually MERGE) trivially always\ncorrect.\n\nGround rule (never violated by this script): decision_relevance is NOT\na ground-truth action label. HIGH relevance means \"state-dependent\naction value is plausible here\", not \"the correct action is MERGE\".\nTRAIN only -- VALIDATION is never read by this script.\n\nUses the production PPO action semantics (src/environment/behavior_\naction.py) and observation contract (configs/observation.yaml)\nto define affordance diagnostics, but the diagnostics themselves are\naudit heuristics over stored evidence, not a re-implementation of\nthose modules and not a change to classify_v2_merge's semantics.\n\nKey schema note (see docs/MERGE_DATASET_V2.md discussion + interaction_\nevidence.py docstring): gap_timeseries's front/rear gap+TTC are\nTARGET-lane evidence, matching the production observation's\ntarget_front_*/target_rear_* fields. There is no stored source-lane\nlead-vehicle evidence in v2 (interaction_evidence.py never computes\nit -- v2's whole point is topology+target-lane evidence). FOLLOW\naffordance is therefore approximated from decision-window timing\n(how much runway exists before the merge commits), not a real\nsource_front_gap; this limitation is reported, not hidden.",
+      "references": [
+        "scripts/audit_merge_v2_safety_geometry.py"
+      ],
+      "new": "scripts/diagnostics/audit_merge_v2_decision_relevance.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_merge_v2_safety_geometry.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Targeted SAFETY_CRITICAL geometry audit (analysis-only, TRAIN only).\n\nResolves the ambiguity flagged in outputs/merge_v2_decision_audit/audit_report.md:\ndoes a sustained negative target-lane gap (front/rear_gap_m < -0.5m for >=5\nconsecutive frames) reflect a genuine near-physical-conflict, or a\ntarget-polyline arc-length projection artifact during the pre-merge approach\n(ego hasn't physically entered the target lane yet, so its *projected*\nposition can show apparent longitudinal overlap with a laterally-separated\nvehicle even though the two vehicles' actual footprints are far apart)?\n\nMethod: for each candidate's frames where the stored gap is negative, re-open\nthe raw tf_example record (10 distinct training shards -- same set already\nused for outputs/merge_v2_calibration/human_review_rollouts) and recompute a\nREAL oriented-bounding-box overlap / center-distance / clearance using\nWaymax's own geometry primitives (waymax.utils.geometry.has_overlap /\ncompute_pairwise_overlaps), which the environment's own OverlapMetric already\nuses for live collision/termination signaling (src/autonav/environment/its_merge/termination.py)\n-- this audit does not reimplement a new SAT test.\n\nThis produces a `diagnostic_verdict` per candidate:\n    PHYSICAL_CONFLICT_LIKELY   -- negative gap AND real OBB overlap/near-zero clearance\n    PROJECTION_ARTIFACT_LIKELY -- negative gap AND no real overlap, comfortable clearance\n    AMBIGUOUS                  -- negative gap AND borderline clearance\n\n`diagnostic_verdict` is NOT a human_label and is NOT used to change\nautomatic_decision, calibration_status, or any threshold in\nconfigs/merge_v2.yaml.",
+      "references": [],
+      "new": "scripts/diagnostics/audit_merge_v2_safety_geometry.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_branch_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Check saved real branch lineage, update accounting and train-only replay.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/audit_sac_goal_retention.py",
+        "scripts/audit_sac_terminal_retention.py",
+        "scripts/diagnose_sac_branch_q.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_soft_returns.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "tests/training/test_sac_diagnostic_continuation.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_branch_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_collection.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit a consistent byte prefix of a live collection without altering it.",
+      "references": [
+        "scripts/run_sac_full_experiment.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_collection.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual successor-refresh replay; no training.",
+      "references": [
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_early_moving_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh rejected-state refresh with unchanged terminal sampler/full updates.",
+      "references": [
+        "scripts/audit_sac_early_moving_coverage.py",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/sac_refresh_context_restore.py",
+        "scripts/verify_sac_early_moving_execution.py",
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_early_moving_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_early_moving_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual rejected-state refresh eligibility, schedule and transitions.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_refresh.py",
+        "scripts/sac_early_moving_diagnostic_audit.py",
+        "tests/training/test_sac_early_moving_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_early_moving_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_fixed_policy_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit frozen-policy diagnostic continuation, including inherited cutoffs.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/diagnose_sac_calibrated_actor_direction.py",
+        "scripts/diagnose_sac_continuation_returns.py",
+        "scripts/diagnose_sac_precise_continuation_returns.py",
+        "scripts/evaluate_sac_bounded_returns.py",
+        "scripts/evaluate_sac_critic_precision.py",
+        "scripts/evaluate_sac_fixed_critic_snapshots.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_fixed_policy_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "CPU-only audit of fixed-policy critic evaluation, not policy qualification.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/audit_sac_fixed_policy_continuation.py",
+        "scripts/continue_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_expected_bellman.py",
+        "scripts/diagnose_sac_fixed_policy_returns.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_fixed_policy_critic.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_goal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh own-goal retention without changing historical branch audits.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_goal_retention.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual successor-refresh replay; no training.",
+      "references": [
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_provider_protected_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh rejected-state refresh with unchanged terminal sampler/full updates.",
+      "references": [
+        "scripts/audit_sac_provider_protected_coverage.py",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/sac_refresh_context_restore.py",
+        "scripts/verify_sac_provider_protected_execution.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_provider_protected_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_provider_protected_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual rejected-state refresh eligibility, schedule and transitions.",
+      "references": [
+        "scripts/audit_sac_provider_protected_refresh.py",
+        "scripts/sac_provider_protected_diagnostic_audit.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_provider_protected_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit actual-context continuation, original replay sampling and full SAC updates.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_context_coverage.py",
+        "scripts/sac_experiment.py",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_refresh_context_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual successor-refresh replay; no training.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_refresh_context_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_refresh_context_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit cumulative actual refresh lineage after a verified context continuation.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/sac_refresh_context_diagnostic_audit.py",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_refresh_context_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_refresh_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual terminal-refresh replay; no training.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_refresh_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_refresh_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual terminal-refresh scheduling, source states and branch histories.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_refresh.py",
+        "scripts/sac_collection_diagnostic_audit.py",
+        "tests/training/test_sac_collection_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_refresh_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_rejection_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual rejection-refresh replay; no training.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_rejection_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_rejection_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh rejected-state refresh with unchanged terminal sampler/full updates.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_rejection_coverage.py",
+        "scripts/verify_sac_rejection_refresh_execution.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_rejection_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_rejection_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual rejected-state refresh eligibility, schedule and transitions.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_rejection_refresh.py",
+        "scripts/sac_rejection_diagnostic_audit.py",
+        "tests/training/test_sac_rejection_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_rejection_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_replay_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional behavior/current-policy overlap and Q gaps on actual own replay.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-replay-coverage-20261118.md",
+        "tests/training/test_sac_diagnostic_sampling.py",
+        "tests/training/test_sac_replay_coverage.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_replay_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_stratified_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual stratified-refresh replay; no training.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_stratified_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_stratified_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh rejected-state refresh with unchanged terminal sampler/full updates.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_stratified_coverage.py",
+        "scripts/verify_sac_stratified_refresh_execution.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_stratified_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_stratified_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual rejected-state refresh eligibility, schedule and transitions.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_stratified_refresh.py",
+        "scripts/sac_stratified_diagnostic_audit.py",
+        "tests/training/test_sac_stratified_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_stratified_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_successor_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited actual successor-refresh replay; no training.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_successor_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_successor_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh rejected-state refresh with unchanged terminal sampler/full updates.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_successor_coverage.py",
+        "scripts/verify_sac_successor_refresh_execution.py",
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_successor_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_successor_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Audit actual rejected-state refresh eligibility, schedule and transitions.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_successor_refresh.py",
+        "scripts/sac_successor_diagnostic_audit.py",
+        "tests/training/test_sac_successor_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_successor_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_terminal_branch_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Check terminal-retention branch lineage with its explicit sampling-aware continuation validator.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_continuation.py",
+        "scripts/diagnose_sac_terminal_branch_q.py",
+        "scripts/diagnose_sac_terminal_soft_returns.py",
+        "scripts/sac_collection_diagnostic_audit.py",
+        "tests/training/test_sac_collection_diagnostic_audit.py",
+        "tests/training/test_sac_terminal_retention_continuation.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_terminal_branch_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_terminal_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit own-goal/failure retention with exact inherited histories and sampling RNG.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_coverage.py",
+        "scripts/continue_sac_terminal_retention.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_terminal_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_terminal_coverage.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Conditional current-policy overlap for audited own goal/failure replay; no training.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_terminal_coverage.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_terminal_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh actual-terminal refresh with original terminal sampler and full updates.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_coverage.py",
+        "scripts/verify_sac_terminal_refresh_execution.py"
+      ],
+      "new": "scripts/diagnostics/audit_sac_terminal_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit fresh own-goal/failure retention without changing historical branch audits.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/audit_sac_terminal_retention.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/audit_womd_gt_merge_v3_decision.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Audit the frozen WOMD v2 target set without rescanning WOMD.\n\nThis script deliberately consumes only the existing 3,415-scenario locator and\nthe already extracted protobuf-topology / logged-trajectory evidence.  It does\nnot modify any v1/v2 artifact and does not label a topological convergence as\nON_RAMP when the available evidence cannot distinguish an entrance ramp from a\nlane-drop/zipper geometry.",
+      "references": [],
+      "new": "scripts/diagnostics/audit_womd_gt_merge_v3_decision.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/continue_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Continue a bounded frozen-policy value diagnosis using real self-experience.\n\nThe actor/temperature stay fixed; this is NOT coupled SAC training or an\nadoptable policy checkpoint. A saved budget boundary is never made terminal.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/continue_sac_fixed_policy_critic.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/continue_sac_refresh_context.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Continue a fresh refresh experiment after rebuilding its actual live context.\n\nExisting fresh runners and their results stay unchanged. Every added record is a\nnew actual policy/environment step followed by one original full SAC update.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/sac_experiment.py",
+        "scripts/sac_refresh_context_provenance.py",
+        "tests/training/test_sac_refresh_context_continuation.py"
+      ],
+      "new": "scripts/diagnostics/continue_sac_refresh_context.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/continue_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Bounded continuation of the own-goal/failure replay comparison.\n\nRestore learner, optimizers, targets, learner RNG and actual replay RNG exactly.\nScene/policy RNG and environment restart explicitly; not exact rollout resume.\nHistorical fresh and other continuation drivers remain unchanged. No new reward,\nloss, Gaussian, checker, PD, BC or teacher behavior is introduced.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_continuation.py"
+      ],
+      "new": "scripts/diagnostics/continue_sac_terminal_retention.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_bellman_trace.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Localize Q optimism on saved frozen-policy paths, without new learning.\n\nReplay the recorded raw actions and verify every outcome and next-observation\nhash. Evaluate online/target critics on that same path and telescope the gap.\nThe suffix is a recorded stochastic sample, not an expected Bellman target.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_bellman_trace.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Re-execute current policy at collected train branch failures, without learning.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/records/sac-failure-collection-20261119.md",
+        "tests/training/test_sac_branch_q.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_calibrated_actor_direction.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Probe a hypothetical actor step with old versus evaluated critic bundles.\n\nThis is a discarded, read-only counterfactual, NOT a production SAC schedule.\nBoth copies use the same actor/temperature/optimizers, batch and update RNG.\nConditional rollouts change only the first action and then use the original\nfrozen stochastic policy. Separate deterministic rollouts use each whole actor.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_calibrated_actor_direction.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_continuation_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare initial/final critics on every completed continuation training path.\n\nThis evaluates training experience, not held-out driving or exact expected Q.\nIt never changes a policy, critic, replay, reward, or terminal condition.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_continuation_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_critic_generalization.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Terminal-only supervised diagnostic; never a SAC policy or resumable learner.",
+      "references": [
+        "docs/records/sac-policy-search-20261119.md",
+        "tests/training/test_sac_critic_generalization.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_critic_generalization.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_early_moving_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC with command-protected nonterminal sources and actual successor paths.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_refresh.py",
+        "tests/training/test_sac_early_moving_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_early_moving_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_early_moving_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [],
+      "new": "scripts/diagnostics/diagnose_sac_early_moving_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_expected_bellman.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only Monte Carlo Bellman diagnostics on fixed-policy training paths.\n\nCommon Gaussian samples compare online/target Q expectations at each actual\nnext observation. This is not exact integration or independent policy evaluation.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_expected_bellman.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_fixed_policy_critic.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Evaluate critic learning on new real experience from one frozen policy.\n\nThis deliberately freezes actor/temperature and is NOT coupled SAC training.\nOriginal inputs remain immutable; no production policy checkpoint is emitted.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_fixed_policy_critic.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_fixed_policy_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare frozen-policy critic snapshots against actual sampled-path returns.\n\nThis evaluates training experience, not held-out driving or exact expected Q.\nIt never changes a policy, critic, replay, reward, or terminal condition.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_fixed_policy_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_goal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC comparison retaining eight own-goal terminal rows per batch.\n\nThis isolated driver preserves the historical online driver and its hashes.\nOnly replay sampling changes; source warmup, initial learner, collection,\ncanonical SAC update, reward/checker/PD and evaluation are unchanged.\nContinuation is deliberately unsupported until this comparison is validated.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_goal_retention.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_goal_retention.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_online_updates.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Bounded own-policy diagnostic with audited warmup and optional continuation.",
+      "references": [
+        "docs/architecture/sac-mean-basis-experiment.md",
+        "docs/records/sac-action-coordinates-20261118.md",
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-short-update-20261118.md",
+        "scripts/run_sac_initialization_trial.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_online_updates.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_path_rejection.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only final-policy reset probes; no updates or acceptance-rule changes.\n\nDense-grid derivative maxima are lower bounds, not continuous extrema proofs.\nThe independent production checker supplies the actual acceptance decision.",
+      "references": [
+        "docs/records/sac-final-failure-20261118.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_path_rejection.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_precise_continuation_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Reanalyze all completed paths with highest-precision critics and CPU agreement.\n\nThis evaluates training experience, not held-out driving or exact expected Q.\nIt never changes a policy, critic, replay, reward, or terminal condition.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_precise_continuation_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_provider_protected_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC with command-protected nonterminal sources and actual successor paths.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_provider_protected_refresh.py",
+        "tests/training/test_sac_early_moving_refresh.py",
+        "tests/training/test_sac_provider_protected_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_provider_protected_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_provider_protected_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [],
+      "new": "scripts/diagnostics/diagnose_sac_provider_protected_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_q_values.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Frozen-policy same-state Q audit, with actual counterfactual Waymax steps.\n\nNo replay, learner update, threshold change, or policy selection in production.",
+      "references": [
+        "docs/records/sac-q-audit-20261118.md",
+        "scripts/audit_sac_early_moving_replay.py",
+        "scripts/audit_sac_provider_protected_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/audit_sac_refresh_replay.py",
+        "scripts/audit_sac_rejection_replay.py",
+        "scripts/audit_sac_stratified_replay.py",
+        "scripts/audit_sac_successor_replay.py",
+        "scripts/continue_sac_fixed_policy_critic.py",
+        "scripts/continue_sac_refresh_context.py",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_bellman_trace.py",
+        "scripts/diagnose_sac_branch_q.py",
+        "scripts/diagnose_sac_calibrated_actor_direction.py",
+        "scripts/diagnose_sac_early_moving_branch_q.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_early_moving_soft_returns.py",
+        "scripts/diagnose_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_branch_q.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_provider_protected_soft_returns.py",
+        "scripts/diagnose_sac_q_warmup.py",
+        "scripts/diagnose_sac_refresh_branch_q.py",
+        "scripts/diagnose_sac_refresh_context_branch_q.py",
+        "scripts/diagnose_sac_refresh_context_soft_returns.py",
+        "scripts/diagnose_sac_refresh_soft_returns.py",
+        "scripts/diagnose_sac_rejection_branch_q.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_rejection_soft_returns.py",
+        "scripts/diagnose_sac_soft_returns.py",
+        "scripts/diagnose_sac_stratified_branch_q.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_stratified_soft_returns.py",
+        "scripts/diagnose_sac_successor_branch_q.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_successor_soft_returns.py",
+        "scripts/diagnose_sac_td_direction.py",
+        "scripts/diagnose_sac_terminal_branch_q.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/diagnose_sac_terminal_soft_returns.py",
+        "scripts/sac_failure_branches.py",
+        "scripts/sac_failure_complete_path.py",
+        "scripts/sac_failure_quota_extension.py",
+        "scripts/sac_failure_rollout_budget.py",
+        "scripts/sac_failure_rollouts.py",
+        "scripts/sac_refresh_context_restore.py",
+        "scripts/sac_rejection_refresh.py",
+        "scripts/sac_successor_refresh.py",
+        "scripts/sac_terminal_refresh.py",
+        "scripts/verify_sac_early_moving_execution.py",
+        "scripts/verify_sac_provider_protected_execution.py",
+        "scripts/verify_sac_rejection_refresh_execution.py",
+        "scripts/verify_sac_stratified_refresh_execution.py",
+        "scripts/verify_sac_successor_refresh_execution.py",
+        "scripts/verify_sac_terminal_refresh_execution.py",
+        "tests/training/test_sac_failure_complete_path.py",
+        "tests/training/test_sac_failure_quota_extension.py",
+        "tests/training/test_sac_failure_rollout_budget.py",
+        "tests/training/test_sac_q_diagnostic.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_q_values.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_q_warmup.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Exact terminal-target errors on the original 5,000 self-warmup transitions.",
+      "references": [
+        "docs/records/sac-q-audit-20261118.md",
+        "scripts/run_sac_initialization_trial.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_q_warmup.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_refresh_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_context_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_refresh_context_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_context_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_refresh_context_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_refresh_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_refresh_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_rejection_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC revisits of rejected nonterminal and actual failure pre-states.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_rejection_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_rejection_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_rejection_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_rejection_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_short_updates.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Paired short SAC updates on frozen self-collected warmup, never a training gate.\n\nDefaults preserve production behavior. Explicit variants alter mean-head gain or\ncritic initialization; the objective, sampler, checker and PD stay unchanged.",
+      "references": [
+        "docs/architecture/sac-mean-basis-experiment.md",
+        "docs/records/sac-action-coordinates-20261118.md",
+        "docs/records/sac-short-update-20261118.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_short_updates.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only frozen-policy soft returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_stability.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Paired critic ablation on identical frozen self-collected warmup batches.\n\nDiagnostic only: no simulator, no new experience, no qualified training output.",
+      "references": [
+        "docs/records/sac-stability-20261117.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_stability.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_stratified_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC revisits of rejected nonterminal and actual failure pre-states.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_stratified_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_stratified_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_stratified_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_stratified_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare a frozen policy at independently audited historical train branch failures.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_successor_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC with actual successor paths in alternating nonterminal refresh slots.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_successor_refresh.py",
+        "tests/training/test_sac_provider_protected_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_successor_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_successor_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only refresh/retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_successor_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_td_direction.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only train-state TD and actor-direction audit; never saves learned weights.",
+      "references": [
+        "docs/records/sac-td-direction-20261119.md",
+        "tests/training/test_sac_td_direction.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_td_direction.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_branch_q.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Re-execute current policy at audited terminal-retention branch failures, without learning.",
+      "references": [
+        "docs/architecture/phase2-symbol-map.json",
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_terminal_branch_q.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_refresh.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC comparison with bounded real revisits of recent failure pre-states.\n\nOriginal Gaussian, replay weighting, full SAC update, reward/checker/PD remain\nunchanged. The historical terminal-retention driver stays frozen and separate.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_refresh.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_terminal_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_retention.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fresh SAC comparison retaining eight own-goal and eight own-failure terminals per batch.\n\nThis isolated driver preserves the historical online driver and its hashes.\nOnly replay sampling changes; source warmup, initial learner, collection,\ncanonical SAC update, reward/checker/PD and evaluation are unchanged.\nContinuation is deliberately unsupported until this comparison is validated.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_continuation.py",
+        "scripts/audit_sac_terminal_retention.py"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_terminal_retention.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/diagnose_sac_terminal_soft_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only terminal-retention policy returns at preselected actual train states.\n\nCondition on the model's mean first action, then use its original stochastic\nPolicy through the contract terminal boundary. Small MC samples estimate a\npolicy return; they are not exact expected Q targets or independent test scenes.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/diagnose_sac_terminal_soft_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/discover_womd_onramp_review.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Bounded, local-only candidate discovery; produces review evidence, never GT.\n\nNo classifier, reward, dataset or checkpoint is changed. All metric thresholds\nbelow rank review candidates only. Real map lines are drawn without inventing\nlane polygons. The nominal-width footprint proxy is explicitly UNVERIFIED.",
+      "references": [],
+      "new": "scripts/dataset/discover_womd_onramp_review.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/evaluate_sac_bounded_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Bound realized soft returns without claiming exact actor reconstruction.\n\nUses stored actual actions/rewards and recorded Gaussian RNG. Sigma contract\nbounds provide an interval for the unrecorded entropy term. Critic arithmetic\nis highest precision, independently compared with CPU at every stored action.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/evaluation/evaluate_sac_bounded_returns.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/evaluate_sac_critic_precision.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Reanalyze fixed training paths with highest matmul precision and CPU agreement.\n\nFixed actor/alpha make the original realized returns reusable. This measures\ntraining-cohort calibration, not independent evaluation or policy improvement.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/evaluation/evaluate_sac_critic_precision.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/evaluate_sac_fixed_critic_snapshots.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Compare critic snapshots on the same completed frozen-policy training paths.\n\nFixed actor/alpha make the original realized returns reusable. This measures\ntraining-cohort calibration, not independent evaluation or policy improvement.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md"
+      ],
+      "new": "scripts/evaluation/evaluate_sac_fixed_critic_snapshots.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/fork_sac_warmup.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Fork unchanged self-collected warmup with freshly initialized learner state.\n\nOnly a zero-update, zero-BC same-seed boundary is eligible. This is an explicit\nnew experiment fork, not a claim of exact continuation of the old learner.",
+      "references": [
+        "docs/records/sac-stability-20261117.md",
+        "scripts/run_pure_sac_experiment.py"
+      ],
+      "new": "scripts/diagnostics/fork_sac_warmup.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/migrate_sac_stationary_rear_checkpoint.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Explicit, hash-pinned stationary-rear bugfix checkpoint migration; no learning.\n\nOnly two audited source changes are allowed. Model/optimizer bytes, replay NPY\nmembers, counters and RNG stay unchanged. Originals are never rewritten.",
+      "references": [
+        "docs/records/sac-stationary-rear-resume-20261130.md",
+        "tests/five_behavior/test_stationary_checkpoint_migration.py"
+      ],
+      "new": "scripts/diagnostics/migrate_sac_stationary_rear_checkpoint.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/monitor_sac_continuation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only progress viewer for a matched SAC continuation experiment.",
+      "references": [
+        "scripts/web/sac_dashboard_data.py",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/sac_experiment.py"
+      ],
+      "new": "scripts/diagnostics/monitor_sac_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/monitor_sac_training.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only terminal dashboard for the complete multi-seed SAC experiment.\n\nUses only the Python standard library. Ctrl+C stops this viewer, not training.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md"
+      ],
+      "new": "scripts/diagnostics/monitor_sac_training.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/observe_sac_five_behavior_timing.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Observe existing log flush boundaries for 5-behavior SAC, without attaching.\n\nLinux inotify timestamps are observation times, not instrumented function/GPU\nkernel times. Ambiguous/coalesced pairs are excluded. No policy is invoked.",
+      "references": [
+        "docs/architecture/five-behavior-training.md",
+        "docs/records/sac-five-behavior-timing-20261123.md",
+        "tests/training/test_sac_five_behavior_timing.py"
+      ],
+      "new": "scripts/web/observe_sac_five_behavior_timing.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/project_catalog.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "catalog",
+      "doc": "Read-only experiment index; file integrity is not execution compatibility.",
+      "references": [
+        "docs/records/framework-file-moves-20261204.md",
+        "docs/records/scripts-cleanup-20261204.md",
+        "docs/records/framework-phase3-20261203.md",
+        "experiments/update_inventory.py",
+        "scripts/README.md",
+        "scripts/__main__.py",
+        "scripts/web/update_sac_dashboard.py",
+        "tests/scripts/test_project_catalog.py"
+      ],
+      "new": "scripts/project_catalog.py",
+      "decision": "KEEP_PACKAGE_ENTRY",
+      "reason": "패키지 또는 공통 명령 진입점"
+    },
+    {
+      "path": "scripts/pure_sac_protocol.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Explicit experimental amendment: no demonstrations or pretrained weights.",
+      "references": [
+        "docs/records/scripts-cleanup-20261204.md",
+        "scripts/evaluation/evaluate_sac_models.py",
+        "scripts/training/sac_experiment_runtime.py",
+        "tests/test_scripts_cleanup.py",
+        "scripts/fork_sac_warmup.py",
+        "scripts/revalidate_sac_evidence.py",
+        "scripts/run_pure_sac_experiment.py",
+        "scripts/run_sac_online.py",
+        "scripts/visualization/visualize_sac_waymax.py",
+        "tests/training/test_pure_sac_protocol.py"
+      ],
+      "new": "scripts/training/pure_sac_protocol.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/reconstruct_sac_diagnostic_replay.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Reproduce logged own-policy actions to recover audit observations, never train.",
+      "references": [
+        "docs/records/sac-replay-coverage-20261118.md"
+      ],
+      "new": "scripts/diagnostics/reconstruct_sac_diagnostic_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/replay_sac_failures.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay saved proposals exactly for collision attribution; never feeds training.",
+      "references": [],
+      "new": "scripts/diagnostics/replay_sac_failures.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/revalidate_sac_evidence.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Reuse measured sampler/baseline evidence only when its dependencies are identical.\n\nThis records a new provenance envelope, not a new rollout or synthetic run.\nLearner weights and replay are never imported by this tool.",
+      "references": [
+        "docs/records/sac-stability-20261117.md",
+        "scripts/fork_sac_warmup.py",
+        "tests/training/test_sac_evidence_compatibility.py"
+      ],
+      "new": "scripts/evaluation/revalidate_sac_evidence.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/revalidate_sac_manifest.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Revalidate every candidate with the same production reset, preserving exclusions.",
+      "references": [],
+      "new": "scripts/dataset/revalidate_sac_manifest.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/review_sac_capture_metrics.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Add event rates and selected-path tracking RMS to a verified paired review.",
+      "references": [
+        "docs/architecture/sac-evaluation-protocol.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/review_sac_capture_metrics.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_pure_sac_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Run Rule-based vs pure SAC, with separate evidence and no BC dependency.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-training-path-audit-20261122.md",
+        "scripts/web/update_sac_dashboard.py"
+      ],
+      "new": "scripts/training/run_pure_sac_experiment.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_full_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Wait for qualified preparation, then execute paired BC/SAC and baseline runs.\n\nNever manufactures gate approval or edits source. Any failed dependency/run\nstops with preserved evidence. The initial SAC budget is10000 transitions/seed.",
+      "references": [
+        "docs/records/sac-development-progress.md"
+      ],
+      "new": "scripts/training/run_sac_full_experiment.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_initial_capture.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Run an unchanged fresh diagnostic driver while recording its initial learner.\n\nExample: --driver refresh --expect-initial CONTROL/initial-learner.msgpack --\n         --checkpoint ... --configuration ... --output ... [driver arguments]\nThe wrapper intercepts the first update for serialization only; it neither\nrestores a model nor modifies the loss, batch, RNG, parameters or returned state.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/run_sac_initial_capture.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_initialization_trial.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Bounded diagnostic continuation, with actual-driving regression stops.",
+      "references": [
+        "docs/records/sac-policy-search-20261119.md",
+        "tests/training/test_sac_initialization_trial.py"
+      ],
+      "new": "scripts/diagnostics/run_sac_initialization_trial.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_online.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "SAC experiment with explicit pure-SAC or auxiliary BC-SAC initialization.\n\nCPU Waymax and GPU learner coexist with explicit device contexts. Validation\nnever enters replay. Recovery saves only at episode boundaries, every ~1000\ntransitions; experiment checkpoints every ~10000, evaluation exactly every5000.",
+      "references": [
+        "scripts/training/sac_experiment_runtime.py",
+        "tests/test_scripts_cleanup.py",
+        "docs/records/sac-development-progress.md",
+        "docs/records/sac-training-path-audit-20261122.md",
+        "scripts/run_pure_sac_experiment.py",
+        "scripts/run_sac_full_experiment.py",
+        "scripts/web/update_sac_dashboard.py",
+        "tests/training/test_pure_sac_protocol.py"
+      ],
+      "new": "scripts/training/run_sac_online.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_pipeline.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Run versioned SAC preparation. Smoke output is never a training gate pass.",
+      "references": [
+        "docs/records/sac-development-progress.md",
+        "scripts/run_sac_pretraining_job.py"
+      ],
+      "new": "scripts/training/run_sac_pipeline.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/run_sac_pretraining_job.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Run 20k collection, 4096/case exploration, BC5000 and validation gates.\n\nThis job does not launch online SAC. It stops for diagnosis at the first failed\ngate, retaining all evidence; loss reduction never overrides acceptance gates.\nRun from a fixed revision/worktree. Child logs and atomic status survive the UI.",
+      "references": [
+        "docs/records/sac-development-progress.md"
+      ],
+      "new": "scripts/training/run_sac_pretraining_job.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_branch_reconstruction.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Resolve a saved branch's actual history, without substituting main actions.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/audit_sac_early_moving_replay.py",
+        "scripts/audit_sac_provider_protected_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/audit_sac_refresh_replay.py",
+        "scripts/audit_sac_rejection_replay.py",
+        "scripts/audit_sac_stratified_replay.py",
+        "scripts/audit_sac_successor_replay.py",
+        "scripts/diagnose_sac_branch_q.py",
+        "scripts/diagnose_sac_early_moving_branch_q.py",
+        "scripts/diagnose_sac_provider_protected_branch_q.py",
+        "scripts/diagnose_sac_refresh_branch_q.py",
+        "scripts/diagnose_sac_refresh_context_branch_q.py",
+        "scripts/diagnose_sac_rejection_branch_q.py",
+        "scripts/diagnose_sac_stratified_branch_q.py",
+        "scripts/diagnose_sac_successor_branch_q.py",
+        "scripts/diagnose_sac_terminal_branch_q.py",
+        "scripts/sac_successor_reconstruction.py",
+        "scripts/verify_sac_early_moving_execution.py",
+        "scripts/verify_sac_provider_protected_execution.py",
+        "scripts/verify_sac_rejection_refresh_execution.py",
+        "scripts/verify_sac_stratified_refresh_execution.py",
+        "scripts/verify_sac_successor_refresh_execution.py",
+        "scripts/verify_sac_terminal_refresh_execution.py",
+        "tests/training/test_sac_branch_reconstruction.py"
+      ],
+      "new": "scripts/diagnostics/sac_branch_reconstruction.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_collection_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Validate supported actual collection histories before read-only policy probes.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_refresh_branch_q.py",
+        "scripts/diagnose_sac_refresh_soft_returns.py",
+        "scripts/sac_rejection_diagnostic_audit.py",
+        "tests/training/test_sac_collection_diagnostic_audit.py",
+        "tests/training/test_sac_rejection_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/sac_collection_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_critic_initialization.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Opt-in diagnostic initialization, never a rewrite of learned weights.",
+      "references": [
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/run_sac_initialization_trial.py",
+        "tests/training/test_sac_critic_initialization.py"
+      ],
+      "new": "scripts/diagnostics/sac_critic_initialization.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_diagnostic_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Validate a bounded own-policy diagnostic continuation without changing SAC.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_branch_replay.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "tests/training/test_sac_diagnostic_continuation.py"
+      ],
+      "new": "scripts/diagnostics/sac_diagnostic_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_diagnostic_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Opt-in recent replay weighting for bounded no-wrap self-SAC diagnostics.\n\nThis changes the distribution of training examples, not the Gaussian behavior\npolicy or SAC loss formulas. Production Replay.sample remains uniform.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_refresh.py",
+        "scripts/audit_sac_fixed_policy_continuation.py",
+        "scripts/audit_sac_fixed_policy_critic.py",
+        "scripts/audit_sac_goal_retention.py",
+        "scripts/audit_sac_provider_protected_refresh.py",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/audit_sac_rejection_refresh.py",
+        "scripts/audit_sac_replay_coverage.py",
+        "scripts/audit_sac_stratified_refresh.py",
+        "scripts/audit_sac_successor_refresh.py",
+        "scripts/audit_sac_terminal_continuation.py",
+        "scripts/audit_sac_terminal_refresh.py",
+        "scripts/audit_sac_terminal_retention.py",
+        "scripts/continue_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_calibrated_actor_direction.py",
+        "scripts/diagnose_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/sac_diagnostic_continuation.py",
+        "scripts/sac_goal_retention_sampling.py",
+        "scripts/sac_terminal_retention_exposure.py",
+        "scripts/sac_terminal_retention_sampling.py",
+        "tests/training/test_sac_diagnostic_continuation.py",
+        "tests/training/test_sac_diagnostic_sampling.py",
+        "tests/training/test_sac_terminal_retention_exposure.py",
+        "tests/training/test_sac_terminal_retention_sampling.py"
+      ],
+      "new": "scripts/diagnostics/sac_diagnostic_sampling.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_early_moving_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Dispatch exact collection audits without relabeling protected source histories.",
+      "references": [
+        "scripts/diagnose_sac_early_moving_branch_q.py",
+        "scripts/diagnose_sac_early_moving_soft_returns.py",
+        "scripts/sac_refresh_context_diagnostic_audit.py",
+        "tests/training/test_sac_early_moving_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/sac_early_moving_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_early_moving_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Retain early moving failures and alternate commands at new actual path roots.\n\nAn opt-in collection comparison: rewards, actions, replay sampling and SAC\nupdates are untouched. Each command protects its earliest moving rejected\npre-state in the most recently encountered episode having such a state.\nStopped-only episodes do not erase that anchor. Active paths finish normally.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_refresh.py",
+        "scripts/audit_sac_early_moving_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/sac_refresh_context_restore.py",
+        "tests/training/test_sac_early_moving_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_early_moving_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_experiment.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Plan/run an existing pure SAC continuation recipe from the terminal.",
+      "references": [
+        "docs/architecture/framework-file-moves-20261204.json",
+        "docs/records/framework-file-moves-20261204.md",
+        "docs/records/scripts-cleanup-20261204.md",
+        "tests/test_framework_moves.py",
+        "tests/test_scripts_cleanup.py",
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-dashboard-20261121.md",
+        "docs/records/sac-training-path-audit-20261122.md",
+        "docs/sac-experiments.md",
+        "scripts/web/update_sac_dashboard.py",
+        "tests/training/test_sac_experiment.py",
+        "tests/training/test_sac_failure_analysis.py"
+      ],
+      "new": "scripts/training/sac_experiment.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_branches.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Diagnostic-only real simulator branches from recent train failure states.\n\nSnapshots preserve the parent episode/token. Branch lineage is separate metadata,\nnot an invented reset or success. Each yielded environment must be stepped through\nthe original collector; no reward, terminal flag or next observation is fabricated.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/audit_sac_early_moving_replay.py",
+        "scripts/audit_sac_provider_protected_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/audit_sac_refresh_replay.py",
+        "scripts/audit_sac_rejection_replay.py",
+        "scripts/audit_sac_stratified_replay.py",
+        "scripts/audit_sac_successor_replay.py",
+        "scripts/continue_sac_refresh_context.py",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/sac_refresh_context_restore.py",
+        "tests/training/test_sac_failure_branches.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_branches.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_complete_path.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "One real failure-predecessor path through the original terminal boundary.\n\nSelection uses past main-trajectory outcomes only. Every new stochastic action,\nincluding rejection/braking, goes through the unchanged collector and one SAC\nupdate. A global collection budget may stop the path without changing bootstrap.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_replay.py",
+        "scripts/audit_sac_provider_protected_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/audit_sac_refresh_replay.py",
+        "scripts/audit_sac_rejection_replay.py",
+        "scripts/audit_sac_stratified_replay.py",
+        "scripts/audit_sac_successor_replay.py",
+        "scripts/continue_sac_refresh_context.py",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/sac_failure_quota_extension.py",
+        "scripts/sac_refresh_context_restore.py",
+        "tests/training/test_sac_failure_complete_path.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_complete_path.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_quota_extension.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Preserve each root's actual quota, then finish one still-open failure path.\n\nThe quota prefix uses the existing collector unchanged. The chosen root depends\nonly on past main outcomes. No new action is filtered, and an already terminal\nlast quota step is never restarted merely to obtain an extension.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "tests/training/test_sac_failure_quota_extension.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_quota_extension.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_replay.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Verify saved actions against CPU Waymax before attributing collision contacts.",
+      "references": [
+        "scripts/diagnostics/analyze_sac_failures.py",
+        "tests/training/test_sac_failure_analysis.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_replay.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_rollout_budget.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Continue actual failure branches with the same step quota for every root.\n\nA terminal path is finished. If its root still has quota, start a new actual\npath from the unchanged root snapshot. This preserves the original independent\nsampler's number of actual steps per root, including immediate-terminal roots.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/sac_failure_quota_extension.py",
+        "tests/training/test_sac_failure_quota_extension.py",
+        "tests/training/test_sac_failure_rollout_budget.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_rollout_budget.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_failure_rollouts.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Bounded real continuations from train failure roots; no synthetic terminals.\n\nThis opt-in collection experiment changes only visitation. The callback must use\nthe original stochastic policy, collector, replay and one update per actual step.\nOne path per selected root is advanced round-robin. A horizon or global budget\ncutoff keeps the last actual transition's bootstrap/termination untouched.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/diagnose_sac_online_updates.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "tests/training/test_sac_failure_rollouts.py"
+      ],
+      "new": "scripts/diagnostics/sac_failure_rollouts.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_five_behavior.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "User-operated verification/data inspection. Never starts training automatically.",
+      "references": [
+        "scripts/web/sac_five_behavior_dashboard.py",
+        "README.md",
+        "docs/architecture/five-behavior-training.md",
+        "docs/architecture/five-behavior.md",
+        "docs/architecture/framework.md",
+        "docs/architecture/phase1-file-map.json",
+        "docs/architecture/ppo-sac-integration-quickstart.md",
+        "docs/records/sac-dashboard-rule-sac-20261122.md",
+        "docs/records/sac-deadline-rootcause-20261201.md",
+        "docs/records/sac-execution-fix-20261124.md",
+        "docs/records/sac-final1000-priority-comparison-20261202.md",
+        "docs/records/sac-five-behavior-20261122.md",
+        "docs/records/sac-five-behavior-joint-20261122.md",
+        "docs/records/sac-mapped-final-review-20261201.md",
+        "docs/records/sac-mapped1000-review-20261130.md",
+        "docs/records/sac-pilot-gate-20261123.md",
+        "docs/records/sac-pilot-integration-20261130.md",
+        "docs/records/sac-restart-five-behavior-20261122.md",
+        "docs/records/sac-stationary-rear-resume-20261130.md",
+        "docs/records/sac-stop-recovery-20261128.md",
+        "docs/records/sac-training-path-audit-20261122.md",
+        "docs/sac-experiments.md",
+        "scripts/README.md",
+        "scripts/__main__.py",
+        "scripts/reselect_sac_five_behavior.py",
+        "scripts/train_sac_five_behavior.py",
+        "scripts/web/serve_sac_dashboard.py",
+        "scripts/web/update_sac_dashboard.py",
+        "src/autonav/paths.py",
+        "src/autonav/training/sac/provenance.py",
+        "tests/test_packaging.py",
+        "tests/training/test_sac_five_behavior_dashboard.py"
+      ],
+      "new": "scripts/diagnostics/sac_five_behavior.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_five_behavior_composition.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Read-only composition of recorded collection, not policy evaluation.\n\nIncrementally read complete JSONL prefixes. Retain compact facts, not paths or\nreplay tensors. No learner, simulator, NumPy, or accelerator imports.",
+      "references": [
+        "docs/architecture/five-behavior-training.md",
+        "docs/records/sac-five-behavior-composition-20261123.md",
+        "scripts/web/serve_sac_dashboard.py"
+      ],
+      "new": "scripts/diagnostics/sac_five_behavior_composition.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_fixed_policy_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Bounded continuation metadata for a completed fixed-policy diagnosis.\n\nThis does not turn a budget boundary into a terminal transition and never\naccepts an ordinary SAC training checkpoint as a frozen-policy parent.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/audit_sac_fixed_policy_continuation.py",
+        "scripts/continue_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_continuation_returns.py",
+        "scripts/diagnose_sac_precise_continuation_returns.py",
+        "scripts/evaluate_sac_critic_precision.py",
+        "scripts/evaluate_sac_fixed_critic_snapshots.py",
+        "tests/training/test_sac_fixed_policy_continuation.py"
+      ],
+      "new": "scripts/diagnostics/sac_fixed_policy_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_fixed_policy_critic.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Value-function diagnosis, never an alternate production SAC update.\n\nRun the canonical update on a copied learner, but retain the original actor and\ntemperature (including optimizer states). Q/target/critic optimizer/RNG follow\nthe exact canonical computation. This keeps the policy-evaluation objective\nfixed; the result is not a coupled SAC training checkpoint.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "docs/records/sac-preppo-validation-20261202.md",
+        "scripts/continue_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_expected_bellman.py",
+        "scripts/diagnose_sac_fixed_policy_critic.py",
+        "scripts/diagnose_sac_fixed_policy_returns.py",
+        "tests/training/test_sac_fixed_policy_critic.py"
+      ],
+      "new": "scripts/diagnostics/sac_fixed_policy_critic.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_goal_retention_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Opt-in retention of real own-goal terminal experience in a SAC batch.\n\n128 uniform + 120 recent + 8 own-goal terminal draws, with replacement.\nEmpty goal pools fall back to uniform. This changes replay probabilities, not\nrewards, loss formulas, Gaussian sampling, or the one-update-per-transition rule.\nThe old sampler stays immutable for historical experiment audits.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_goal_retention.py",
+        "scripts/diagnose_sac_goal_retention.py",
+        "scripts/sac_terminal_retention_sampling.py",
+        "tests/training/test_sac_goal_retention_sampling.py"
+      ],
+      "new": "scripts/diagnostics/sac_goal_retention_sampling.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_initial_state_capture.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Record the exact learner passed to the first full SAC update, without changing it.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/run_sac_initial_capture.py",
+        "tests/training/test_sac_initial_state_capture.py"
+      ],
+      "new": "scripts/diagnostics/sac_initial_state_capture.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_keep_progress_trial.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Diagnostic current-lane front/rear bounds; unchanged prediction and checks.",
+      "references": [
+        "docs/records/sac-pilot-comparison-20261124.md",
+        "scripts/evaluation/evaluate_sac_policy_comparison.py"
+      ],
+      "new": "scripts/diagnostics/sac_keep_progress_trial.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_provider_protected_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Dispatch exact collection audits without relabeling protected source histories.",
+      "references": [
+        "scripts/diagnose_sac_provider_protected_branch_q.py",
+        "scripts/diagnose_sac_provider_protected_soft_returns.py",
+        "scripts/sac_early_moving_diagnostic_audit.py",
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/sac_provider_protected_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_provider_protected_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Protect both command sources without changing successor execution or actions.\n\nFour nonterminal slots remain fully usable by a sole observed command. When\nboth commands arrive, evict the oldest entry of a command holding over two\nslots. Terminal retention, round-robin draws, and one actual active path are\ninherited unchanged. This is an opt-in collection comparison, not adoption.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_provider_protected_refresh.py",
+        "scripts/audit_sac_provider_protected_replay.py",
+        "scripts/audit_sac_refresh_context_replay.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/sac_early_moving_refresh.py",
+        "scripts/sac_refresh_context_restore.py",
+        "tests/training/test_sac_early_moving_refresh.py",
+        "tests/training/test_sac_provider_protected_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_provider_protected_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_refresh_context_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Dispatch read-only diagnostics without relabeling continued collection.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_refresh_context_branch_q.py",
+        "scripts/diagnose_sac_refresh_context_soft_returns.py",
+        "tests/training/test_sac_refresh_context_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/sac_refresh_context_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_refresh_context_provenance.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Validate exact parent preservation for actual-context SAC continuation.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/audit_sac_refresh_context_replay.py"
+      ],
+      "new": "scripts/diagnostics/sac_refresh_context_provenance.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_refresh_context_restore.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Rebuild a fresh run's live collection context from its actual action log.\n\nThis is restoration, not experience collection: no policy forward pass, learner\nupdate or replay insertion occurs. The currently supported cut is an unfinished\nmain episode after its optional refresh. Mid-branch cuts fail explicitly.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/continue_sac_refresh_context.py",
+        "tests/training/test_sac_refresh_context_restore.py"
+      ],
+      "new": "scripts/diagnostics/sac_refresh_context_restore.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_rejection_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Validate rejection-refresh histories for read-only policy diagnostics.\n\nThe older adapter stays frozen for an active comparison. Historical scopes\ndelegate to it only when they do not claim a rejection-refresh contract.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_rejection_branch_q.py",
+        "scripts/diagnose_sac_rejection_soft_returns.py",
+        "scripts/sac_stratified_diagnostic_audit.py",
+        "tests/training/test_sac_rejection_diagnostic_audit.py",
+        "tests/training/test_sac_stratified_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/sac_rejection_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_rejection_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Actual-policy revisits of rejected nonterminal and terminal failure states.\n\nOnly bank eligibility changes from TerminalRefresh. The caller must execute the\noriginal stochastic policy/collector and one full SAC update per new transition.\nSource outcomes are metadata; they never determine a revisit's reward or flags.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_rejection_refresh.py",
+        "scripts/audit_sac_rejection_replay.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/sac_early_moving_refresh.py",
+        "scripts/sac_provider_protected_refresh.py",
+        "scripts/sac_stratified_refresh.py",
+        "tests/training/test_sac_rejection_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_rejection_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_soft_return_bounds.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Bounds on realized conditional soft returns when actor inference differs.\n\nThe contract bounds sigma to [0.005, 0.03]. Given the recorded rollout RNG,\nthese bounds need neither the actor mean nor an inverse of the covariance.\nThey are not confidence intervals for expected Q or exact reconstructed returns.",
+      "references": [
+        "docs/records/sac-failure-collection-20261119.md",
+        "scripts/evaluate_sac_bounded_returns.py",
+        "tests/training/test_sac_soft_return_bounds.py"
+      ],
+      "new": "scripts/diagnostics/sac_soft_return_bounds.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_stratified_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Require the correct actual collection audit before frozen-policy diagnostics.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_stratified_branch_q.py",
+        "scripts/diagnose_sac_stratified_soft_returns.py",
+        "scripts/sac_successor_diagnostic_audit.py",
+        "tests/training/test_sac_stratified_diagnostic_audit.py",
+        "tests/training/test_sac_successor_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/sac_stratified_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_stratified_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Preserve terminal and nonterminal failure sources within eight total slots.\n\nThis opt-in bank changes state selection only. Actions, actual outcomes and full\nSAC updates remain the caller's responsibility. Existing collectors stay frozen.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_stratified_refresh.py",
+        "scripts/audit_sac_stratified_replay.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/sac_successor_refresh.py",
+        "tests/training/test_sac_stratified_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_stratified_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_successor_diagnostic_audit.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Require the correct actual collection audit before frozen-policy diagnostics.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/diagnose_sac_successor_branch_q.py",
+        "scripts/diagnose_sac_successor_soft_returns.py",
+        "scripts/sac_provider_protected_diagnostic_audit.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py",
+        "tests/training/test_sac_successor_diagnostic_audit.py"
+      ],
+      "new": "scripts/diagnostics/sac_successor_diagnostic_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_successor_reconstruction.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Resolve a refresh root's real history and its actual interleaved successor path.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/verify_sac_early_moving_execution.py",
+        "scripts/verify_sac_provider_protected_execution.py",
+        "scripts/verify_sac_successor_refresh_execution.py",
+        "tests/training/test_sac_successor_reconstruction.py"
+      ],
+      "new": "scripts/diagnostics/sac_successor_reconstruction.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_successor_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Continue one actual nonterminal refresh path across alternating refresh slots.\n\nState selection only: the caller executes the original current Gaussian and one\nfull SAC update per new transition. Existing collectors remain frozen.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_successor_refresh.py",
+        "scripts/audit_sac_successor_replay.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/sac_early_moving_refresh.py",
+        "scripts/sac_provider_protected_refresh.py",
+        "tests/training/test_sac_provider_protected_refresh.py",
+        "tests/training/test_sac_successor_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_successor_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_target_components.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Read-only decomposition using the production fused actor/target-Q path.",
+      "references": [
+        "docs/records/sac-td-direction-20261119.md",
+        "scripts/diagnose_sac_td_direction.py",
+        "tests/training/test_sac_target_components.py"
+      ],
+      "new": "scripts/diagnostics/sac_target_components.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_terminal_refresh.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Bounded actual-policy revisits to previously executed failure pre-states.\n\nThe bank selects states, never actions. The caller uses the original stochastic\npolicy and collector, then performs one full SAC update per actual transition.\nRefresh results do not recursively seed the bank. No outcome is copied.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_refresh_replay.py",
+        "scripts/audit_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/sac_rejection_refresh.py",
+        "tests/training/test_sac_terminal_refresh.py"
+      ],
+      "new": "scripts/diagnostics/sac_terminal_refresh.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_terminal_retention_continuation.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Validate bounded own goal/failure replay continuation without changing SAC.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_terminal_branch_replay.py",
+        "scripts/audit_sac_terminal_continuation.py",
+        "scripts/continue_sac_terminal_retention.py",
+        "tests/training/test_sac_terminal_retention_continuation.py"
+      ],
+      "new": "scripts/diagnostics/sac_terminal_retention_continuation.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_terminal_retention_exposure.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Reconstruct actual goal/failure replay exposure without changing sampling.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_coverage.py",
+        "scripts/audit_sac_provider_protected_coverage.py",
+        "scripts/audit_sac_refresh_context_coverage.py",
+        "scripts/audit_sac_refresh_coverage.py",
+        "scripts/audit_sac_rejection_coverage.py",
+        "scripts/audit_sac_stratified_coverage.py",
+        "scripts/audit_sac_successor_coverage.py",
+        "scripts/audit_sac_terminal_coverage.py",
+        "tests/training/test_sac_terminal_retention_exposure.py"
+      ],
+      "new": "scripts/diagnostics/sac_terminal_retention_exposure.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/sac_terminal_retention_sampling.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null,
+      "doc": "Opt-in replay comparison retaining actual own goal and failure terminals.\n\n128 uniform + 112 recent + 8 goal + 8 severe-failure rows, with replacement.\nEach empty terminal pool falls back to uniform. No rewards are synthesized and\nno importance weights are used; actor and critic state distributions both change.\nHistorical samplers and the production replay implementation stay unchanged.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "scripts/audit_sac_early_moving_coverage.py",
+        "scripts/audit_sac_early_moving_refresh.py",
+        "scripts/audit_sac_provider_protected_coverage.py",
+        "scripts/audit_sac_provider_protected_refresh.py",
+        "scripts/audit_sac_refresh_context_continuation.py",
+        "scripts/audit_sac_refresh_context_coverage.py",
+        "scripts/audit_sac_refresh_coverage.py",
+        "scripts/audit_sac_rejection_coverage.py",
+        "scripts/audit_sac_rejection_refresh.py",
+        "scripts/audit_sac_stratified_coverage.py",
+        "scripts/audit_sac_stratified_refresh.py",
+        "scripts/audit_sac_successor_coverage.py",
+        "scripts/audit_sac_successor_refresh.py",
+        "scripts/audit_sac_terminal_continuation.py",
+        "scripts/audit_sac_terminal_coverage.py",
+        "scripts/audit_sac_terminal_refresh.py",
+        "scripts/audit_sac_terminal_retention.py",
+        "scripts/continue_sac_refresh_context.py",
+        "scripts/continue_sac_terminal_retention.py",
+        "scripts/diagnose_sac_early_moving_refresh.py",
+        "scripts/diagnose_sac_provider_protected_refresh.py",
+        "scripts/diagnose_sac_rejection_refresh.py",
+        "scripts/diagnose_sac_stratified_refresh.py",
+        "scripts/diagnose_sac_successor_refresh.py",
+        "scripts/diagnose_sac_terminal_refresh.py",
+        "scripts/diagnose_sac_terminal_retention.py",
+        "scripts/sac_terminal_retention_continuation.py",
+        "scripts/sac_terminal_retention_exposure.py",
+        "tests/training/test_sac_terminal_retention_continuation.py",
+        "tests/training/test_sac_terminal_retention_exposure.py",
+        "tests/training/test_sac_terminal_retention_sampling.py"
+      ],
+      "new": "scripts/diagnostics/sac_terminal_retention_sampling.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/summarize_sac_q_audit.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Summarize completed frozen-Q probes without treating Q as a safety score.",
+      "references": [
+        "docs/records/sac-q-audit-20261118.md",
+        "tests/training/test_sac_q_diagnostic.py"
+      ],
+      "new": "scripts/diagnostics/summarize_sac_q_audit.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/validate_sac_bc.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "BC mean rollouts, then 256-sample probes at predeclared validation ticks.\n\nValidation uses every manifest scene/provider, never test. Stochastic probes at\nticks 0/10/30 are an initial connection gate, not coverage of every rollout state.",
+      "references": [
+        "scripts/run_sac_pretraining_job.py"
+      ],
+      "new": "scripts/evaluation/validate_sac_bc.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/validate_sac_exploration.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "4096 per case/sigma using the actual sampler and production kinematic checker.\n\nNo road, objects, PD or learned-policy performance is certified by this gate.",
+      "references": [
+        "scripts/fork_sac_warmup.py",
+        "scripts/pure_sac_protocol.py",
+        "scripts/revalidate_sac_evidence.py",
+        "scripts/run_pure_sac_experiment.py",
+        "scripts/run_sac_online.py",
+        "scripts/run_sac_pretraining_job.py",
+        "tests/training/test_pure_sac_protocol.py"
+      ],
+      "new": "scripts/evaluation/validate_sac_exploration.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_early_moving_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "tests/training/test_sac_early_moving_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/verify_sac_early_moving_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_provider_protected_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/verify_sac_provider_protected_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_rejection_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/verify_sac_rejection_refresh_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_stratified_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/verify_sac_stratified_refresh_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_successor_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md",
+        "tests/training/test_sac_early_moving_diagnostics.py",
+        "tests/training/test_sac_provider_protected_diagnostics.py"
+      ],
+      "new": "scripts/diagnostics/verify_sac_successor_refresh_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    },
+    {
+      "path": "scripts/verify_sac_terminal_refresh_execution.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null,
+      "doc": "Replay predeclared first refresh per provider/source kind using actual Waymax steps.",
+      "references": [
+        "docs/architecture/rule-based-vs-pure-sac.md",
+        "docs/records/sac-own-goal-retention-20261120.md"
+      ],
+      "new": "scripts/diagnostics/verify_sac_terminal_refresh_execution.py",
+      "decision": "MOVE_KEEP_RESEARCH_CODE",
+      "reason": "실험/진단 구현과 참조 보존; 참조 미발견만으로 삭제하지 않음"
+    }
+  ]
+}

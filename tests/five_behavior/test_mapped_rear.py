@@ -2,8 +2,8 @@ from types import SimpleNamespace
 import numpy as np
 import jax
 import jax.numpy as jnp
-from src.environment.five_behavior.mapped_rear import MappedRearIDM
-from src.environment.five_behavior.reactive_rear import BoundedRearIDM
+from autonav.environment.five_behavior.mapped_rear import MappedRearIDM
+from autonav.environment.five_behavior.reactive_rear import BoundedRearIDM
 from tests.five_behavior.test_reactive_rear import state_fixture
 import pytest
 
@@ -48,7 +48,7 @@ def test_jitted_update_keeps_unselected_objects_and_is_finite():
 
 
 def test_recorded_path_is_retained_when_map_cannot_support_extension():
-    from src.environment.five_behavior.mapped_rear import continued_path
+    from autonav.environment.five_behavior.mapped_rear import continued_path
     for log_end,reason in ((30.,'LOG_REACHES_KNOWN_MAP_END'),
                            (10.,'EXTENSION_REJECTED_FOOTPRINT_OUTSIDE_CORRIDOR')):
         scenario=SimpleNamespace(tracks=[SimpleNamespace(id=22,states=[
@@ -70,7 +70,7 @@ def static_case():
 
 
 def test_stationary_geometry_retains_log_but_moving_or_missing_data_still_fails():
-    from src.environment.five_behavior.mapped_rear import continued_path
+    from autonav.environment.five_behavior.mapped_rear import continued_path
     scenario,current,route=static_case()
     path,info=continued_path(scenario,22,current,route)
     assert path is None and info['geometry']=='stationary_log_retained_v1'
@@ -83,8 +83,8 @@ def test_stationary_geometry_retains_log_but_moving_or_missing_data_still_fails(
 
 
 def test_static_attachment_keeps_runtime_and_actor_instead_of_removing_it(monkeypatch):
-    from src.environment.five_behavior import reactive_rear as rear
-    from src.contracts.planning import Maneuver
+    from autonav.environment.five_behavior import reactive_rear as rear
+    from autonav.contracts.planning import Maneuver
     scenario,current,route=static_case()
     state=state_fixture();runtime=object();step=object()
     e=SimpleNamespace(settings={'experimental_traffic':dict(model='mapped_command_rear_idm_v3',
@@ -101,3 +101,135 @@ def test_static_attachment_keeps_runtime_and_actor_instead_of_removing_it(monkey
     assert e.traffic_experiment['actor_validity_semantics']=='original_log_validity'
     rear.maybe_attach(e)  # Already handled: no repeated actor or runtime changes.
     assert e._state is state
+
+
+def test_lane_rear_scope_requires_separate_mapped_comparison():
+    from autonav.environment.five_behavior.reactive_rear import validate_trial
+    trial=dict(status='COMPARISON_ONLY_NOT_ADOPTED',model='mapped_command_rear_idm_v3',
+               ego_visible=True,selection_scope='retain_rears_per_command_lane')
+    validate_trial(trial)
+    for change in ({'status':'USER_APPROVED_SEPARATE_TRAINING_EXPERIMENT'},
+                   {'model':'bounded_rear_idm_v1'},{'ego_visible':False},
+                   {'selection_scope':'all_actors'}):
+        with pytest.raises(ValueError):validate_trial(dict(trial,**change))
+
+
+def test_new_lane_adds_one_actor_preserves_history_and_never_replaces_first(monkeypatch):
+    from autonav.environment.five_behavior import reactive_rear as rear, mapped_rear
+    from autonav.contracts.planning import Maneuver
+    from waymax import datatypes
+    from waymax.env.planning_agent_environment import PlanningAgentSimulatorState
+    state=PlanningAgentSimulatorState(**state_fixture());first=SimpleNamespace(lane_ids=(1,),center=np.array([[-50.,0.],[200.,0.]]))
+    second=SimpleNamespace(lane_ids=(2,),center=np.array([[-50.,4.],[200.,4.]]))
+    current={22:SimpleNamespace(speed=10.),33:SimpleNamespace(speed=4.)}
+    e=SimpleNamespace(settings={'experimental_traffic':dict(model='mapped_command_rear_idm_v3',
+        status='COMPARISON_ONLY_NOT_ADOPTED',ego_visible=True,selection_scope='retain_rears_per_command_lane')},
+        _state=state,_scenario=None,_objects=lambda:current,route=first,target_route=second,
+        tick=2,start_frame=2,command=SimpleNamespace(draft=SimpleNamespace(maneuver=Maneuver.FOLLOW)))
+    rear.attach(e,0)
+    monkeypatch.setattr(rear,'select_rear',lambda e:(22 if e._reactive_route is first else 33,e._reactive_route))
+    monkeypatch.setattr(rear,'_initialized_overlap',lambda t:np.zeros(4,bool))
+    monkeypatch.setattr(mapped_rear,'continued_path',lambda scenario,oid,current,route:(route.center,{'test':True}))
+    rear.maybe_attach(e);original=e._runtime._sim_agent_actors[0]
+    e.command.draft.maneuver=Maneuver.AVOID
+    rear.maybe_attach(e)
+    assert e.traffic_experiment['selected_actor_ids']==[22,33]
+    assert e._runtime._sim_agent_actors[0] is original
+    for old,new in zip(jax.tree_util.tree_leaves(state.sim_trajectory),jax.tree_util.tree_leaves(e._state.sim_trajectory)):
+        np.testing.assert_array_equal(old,new)
+    runtime=e._runtime
+    rear.maybe_attach(e)
+    e.command.draft.maneuver=Maneuver.FOLLOW
+    rear.maybe_attach(e)
+    assert e._runtime is runtime and len(runtime._sim_agent_actors)==2
+    action=datatypes.Action(data=jnp.zeros(2,dtype=jnp.float32),valid=jnp.array([True]))
+    after=e._step(e._state,action)
+    assert float(after.current_sim_trajectory.speed[1,0])<10.
+    for field in ('x','y','vel_x','vel_y','yaw','valid'):
+        np.testing.assert_array_equal(getattr(after.sim_trajectory,field)[:,:3],getattr(state.sim_trajectory,field)[:,:3])
+        np.testing.assert_array_equal(getattr(after.sim_trajectory,field)[3,3],getattr(state.log_trajectory,field)[3,3])
+
+
+def test_route_end_invalidation_applies_to_every_controlled_actor():
+    from waymax import config,dynamics,datatypes
+    from autonav.environment.five_behavior.reactive_rear import ReactiveRearEnvironment
+    state=state_fixture();log=state.log_trajectory
+    state=state.replace(log_trajectory=log.replace(valid=log.valid.at[1:3,3:].set(False)))
+    runtime=ReactiveRearEnvironment(dynamics.InvertibleBicycleModel(dt=.1,max_accel=6.,max_steering=.3,normalize_actions=False),
+        config.EnvironmentConfig(max_num_objects=4,init_steps=3,controlled_object=config.ObjectType.SDC),
+        sim_agent_actors=[BoundedRearIDM(22,10.),BoundedRearIDM(33,4.)],sim_agent_params=[None,None])
+    before=runtime.reset(state)
+    action=datatypes.Action(data=jnp.zeros(2,dtype=jnp.float32),valid=jnp.array([True]))
+    after=jax.jit(runtime.step)(before,action)
+    assert not np.asarray(after.current_sim_trajectory.valid[1:3,0]).any()
+    assert not np.asarray(runtime.step(after,action).current_sim_trajectory.valid[1:3,0]).any()
+    assert bool(after.current_sim_trajectory.valid[3,0])
+
+
+@pytest.mark.parametrize('prior,desired',[(2.641917,0.),(-6.5,30.)])
+@pytest.mark.parametrize('mapped',[False,True])
+def test_jerk_uses_actual_prior_acceleration_when_log_is_outside_hard_bounds(prior,desired,mapped):
+    state=state_fixture();f=int(state.timestep);t=state.sim_trajectory
+    t=t.replace(vel_x=t.vel_x.at[1,f-1].set(10.-.1*prior))
+    if prior<0:t=t.replace(valid=t.valid.at[0,f].set(False))
+    state=state.replace(sim_trajectory=t)
+    if mapped:
+        path=np.array([[-50.,0.],[200.,0.]])
+        actor=MappedRearIDM(22,desired,path,SimpleNamespace(center=path))
+        speed=float(np.hypot(actor.update_trajectory(state).vel_x[1,0],actor.update_trajectory(state).vel_y[1,0]))
+    else:speed=float(BoundedRearIDM(22,desired).update_speed(state)[0][1])
+    actual_prior=(10.-float(t.speed[1,f-1]))/.1
+    actual=(speed-10.)/.1
+    assert -6.-1e-3<=actual<=2.+1e-3
+    assert abs(actual-actual_prior)/.1<=20.+1e-3
+
+
+@pytest.mark.parametrize('kind',['mapped','bounded'])
+def test_stopping_releases_braking_before_zero_speed_breaks_jerk(kind,monkeypatch):
+    """Pilot rear5: 2.140606m/s, sustained brake demand, fixed ±20m/s³."""
+    state,actor=case();f=int(state.timestep)
+    if kind=='bounded':
+        actor=BoundedRearIDM(22,10.)
+        monkeypatch.setattr(actor,'_get_accel',lambda *args:jnp.full((4,),-100.))
+    v=2.140606;old_a=0.
+    for _ in range(12):
+        t=state.sim_trajectory
+        rear_x=float(t.x[1,f])
+        t=t.replace(x=t.x.at[0,f].set(rear_x+4.01),
+            vel_x=t.vel_x.at[1,f].set(v).at[1,f-1].set(v-.1*old_a),
+            vel_y=t.vel_y.at[1,f].set(0.).at[1,f-1].set(0.))
+        state=state.replace(sim_trajectory=t)
+        speed=(float(actor.update_speed(state)[0][1]) if kind=='bounded'
+               else float(actor.update_trajectory(state).vel_x[1,0]))
+        a=(speed-v)/.1
+        assert -6.001<=a<=2.001
+        assert abs((a-old_a)/.1)<=20.001
+        assert speed>=0.
+        v,old_a=speed,a
+    assert v<1e-5 and abs(old_a)<1e-4
+
+
+def test_stop_feasibility_does_not_hide_impossible_recorded_history():
+    from autonav.environment.five_behavior.rear_physics import bounded_rear_speed
+    speed,feasible=bounded_rear_speed(jnp.array(.340606),jnp.array(-6.),jnp.array(-100.))
+    assert not bool(feasible)
+    assert float(speed)==0.
+    # The old infeasible state still violates jerk: do not silently rewrite history.
+    assert abs((float(speed)-.340606)/.1+6.)/.1>20.
+
+
+def test_feasible_speed_filter_survives_varying_demands_and_jit():
+    from autonav.environment.five_behavior.rear_physics import bounded_rear_speed
+    step=jax.jit(bounded_rear_speed)
+    rng=np.random.default_rng(11)
+    speeds=jnp.array([0.,.01,.3,2.14,10.,30.],dtype=jnp.float32)
+    acceleration=jnp.zeros_like(speeds)
+    for _ in range(150):
+        desired=jnp.asarray(rng.uniform(-50.,5.,6),dtype=jnp.float32)
+        following,feasible=step(speeds,acceleration,desired)
+        assert np.asarray(feasible).all()
+        new_a=(following-speeds)/.1
+        assert np.asarray(following>=0.).all()
+        assert np.asarray((new_a>=-6.001)&(new_a<=2.001)).all()
+        assert np.max(np.abs(np.asarray((new_a-acceleration)/.1)))<=20.001
+        speeds,acceleration=following,new_a

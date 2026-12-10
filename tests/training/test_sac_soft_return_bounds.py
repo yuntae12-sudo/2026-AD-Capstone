@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from scripts.sac_soft_return_bounds import conditional_return_bounds, entropy_bounds
+from autonav.evaluation.sac.soft_return_bounds import conditional_return_bounds, entropy_bounds
 
 
 def test_contract_sampler_entropy_is_inside_bounds_at_sigma_extremes():
     import jax.numpy as jnp
-    from src.training.sac.networks import sample_action
+    from autonav.planning.sac.networks import sample_action
     rng = np.random.default_rng(19)
     epsilon = rng.normal(size=(4, 30, 2))
     low, high = entropy_bounds(epsilon)

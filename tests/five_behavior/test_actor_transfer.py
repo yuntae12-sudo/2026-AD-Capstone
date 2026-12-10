@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from src.training.sac import five_behavior_initialization as migration
+from autonav.training.sac import five_behavior_initialization as migration
 
 
 @struct.dataclass
@@ -28,9 +28,9 @@ class Learner:
 
 @pytest.fixture
 def transfer(tmp_path, monkeypatch):
-    import scripts.sac_diagnostic_actor as actor_factory
-    import scripts.sac_diagnostic_critic as critic_factory
-    from src.training.sac import learner
+    import autonav.planning.sac.actor_factory as actor_factory
+    import autonav.planning.sac.critic_factory as critic_factory
+    from autonav.training.sac import learner
     monkeypatch.setattr(actor_factory, 'diagnostic_actor', lambda *a, **kw: None)
     monkeypatch.setattr(critic_factory, 'diagnostic_critic', lambda *a, **kw: None)
     fresh = Learner(Actor({'w': jnp.zeros(2)}, opt_state=jnp.zeros(2)), jnp.ones(2))
@@ -83,8 +83,8 @@ def test_fresh_mode_does_not_silently_transfer(transfer):
 
 def native_config(transfer, **versions_override):
     from pathlib import Path
-    from src.training.sac.five_behavior import REPLAY_SEMANTICS
-    from src.training.sac.hybrid_collection import ACTION_SEMANTICS
+    from autonav.training.sac.five_behavior import REPLAY_SEMANTICS
+    from autonav.training.sac.hybrid_collection import ACTION_SEMANTICS
     t=transfer;path=Path(t.config['actor_source'])
     (path/'learner.msgpack').write_bytes((path/'online-learner.msgpack').read_bytes())
     versions=dict(runner='five_behavior_joint_v1',observation_semantics=REPLAY_SEMANTICS,

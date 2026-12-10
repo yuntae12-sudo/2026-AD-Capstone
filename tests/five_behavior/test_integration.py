@@ -3,14 +3,15 @@ import os
 os.environ.setdefault('JAX_PLATFORMS','cpu')
 os.environ.setdefault('JAX_ENABLE_X64','true')
 from dataclasses import replace
+import json
+from pathlib import Path
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver, Direction, Stage, Source, ContractError
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.environment.five_behavior.reference import reference_proposal
-from src.environment.womd_control.environment import scripted_proposal
-from src.training.sac.five_behavior import collect_decision, BalancedBehaviorReplay
-from .scenes import scene
+from autonav.contracts.planning import Maneuver, Direction, Stage, Source, ContractError
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.environment.womd_control.environment import scripted_proposal
+from autonav.training.sac.five_behavior import collect_decision, BalancedBehaviorReplay
+from tests.five_behavior.scenes import scene, reference_proposal
 
 
 @pytest.mark.parametrize('mode',list(Maneuver))
@@ -174,14 +175,17 @@ def test_wrong_candidate_and_old_waypoint_are_rejected():
     _,b=e.select(Maneuver.FOLLOW,b.token)
     with pytest.raises(ContractError):e.step_waypoints(old,b.token)
     bad=replace(e.command.draft,target_agent_id=999999)
-    from src.contracts.planning import CommandRequest, ExecutionRequest
+    from autonav.contracts.planning import CommandRequest, ExecutionRequest
     request=CommandRequest('bad','bad',bad,ExecutionRequest.EXECUTE,'test')
     receipt,_=e.submit_behavior(request,e.token)
     assert not receipt.accepted
 
 
-def test_rear_obstruction_does_not_create_stop_at_moving_ego(monkeypatch):
-    e=FiveBehaviorEnvironment('configs/experiments/sac_five_behavior_obstruction_v3.json')
+def test_rear_obstruction_does_not_create_stop_at_moving_ego(monkeypatch, tmp_path):
+    configuration=json.loads(Path('configs/environment/five_behavior_base.json').read_text())
+    configuration['obstruction_binding']='current_obstruction_v3'
+    path=tmp_path/'environment.json';path.write_text(json.dumps(configuration))
+    e=FiveBehaviorEnvironment(path)
     e.reset(scene())
     # Isolate traffic fallback with no eligible adjacent lane. Keep the object
     # available to obstruction prediction and safety checking in both cases.

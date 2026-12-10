@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "indexed_at": "2026-12-03",
+  "basis_commit": "44b6e1d0b5ca382da112c231b5b3786c219ce786",
+  "scope": "CURATED_INDEX_NOT_ALL_EXPERIMENTS_NOT_NEW_ADOPTION",
+  "records": [
+    {
+      "id": "ppo-sac-learning-20261205",
+      "label": "SAC 고정 PPO 추가 학습 · 사용자 실행 준비",
+      "classification": "DEVELOPMENT",
+      "scope": "합성 수집/업데이트/저장/추론 검증; 실제 데이터 학습·독립 평가 미실행",
+      "training_permitted": true,
+      "performance_qualified": false,
+      "depends_on": [
+        "ppo-sac-integration-20261204"
+      ],
+      "runtime": {
+        "strategy": "PPO_ONLY_FROZEN_SAC_NOT_EXACT_RESUME",
+        "command": "python -m scripts ppo-train",
+        "configuration": "configs/training/ppo_sac.json"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/training/ppo_sac.json",
+          "storage": "repository",
+          "sha256": "d23ed7a00ad0a0df2eaf0f86294eed4efbaf87b053b8d7919c3279d86c7b9825"
+        },
+        {
+          "role": "training_migration",
+          "path": "experiments/ppo-training-migration.json",
+          "storage": "repository",
+          "sha256": "e3612df3decfd0237cc148c898a4e400c5b01f7c0fc187107f1bda97db878743"
+        }
+      ]
+    },
+    {
+      "id": "ppo-sac-integration-20261204",
+      "label": "실제 PPO+SAC 고정 모델 통합 · 주행 평가 준비",
+      "classification": "CURRENT_HANDOFF",
+      "scope": "CPU 고정 입력 동등성 검증; 실제 WOMD 결합 주행/독립 test 미실행",
+      "training_permitted": false,
+      "performance_qualified": false,
+      "depends_on": [
+        "preppo-20261202"
+      ],
+      "runtime": {
+        "strategy": "EXPLICIT_INFERENCE_MIGRATION_NOT_TRAINING_RESUME",
+        "command": "python -m scripts ppo-sac",
+        "delivery_commit": "a21d463ecdbee8e373cf8a54bf30334074aabfe2",
+        "configuration": "configs/evaluation/ppo_sac.json",
+        "configuration_record": "docs/records/configs-cleanup-20261205.md"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/experiments/ppo_sac_development.json",
+          "storage": "git",
+          "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "ppo_artifact_specification",
+          "path": "configs/ppo/five_behavior_inference.json",
+          "storage": "git",
+          "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "sac_inference_migration",
+          "path": "experiments/sac-inference-migration.json",
+          "storage": "repository",
+          "sha256": "3acab92a740b34713e69fbb647f50a7fe49f34a49fed8c6c8416cf654d9ac149"
+        },
+        {
+          "role": "ppo_model",
+          "path": "outputs/deliveries/ppo_best021_20261204/package/checkpoint/state.msgpack",
+          "storage": "local",
+          "sha256": "6e223e378171e42893ba53291174005ca1e7c744fbf3fddbdfaad02a1ea7a114"
+        },
+        {
+          "role": "ppo_metadata",
+          "path": "outputs/deliveries/ppo_best021_20261204/package/checkpoint/metadata.json",
+          "storage": "local",
+          "sha256": "86fd4cc9965f952986d341f9ffb657081e7b7de03a8c6797e637614862cc75a8"
+        },
+        {
+          "role": "original_zip",
+          "path": "outputs/deliveries/ppo_best021_20261204/PPO_best021_five_behavior_20261204.zip",
+          "storage": "local",
+          "sha256": "f7044b3fe13c11ee6f357a9569dce39a7a703d177d9e7257fd675551bfca2190"
+        },
+        {
+          "role": "inference_parity",
+          "path": "outputs/ppo_sac_integration_20261204/inference-parity.json",
+          "storage": "local",
+          "sha256": "2e9f4b87217b25dba0fce57545856e8f5adc6b7f62f57759a49fa60bd09568e9"
+        },
+        {
+          "role": "expanded_ppo_parity",
+          "path": "outputs/ppo_sac_integration_20261204/expanded-ppo-parity.json",
+          "storage": "local",
+          "sha256": "3f78f1574579cf0ca18670b1d0501ac45cc493de581878add852eac11dd06a71"
+        }
+      ]
+    },
+    {
+      "id": "preppo-20261202",
+      "label": "PPO 연결 전 SAC 인계 비교 기준 · 당시 기록",
+      "classification": "HISTORICAL_HANDOFF_BASELINE",
+      "scope": "고정 모델 개발평가 43조건/19원본, 실제 팀 PPO·독립 test·새 학습 미실행",
+      "seed": 0,
+      "training_permitted": false,
+      "global_default_adoption": false,
+      "performance_qualified": false,
+      "depends_on": [
+        "integration1000-20261201",
+        "mapped1000-bootstrap"
+      ],
+      "runtime": {
+        "strategy": "HISTORICAL_SOURCE_REQUIRED",
+        "source_ref": "7bdb0cbb7926d5868f246b4369dcecbc25acf589",
+        "source_evidence": "outputs/sac_preppo_20261202/handoff.json",
+        "note": "인계 source136과 학습 당시 source135를 구분; 새 코드에 해시를 덮어쓰지 않음"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
+          "storage": "git",
+          "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "environment_configuration",
+          "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+          "storage": "git",
+          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "selector_configuration",
+          "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+          "storage": "git",
+          "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "model",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/learner.msgpack",
+          "storage": "local",
+          "sha256": "d624af1e333147e20219358919c6cd3626bfee67f42dcef3707053c659e10699"
+        },
+        {
+          "role": "checkpoint_manifest",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/manifest.json",
+          "storage": "local",
+          "sha256": "b79365df7caa0c1610e75c3e0beeabd17dcf5876ec44a71413351aeaf54717c3"
+        },
+        {
+          "role": "scene_manifest",
+          "path": "outputs/sac_deadline_rootcause_20261201/ordered-follow-manifest/manifest.json",
+          "storage": "local",
+          "sha256": "cfdba3331040bd844fbdd4db3400daa36888f45918e13389128d27cc33029639"
+        },
+        {
+          "role": "handoff",
+          "path": "outputs/sac_preppo_20261202/handoff.json",
+          "storage": "local",
+          "sha256": "667f92b5ca16d3102a58ad89ce85179bc923871217f7a4806b426291fa7cd328"
+        },
+        {
+          "role": "evaluation_summary",
+          "path": "outputs/sac_preppo_20261202/summary.json",
+          "storage": "local",
+          "sha256": "1ca517454726b599e9ae06cf38c3c16ec146133490f3086bf444ea78ed8c86fb"
+        },
+        {
+          "role": "failures",
+          "path": "outputs/sac_preppo_20261202/conclusions.json",
+          "storage": "local",
+          "sha256": "d84531e89d240c8ac1a7e489315bce529f91ece1049e93d760db7cb76654b0c5"
+        },
+        {
+          "role": "record",
+          "path": "docs/records/sac-preppo-validation-20261202.md",
+          "storage": "repository",
+          "sha256": "30e7fdb099c36b26823f647db6289e0dfd994a661a112e1d40a1d0dda365160d"
+        }
+      ]
+    },
+    {
+      "id": "integration1000-20261201",
+      "label": "인계 모델의 학습 당시 설정·결과",
+      "classification": "HISTORICAL_TRAINING",
+      "scope": "과거 학습 완료 기록; 이번 정리가 학습 재실행 승인은 아님",
+      "seed": 0,
+      "updates": 1000,
+      "performance_qualified": false,
+      "depends_on": [
+        "mapped1000-bootstrap"
+      ],
+      "runtime": {
+        "strategy": "HISTORICAL_SOURCE_REQUIRED",
+        "source_evidence": "outputs/sac_five_behavior_integration_candidate1000_20261201/report.json"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/experiments/sac_five_behavior_integration_candidate1000_20261201.json",
+          "storage": "git",
+          "sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
+        },
+        {
+          "role": "environment_configuration",
+          "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+          "storage": "git",
+          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+        },
+        {
+          "role": "selector_configuration",
+          "path": "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+          "storage": "git",
+          "sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
+        },
+        {
+          "role": "scene_manifest",
+          "path": "outputs/sac_deadline_rootcause_20261201/ordered-follow-manifest/manifest.json",
+          "storage": "local",
+          "sha256": "cfdba3331040bd844fbdd4db3400daa36888f45918e13389128d27cc33029639"
+        },
+        {
+          "role": "model",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/learner.msgpack",
+          "storage": "local",
+          "sha256": "d624af1e333147e20219358919c6cd3626bfee67f42dcef3707053c659e10699"
+        },
+        {
+          "role": "checkpoint_manifest",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/manifest.json",
+          "storage": "local",
+          "sha256": "b79365df7caa0c1610e75c3e0beeabd17dcf5876ec44a71413351aeaf54717c3"
+        },
+        {
+          "role": "replay",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/replay.npz",
+          "storage": "local",
+          "sha256": "7967fdf264cce872f304e6238ee39da5725eb24ff8b0d9e8090f26660b7042cb"
+        },
+        {
+          "role": "plan",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/plan.json",
+          "storage": "local",
+          "sha256": "6c29124f495f646dfba828e0df77d763efbb1ce5760f25a7de0ca66dd1bd340b"
+        },
+        {
+          "role": "report",
+          "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/report.json",
+          "storage": "local",
+          "sha256": "da94352d4288952d16730384bf65085283e0036e7fa046f6a8065031410c1650"
+        }
+      ]
+    },
+    {
+      "id": "mapped1000-bootstrap",
+      "label": "기존 loader가 검증하는 초기 Actor 원본",
+      "classification": "BOOTSTRAP_DEPENDENCY",
+      "scope": "과거 학습 완료 기록; 이번 정리가 학습 재실행 승인은 아님",
+      "seed": 0,
+      "updates": 1000,
+      "performance_qualified": false,
+      "depends_on": [],
+      "runtime": {
+        "strategy": "HISTORICAL_SOURCE_REQUIRED",
+        "source_evidence": "outputs/sac_five_behavior_mapped1000_20261130_resumed/report.json"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/experiments/sac_five_behavior_mapped1000_20261130.json",
+          "storage": "git",
+          "sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
+        },
+        {
+          "role": "environment_configuration",
+          "path": "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json",
+          "storage": "git",
+          "sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "structural-cleanup-20261205"
+        },
+        {
+          "role": "selector_configuration",
+          "path": "configs/experiments/sac_fan_stop_corridor_v7.json",
+          "storage": "git",
+          "sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
+        },
+        {
+          "role": "scene_manifest",
+          "path": "outputs/sac_mapped_rear_20261130/registered/manifest.json",
+          "storage": "local",
+          "sha256": "1b892993cc530b0d0259189f9f7df28bf02a5a2bb3b0c038a4e10bca97869db1"
+        },
+        {
+          "role": "model",
+          "path": "outputs/sac_five_behavior_mapped1000_20261130_resumed/checkpoints/episode-000057-update-0001000/learner.msgpack",
+          "storage": "local",
+          "sha256": "85e685c840ab3e1c1dfd91e96a4c2e150ea16ace50d2871e1106366fc854d8b4"
+        },
+        {
+          "role": "checkpoint_manifest",
+          "path": "outputs/sac_five_behavior_mapped1000_20261130_resumed/checkpoints/episode-000057-update-0001000/manifest.json",
+          "storage": "local",
+          "sha256": "5442eaf9ef20ed58b496aed95cb9c01adbd0aa605f7c47c61647f031b6045a48"
+        },
+        {
+          "role": "replay",
+          "path": "outputs/sac_five_behavior_mapped1000_20261130_resumed/checkpoints/episode-000057-update-0001000/replay.npz",
+          "storage": "local",
+          "sha256": "d47774bfaa595310445674e960d7fb04b8e45543feeb9eeafd08b387eaa3abec"
+        },
+        {
+          "role": "plan",
+          "path": "outputs/sac_five_behavior_mapped1000_20261130_resumed/plan.json",
+          "storage": "local",
+          "sha256": "19258eb5723f9ad4aa5260286b10253c3b13fa574ac7a1328a1cde195753cbb5"
+        },
+        {
+          "role": "report",
+          "path": "outputs/sac_five_behavior_mapped1000_20261130_resumed/report.json",
+          "storage": "local",
+          "sha256": "3d4fe0560edab476f92789a48ad6bfee5d5554a0f4078c4001871759a228d3c2"
+        },
+        {
+          "path": "outputs/sac_refresh_matched10000_20261121/control10000/online-learner.msgpack",
+          "role": "ancestor_actor",
+          "storage": "local",
+          "sha256": "95f0ff79ed4994292bde8cd544df88ecdd1b52c15fc004db577f4dadcafcb993"
+        },
+        {
+          "path": "outputs/sac_refresh_matched10000_20261121/control10000/report.json",
+          "role": "ancestor_actor_report",
+          "storage": "local",
+          "sha256": "2f9b932c3b2176139f11c1cfc30d6687f1aabb6086ab7d8f0beab2629e044734"
+        }
+      ]
+    },
+    {
+      "id": "preppo-comparisons-not-adopted",
+      "label": "PPO 인계 전 별도 비교 · 기본 미채택",
+      "classification": "COMPARISON_NOT_ADOPTED",
+      "scope": "방향·차체·KEEP fallback 비교의 실패와 소스 보관본; 현재 후보 성능과 혼합 금지",
+      "depends_on": [
+        "preppo-20261202"
+      ],
+      "artifacts": [
+        {
+          "role": "source_archive_index",
+          "path": "outputs/sac_preppo_20261202/comparison-source-archives.json",
+          "storage": "local",
+          "sha256": "6b3e521a6a831ece665eb8773a51a1b88e2f8e524e48ff2d197c5fdc8fc5e7c6"
+        },
+        {
+          "role": "comparison_summary",
+          "path": "outputs/sac_preppo_20261202/comparison-summary.json",
+          "storage": "local",
+          "sha256": "91e47fbcf24c029984db996491af9ab480a312fb5a8c9a83163555da9573140d"
+        },
+        {
+          "role": "record",
+          "path": "docs/records/sac-preppo-validation-20261202.md",
+          "storage": "repository",
+          "sha256": "30e7fdb099c36b26823f647db6289e0dfd994a661a112e1d40a1d0dda365160d"
+        },
+        {
+          "path": "outputs/sac_preppo_20261202/direction-comparison-source.tar.gz",
+          "role": "comparison_source_archive",
+          "storage": "local",
+          "sha256": "2ea65df8679b5c83493fcf0029c721bfd1829c674f8acc852fa8bc19ac5d3451"
+        },
+        {
+          "path": "outputs/sac_preppo_20261202/footprint-comparison-source.tar.gz",
+          "role": "comparison_source_archive",
+          "storage": "local",
+          "sha256": "cfe6165dd86b566da60925008304cad84e9e1d782e18bfd41fe6685c9f89d622"
+        },
+        {
+          "path": "outputs/sac_preppo_20261202/footprint-comparison-source-v3.tar.gz",
+          "role": "comparison_source_archive",
+          "storage": "local",
+          "sha256": "24e6b92ef85e3b6ff18022fedc5b1d84b9196f9d78ef8a2585c484f6a6a9e171"
+        },
+        {
+          "path": "outputs/sac_preppo_20261202/roundoff-comparison-source.tar.gz",
+          "role": "comparison_source_archive",
+          "storage": "local",
+          "sha256": "48e0c7bdfcdb218e43526d2710bc0b9cbe57c77c63e6c5bf0ccbfd39df1d2525"
+        }
+      ]
+    },
+    {
+      "id": "its-legacy",
+      "label": "개발 종료한 ITS 4행동 PPO/Frenet/MPC 복원 기록",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "scope": "현재 실행 미지원. 퇴역 직전 소스와 설정은 historical의 its-retirement-20261205로 복원. 모델 학습 당시 소스 일치/실행 호환/성능은 별도 검증.",
+      "depends_on": [],
+      "artifacts": [
+        {
+          "role": "legacy_model",
+          "path": "outputs/checkpoints/full_seed0_step000017.pkl",
+          "storage": "local",
+          "sha256": "eab142f3e75e58e5617f1360529ebf0983e727616d7aa0c7fbbab8c5b5961e2a"
+        },
+        {
+          "role": "retired_source_archive",
+          "path": "outputs/its_retirement_20261205/source-before.tar.gz",
+          "storage": "local",
+          "sha256": "b1cd97ca85ce9aa2f9a064495c59065b43bc5cc26088672063ad91537ff41bf1"
+        }
+      ],
+      "source_history_id": "its-retirement-20261205"
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from src.environment.five_behavior.routes import mapped_route, mapped_sections, merge_join
-from src.environment.womd_control.geometry import ResetRejected, build_route
-from src.scenarios.five_behavior_selection import LoggedCandidateProbe, describe_candidates, logged_ego
+from autonav.environment.five_behavior.routes import mapped_route, mapped_sections, merge_join
+from autonav.scenarios.road_geometry import ResetRejected, build_route
+from autonav.scenarios.five_behavior_selection import LoggedCandidateProbe, describe_candidates, logged_ego
 from tests.five_behavior.scenes import scene
 
 
@@ -77,7 +77,7 @@ def test_legacy_full_route_keeps_its_geometry_and_destination():
 
 
 def test_neighbor_validates_inherited_goal_before_temporary_endpoint(monkeypatch):
-    from src.environment.womd_control.geometry import Route
+    from autonav.scenarios.road_geometry import Route
     p=scene(merge=False);lane=next(f.lane for f in p.map_features if f.id==1)
     del lane.polyline[17:]
     for b in list(lane.left_boundaries)+list(lane.right_boundaries):b.lane_end_index=16
@@ -89,7 +89,7 @@ def test_neighbor_validates_inherited_goal_before_temporary_endpoint(monkeypatch
     with pytest.raises(ResetRejected,match='GOAL_OUTSIDE'):
         mapped_route(p,ego,2,start_lane_id=1)
     route=mapped_route(p,ego,2,start_lane_id=1,goal_world=np.array([50.,0.]))
-    from src.environment.womd_control.geometry import sample
+    from autonav.scenarios.road_geometry import sample
     np.testing.assert_allclose(sample(route.center,route.goal_s),[50.,0.])
     with pytest.raises(ResetRejected,match='GOAL_OUTSIDE'):
         mapped_route(p,ego,2,start_lane_id=1,goal_world=np.array([59.,0.]))

@@ -1,6 +1,6 @@
 import json
 
-from scripts import update_sac_dashboard as status
+from scripts.web import update_sac_dashboard as status
 
 
 def fixture(tmp_path):

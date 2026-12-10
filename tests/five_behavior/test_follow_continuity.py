@@ -3,12 +3,12 @@ import json
 from types import SimpleNamespace
 from pathlib import Path
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_command_reference import command_selector
+from autonav.contracts.planning import Maneuver
+from autonav.planning.fan.configuration import command_selector
 
 
-def reference(version):
-    selector=command_selector(json.loads(Path(f"configs/experiments/sac_fan_stop_corridor_v{version}.json").read_text()))
+def reference():
+    selector=command_selector(json.loads(Path("configs/planning/command_fan.json").read_text()))
     root=selector.restart
     while hasattr(root,"reference"):root=root.reference
     root.lateral_recovery_route=("episode-a","target-route")
@@ -21,9 +21,8 @@ def test_continuity_preserves_route_identity_and_command(mode,expected):
     e=SimpleNamespace(command=SimpleNamespace(draft=SimpleNamespace(maneuver=mode)),
                       token=SimpleNamespace(episode_uid="episode-a"),
                       route=SimpleNamespace(route_id="target-route"))
-    old,new=reference(6),reference(7)
+    new=reference()
     assert new.continuing(e)==expected
-    assert old.continuing(e)==(mode==Maneuver.KEEP)
     assert e.command.draft.maneuver==mode
     e.token.episode_uid="next-episode"
     assert not new.continuing(e)

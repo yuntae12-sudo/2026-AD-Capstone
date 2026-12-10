@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "basis_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+  "scope": "ALL_TRACKED_CONFIGURATIONS_AND_SCRIPT_MODULES; no-use proof is not inferred from a missing index reference",
+  "configurations": [
+    {
+      "path": "configs/contracts/driving.json",
+      "sha256": "6fd6c1fd231d988bd6e37df943fc5bb2b1f100ba773758fb24a4d2804401da32",
+      "classification": "CONTRACTS_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/environment/five_behavior_base.json",
+      "sha256": "367c1085312917f5afeac33c1b2b40297abac150ac1d97694d6626eafb260014",
+      "classification": "ENVIRONMENT_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/environment/five_behavior_development.json",
+      "sha256": "8ab4f94f01b91cdf453bab6f8745ad316b52a1ca97dbf239d307b677d732633a",
+      "classification": "ENVIRONMENT_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/environment/mapped_lane_rears_comparison.json",
+      "sha256": "54d3f1868a5b7b7b659880d56540dd25448af72bb851f42f323243c6fdae130c",
+      "classification": "ENVIRONMENT_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/evaluation/behavior_comparison.json",
+      "sha256": "32b4ee74671e18f9fd66782ac804ccc02813c8f375dbbeffd9f0bdcfacfd764c",
+      "classification": "EVALUATION_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/evaluation/ppo_avoid_learning.json",
+      "sha256": "04df982a534b6261716b9d398484c2becec3aba2a784161e8ce704dd7cba6987",
+      "classification": "EVALUATION_CONFIGURATION",
+      "records": [],
+      "configuration_references": [
+        "configs/environment/mapped_lane_rears_comparison.json",
+        "configs/planning/command_fan.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/evaluation/ppo_sac.json",
+      "sha256": "c9a01f650313d6a1d0e4dcdda3f8bcd92285dbcde817ae4e312197801f8428f4",
+      "classification": "CURRENT_HANDOFF_CONFIGURATION",
+      "records": [
+        "ppo-sac-integration-20261204"
+      ],
+      "configuration_references": [
+        "configs/environment/five_behavior_development.json",
+        "configs/planning/command_fan.json",
+        "configs/ppo/model_identity.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": false
+    },
+    {
+      "path": "configs/planning/adaptive_fan.json",
+      "sha256": "873927be733244a733f063cf3c423eae5ca1a018646ca8549be69ab1e558bce0",
+      "classification": "PLANNING_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/planning/command_fan.json",
+      "sha256": "80d14f024ad21ce48ac7d97fcf117e429ca42163fa8067ad827652a77a1f5d0c",
+      "classification": "PLANNING_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/ppo/model_identity.json",
+      "sha256": "493ab701f1794b44ea5f36276581f7922f9c5ae837768e57fe06d2f3f242f89a",
+      "classification": "PPO_CONFIGURATION",
+      "records": [],
+      "configuration_references": [],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/training/ppo_avoid_learning.json",
+      "sha256": "fe7e8134600df2dc94df68a578fd517256d8bc7d2682b1d5b86ac70ad21141c0",
+      "classification": "TRAINING_CONFIGURATION",
+      "records": [],
+      "configuration_references": [
+        "configs/evaluation/ppo_avoid_learning.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/training/ppo_sac.json",
+      "sha256": "d23ed7a00ad0a0df2eaf0f86294eed4efbaf87b053b8d7919c3279d86c7b9825",
+      "classification": "INDEXED",
+      "records": [
+        "ppo-sac-learning-20261205"
+      ],
+      "configuration_references": [
+        "configs/evaluation/ppo_sac.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/training/sac.json",
+      "sha256": "b2fbfee8bd2329a92e4fdff548a4b88f59f17ac6d904036af6b2eb9540db86af",
+      "classification": "TRAINING_CONFIGURATION",
+      "records": [],
+      "configuration_references": [
+        "configs/environment/five_behavior_base.json",
+        "configs/planning/adaptive_fan.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    },
+    {
+      "path": "configs/training/sac_actor_transfer.json",
+      "sha256": "05cae60a6b57312e9ea7cdf543c23e33a6f6b7ba741ed4b0c2e5eb438ee79640",
+      "classification": "TRAINING_CONFIGURATION",
+      "records": [],
+      "configuration_references": [
+        "configs/environment/five_behavior_base.json",
+        "configs/planning/adaptive_fan.json"
+      ],
+      "declared_status": null,
+      "declared_training_permitted": null
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/__main__.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/compat/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/compat/legacy_runtime.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "legacy"
+    },
+    {
+      "path": "scripts/dataset/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/build_womd_scenario_proto_locator.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/discover_womd_onramp_review.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/fetch_womd_scenario_proto_shards.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/freeze_ppo_comparison_cohort.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/prepare_womd20.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/rebind_sac_development_manifest.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/register_sac_supplemental_evaluation.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/dataset/reselect_sac_five_behavior.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "dataset"
+    },
+    {
+      "path": "scripts/dataset/screen_womd_training.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_ppo_training.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_reactive_traffic.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/analyze_recorded_path.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/audit_sac_branch_replay.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/audit_sac_collection.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/audit_sac_command_feasibility.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/audit_sac_fixed_policy_continuation.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/audit_sac_fixed_policy_critic.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/benchmark_womd_control.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/compare_follow_snapshot.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/compare_ppo_sac_reports.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-compare"
+    },
+    {
+      "path": "scripts/diagnostics/compare_womd_checker.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/inspect_sac_actor_transfer.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/inspect_sac_behavior_contexts.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/inspect_sac_merge_topology.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/review_sac_capture_metrics.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/sac_five_behavior_composition.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/smoke_womd_control.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/summarize_sac_q_audit.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/validate_pd_fixed_paths.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/validate_sac_five_behavior_collection.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/validate_sac_transfer_drive.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/diagnostics/validate_womd_physical_merge_sample.py",
+      "classification": "DIAGNOSTIC_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/check_ppo_policy.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-check"
+    },
+    {
+      "path": "scripts/evaluation/check_ppo_sac_handoff.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "handoff"
+    },
+    {
+      "path": "scripts/evaluation/evaluate_asmc_pd.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "asmc-pd"
+    },
+    {
+      "path": "scripts/evaluation/evaluate_ppo_sac.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-sac"
+    },
+    {
+      "path": "scripts/evaluation/evaluate_sac_bounded_returns.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_sac_critic_precision.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_sac_fixed_critic_snapshots.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/evaluation/evaluate_sac_policy_comparison.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "compare"
+    },
+    {
+      "path": "scripts/evaluation/replay_ppo_failure.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-replay"
+    },
+    {
+      "path": "scripts/maintenance/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/maintenance/update_inventory.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/project_catalog.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "catalog"
+    },
+    {
+      "path": "scripts/training/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/training/run_ppo_study.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/training/train_ppo_sac.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "ppo-train"
+    },
+    {
+      "path": "scripts/training/train_sac_five_behavior.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "sac"
+    },
+    {
+      "path": "scripts/visualization/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/prepare_capstone_poster.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/prepare_ppo_comparison_figures.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/prepare_ppo_sac_concept_figure.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/prepare_sac_fan_visualization.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/prepare_sac_five_behavior_trace.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/render_sac_evaluation.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "render-evaluation"
+    },
+    {
+      "path": "scripts/visualization/render_sac_policy_comparison.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "render"
+    },
+    {
+      "path": "scripts/visualization/render_sac_short_drive.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/visualization/render_womd_gt_merge_rollouts.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/web/__init__.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/web/observe_sac_five_behavior_timing.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/web/publish_sac_policy_comparison.py",
+      "classification": "RESEARCH_ENTRYPOINT",
+      "executable_guard": true,
+      "command": null
+    },
+    {
+      "path": "scripts/web/sac_dashboard_data.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/web/sac_five_behavior_dashboard.py",
+      "classification": "SHARED_HELPER",
+      "executable_guard": false,
+      "command": null
+    },
+    {
+      "path": "scripts/web/serve_sac_dashboard.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "web"
+    },
+    {
+      "path": "scripts/web/update_sac_dashboard.py",
+      "classification": "COMMON_ENTRYPOINT",
+      "executable_guard": true,
+      "command": "web-status"
+    }
+  ]
+}

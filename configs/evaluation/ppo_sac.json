@@ -1,0 +1,12 @@
+{
+  "scope": "FROZEN_PPO_SAC_DEVELOPMENT_VALIDATION",
+  "training_permitted": false,
+  "seed": 0,
+  "environment_configuration": "configs/environment/five_behavior_development.json",
+  "selector_configuration": "configs/planning/command_fan.json",
+  "ppo_specification": "configs/ppo/model_identity.json",
+  "sac_migration": "experiments/sac-inference-migration.json",
+  "manifest": "outputs/sac_deadline_rootcause_20261201/ordered-follow-manifest/manifest.json",
+  "ppo_checkpoint": "outputs/deliveries/ppo_best021_20261204/package/checkpoint",
+  "sac_checkpoint": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000"
+}

@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from scripts.sac_goal_retention_sampling import draw_indices, goal_terminal_indices, sample_recent
+from autonav.evaluation.sac.goal_retention_sampling import draw_indices, goal_terminal_indices, sample_recent
 
 
 def test_goal_band_requires_a_real_terminal_not_budget_bootstrap():
@@ -46,8 +46,8 @@ def test_teacher_experience_is_rejected_before_sampling():
 
 @pytest.mark.parametrize('ending,expected', [('ROUTE_GOAL', [0]), ('COLLISION', []), ('RECORD_END', []), ('TASK_LOST', [])])
 def test_pool_labels_match_actual_reward_contract(ending, expected):
-    from src.contracts.planning import Maneuver, Source, TerminalReason
-    from src.training.sac.reward import calculate_reward
+    from autonav.contracts.planning import Maneuver, Source, TerminalReason
+    from autonav.training.sac.reward import calculate_reward
     command = SimpleNamespace(maneuver=Maneuver.KEEP, desired_speed_mps=10.)
     result = calculate_reward(command, delta_s=0., speed=0., speed_limit=10., gap=None,
         ttc=float('inf'), acceleration=0., jerk=None, lateral_acceleration=0.,

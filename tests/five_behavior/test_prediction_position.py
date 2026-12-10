@@ -2,9 +2,9 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego
-from src.environment.five_behavior.prediction_position import observed_rear_position_braking as estimate
-from src.environment.five_behavior.prediction_window import observed_rear_braking_window
+from autonav.contracts.control import Ego
+from autonav.environment.five_behavior.prediction_position import observed_rear_position_braking as estimate
+from autonav.environment.five_behavior.prediction_window import observed_rear_braking_window
 
 
 def fixture():
@@ -47,7 +47,7 @@ def test_invalid_positions_fall_back_to_existing_observed_velocity_model():
 
 
 def test_environment_never_reads_future_position_or_velocity():
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     e,o,v,p,valid=fixture()
     history=NS(x=np.r_[p[:,0],np.full(9,100.)][None],y=np.zeros((1,20)),
                vel_x=np.r_[v[:,0],np.full(9,100.)][None],vel_y=np.zeros((1,20)),valid=np.ones((1,20),bool))

@@ -1,0 +1,163 @@
+{
+  "status": "BASELINE_CAPTURED_NO_IMPLEMENTATION_CONSOLIDATION",
+  "created_kst": "2026-12-04T15:38:34.228822+09:00",
+  "branch": "refactor/yuntae_261203",
+  "basis_head": "cf172a39038f0a610b0526c37f4984480c5f4f57",
+  "basis_worktree": "DIRTY_489_PREEXISTING_STATUS_ENTRIES_NOT_INCLUDED_IN_THIS_COMMIT",
+  "candidate": "preppo-20261202",
+  "performance_qualified": false,
+  "new_training_performed": false,
+  "model_migrated": false,
+  "configuration": [
+    {
+      "role": "configuration",
+      "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
+      "storage": "git",
+      "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+    },
+    {
+      "role": "environment_configuration",
+      "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+      "storage": "git",
+      "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+    },
+    {
+      "role": "selector_configuration",
+      "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+      "storage": "git",
+      "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
+    }
+  ],
+  "model": [
+    {
+      "role": "model",
+      "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/learner.msgpack",
+      "storage": "local",
+      "sha256": "d624af1e333147e20219358919c6cd3626bfee67f42dcef3707053c659e10699"
+    },
+    {
+      "role": "checkpoint_manifest",
+      "path": "outputs/sac_five_behavior_integration_candidate1000_20261201/checkpoints/episode-000056-update-0001000/manifest.json",
+      "storage": "local",
+      "sha256": "b79365df7caa0c1610e75c3e0beeabd17dcf5876ec44a71413351aeaf54717c3"
+    },
+    {
+      "role": "scene_manifest",
+      "path": "outputs/sac_deadline_rootcause_20261201/ordered-follow-manifest/manifest.json",
+      "storage": "local",
+      "sha256": "cfdba3331040bd844fbdd4db3400daa36888f45918e13389128d27cc33029639"
+    }
+  ],
+  "historical_source_ref": "7bdb0cbb7926d5868f246b4369dcecbc25acf589",
+  "local_artifacts": [
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/worktree-before.json",
+      "sha256": "b9abfe23542911d814c7953fdd5283664ae822fa0138144582147e23557328f3"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/worktree-before.tar.gz",
+      "sha256": "d0e09c1f9f2104d84ad220c910039e3281f0a5456ad384ae6cd0c80a6d074cd9"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/history.bundle",
+      "sha256": "7464d13058b963303ee6dec8da548769c108e1444f30f9471a96eb32bd2e3f05"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/tracked-before.patch",
+      "sha256": "b66429e3b9e533f805af6e49fa625428d5545f5bc12706dd0fd674f088853c1a"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/status-before.z",
+      "sha256": "8397878c92342e2422a512c0712138e3bfd415fbb75de7c888411dacb7cabaaa"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/artifacts.json",
+      "sha256": "c8f87d3f99cf411cafd1b9c697483bad3b257764b61a010cfd5a7c54d2420bf3"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/handoff-source.tar.gz",
+      "sha256": "906e81c47c3890dbce020f4d7093471457072a5e2c35a7203fa4ea9d36d6708a"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/handoff-source-verification.json",
+      "sha256": "69e42edc46428944381f1cb70a1f249f6242f49734d0f6e3b6563dbbf87a2cc8"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/training-source.tar.gz",
+      "sha256": "d947d8022241f731b0f4b4e446cbcd12025d6315ed93beaaef6ffe26578faf77"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/training-source-verification.json",
+      "sha256": "6b52b6241f9356e36ed11325fa5f21705ebc6c55ee3911ae8b52a8d431b9d117"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/historical-runtime.json",
+      "sha256": "56630a1134eb269fb7e0c80ee82fb97200a9b0b2a06144a685283192ff7a7457"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/historical-actor.json",
+      "sha256": "54475a87ec977dc044332a6c6074d9e0704cedc445af4c32d0e1f7630a4801b6"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/capture_historical_actor.py",
+      "sha256": "c901d501a08b9a7032cebe67e233d37c3c1aa1b6480c036f5e5b2eb1b45b8d4f"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/behavior-before.json",
+      "sha256": "784c4e5475eb742965086f74cb56ebc267d14ca95fc360071f7b8115d99cf604"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/behavior-repeat.json",
+      "sha256": "784c4e5475eb742965086f74cb56ebc267d14ca95fc360071f7b8115d99cf604"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/focused.xml",
+      "sha256": "d7bc1421e8f321ba0895941f7c087c2563a47bce5292543f933eb5492a00b5f2"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/catalog-verify.json",
+      "sha256": "a19a8ca8d1def9980492e239009b41d8029193658447b9346c98f42c55e860b4"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/environment.json",
+      "sha256": "927ca07a6b1352f58feb16821a03ef0cc6e82242ab38a4e5ea9f3774f5b3c6ea"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/pip-freeze.txt",
+      "sha256": "04546915c1cac1b4a1a929063e0685a9cc665758347deca0b7fd10d1727a1dc1"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/reference-mro.json",
+      "sha256": "9311fc936b12817435cfbeaa8383e3b84ca2f6e852459c37579346f1cde8005a"
+    },
+    {
+      "path": "outputs/canonical_refactor_baseline_20261204/preservation.json",
+      "sha256": "6d041bc177363674984d78117a10593f2397783cf1f19082d82d39217e45bbdc"
+    }
+  ],
+  "verification": {
+    "focused_pytest_passed": 88,
+    "synthetic_cases": 5,
+    "synthetic_ticks": 30,
+    "repeat": "EXACT_MATCH",
+    "historical_actor_observations": 30,
+    "historical_actor_outputs": [
+      "mean",
+      "sampled_seed_0_per_case"
+    ],
+    "catalog_artifact_matches": 40,
+    "training_source_files": 135,
+    "handoff_source_files": 136
+  },
+  "limitations": [
+    "Synthetic prescribed actions are not driving performance or actual teammate PPO integration.",
+    "Full general regression not repeated in this documentation/baseline stage. Previous run had 1971 passed and one known PPO failure.",
+    "Historical source inference does not establish model compatibility with the current autonav package.",
+    "Stage 2 requires user approval and expanded differential coverage of recorded failure/transition cases before changing their implementation.",
+    "Local artifacts and ignored AGENTS.md are not published by this commit.",
+    "Git bundle contains prior committed history; current dirty source is in the verified local archive."
+  ]
+}

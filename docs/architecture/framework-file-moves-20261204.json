@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "basis_commit": "cf172a39038f0a610b0526c37f4984480c5f4f57",
+  "code_moves": [
+    {
+      "old": "scripts/analyze_sac_failures.py",
+      "new": "scripts/diagnostics/analyze_sac_failures.py",
+      "legacy_adapter": "scripts/analyze_sac_failures.py"
+    },
+    {
+      "old": "scripts/analyze_sac_restart.py",
+      "new": "scripts/diagnostics/analyze_sac_restart.py",
+      "legacy_adapter": "scripts/analyze_sac_restart.py"
+    },
+    {
+      "old": "scripts/apply_merge_v2_frozen_criteria_to_validation.py",
+      "new": "scripts/dataset/apply_merge_v2_frozen_criteria_to_validation.py",
+      "legacy_adapter": "scripts/apply_merge_v2_frozen_criteria_to_validation.py"
+    },
+    {
+      "old": "scripts/assign_merge_v2_decision_tiers.py",
+      "new": "scripts/dataset/assign_merge_v2_decision_tiers.py",
+      "legacy_adapter": "scripts/assign_merge_v2_decision_tiers.py"
+    },
+    {
+      "old": "scripts/audit_sac_command_feasibility.py",
+      "new": "scripts/diagnostics/audit_sac_command_feasibility.py",
+      "legacy_adapter": "scripts/audit_sac_command_feasibility.py"
+    },
+    {
+      "old": "scripts/augment_merge_v2_source_front_evidence.py",
+      "new": "scripts/dataset/augment_merge_v2_source_front_evidence.py",
+      "legacy_adapter": "scripts/augment_merge_v2_source_front_evidence.py"
+    },
+    {
+      "old": "scripts/benchmark_womd_control.py",
+      "new": "scripts/diagnostics/benchmark_womd_control.py",
+      "legacy_adapter": "scripts/benchmark_womd_control.py"
+    },
+    {
+      "old": "scripts/build_merge_decision_canonical_manifest_v2.py",
+      "new": "scripts/dataset/build_merge_decision_canonical_manifest_v2.py",
+      "legacy_adapter": "scripts/build_merge_decision_canonical_manifest_v2.py"
+    },
+    {
+      "old": "scripts/build_v2_target_scenario_ids.py",
+      "new": "scripts/dataset/build_v2_target_scenario_ids.py",
+      "legacy_adapter": "scripts/build_v2_target_scenario_ids.py"
+    },
+    {
+      "old": "scripts/build_womd_scenario_proto_locator.py",
+      "new": "scripts/dataset/build_womd_scenario_proto_locator.py",
+      "legacy_adapter": "scripts/build_womd_scenario_proto_locator.py"
+    },
+    {
+      "old": "scripts/classify_merge_v2_context_eligibility.py",
+      "new": "scripts/dataset/classify_merge_v2_context_eligibility.py",
+      "legacy_adapter": "scripts/classify_merge_v2_context_eligibility.py"
+    },
+    {
+      "old": "scripts/compare_womd_checker.py",
+      "new": "scripts/diagnostics/compare_womd_checker.py",
+      "legacy_adapter": "scripts/compare_womd_checker.py"
+    },
+    {
+      "old": "scripts/diagnose_sac_pd_replanning.py",
+      "new": "scripts/diagnostics/diagnose_sac_pd_replanning.py",
+      "legacy_adapter": "scripts/diagnose_sac_pd_replanning.py"
+    },
+    {
+      "old": "scripts/diagnose_sac_replanning.py",
+      "new": "scripts/diagnostics/diagnose_sac_replanning.py",
+      "legacy_adapter": "scripts/diagnose_sac_replanning.py"
+    },
+    {
+      "old": "scripts/evaluate_sac_fan_recovery.py",
+      "new": "scripts/evaluation/evaluate_sac_fan_recovery.py",
+      "legacy_adapter": "scripts/evaluate_sac_fan_recovery.py"
+    },
+    {
+      "old": "scripts/evaluate_sac_models.py",
+      "new": "scripts/evaluation/evaluate_sac_models.py",
+      "legacy_adapter": "scripts/evaluate_sac_models.py"
+    },
+    {
+      "old": "scripts/evaluate_sac_short_updates.py",
+      "new": "scripts/evaluation/evaluate_sac_short_updates.py",
+      "legacy_adapter": "scripts/evaluate_sac_short_updates.py"
+    },
+    {
+      "old": "scripts/extract_merge_scenes.py",
+      "new": "scripts/dataset/extract_merge_scenes.py",
+      "legacy_adapter": "scripts/extract_merge_scenes.py"
+    },
+    {
+      "old": "scripts/extract_merge_v2_evidence.py",
+      "new": "scripts/dataset/extract_merge_v2_evidence.py",
+      "legacy_adapter": "scripts/extract_merge_v2_evidence.py"
+    },
+    {
+      "old": "scripts/fetch_womd_scenario_proto_shards.py",
+      "new": "scripts/dataset/fetch_womd_scenario_proto_shards.py",
+      "legacy_adapter": "scripts/fetch_womd_scenario_proto_shards.py"
+    },
+    {
+      "old": "scripts/inspect_sac_actor_transfer.py",
+      "new": "scripts/diagnostics/inspect_sac_actor_transfer.py",
+      "legacy_adapter": "scripts/inspect_sac_actor_transfer.py"
+    },
+    {
+      "old": "scripts/inspect_sac_behavior_contexts.py",
+      "new": "scripts/diagnostics/inspect_sac_behavior_contexts.py",
+      "legacy_adapter": "scripts/inspect_sac_behavior_contexts.py"
+    },
+    {
+      "old": "scripts/inspect_sac_merge_topology.py",
+      "new": "scripts/diagnostics/inspect_sac_merge_topology.py",
+      "legacy_adapter": "scripts/inspect_sac_merge_topology.py"
+    },
+    {
+      "old": "scripts/prepare_sac_fan_visualization.py",
+      "new": "scripts/visualization/prepare_sac_fan_visualization.py",
+      "legacy_adapter": "scripts/prepare_sac_fan_visualization.py"
+    },
+    {
+      "old": "scripts/prepare_sac_five_behavior_trace.py",
+      "new": "scripts/visualization/prepare_sac_five_behavior_trace.py",
+      "legacy_adapter": "scripts/prepare_sac_five_behavior_trace.py"
+    },
+    {
+      "old": "scripts/publish_sac_policy_comparison.py",
+      "new": "scripts/web/publish_sac_policy_comparison.py",
+      "legacy_adapter": "scripts/publish_sac_policy_comparison.py"
+    },
+    {
+      "old": "scripts/rebind_sac_development_manifest.py",
+      "new": "scripts/dataset/rebind_sac_development_manifest.py",
+      "legacy_adapter": "scripts/rebind_sac_development_manifest.py"
+    },
+    {
+      "old": "scripts/recompute_merge_v2_kfm_discriminability.py",
+      "new": "scripts/dataset/recompute_merge_v2_kfm_discriminability.py",
+      "legacy_adapter": "scripts/recompute_merge_v2_kfm_discriminability.py"
+    },
+    {
+      "old": "scripts/register_sac_supplemental_evaluation.py",
+      "new": "scripts/dataset/register_sac_supplemental_evaluation.py",
+      "legacy_adapter": "scripts/register_sac_supplemental_evaluation.py"
+    },
+    {
+      "old": "scripts/render_womd_gt_merge_rollouts.py",
+      "new": "scripts/visualization/render_womd_gt_merge_rollouts.py",
+      "legacy_adapter": "scripts/render_womd_gt_merge_rollouts.py"
+    },
+    {
+      "old": "scripts/sac_bellman_trace.py",
+      "new": "src/autonav/evaluation/sac/bellman_trace.py",
+      "legacy_adapter": "scripts/sac_bellman_trace.py"
+    },
+    {
+      "old": "scripts/sac_capture_metrics.py",
+      "new": "src/autonav/evaluation/sac/capture_metrics.py",
+      "legacy_adapter": "scripts/sac_capture_metrics.py"
+    },
+    {
+      "old": "scripts/sac_dashboard_data.py",
+      "new": "scripts/web/sac_dashboard_data.py",
+      "legacy_adapter": "scripts/sac_dashboard_data.py"
+    },
+    {
+      "old": "scripts/sac_drive_context.py",
+      "new": "src/autonav/evaluation/sac/drive_context.py",
+      "legacy_adapter": "scripts/sac_drive_context.py"
+    },
+    {
+      "old": "scripts/sac_failure_analysis.py",
+      "new": "src/autonav/evaluation/sac/failure_analysis.py",
+      "legacy_adapter": "scripts/sac_failure_analysis.py"
+    },
+    {
+      "old": "scripts/sac_failure_report.py",
+      "new": "src/autonav/visualization/sac_failure_report.py",
+      "legacy_adapter": "scripts/sac_failure_report.py"
+    },
+    {
+      "old": "scripts/sac_five_behavior_dashboard.py",
+      "new": "scripts/web/sac_five_behavior_dashboard.py",
+      "legacy_adapter": "scripts/sac_five_behavior_dashboard.py"
+    },
+    {
+      "old": "scripts/screen_womd_training.py",
+      "new": "scripts/dataset/screen_womd_training.py",
+      "legacy_adapter": "scripts/screen_womd_training.py"
+    },
+    {
+      "old": "scripts/smoke_womd_control.py",
+      "new": "scripts/diagnostics/smoke_womd_control.py",
+      "legacy_adapter": "scripts/smoke_womd_control.py"
+    },
+    {
+      "old": "scripts/summarize_required_proto_shards.py",
+      "new": "scripts/dataset/summarize_required_proto_shards.py",
+      "legacy_adapter": "scripts/summarize_required_proto_shards.py"
+    },
+    {
+      "old": "scripts/validate_pd_fixed_paths.py",
+      "new": "scripts/diagnostics/validate_pd_fixed_paths.py",
+      "legacy_adapter": "scripts/validate_pd_fixed_paths.py"
+    },
+    {
+      "old": "scripts/validate_sac_five_behavior_collection.py",
+      "new": "scripts/diagnostics/validate_sac_five_behavior_collection.py",
+      "legacy_adapter": "scripts/validate_sac_five_behavior_collection.py"
+    },
+    {
+      "old": "scripts/validate_sac_transfer_drive.py",
+      "new": "scripts/diagnostics/validate_sac_transfer_drive.py",
+      "legacy_adapter": "scripts/validate_sac_transfer_drive.py"
+    },
+    {
+      "old": "scripts/validate_womd_physical_merge_sample.py",
+      "new": "scripts/diagnostics/validate_womd_physical_merge_sample.py",
+      "legacy_adapter": "scripts/validate_womd_physical_merge_sample.py"
+    }
+  ],
+  "local_bundle_moves": {
+    "docs/poster/2026-11-30": "paper/poster/2026-11-30",
+    "docs/poster/2026-12-01": "paper/poster/2026-12-01",
+    "docs/presentation/waymax_assets_20261201": "paper/presentation/waymax_assets_20261201",
+    "docs/presentation/waymax_assets_2026-12-01": "paper/presentation/waymax_assets_2026-12-01"
+  },
+  "local_data_moves": [
+    {
+      "old": "data/manifests/v2/womd_proto_locator_run_manifest.json",
+      "new": "outputs/merge_v2_locator/scan_20260922_20260924/womd_proto_locator_run_manifest.json",
+      "legacy_symlink": "data/manifests/v2/womd_proto_locator_run_manifest.json"
+    },
+    {
+      "old": "data/manifests/v2/womd_proto_scan_progress.jsonl",
+      "new": "outputs/merge_v2_locator/scan_20260922_20260924/womd_proto_scan_progress.jsonl",
+      "legacy_symlink": "data/manifests/v2/womd_proto_scan_progress.jsonl"
+    }
+  ],
+  "deferred": [
+    "scripts/sac_experiment_runtime.py",
+    "scripts/sac_evaluation_progress.py"
+  ],
+  "deletions": [],
+  "symbol_moves": [
+    {
+      "old": "scripts.sac_experiment_runtime.summarize_episodes",
+      "new": "autonav.evaluation.sac.legacy_metrics.summarize_episodes",
+      "compatibility_export": true,
+      "body_unchanged": true
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # PPO–SAC 5행동 인터페이스 기준표
 
+> **2026-12-05 상태 구분:** 아래 내용은 해당 작성 시점의 설계·실험·구현 기록이다.
+> 현재 팀 PPO best021은 5행동 PPO→SAC→PD 경로에 통합돼 있으며 성능 합격은 별도다.
+> 종료한 ITS·KEEP/FOLLOW 전용 명령과 제거된 설정은 현재 실행 안내로 사용하지 않는다.
+> 현재 수정 위치는 [Framework](framework.md), 실행·모델 전달은
+> [PPO 인계 안내](../onboarding/ppo-best021-handoff.md), 과거 소스는
+> [복원 안내](current-and-historical.md)를 따른다. 아래 당시 결과·제약은 보존한다.
+
+## 당시 기록
+
 2026-11-30 후속: 현재 계약을 사용하는 실제 추론 연결부 `PPOSACBridge`와
 [통합 실행 안내](ppo-sac-integration-quickstart.md)를 추가했다. 팀 PPO 체크포인트·관측
 인코더 연결은 아직 미확인이다. 아래11/22의 미합의 항목은 팀 합의로 간주하지 않는다.

@@ -1,9 +1,9 @@
 from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Ego, PDMemory
-from src.planning.sac_current_lane_progress import CurrentLaneProgress
+from autonav.contracts.planning import Maneuver
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.references.sac_current_lane_progress import CurrentLaneProgress
 
 
 class Reference:

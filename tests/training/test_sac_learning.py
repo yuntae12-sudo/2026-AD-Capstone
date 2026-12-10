@@ -7,28 +7,12 @@ jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from src.contracts.observation import CoreObservation
-from src.training.sac.replay import (
-    pack_observation,
-    unpack_observation,
-    Replay,
-    Transition,
-)
-from src.training.sac.networks import (
-    Actor,
-    Encoder,
-    correlation_matrix,
-    sample_action,
-    masked_pool,
-)
-from src.training.sac.learner import (
-    initialize,
-    bc_update,
-    targets,
-    update_checked,
-    update,
-)
-from src.training.sac.checkpoint import save_checkpoint, load_checkpoint
+from autonav.contracts.observation import CoreObservation
+from autonav.planning.sac.observation import pack_observation, unpack_observation
+from autonav.training.sac.replay import Replay, Transition
+from autonav.planning.sac.networks import Actor, Encoder, correlation_matrix, sample_action, masked_pool
+from autonav.training.sac.learner import initialize, bc_update, targets, update_checked, update
+from autonav.training.sac.checkpoint import save_checkpoint, load_checkpoint
 
 
 def observation(batch=2):
@@ -124,7 +108,7 @@ def test_bc_sac_update_terminal_target_and_checkpoint(tmp_path, monkeypatch):
     ):
         np.testing.assert_array_equal(a, b)
     terminal = dict(batch, bootstrap=np.zeros(2, bool))
-    import src.training.sac.learner as learner
+    import autonav.training.sac.learner as learner
 
     with monkeypatch.context() as patch:
         patch.setattr(
@@ -181,3 +165,31 @@ def test_bc_sac_update_terminal_target_and_checkpoint(tmp_path, monkeypatch):
     b, _ = update_checked(restored, batch)
     for av, bv in zip(jax.tree_util.tree_leaves(a), jax.tree_util.tree_leaves(b)):
         np.testing.assert_array_equal(av, bv)
+
+
+def test_cold_actor_can_take_finite_sac_update_without_bc():
+    import jax
+    from autonav.training.sac.learner import initialize, update_checked
+    from tests.training.test_sac_learning import observation
+
+    obs = observation()
+    state = initialize(obs, seed=0)
+    batch = dict(
+        observation=obs,
+        next_observation=obs,
+        raw_u=np.zeros((2, 30, 2), np.float64),
+        reward=np.array([0.1, -20.0]),
+        delta_ticks=np.ones(2, np.int32),
+        bootstrap=np.array([True, False]),
+        teacher_accepted=np.zeros(2, bool),
+    )
+    after, metrics = update_checked(state, batch)
+    assert int(after.bc_updates) == 0 and int(after.updates) == 1
+    assert all(np.isfinite(np.asarray(v)).all() for v in metrics.values())
+    assert any(
+        not np.array_equal(a, b)
+        for a, b in zip(
+            jax.tree_util.tree_leaves(state.actor.params),
+            jax.tree_util.tree_leaves(after.actor.params),
+        )
+    )

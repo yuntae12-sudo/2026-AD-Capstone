@@ -9,14 +9,17 @@ from flax import struct
 import numpy as np
 import pytest
 
-from src.contracts.planning import Maneuver, ObservationToken
-from src.scenarios.five_behavior_selection import development_split
-from src.training.sac.five_behavior import BalancedBehaviorReplay, BehaviorCollectionCounts
-from src.training.sac.five_behavior_collection import collect_five_behavior_step
-from src.training.sac.five_behavior_data import NativeScenes, MODES, write_json
-from src.training.sac.five_behavior_runner import (checkpoint_run, restore, ready,
-    summarize_evaluation, evaluation_supplier)
-from src.training.sac.replay import Transition
+from autonav.contracts.planning import Maneuver, ObservationToken
+from autonav.scenarios.five_behavior_selection import development_split
+from autonav.training.sac.five_behavior import BalancedBehaviorReplay, BehaviorCollectionCounts
+from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
+from autonav.scenarios.five_behavior_manifest import NativeScenes
+from autonav.scenarios.five_behavior_manifest import MODES
+from autonav.io import write_json
+from autonav.training.sac.five_behavior_runner import checkpoint_run, restore, ready
+from autonav.evaluation.sac.metrics import summarize_evaluation
+from autonav.evaluation.sac.five_behavior import evaluation_supplier
+from autonav.training.sac.replay import Transition
 from tests.five_behavior.scenes import scene
 from tests.five_behavior.test_logic import observation
 
@@ -107,10 +110,10 @@ def test_schedule_recovers_rare_mode_and_readiness(tmp_path):
 
 
 def test_reset_preserves_raw_timeline_and_rejects_rebound_goal(tmp_path):
-    from src.contracts.planning import to_wire
-    from src.scenarios.five_behavior_selection import LoggedCandidateProbe
-    from src.scenarios.womd20 import parse_scenario
-    from src.training.sac.five_behavior_data import reset_selected
+    from autonav.contracts.planning import to_wire
+    from autonav.scenarios.five_behavior_selection import LoggedCandidateProbe
+    from autonav.scenarios.womd20 import parse_scenario
+    from autonav.scenarios.five_behavior_manifest import reset_selected
     path, _ = manifest_fixture(tmp_path)
     row = NativeScenes(path).for_mode('train', 'KEEP')[0]
     proto = parse_scenario(Path(row['proto_path']).read_bytes())
@@ -131,7 +134,7 @@ def test_reset_preserves_raw_timeline_and_rejects_rebound_goal(tmp_path):
 
 
 def test_hybrid_hold_keeps_original_action_and_observes_each_tick(monkeypatch):
-    import src.training.sac.five_behavior as collection
+    import autonav.training.sac.five_behavior as collection
     token = ObservationToken('uid', 'scene', 0, 0)
     original = NS(raw_u=np.full((30, 2), .125, np.float64), observation_token=token)
     submitted = NS(raw_u=np.full((30, 2), 9., np.float64), observation_token=token)
@@ -230,8 +233,8 @@ def test_small_stop_validation_includes_native_subtypes():
 
 
 def test_record_end_during_hold_remains_waiting_not_restart():
-    from src.contracts.planning import Stage, Source, TerminalReason
-    from src.training.sac.five_behavior_runner import EpisodeMetrics
+    from autonav.contracts.planning import Stage, Source, TerminalReason
+    from autonav.evaluation.sac.metrics import EpisodeMetrics
     e = NS(route=NS(route_id='r', start_s=0., goal_s=50.),
            feedback=NS(stage=Stage.EXECUTING), settings={'stop_speed_tolerance_mps': .2})
     e.command = NS(command_id=4, draft=NS(maneuver=Maneuver.STOP))
@@ -256,13 +259,13 @@ def test_runner_loop_and_episode_resume_with_fake_physics_and_learner(tmp_path, 
 
     Physics and optimization are doubles. This is not a training/Waymax result.
     """
-    import src.training.sac.five_behavior_runner as runner
+    import autonav.training.sac.five_behavior_runner as runner
     path, _ = manifest_fixture(tmp_path)
     scenes = NativeScenes(path)
     config = dict(seed=0, minimum_replay_per_mode=1, warmup_transitions=5,
         replay_capacity=20, online_updates=2, batch_size=256, checkpoint_every_episodes=1,
         evaluation_every_updates=100, maximum_episodes=20, maximum_episodes_without_update=20,
-        environment_configuration='unused', selector_configuration='configs/experiments/sac_fan_adaptive_v5.json')
+        environment_configuration='unused', selector_configuration='configs/planning/adaptive_fan.json')
     versions = dict(BalancedBehaviorReplay(1).versions, initialization={'kind':'fresh_actor_critics_optimizers_alpha_replay'})
     monkeypatch.setattr(runner, 'prepare', lambda *a: (config, scenes, versions,
         dict(coverage=scenes.coverage(), missing_validation_modes=['MERGE'])))

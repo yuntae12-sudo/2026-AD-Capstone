@@ -2,9 +2,9 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.contracts.planning import Maneuver
-from src.planning.sac_stop_feasibility import StopFeasibilityReference
-from src.environment.womd_control.control import Ego,PDMemory
+from autonav.contracts.planning import Maneuver
+from autonav.planning.references.sac_stop_feasibility import StopFeasibilityReference
+from autonav.contracts.control import Ego, PDMemory
 
 
 class Reference:
@@ -84,14 +84,15 @@ def test_traffic_only_preserves_map_stop_entire_reference_and_objective(reasons,
 
 
 @pytest.mark.parametrize('configuration,finite',[
-    ('sac_fan_stop_pd_objective_20261201.json',False),
-    ('sac_fan_finite_stop_20261201.json',True)])
+    ('traffic_progress_pd_v3',False),
+    ('traffic_progress_finite_stop_v4',True)])
 def test_pd_objective_option_keeps_traffic_scope_and_does_not_force_rest(configuration,finite):
     import json
     from pathlib import Path
-    from src.planning.sac_command_reference import command_selector
-    path=Path(__file__).parents[2]/'configs/experiments'/configuration
-    selector=command_selector(json.loads(path.read_text()))
+    from autonav.planning.fan.configuration import command_selector
+    path=Path(__file__).parents[2]/'configs/planning/command_fan.json'
+    config=json.loads(path.read_text());config['stop_feasibility']=configuration
+    selector=command_selector(config)
     wrapper=selector.restart
     while not isinstance(wrapper,StopFeasibilityReference):
         wrapper=wrapper.reference

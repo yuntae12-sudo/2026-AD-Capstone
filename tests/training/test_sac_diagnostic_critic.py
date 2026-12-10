@@ -2,8 +2,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from scripts.sac_diagnostic_critic import diagnostic_critic, InputGainCritic, critic_factory_hash
-from src.training.sac.networks import Critic
+from autonav.planning.sac.critic_factory import diagnostic_critic, InputGainCritic, critic_factory_hash
+from autonav.planning.sac.networks import Critic
 from tests.training.test_sac_learning import observation
 
 
@@ -52,7 +52,7 @@ def test_archived_gain_restore_retains_legacy_module_but_cannot_restore_physical
 
 
 def test_physical_factory_requires_current_provenance_and_single_coordinate_change():
-    from scripts.sac_physical_critic import PhysicalActionCritic
+    from autonav.planning.sac.physical_critic import PhysicalActionCritic
     arm = dict(zero_q=True, critic_action_coordinates="physical_whitened",
                critic_factory_sha256=critic_factory_hash())
     assert type(diagnostic_critic(arm, restoring=True)) is PhysicalActionCritic

@@ -3,7 +3,7 @@ import errno
 
 import pytest
 
-from scripts import serve_sac_dashboard as dashboard
+from scripts.web import serve_sac_dashboard as dashboard
 
 
 @pytest.mark.parametrize('port', [8765, 8766])

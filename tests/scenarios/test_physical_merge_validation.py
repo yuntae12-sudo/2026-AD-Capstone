@@ -1,18 +1,7 @@
 import numpy as np
 
-from src.scenarios.lane_geometry import LanePolyline, compute_arc_length
-from src.scenarios.physical_merge_validation import (
-    GapInterpretation,
-    PhysicalMergeStatus,
-    RoadContext,
-    TrackRole,
-    classify_physical_merge,
-    classify_road_context,
-    interpret_gap,
-    validate_ego_lateral_entry,
-    validate_target_lane_track,
-    validated_ttc,
-)
+from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
+from autonav.scenarios.merge.physical_merge_validation import GapInterpretation, PhysicalMergeStatus, RoadContext, TrackRole, classify_physical_merge, classify_road_context, interpret_gap, validate_ego_lateral_entry, validate_target_lane_track, validated_ttc
 
 
 def lane(y=0.0):

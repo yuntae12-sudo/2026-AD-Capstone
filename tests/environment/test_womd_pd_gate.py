@@ -1,11 +1,10 @@
 from dataclasses import replace
 import numpy as np
-from src.contracts.planning import CommandRequest, ExecutionRequest
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-)
-from src.environment.womd_control.control import Trajectory, pd_control, PDMemory
+from autonav.contracts.planning import CommandRequest, ExecutionRequest
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal
+from autonav.planning.trajectory import Trajectory
+from autonav.control.pd import pd_control
+from autonav.contracts.control import PDMemory
 from tests.environment.test_womd_control import scene
 
 

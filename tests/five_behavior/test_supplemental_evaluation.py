@@ -1,5 +1,5 @@
 import pytest
-from src.training.sac.supplemental_evaluation import policy,validate_split,VERSION
+from autonav.scenarios.supplemental_evaluation import policy, validate_split, VERSION
 
 
 def row():

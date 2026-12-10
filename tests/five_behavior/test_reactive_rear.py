@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 import jax.numpy as jnp
 from waymax import datatypes
-from src.environment.five_behavior.reactive_rear import BoundedRearIDM, validate_trial
-from src.scenarios.womd20 import scenario_to_waymax
+from autonav.environment.five_behavior.reactive_rear import BoundedRearIDM, validate_trial
+from autonav.scenarios.womd20 import scenario_to_waymax
 from tests.five_behavior.scenes import scene
 
 
@@ -68,7 +68,7 @@ def test_waymax_wiring_changes_only_selected_rear_and_preserves_past():
 
 def test_route_end_invalidates_selected_rear_without_sentinel_ghost_or_reentry():
     from waymax import config, dynamics
-    from src.environment.five_behavior.reactive_rear import ReactiveRearEnvironment
+    from autonav.environment.five_behavior.reactive_rear import ReactiveRearEnvironment
     state = state_fixture()
     # The moving rear reaches its own logged geometry end on the next step.
     log = state.log_trajectory
@@ -94,9 +94,14 @@ def test_route_end_invalidates_selected_rear_without_sentinel_ghost_or_reentry()
 
 
 def test_reactive_training_cannot_be_enabled_by_omitting_guard(tmp_path):
-    from src.training.sac.five_behavior_data import load_configuration
-    source=Path('configs/experiments/sac_five_behavior_reactive_visible_joint_trial.json')
-    c=json.loads(source.read_text());c.pop('training_permitted')
+    from autonav.training.sac.configuration import load_configuration
+    source=Path('configs/training/sac.json')
+    c=json.loads(source.read_text())
+    environment=json.loads(Path('configs/environment/five_behavior_base.json').read_text())
+    environment['experimental_traffic']=dict(status='COMPARISON_ONLY_NOT_ADOPTED',
+        model='bounded_rear_idm_v1',ego_visible=True)
+    environment_path=tmp_path/'environment.json';environment_path.write_text(json.dumps(environment))
+    c['environment_configuration']=str(environment_path)
     p=tmp_path/'configuration.json';p.write_text(json.dumps(c))
     with pytest.raises(ValueError,match='diagnostic only'):load_configuration(p)
 

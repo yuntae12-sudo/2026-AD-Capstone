@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 import pytest
-from scripts.sac_fixed_policy_continuation import continuation_plan
+from autonav.evaluation.sac.fixed_policy_continuation import continuation_plan
 
 
 @pytest.fixture

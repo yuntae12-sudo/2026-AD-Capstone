@@ -1,5 +1,5 @@
 import pytest
-from src.visualization.five_behavior_trace import reactive_actor_overlay
+from autonav.visualization.five_behavior_trace import reactive_actor_overlay
 
 
 def test_reactive_poses_replace_log_once_active_and_disappearance_is_not_hidden():

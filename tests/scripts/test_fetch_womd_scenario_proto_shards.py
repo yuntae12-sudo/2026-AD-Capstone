@@ -1,5 +1,5 @@
 """Safety-guard regression tests for
-``scripts/fetch_womd_scenario_proto_shards.py``.
+``scripts/dataset/fetch_womd_scenario_proto_shards.py``.
 
 The whole point of this script is to prevent a repeat of the earlier
 incident where an unbounded bulk download exhausted local disk -- these
@@ -12,12 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 import pytest
 
-from scripts.fetch_womd_scenario_proto_shards import (
-    MAX_SHARDS_PER_RUN,
-    _parse_shard_list,
-    _remote_path,
-    main,
-)
+from scripts.dataset.fetch_womd_scenario_proto_shards import MAX_SHARDS_PER_RUN, _parse_shard_list, _remote_path, main
 
 
 def test_wildcard_shard_selection_rejected():
@@ -63,7 +58,7 @@ def test_max_shards_per_run_guard_blocks_large_batches():
 def test_dry_run_never_downloads(monkeypatch, tmp_path):
     called = []
     monkeypatch.setattr(
-        "scripts.fetch_womd_scenario_proto_shards.subprocess.run",
+        "scripts.dataset.fetch_womd_scenario_proto_shards.subprocess.run",
         lambda *a, **k: called.append(a),
     )
     exit_code = main(
@@ -85,7 +80,7 @@ def test_dry_run_never_downloads(monkeypatch, tmp_path):
 def test_low_free_space_aborts_without_downloading(monkeypatch, tmp_path):
     called = []
     monkeypatch.setattr(
-        "scripts.fetch_womd_scenario_proto_shards.subprocess.run",
+        "scripts.dataset.fetch_womd_scenario_proto_shards.subprocess.run",
         lambda *a, **k: called.append(a),
     )
 
@@ -93,7 +88,7 @@ def test_low_free_space_aborts_without_downloading(monkeypatch, tmp_path):
         free = 1_000  # far below the safety margin
 
     monkeypatch.setattr(
-        "scripts.fetch_womd_scenario_proto_shards.shutil.disk_usage",
+        "scripts.dataset.fetch_womd_scenario_proto_shards.shutil.disk_usage",
         lambda *_: _FakeUsage(),
     )
     exit_code = main(

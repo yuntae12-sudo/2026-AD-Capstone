@@ -6,18 +6,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src.contracts import planning as p
-from src.contracts.observation import (
-    CORE_SHAPES, ITEM_SHAPES, FEATURE_COUNT, CoreObservation, PPOObservation,
-    masked_probabilities,
-)
+from autonav.contracts import planning as p
+from autonav.contracts.observation import CORE_SHAPES, ITEM_SHAPES, FEATURE_COUNT, CoreObservation, PPOObservation, masked_probabilities
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = json.loads((Path(__file__).parent / "fixtures/planning_v3.json").read_text())
 
 
 def test_frozen_schema_parity():
-    spec = json.loads((ROOT / "configs/contracts/planning_v3.json").read_text())
+    spec = json.loads((ROOT / "configs/contracts/driving.json").read_text())
     for name, enum in (("maneuver", p.Maneuver), ("direction", p.Direction),
                        ("stage", p.Stage), ("source", p.Source),
                        ("execution_request", p.ExecutionRequest), ("task_kind", p.TaskKind),

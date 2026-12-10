@@ -2,14 +2,15 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Trajectory, PDMemory, Ego, pd_control, advance
-from src.environment.womd_control.interpolation import (
-    BASELINE, FIVE_POINT, interpolation_scope, current_interpolation,
-)
-from src.planning.sac_fan_restart import _profile_matrices
-from src.planning.sac_pd_reference import subdivided_bounds
-from src.planning.sac_pd_reference_v11 import pd_response_matrices
-from src.planning.sac_lateral_profile import _lateral_matrices
+from autonav.planning.trajectory import Trajectory
+from autonav.contracts.control import PDMemory, Ego
+from autonav.control.pd import pd_control
+from autonav.control.vehicle_model import advance
+from autonav.planning.interpolation import BASELINE, FIVE_POINT, interpolation_scope, current_interpolation
+from autonav.planning.fan.sac_fan_restart import _profile_matrices
+from autonav.planning.references.longitudinal import subdivided_bounds
+from autonav.planning.references.longitudinal import pd_response_matrices
+from autonav.planning.references.sac_lateral_profile import _lateral_matrices
 
 
 def cubic_proposal(origin=(0., 0.)):
@@ -77,8 +78,8 @@ def test_linear_pd_model_matches_executed_common_pd(method):
 
 
 def test_environment_rejects_mixed_interpolants_before_checking_scene():
-    from src.environment.womd_control.environment import SACPlanningEnvironment
-    from src.contracts.planning import ContractError
+    from autonav.environment.womd_control.environment import SACPlanningEnvironment
+    from autonav.contracts.planning import ContractError
     e=SACPlanningEnvironment();e.interpolation_method=FIVE_POINT
     with pytest.raises(ContractError,match='INTERPOLATION_VERSION_MISMATCH'):
         e._check(Trajectory(cubic_proposal()),[])

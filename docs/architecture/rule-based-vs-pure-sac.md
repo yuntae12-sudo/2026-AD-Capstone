@@ -1,5 +1,14 @@
 # Rule-based 경로와 순수 SAC 경로 비교
 
+> **2026-12-05 상태 구분:** 아래 내용은 해당 작성 시점의 설계·실험·구현 기록이다.
+> 현재 팀 PPO best021은 5행동 PPO→SAC→PD 경로에 통합돼 있으며 성능 합격은 별도다.
+> 종료한 ITS·KEEP/FOLLOW 전용 명령과 제거된 설정은 현재 실행 안내로 사용하지 않는다.
+> 현재 수정 위치는 [Framework](framework.md), 실행·모델 전달은
+> [PPO 인계 안내](../onboarding/ppo-best021-handoff.md), 과거 소스는
+> [복원 안내](current-and-historical.md)를 따른다. 아래 당시 결과·제약은 보존한다.
+
+## 당시 기록
+
 2026-11-17 사용자 결정으로 주 실험을 **Rule-based vs 순수 SAC**로 변경했다.
 이는 기준서 v1.2의 BC 사전학습·teacher replay 초기화·BC 전용 진입 gate를 대체하는
 명시적 실험 개정이다. 원본 기준서와 기존 BC 결과는 보존한다.

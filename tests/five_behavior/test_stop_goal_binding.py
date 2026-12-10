@@ -1,10 +1,10 @@
 """STOP target selection regressions; completion/safety rules remain unchanged."""
 import numpy as np
 from dataclasses import replace
-from src.contracts.planning import Maneuver
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.environment.womd_control.geometry import project
-from .scenes import scene
+from autonav.contracts.planning import Maneuver
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.scenarios.road_geometry import project
+from tests.five_behavior.scenes import scene
 
 
 def fixture(front=15., enabled=True):

@@ -5,10 +5,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts.sac_terminal_retention_sampling import (
-    FAILURE_REASONS, draw_indices, sample_recent, terminal_pools,
-)
-from scripts.sac_diagnostic_sampling import indices_hash
+from autonav.evaluation.sac.terminal_retention_sampling import FAILURE_REASONS, draw_indices, sample_recent, terminal_pools
+from autonav.evaluation.sac.diagnostic_sampling import indices_hash
 
 
 @pytest.mark.parametrize("ending", [
@@ -16,8 +14,8 @@ from scripts.sac_diagnostic_sampling import indices_hash
     "MAP_COVERAGE_EXIT", "RECORD_END", "TIME_LIMIT", "TASK_LOST",
 ])
 def test_actual_reward_distinguishes_failure_goal_and_other_endings(ending):
-    from src.contracts.planning import Maneuver, Source, TerminalReason
-    from src.training.sac.reward import calculate_reward
+    from autonav.contracts.planning import Maneuver, Source, TerminalReason
+    from autonav.training.sac.reward import calculate_reward
     command = SimpleNamespace(maneuver=Maneuver.KEEP, desired_speed_mps=10.)
     result = calculate_reward(
         command, delta_s=0., speed=0., speed_limit=10., gap=None,
@@ -79,7 +77,8 @@ def test_corrupt_input_rejected_without_advancing_rng(size, bootstrap, reward):
 
 
 def test_real_replay_gather_and_saved_rng_preserve_actions_masks_and_rewards(tmp_path):
-    from src.training.sac.replay import Replay, unpack_observation
+    from autonav.training.sac.replay import Replay
+    from autonav.planning.sac.observation import unpack_observation
     replay = Replay(capacity=310, seed=7)
     for value in replay.arrays.values():
         value[...] = False if value.dtype == bool else 0

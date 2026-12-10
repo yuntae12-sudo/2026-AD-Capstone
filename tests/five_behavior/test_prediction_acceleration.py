@@ -1,7 +1,7 @@
 from dataclasses import replace
 import numpy as np
-from src.environment.womd_control.control import Ego
-from src.environment.five_behavior.prediction_acceleration import observed_rear_acceleration_window as estimate
+from autonav.contracts.control import Ego
+from autonav.environment.five_behavior.prediction_acceleration import observed_rear_acceleration_window as estimate
 
 
 def test_acceleration_uses_past_trend_and_rejects_stale_or_invalid_history():
@@ -20,7 +20,7 @@ def test_acceleration_uses_past_trend_and_rejects_stale_or_invalid_history():
 
 
 def test_accelerating_forecast_and_sweep_bound_leave_cv_and_braking_intact():
-    from src.environment.womd_control.control import SceneObjects
+    from autonav.safety.trajectory import SceneObjects
     import pytest
     actor=Ego(np.array([2.,3.]),np.array([2.,0.]),np.zeros(2),True,0.,4.,2.)
     scene=SceneObjects([actor,replace(actor,prediction_deceleration_mps2=1.),
@@ -37,7 +37,7 @@ def test_accelerating_forecast_and_sweep_bound_leave_cv_and_braking_intact():
 
 def test_environment_estimator_cannot_read_unobserved_future_velocity():
     from types import SimpleNamespace as NS
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     ego=Ego(np.zeros(2),np.array([5.,0.]),np.zeros(2),True,0.,4.,2.)
     rear=replace(ego,position=np.array([-20.,0.]),velocity=np.array([6.,0.]))
     vx=np.r_[np.linspace(5.,6.,11),np.full(9,100.)][None]

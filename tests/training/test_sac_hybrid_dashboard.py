@@ -2,7 +2,7 @@ import json
 import os
 from pathlib import Path
 
-from scripts import sac_dashboard_data as data
+import scripts.web.sac_dashboard_data as data
 
 
 def write(path, value):

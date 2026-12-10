@@ -249,6 +249,97 @@ function projectSummary(status) {
     verification, policy:'5행동 SAC 학습·성능은 아직 확인되지 않았습니다.',
     processes:status.processes?.length ? status.processes.map(p=>({training:'학습',evaluation:'평가',render:'GIF 변환',verification:'실행 검증',inventory:'장면 점검'}[p.role]||p.role)+' PID '+p.pid).join(' · ') : '확인 시각에 학습·평가·변환 작업 없음'};
 }
+function catalogNote(catalog) {
+  if(catalog?.status!=='AVAILABLE')return '';
+  const history=catalog.retired_scripts?' 과거 전용 scripts/ 파일 '+catalog.retired_scripts+'개는 개발 목록에서 분리했으며 원본 결과는 보존했습니다. 현재 설정은 python -m scripts catalog inventory, 복원 안내는 python -m scripts catalog history로 확인합니다.':'';
+  const layout=Number.isInteger(catalog.active_configurations)?' 현재 개발 설정 '+catalog.active_configurations+'개. 공용 계산과 실행 경로의 이동·통합 '+(catalog.relocated_files||0)+'건은 복원 목록에서 확인합니다.':'';
+  const compatibility=catalog.retired_compatibility_files?' 루트 호환 파일 '+catalog.retired_compatibility_files+'개를 정리했습니다. 현재 실행은 python -m scripts 또는 역할별 scripts 하위 경로를 사용합니다.':'';
+  const configuration=catalog.evaluation_configuration?' 현재 평가 설정: '+catalog.evaluation_configuration+'.':'';
+  return ' 실험 연결 목록 '+catalog.records+'개 · 목록 등록은 실행 검증이나 성능 합격을 뜻하지 않습니다.'+history+compatibility+layout+configuration;
+}
+function ppoSacSummary(run) {
+  const d=run.denominator||{};
+  const trial=(run.current_lane_bounds_trial?'전후방 경로 제약 비교 · 기본 채택 아님 · ':'')+
+    ((run.minimum_sweep_interval_s||.002)<.002?'1ms 검사 지원 비교 · 기본 채택 아님 · ':'')+
+    (run.footprint_refinement_trial?'차체 경계 보정 비교 · 기본 채택 아님 · ':'');
+  const states={PREPARED_NOT_RUN:'입력 준비 · 주행 미실행',RUNNING:'평가 실행 중',COMPLETE:'평가 실행 완료',BUDGET_LIMIT:'틱 예산 종료 · 미완료 장면 포함',INTERRUPTED:'중단',INTERRUPTED_NO_PROCESS:'프로세스 없음 · 중단',FAILED:'실패'};
+  if(run.diagnostic)return {title:'PPO + SAC 행동 비교 · '+run.name,
+    body:(states[run.status]||run.status)+' · 처리 '+(run.completed_episodes||0)+'/'+(d.planned_episodes||0)+'회 · 고유 '+(d.selected_conditions||0)+'조건 / 원본 '+(d.unique_scenes||0)+'장면 · 자연 종료 '+(run.finished_episodes||0)+'회 · '+(run.physical_ticks||0)+'틱',
+    note:trial+'행동 지정 비교 포함 · 반복 실행은 독립 장면이 아님 · 학습 0 · '+(d.data_split==='train'?'train 장면 사전 진단':'개발 validation')+' · 성능 합격 미판정. 실제 PPO 선택 '+JSON.stringify(run.ppo_decisions||{})+' · 지정 선택 때 PPO 예측(미실행) '+JSON.stringify(run.shadow_ppo_predictions||{})+' · 종료 사유 '+JSON.stringify(run.outcomes||{})};
+  return {title:(run.partitioned_evaluation?'PPO + SAC 분할 평가 집계 · ':'PPO + SAC · ')+run.name,
+    body:(states[run.status]||run.status)+' · 처리 '+(run.completed_episodes||0)+'/'+(d.selected_conditions||0)+'조건 · 원본 '+(d.unique_scenes||0)+'장면 · 자연 종료 '+(run.finished_episodes||0)+'조건 · '+(run.physical_ticks||0)+'틱',
+    note:trial+'실제 PPO 선택 · 강제 초기 행동 없음 · 학습 0 · 개발 validation · 성능 합격 미판정. '+
+      'PPO 결정 '+JSON.stringify(run.ppo_decisions||{})+' · 종료 사유 '+JSON.stringify(run.outcomes||{})};
+}
+function ppoComparisonSummary(run) {
+  const pair=run.by_supplier?.PPO;
+  const results=pair?.left&&pair?.right?' · 왼쪽→오른쪽 목표 '+pair.left.goals+'→'+pair.right.goals+' · 충돌 '+pair.left.collision_episodes+'→'+pair.right.collision_episodes+' · 도로이탈 '+pair.left.offroad_episodes+'→'+pair.right.offroad_episodes:'';
+  return {title:'PPO + SAC 저장 결과 비교 · '+run.name,
+    body:(run.comparable?'기록된 비교 조건 일치':'조건 차이 또는 미완료 · 기술적 비교만 가능')+' · '+(run.paired_conditions||0)+'쌍 / 원본 '+(run.unique_scenes||0)+'장면'+results,
+    note:(run.axis==='generator'?'경로 제약 옵션 비교':run.axis==='sweep'?'검사 간격 지원 범위 비교':'PPO 모델 비교')+' · '+(run.changed_axis?'비교 대상 변경 있음':'비교 대상 동일 · 개선 실험 아님')+' · 강제 행동별 분리 집계 · 독립 test 아님 · 우월성 미판정'+((run.reasons||[]).length?' · 제한 '+run.reasons.join(', '):'')};
+}
+function ppoFailureReplaySummary(run) {
+  return {title:'기록 실패 재현 · '+run.name,
+    body:(run.process_alive?'실행 중':run.status)+' · episode '+run.episode_index+' · 실제 '+(run.physical_ticks||0)+'틱 · 검사 하한 '+((run.minimum_sweep_interval_s||.002)*1000)+'ms'+
+      ' · 경로 보정 '+(run.refinement_enabled?'비교 후보':'기본')+' / '+(run.refinement_attempts||0)+'회'+(run.outcome?' · '+run.outcome:''),
+    note:'기록 행동 지정 진단 · 새 학습 0 · 독립 test 아님 · 후보 미채택 · 개선 미판정'+
+      (run.policy_after_recorded_prefix==='initial_greedy'?' · 기록 경계에서 벗어나면 초기 정책 사용':
+       run.policy_after_recorded_prefix==='trained_greedy'?' · 기록 경계에서 벗어나면 해당 실행의 학습 정책 사용':'')+
+      (run.experimental_traffic?.selection_scope==='retain_rears_per_command_lane'?` · 새 차선 뒤차 추가 비교 / 선택 차량 ${(run.traffic_actor_ids||[]).join(', ')||'대기'}`:'')+
+      (run.capture_ticks?.length?` · 진단 상태 저장 ${(run.captured_ticks||[]).length}/${run.capture_ticks.length}건`:'')+
+      (run.generation_conflicts?` · 전진 거리 제약 충돌 ${run.generation_conflicts}틱 (최초 ${run.first_generation_conflict?.tick??'?'}틱)`:'')};
+}
+function asmcComparisonSummary(run) {
+  const p=run.summary?.ppo||{},a=run.summary?.asmc||{};
+  const c=run.native_execution_coverage||{};
+  return {title:'PPO–SAC / ASMC–PD 개발 진단 비교 · '+run.name,
+    body:(run.paired_conditions||0)+'쌍 / 고유 '+(run.unique_scenes||0)+'장면 · PPO→ASMC 목표 '+(p.goal||0)+'→'+(a.goal||0)+' · 충돌 '+(p.collision||0)+'→'+(a.collision||0),
+    note:(c.active_merge_ticks!==undefined?'ASMC 합류 준비/대기 '+(c.preparing_merge_ticks||0)+'틱 · 실제 실행 '+c.active_merge_ticks+'틱 · ':'')+
+      (run.shared_world_matched?'공통 물리·지도·PD 입력 일치 확인 · ':'공통 입력 동일성 미확인 · ')+
+      '성능 우위 미판정 · 독립 test 아님 · '+(run.reasons||[]).join(', ')};
+}
+function asmcPdSummary(run) {
+  const d=run.denominator||{},current=run.current_episode;
+  return {title:'ASMC + PD 진단 · '+run.name,
+    body:(run.process_alive?'실행 중':run.status==='COMPLETE'?'진단 실행 종료':run.status||'상태 미상')+
+      ' · 처리 '+num(run.completed_conditions||0)+'/'+num(d.selected_conditions||0)+'조건 · 고유 '+num(d.unique_scenes||0)+'장면'+
+      ' · 실제 '+num(run.physical_ticks||0)+'틱 · episode 종료 '+num(run.finished_episodes||0)+'회'+
+      (current?' · 현재 '+current.scene_id+' / '+num(current.ticks||0)+'틱':'')+
+      ' · '+Object.entries(run.outcomes||{}).map(([key,value])=>key+' '+num(value)).join(', '),
+    note:(run.womd_extensions?.length?'WOMD 판단 입력 확장 '+run.womd_extensions.length+'종 · ':'')+
+      (run.terminal_protocol==='COMMON_PHYSICAL_FAILURE_AND_MAPPED_MISSION'?'공통 물리·지도 종료 기준 · ':'')+
+      (run.invalid_control_references?'잘못된 제어 참조 '+run.invalid_control_references+'회 제동 처리 · ':'')+
+      '개발 진단 · 틱 예산 종료는 episode 완료가 아님 · 전체 ASMC 기준선 적합성 미검증 · 성능 우위 미판정'};
+}
+function ppoDiagnosticSummary(run) {
+  if(run.scope==='AVOID_SELECTION_EXECUTION_STUDY') {
+    const cohort=run.summary?.AVOID_OPPORTUNITY||{},ppo=cohort.PPO||{},forced=cohort.INITIAL_AVOID||{};
+    return {title:'AVOID 선택·실행 분리 비교 · '+run.name,
+      body:`평가 종료 · ${run.runs||0}회 / 고유 ${run.unique_scenes||0}장면 · PPO 자발적 AVOID ${ppo.autonomous_avoid_decisions||0}회 · 첫 AVOID 지정 후 안전 완료 ${forced.safe_completion||0}/${forced.conditions||0}장면`,
+      note:'AVOID 가능은 필요성 판정이 아님 · 지정 실행은 PPO 판단 성공이 아님 · 안전 완료는 기록된 후속 구간 기준 · 독립 test·재학습 개선 미입증'};
+  }
+  if(run.scope==='PAIRED_TRAFFIC_SCOPE_DEVELOPMENT_COMPARISON') {
+    const a=run.aggregate?.single||{},b=run.aggregate?.multiple||{};
+    return {title:'차선별 뒤차 교통 비교 · '+run.name,
+      body:`검증 종료 · ${run.pairs||0}쌍 / 고유 ${run.unique_scenes||0}장면 · 자차 실행 동일 ${run.identical_cases||0}/${run.pairs||0} · 목표 ${a.outcomes?.ROUTE_GOAL||0}→${b.outcomes?.ROUTE_GOAL||0} · 대상 유실 ${a.outcomes?.TASK_LOST||0}→${b.outcomes?.TASK_LOST||0}`,
+      note:'단일 뒤차→차선별 뒤차 · 중단 실행은 완료 사례만 검증·합산 · 학습 0 · 독립 test 아님 · 기본 채택·PPO 우월성 미판정'};
+  }
+  const rows=(run.rows||[]).map(r=>'episode '+r.episode_index+': '+(r.outcomes||[]).join(' → ')+' ('+(r.ticks||[]).join(' → ')+'틱)');
+  const unchanged=run.refinement_attempts===0?' · 보정 호출 0회: 새 보정 효과는 미검증':'';
+  return {title:'PPO–SAC 저장 진단 · '+run.name,
+    body:'진단 종료 · '+(run.runs||0)+'회 / 고유 '+(run.unique_scenes||0)+'장면'+(rows.length?' · '+rows.join(' · '):' · 종료 '+JSON.stringify(run.outcomes||{})),
+    note:'기록된 실패/행동 지정 검사 · 학습 0 · 독립 test 아님 · 후보 기본 채택 아님'+unchanged+(run.comparison_status?' · '+run.comparison_status:'')};
+}
+function ppoTrainingSummary(run) {
+  const states={PREPARED_NOT_RUN:'학습 입력 준비 · 실행 전',RUNNING:run.collect_only_decisions?'수집 속도 측정 중 · 학습 0':'PPO 학습 중',COLLECTION_BUDGET_COMPLETE:'수집 예산 종료 · 학습 0',TRAINING_BUDGET_COMPLETE:'학습 예산 종료 · 성능 미평가',INTERRUPTED:'중단',INTERRUPTED_NO_PROCESS:'프로세스 없음 · 중단',FAILED:'실패'};
+  const d=run.denominator||{};
+  const coverage=run.action_coverage?' · 선택/가능 결정 '+Object.entries(run.action_coverage).map(([name,c])=>name+' '+c.selected+'/'+c.available).join(', '):' · 행동별 가능 횟수: 과거 로그 미기록';
+  const experiment=run.experimental_training?' · 차선별 뒤차 실험 학습 · 가치 예측/옵티마이저 새 초기화 · AVOID 완료 '+(run.completed_commands?.AVOID||0)+'회':'';
+  const execution=run.footprint_refinement_trial?' · 차체 경로 보정 비교 '+(run.refinement_attempts||0)+'회 · 검사 지원 '+(run.minimum_sweep_interval_s*1000)+'ms · 기본 채택 아님':'';
+  return {title:'SAC 고정 · PPO 학습 · '+run.name,
+    body:(states[run.status]||run.status)+' · PPO 업데이트 '+(run.training_updates||0)+'/'+(run.planned_updates||0)+' · 행동 결정 '+(run.decisions||0)+' · '+(run.physical_ticks||0)+'틱'+coverage+execution+experiment,
+    note:'학습 '+(d.train_scenes||0)+'장면 / '+(d.train_conditions||0)+'조건 · SAC 업데이트 '+(run.sac_updates||0)+' · 종료 episode '+(run.finished_episodes||0)+' · 독립 평가 '+(d.independent_test_ready?'별도 결과 확인 필요':'준비 미완료')+' · 학습 완료는 주행 성능 입증이 아닙니다.'+(run.error?' · 오류: '+run.error+' · 폐기한 수집 결정 '+(run.discarded_rollout_decisions||0)+'회 · '+(run.latest_checkpoint?'저장 체크포인트 있음':'저장 체크포인트 없음'):'')};
+}
 async function renderProjectStatus() {
   try {
     const status=await get('/api/project');
@@ -259,7 +350,50 @@ async function renderProjectStatus() {
     $('project-cards').replaceChildren(...[[summary.title,summary.implementation,summary.verification],['확인 시각의 실행 작업',summary.processes,summary.policy]].map(([title,body,note])=>{
       const card=el('article',null,'card');card.append(el('h3',title),el('p',body),el('p',note,'footnote'));return card;
     }));
-    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'');
+    for(const run of status.ppo_sac_runs||[]){
+      const view=ppoSacSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','평가 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.ppo_training_runs||[]){
+      const view=ppoTrainingSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','학습/수집 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.ppo_comparisons||[]){
+      const view=ppoComparisonSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','짝비교 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.asmc_comparisons||[]){
+      const view=asmcComparisonSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','ASMC 비교 및 제한 사항');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.asmc_pd_runs||[]){
+      const view=asmcPdSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','ASMC 진단 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.ppo_failure_replays||[]){
+      const view=ppoFailureReplaySummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','실패 재현 보고서');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    for(const run of status.ppo_saved_diagnostics||[]){
+      const view=ppoDiagnosticSummary(run),card=el('article',null,'card');
+      card.append(el('h3',view.title),el('p',view.body),el('p',view.note,'footnote'));
+      const link=el('a','진단 근거');link.href='/media?path='+encodeURIComponent(run.report_path);
+      card.append(link);$('project-cards').append(card);
+    }
+    const catalog=status.experiment_catalog;
+    $('project-note').textContent='선택한 실험의 수집·학습·평가는 아래에서 자동 갱신합니다. 기존 KEEP/FOLLOW 결과와 새 5행동 결과를 실험 선택으로 구분합니다. '+(status.note||'')+catalogNote(catalog);
   } catch { $('project-work').hidden=true; /* Live run results remain available. */ }
 }
 function mergeEvaluationMedia(d,manifest) {
@@ -354,7 +488,7 @@ function renderTerminal(d) {
   if(!hybrid){renderCommands(d);return;}
   const timestamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/\D/g,'');
   const output='outputs/sac_hybrid_pilot1000_'+timestamp;
-  const base='python scripts/train_sac_hybrid_pilot.py ';
+  const base='python scripts/training/train_sac_hybrid_pilot.py ';
   $('monitor-command').textContent=d.evaluation_progress?.status?base+'evaluate-status --watch --output '+shell('outputs/'+d.name):'watch -n 5 '+shell(base+'status --output '+shell('outputs/'+d.name));
   $('plan-command').textContent=base+'check --output '+shell(output);
   $('run-command').textContent=base+'run --output '+shell(output);
@@ -389,4 +523,4 @@ $('show-fan').addEventListener('click', () => { $('video-period').value='fan'; i
 $('learning-details').addEventListener('toggle', () => {if ($('learning-details').open) renderCharts();});
 document.querySelector('nav a[href="#learning"]').addEventListener('click', () => {$('learning-details').open = true;});
 }
-if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary};
+if (typeof module !== 'undefined') module.exports = {completeEvaluation, sameCohort, deriveSummary, visibleEvaluations, mediaPeriod, visibleMedia, chooseRun,mergeEvaluationMedia,projectSummary,catalogNote,ppoSacSummary,ppoTrainingSummary,ppoComparisonSummary,ppoDiagnosticSummary,asmcPdSummary,asmcComparisonSummary,ppoFailureReplaySummary};

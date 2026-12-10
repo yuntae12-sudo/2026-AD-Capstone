@@ -2,10 +2,10 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
-from src.contracts.planning import Maneuver
-from src.environment.womd_control.control import Trajectory
-from src.planning.sac_residual_speed import ResidualSpeedBudget
-from src.planning.sac_command_reference import command_selector
+from autonav.contracts.planning import Maneuver
+from autonav.planning.trajectory import Trajectory
+from autonav.planning.references.sac_residual_speed import ResidualSpeedBudget
+from autonav.planning.fan.configuration import command_selector
 
 
 def fixture():
@@ -60,7 +60,9 @@ def test_option_is_explicit_and_invalid_versions_are_rejected():
     import json
     from pathlib import Path
     root=Path(__file__).resolve().parents[2]
-    original=json.loads((root/'configs/experiments/sac_fan_predictive_stop_geometry_trial.json').read_text())
+    original=json.loads((root/'configs/planning/command_fan.json').read_text())
+    # Isolate the speed-budget wrapper using the same canonical generator.
+    original={k:v for k,v in original.items() if k in ('total_candidates','lateral_offsets_m','low_speed_restart','road_margin_m','collision_margin_m','reward_ttc_threshold_s','command_reference','keep_progress_bounds')}
     assert not isinstance(command_selector(original).restart,ResidualSpeedBudget)
     assert isinstance(command_selector(dict(original,residual_speed_budget='sampled_derivative_v1')).restart,ResidualSpeedBudget)
     with pytest.raises(ValueError,match='unsupported residual'):

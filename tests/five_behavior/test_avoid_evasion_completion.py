@@ -2,8 +2,8 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import Source
-from src.environment.five_behavior.avoid_completion import completion_space, obstruction_cleared
+from autonav.contracts.planning import Source
+from autonav.environment.five_behavior.avoid_completion import completion_space, obstruction_cleared
 from tests.five_behavior.test_obstruction_binding import context
 
 
@@ -44,8 +44,8 @@ def test_missing_obstruction_is_not_success():
 
 @pytest.mark.parametrize('semantics,completes',[('safe_evasion_v2',True),('passed_target_v1',False)])
 def test_completion_requires_continuous_dwell_and_preserves_legacy(semantics,completes):
-    from src.contracts.planning import ExecutionFeedback, Stage, Maneuver, CommandDraft
-    from src.environment.five_behavior.environment import FiveBehaviorEnvironment
+    from autonav.contracts.planning import ExecutionFeedback, Stage, Maneuver, CommandDraft
+    from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     # State-machine unit fixture, not a physical rollout or WOMD evidence.
     e,objects=setup_clearance()
     e.target_route=e.route;e.command_start_s=0.;e.command_start_tick=0
@@ -55,7 +55,7 @@ def test_completion_requires_continuous_dwell_and_preserves_legacy(semantics,com
         completion_heading_deg=10.,merge_completion_progress_m=2.,completion_dwell_ticks=10)
     e.feedback=ExecutionFeedback(None,1,True,Stage.COMMITTED,True,True,Source.NEW,None,False,None,False)
     # Use the production command schema, while keeping physics out of this unit test.
-    from src.contracts.planning import Direction
+    from autonav.contracts.planning import Direction
     draft=CommandDraft(maneuver=Maneuver.AVOID,route_id='r',source_lane_id=1,
         target_lane_id=2,target_agent_id=7,direction=Direction.LEFT,
         desired_speed_mps=10.,allowed_corridor_id='r:corridor',target_pose_world=None,

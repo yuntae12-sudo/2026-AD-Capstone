@@ -1,0 +1,41 @@
+{
+  "kind": "STRUCTURAL_REFACTOR_NOT_NEW_TRAINING",
+  "stage": 3,
+  "date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "branch": "refactor/yuntae_261203",
+  "baseline_head": "e3f863b087a185d8a607a62294dd3653f5faef00",
+  "baseline_uncommitted_status_entries": 489,
+  "record": "docs/records/diagnostic-consolidation-20261204.md",
+  "canonical_execution": "src/autonav/evaluation/sac/policy_diagnostics.py",
+  "canonical_helpers": "src/autonav/evaluation/sac/diagnostics.py",
+  "local_evidence_directory": "outputs/diagnostic_consolidation_20261204",
+  "evidence_sha256": {
+    "before.json": "8e579ca3847db6b0a68ae069cd358903b5a1100932c24b9660acc2ffb5ad3fb2",
+    "worktree-before.tar.gz": "237664feb9180b32e0d56d2f1c9c1d9f61dae114daa828ed61f377d688aba262",
+    "behavior-before.json": "475d1938114310bd4597aaba5e93b847cefef3003639dac2111249b2d70f43ae",
+    "behavior-final.json": "d49feea70c496a3133e8c86c898dee0aa48ba7fa184a030514677a6c28620e06",
+    "duplicate-ast.json": "3f519db1b9044c411fcb870d18b0609ef61f97dd9be23e9375a4ef7d52e89a13",
+    "equivalence.json": "004055ce168b71ee26d52fae21eb70ac4bb757258bc461fa268bc5c34d7254ab",
+    "core-equivalence.json": "86e2396cfb1c21e134fba32d659b0ced1a6d1a41ba13bb421adf486ffa44377c",
+    "sac-regression.xml": "56794e956ce9de05901b1a7370947cb768cf8a70997be6cf0e5a6d5f34a4d6f0",
+    "commit-tests.xml": "2dfeff383297948219d3118898090c264b4e330f6c075421e8f53f9ad525d5be",
+    "web.log": "de2ba6fb4bf364f5d2478e1fbb88a136b82bed44a6b697d5be24238634a57f9a",
+    "catalog.json": "a19a8ca8d1def9980492e239009b41d8029193658447b9346c98f42c55e860b4"
+  },
+  "verification": {
+    "diagnostic_pairs_exact": 8,
+    "moved_helper_ast_exact": 4,
+    "sac_regression_passed": 609,
+    "isolated_commit_passed": 64,
+    "web_passed": 48,
+    "cli_help_passed": 8,
+    "catalog_hash_match": 40,
+    "full_general_suite": "not rerun this stage; stage 2 result is historical"
+  },
+  "preserved_candidate": "preppo-20261202",
+  "new_training_performed": false,
+  "checkpoint_migration_performed": false,
+  "driving_performance_evaluated": false,
+  "staging_note": "Previously uncommitted scripts/diagnostics relocation retained. Only new consolidation staged at existing scripts/ tracked paths; both trees validated."
+}

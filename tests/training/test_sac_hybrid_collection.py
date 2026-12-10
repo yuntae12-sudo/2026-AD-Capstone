@@ -2,17 +2,17 @@ import json
 from pathlib import Path
 import numpy as np
 
-from src.planning.sac_fan_selector import HybridFanSelector
-from src.training.sac.hybrid_collection import collect_hybrid_step
-from src.training.sac.policy import proposal_from_action
-from src.training.sac.replay import Replay
-from src.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.planning.fan.sac_fan_selector import HybridFanSelector
+from autonav.training.sac.hybrid_collection import collect_hybrid_step
+from autonav.planning.sac.policy import proposal_from_action
+from autonav.training.sac.replay import Replay
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
 from tests.environment.test_sac_fan_restart import stopped
 from tests.environment.test_womd_control import scene
 
 
 def configuration():
-    return json.loads((Path(__file__).resolve().parents[2]/'configs/experiments/sac_fan_adaptive_v5.json').read_text())
+    return json.loads((Path(__file__).resolve().parents[2]/'configs/planning/adaptive_fan.json').read_text())
 
 
 def test_replay_uses_policy_gaussian_action_not_the_recovery_candidate():

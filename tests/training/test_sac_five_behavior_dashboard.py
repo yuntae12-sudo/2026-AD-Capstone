@@ -8,10 +8,10 @@ from urllib.request import urlopen
 
 import pytest
 
-from scripts import sac_dashboard_data as data
-from scripts import sac_five_behavior_dashboard as joint
-from scripts import serve_sac_dashboard as server_module
-from scripts import update_sac_dashboard as project
+import scripts.web.sac_dashboard_data as data
+import scripts.web.sac_five_behavior_dashboard as joint
+from scripts.web import serve_sac_dashboard as server_module
+from scripts.web import update_sac_dashboard as project
 
 
 def write(path, value):
@@ -82,7 +82,7 @@ def test_global_warmup_does_not_hide_missing_mode_and_tick_updates(tmp_path, mon
 @pytest.mark.parametrize('change', ['good', 'wrong_output', 'wrong_script', 'wrong_start', 'zombie', 'status_command'])
 def test_pid_must_belong_to_actual_run(tmp_path, monkeypatch, change):
     info = dict(state='S', start='123', cwd=joint.ROOT,
-        argv=['python', 'scripts/train_sac_five_behavior.py', 'train', '--output', str(tmp_path)])
+        argv=['python', 'scripts/training/train_sac_five_behavior.py', 'train', '--output', str(tmp_path)])
     if change == 'wrong_output': info['argv'][-1] += '/other'
     if change == 'wrong_script': info['argv'][1] = '/other/train_sac_five_behavior.py'
     if change == 'wrong_start': info['start'] = '456'
@@ -127,7 +127,7 @@ def test_external_live_evaluation_without_pid_and_partial_progress(tmp_path, mon
     ev['status'] = 'RUNNING'
     write(path/'report.json', ev)
     monkeypatch.setattr(joint, 'process_info', lambda pid: dict(state='S', start='1', cwd=joint.ROOT,
-        argv=['python', 'scripts/train_sac_five_behavior.py', 'evaluate', '--output='+str(path)]))
+        argv=['python', 'scripts/training/train_sac_five_behavior.py', 'evaluate', '--output='+str(path)]))
     rows = joint.evaluations(root, tmp_path, report)
     assert rows[0]['process_alive'] and rows[0]['status'] == 'RUNNING'
     assert rows[0]['progress'] == .75

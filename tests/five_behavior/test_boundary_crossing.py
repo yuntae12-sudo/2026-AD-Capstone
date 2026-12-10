@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 import pytest
-from src.environment.five_behavior.boundaries import continuous_dashed_end
+from autonav.environment.five_behavior.boundaries import continuous_dashed_end
 
 
 def boundary(start, end, kind=1):

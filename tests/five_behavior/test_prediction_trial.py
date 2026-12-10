@@ -1,7 +1,8 @@
 from dataclasses import replace
 import numpy as np
-from src.environment.womd_control.control import Ego, SceneObjects
-from src.environment.five_behavior.prediction import observed_rear_deceleration
+from autonav.contracts.control import Ego
+from autonav.safety.trajectory import SceneObjects
+from autonav.environment.five_behavior.prediction import observed_rear_deceleration
 
 
 def test_only_consistent_observed_rear_braking_changes_prediction():
@@ -29,7 +30,7 @@ def test_rear_forecast_never_reverses_and_cv_is_unchanged_by_default():
 
 
 def test_braking_trend_tolerates_velocity_noise_but_rejects_acceleration():
-    from src.environment.five_behavior.prediction_trend import observed_rear_braking_trend
+    from autonav.environment.five_behavior.prediction_trend import observed_rear_braking_trend
     ego=Ego(np.zeros(2),np.array([5.,0.]),np.zeros(2),True,0.,4.,2.)
     speeds=np.array([7.3733,7.3534,7.4467,6.8651,6.7285,6.7335])
     rear=replace(ego,position=np.array([-12.,0.]),velocity=np.array([speeds[-1],0.]))
@@ -40,7 +41,7 @@ def test_braking_trend_tolerates_velocity_noise_but_rejects_acceleration():
 
 
 def test_one_second_braking_window_drops_stale_braking_and_missing_history():
-    from src.environment.five_behavior.prediction_window import observed_rear_braking_window
+    from autonav.environment.five_behavior.prediction_window import observed_rear_braking_window
     ego=Ego(np.zeros(2),np.array([5.,0.]),np.zeros(2),True,0.,4.,2.)
     rear=replace(ego,position=np.array([-12.,0.]),velocity=np.array([5.,0.]))
     history=np.c_[np.linspace(7.,5.,11),np.zeros(11)]

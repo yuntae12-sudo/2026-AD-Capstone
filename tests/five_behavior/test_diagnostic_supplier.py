@@ -1,6 +1,6 @@
 from types import SimpleNamespace as NS
-from src.contracts.planning import Maneuver
-from src.training.sac.diagnostic_supplier import moving_lead_follow_supplier
+from autonav.contracts.planning import Maneuver
+from autonav.training.sac.diagnostic_supplier import moving_lead_follow_supplier
 
 
 def test_moving_traffic_uses_follow_but_signal_and_stationary_stop_stay_priority():

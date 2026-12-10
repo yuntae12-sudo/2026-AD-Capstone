@@ -8,35 +8,15 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from src.contracts.planning import (
-    CommandRequest,
-    ContractError,
-    ExecutionRequest,
-    Maneuver,
-    Source,
-    TerminalReason,
-    decode_waypoints,
-)
-from src.environment.womd_control.control import (
-    Ego,
-    PDMemory,
-    Trajectory,
-    advance,
-    pd_control,
-    tracking_error,
-)
-from src.environment.womd_control.environment import (
-    SACPlanningEnvironment,
-    scripted_proposal,
-    route_reference_proposal,
-)
-from src.environment.womd_control.geometry import (
-    ResetRejected,
-    box,
-    contains_box,
-    overlaps,
-)
-from src.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+from autonav.contracts.planning import CommandRequest, ContractError, ExecutionRequest, Maneuver, Source, TerminalReason, decode_waypoints
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.control.vehicle_model import advance
+from autonav.control.pd import pd_control
+from autonav.control.tracking import tracking_error
+from autonav.environment.womd_control.environment import SACPlanningEnvironment, scripted_proposal, route_reference_proposal
+from autonav.scenarios.road_geometry import ResetRejected, box, contains_box, overlaps
+from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
 
 
 def scene():
@@ -143,6 +123,42 @@ def test_new_background_object_retains_source_dimensions():
     assert bool(e._state.sim_trajectory.valid[1, 3])
     assert float(e._state.sim_trajectory.width[1, 3]) == 2
     assert float(e._state.sim_trajectory.length[1, 3]) == 4
+
+
+def test_simulated_rear_keeps_geometry_after_its_recorded_track_ends():
+    import jax
+    from waymax import config, dynamics
+    from autonav.environment.five_behavior.mapped_rear import MappedRearIDM
+    from autonav.environment.five_behavior.reactive_rear import ReactiveRearEnvironment
+
+    proto = scene()
+    for tick, state in enumerate(proto.tracks[1].states):
+        state.center_x = -20 + .2 * tick
+        state.velocity_x = 2
+        state.center_z = 2
+        if tick >= 3:
+            state.valid = False
+            state.length = state.width = state.height = state.center_z = 0
+    e = SACPlanningEnvironment()
+    e.reset(proto)
+    actor = MappedRearIDM(22, 2., np.array([[-100., 0.], [250., 0.]]), e.route)
+    runtime = ReactiveRearEnvironment(
+        dynamics.InvertibleBicycleModel(dt=.1, max_accel=6., max_steering=.3,
+                                       normalize_actions=False),
+        config.EnvironmentConfig(max_num_objects=2, init_steps=e.start_frame+1,
+                                 controlled_object=config.ObjectType.SDC),
+        sim_agent_actors=[actor], sim_agent_params=[None])
+    e._state = e._state.replace(sim_agent_actor_states=[None])
+    e._runtime, e._step = runtime, jax.jit(runtime.step)
+    for _ in range(2):
+        result, boundary = e.step_waypoints(scripted_proposal(e, e.token), e.token)
+        assert result.sample_valid and not boundary.truncated
+        rear = e._objects()[22]
+        assert rear.length == 4 and rear.width == 2
+        assert float(e._state.sim_trajectory.z[1, e.frame]) == 2
+        assert not bool(e._state.log_trajectory.valid[1, e.frame])
+        assert float(e._state.log_trajectory.width[1, e.frame]) == 0
+        assert rear.position[0] > -20
 
 
 def test_behavior_revision_heartbeat_idempotency_and_rejection(environment):
@@ -422,7 +438,7 @@ def test_virtual_model_matches_installed_waymax_with_velocity_heading_mismatch()
     import jax
     import jax.numpy as jnp
     from waymax import datatypes, dynamics
-    from src.scenarios.womd20 import scenario_to_waymax
+    from autonav.scenarios.womd20 import scenario_to_waymax
 
     state, _ = scenario_to_waymax(scene())
     trajectory = jax.tree_util.tree_map(lambda x: x[:1, :1], state.log_trajectory)

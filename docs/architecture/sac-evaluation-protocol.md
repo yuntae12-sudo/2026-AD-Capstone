@@ -1,5 +1,14 @@
 # Rule-based vs 순수 SAC 평가 운영 기준
 
+> **2026-12-05 상태 구분:** 아래 내용은 해당 작성 시점의 설계·실험·구현 기록이다.
+> 현재 팀 PPO best021은 5행동 PPO→SAC→PD 경로에 통합돼 있으며 성능 합격은 별도다.
+> 종료한 ITS·KEEP/FOLLOW 전용 명령과 제거된 설정은 현재 실행 안내로 사용하지 않는다.
+> 현재 수정 위치는 [Framework](framework.md), 실행·모델 전달은
+> [PPO 인계 안내](../onboarding/ppo-best021-handoff.md), 과거 소스는
+> [복원 안내](current-and-historical.md)를 따른다. 아래 당시 결과·제약은 보존한다.
+
+## 당시 기록
+
 2026-11-18. [주 실험 개정](rule-based-vs-pure-sac.md)의 지표를 함께 판단하고,
 개발 중 진단과 최종 평가를 구분한다. 물리 검사·보상·학습 진입 규약을 완화하거나
 BC 전용 gate를 다시 추가하는 문서가 아니다.

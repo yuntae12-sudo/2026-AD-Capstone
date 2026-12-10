@@ -4,10 +4,13 @@ from types import SimpleNamespace as NS
 from dataclasses import replace
 import numpy as np
 import pytest
-from src.environment.womd_control.control import Ego, Trajectory, PDMemory, pd_control, advance
-from src.environment.five_behavior.environment import FiveBehaviorEnvironment
-from src.planning.sac_pd_reference import pd_reference_speed
-from src.planning.sac_pd_reference_v11 import pd_response_matrices
+from autonav.contracts.control import Ego, PDMemory
+from autonav.planning.trajectory import Trajectory
+from autonav.control.pd import pd_control
+from autonav.control.vehicle_model import advance
+from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
+from autonav.planning.references.longitudinal import pd_reference_speed
+from autonav.planning.references.longitudinal import pd_response_matrices
 
 
 @pytest.mark.parametrize('gain',[6.,10.])

@@ -1,4 +1,4 @@
-"""Integrity tests for scripts/build_womd_scenario_proto_locator.py.
+"""Integrity tests for scripts/dataset/build_womd_scenario_proto_locator.py.
 
 Covers: exact match recording, non-target rejection, dedup, DONE-shard
 resume skip, FAILED-shard retry, early stop, deterministic parallel
@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-import scripts.build_womd_scenario_proto_locator as locator
+import scripts.dataset.build_womd_scenario_proto_locator as locator
 
 
 def _fake_scenario(scenario_id):

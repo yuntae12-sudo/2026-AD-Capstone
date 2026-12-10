@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from src.planning.sac_fan import FanGeometry
-from src.environment.womd_control.environment import SACPlanningEnvironment
-from src.environment.womd_control.control import Trajectory
-from src.training.sac.policy import proposal_from_action
+from autonav.planning.fan.sac_fan import FanGeometry
+from autonav.environment.womd_control.environment import SACPlanningEnvironment
+from autonav.planning.trajectory import Trajectory
+from autonav.planning.sac.policy import proposal_from_action
 from tests.environment.test_womd_control import scene
 
 

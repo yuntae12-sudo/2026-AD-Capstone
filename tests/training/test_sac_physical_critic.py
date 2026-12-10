@@ -4,8 +4,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from scripts.sac_physical_critic import PhysicalActionCritic, physical_critic_input_copy
-from src.training.sac.networks import Critic, correlation_matrix, normalized_action
+from autonav.planning.sac.physical_critic import PhysicalActionCritic, physical_critic_input_copy
+from autonav.planning.sac.networks import Critic, correlation_matrix, normalized_action
 from tests.training.test_sac_learning import observation
 
 

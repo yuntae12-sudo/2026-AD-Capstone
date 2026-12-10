@@ -1,8 +1,8 @@
 from types import SimpleNamespace as NS
 import numpy as np
 import pytest
-from src.contracts.planning import ContractError
-from src.integration.ppo_sac import ACTION_NAMES, PPOSACBridge
+from autonav.contracts.planning import ContractError
+from autonav.integration.ppo_sac import ACTION_NAMES, PPOSACBridge
 
 
 def fixture(action=0, needs_ppo=True, needs_sac=True, accepted=True):
@@ -14,10 +14,11 @@ def fixture(action=0, needs_ppo=True, needs_sac=True, accepted=True):
                 ppo_observation=observation,terminated=False,truncated=False)
     updated=NS(**{**vars(boundary),'token':'new','needs_ppo_action':False})
     class Environment:
+        token='old'
         def _require(self,token):
-            if token!='old':raise ContractError('stale token')
+            if token!=self.token:raise ContractError('stale token')
         def select(self,action,token):
-            calls.append(('ppo',action,token));return NS(accepted=accepted),updated
+            calls.append(('ppo',action,token));self.token='new';return NS(accepted=accepted),updated
         def step_waypoints(self,proposal,token):
             calls.append(('step',token));return NS(next_boundary=updated),updated
         def step_forced(self,token):

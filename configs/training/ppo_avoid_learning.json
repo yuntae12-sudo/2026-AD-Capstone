@@ -1,0 +1,63 @@
+{
+  "scope": "PPO_TRAINING_FROZEN_SAC",
+  "trainable_policies": [
+    "PPO"
+  ],
+  "evaluation_configuration": "configs/evaluation/ppo_avoid_learning.json",
+  "seed": 0,
+  "updates": 1,
+  "rollout_decisions": 2048,
+  "current_lane_bounds_trial": true,
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "clip": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "grad_clip": 0.5,
+    "target_kl": 0.02,
+    "epochs": 10,
+    "minibatch": 64
+  },
+  "minimum_sweep_interval_s": 0.001,
+  "footprint_refinement_trial": true,
+  "initialization": "actor_shared_reset_value",
+  "experimental_training": "multi_lane_rears_frozen_sac",
+  "train_conditions": [
+    {
+      "scene_id": "12cf073636f0bfd",
+      "start_frame": 122
+    },
+    {
+      "scene_id": "21f584ad2dd5d7b8",
+      "start_frame": 56
+    },
+    {
+      "scene_id": "23fe4495986c8472",
+      "start_frame": 42
+    },
+    {
+      "scene_id": "243a5afb864425fd",
+      "start_frame": 22
+    },
+    {
+      "scene_id": "27c55983f82252bb",
+      "start_frame": 2
+    },
+    {
+      "scene_id": "2e0e37f5efeb70af",
+      "start_frame": 62
+    },
+    {
+      "scene_id": "c6a3b61571635ed5",
+      "start_frame": 2
+    },
+    {
+      "scene_id": "1040032268476ad1",
+      "start_frame": 102
+    },
+    {
+      "scene_id": "104202f4f2590dff",
+      "start_frame": 42
+    }
+  ]
+}

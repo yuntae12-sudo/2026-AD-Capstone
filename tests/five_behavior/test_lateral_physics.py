@@ -1,5 +1,5 @@
 import numpy as np
-from src.planning.sac_lateral_physics import tangential_jerk_linearization
+from autonav.planning.references.sac_lateral_physics import tangential_jerk_linearization
 
 
 def test_tangential_jerk_gradient_matches_independent_finite_differences():
