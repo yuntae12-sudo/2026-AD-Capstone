@@ -5,6 +5,8 @@ screen: logged frames + production geometry/command prefilter, never certified.
 verify: real Waymax reset of shortlisted frames, producing a separate manifest.
 """
 from autonav.paths import repository_root
+from autonav.provenance import selection_source_hashes
+from autonav.io import write_json as write
 import argparse
 from collections import Counter
 from datetime import datetime
@@ -14,7 +16,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 import time
 from zoneinfo import ZoneInfo
 
@@ -38,20 +39,6 @@ def sha(path):
 
 def now():
     return datetime.now(ZoneInfo('Asia/Seoul')).isoformat()
-
-
-def write(path, value):
-    temp = path.with_suffix(path.suffix + '.tmp')
-    temp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
-    temp.replace(path)
-
-
-def provenance():
-    paths = [Path(__file__), ROOT/'src/autonav/scenarios/five_behavior_selection.py',
-             ROOT/'src/autonav/scenarios/womd20.py', ROOT/'configs/experiments/sac_five_behavior_v1.json']
-    from autonav.provenance import sac_source_paths
-    paths.extend(sac_source_paths(ROOT))
-    return {str(p.relative_to(ROOT)): sha(p) for p in paths}
 
 
 def coverage(rows):
@@ -80,7 +67,7 @@ def base_report(scope):
     return dict(status='RUNNING', scope=scope, started_at=now(),
         branch=subprocess.check_output(['git','branch','--show-current'], cwd=ROOT,text=True).strip(),
         head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-        source_sha256=provenance(), split_version='split_v2',
+        source_sha256=selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py'), split_version='split_v2',
         group_status='scenario_fallback_overlap_unverified',
         policy_steps=0, learning_updates=0, independent_test_used=False,
         synthetic_stop_goals=0, qualified=False, rows=[])
@@ -99,7 +86,7 @@ def screen(args):
         selected_scenes=0, attempted_frames=0, rejections={}, failed_records=[])
     rejections = Counter()
     started = time.monotonic()
-    write(out/'report.json', report)
+    write(out/'report.json', report, create_parents=False)
     try:
         with (out/'attempts.jsonl').open('w') as attempts:
             for shard_id in range(args.start_shard, args.start_shard + args.shards):
@@ -155,7 +142,7 @@ def screen(args):
                 report['scanned_shards'].append(shard_id)
                 report.update(rejections=dict(rejections), coverage=coverage(report['rows']),
                               elapsed_seconds=time.monotonic()-started, updated_at=now())
-                write(out/'report.json', report)
+                write(out/'report.json', report, create_parents=False)
                 print(json.dumps(dict(shard=shard_id,scenes=report['selected_scenes'],
                     frames=report['attempted_frames'],coverage=report['coverage'],seconds=round(report['elapsed_seconds'],1))),flush=True)
         report['status'] = 'SCREEN_COMPLETE'
@@ -167,9 +154,9 @@ def screen(args):
     finally:
         report.update(finished_at=now(),rejections=dict(rejections),coverage=coverage(report['rows']),
                       elapsed_seconds=time.monotonic()-started)
-        if provenance() != report['source_sha256']:
+        if selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py') != report['source_sha256']:
             report['status'] = 'INVALIDATED_SOURCE_CHANGED'
-        write(out/'report.json', report)
+        write(out/'report.json', report, create_parents=False)
     return 0 if report['status']=='SCREEN_COMPLETE' else 1
 
 
@@ -209,7 +196,7 @@ def verify(args):
                     break
                 seen.add(row['scene_id']); chosen[key]=(row,parent)
     (out/'candidates').mkdir()
-    write(out/'report.json',report)
+    write(out/'report.json',report, create_parents=False)
     try:
         for number,(key,(row,parent)) in enumerate(chosen.items(),1):
             cache=(parent/row['cached_proto']).resolve()
@@ -240,7 +227,7 @@ def verify(args):
                 report['excluded'].append(dict(scene_id=row['scene_id'],split=row['split'],
                     start_frame=row['start_frame'],reason=str(exc)))
             report.update(coverage=coverage(report['rows']),stop_coverage=stop_coverage(report['rows']),updated_at=now())
-            write(out/'report.json',report)
+            write(out/'report.json',report, create_parents=False)
             print(f'reset {number}/{len(chosen)} coverage={report["coverage"]}',flush=True)
             if number%10==0:
                 jax.clear_caches();gc.collect()
@@ -252,14 +239,14 @@ def verify(args):
         raise
     finally:
         report.update(finished_at=now(),coverage=coverage(report['rows']),stop_coverage=stop_coverage(report['rows']))
-        if provenance()!=report['source_sha256']:
+        if selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py')!=report['source_sha256']:
             report['status']='INVALIDATED_SOURCE_CHANGED'
-        write(out/'report.json',report)
+        write(out/'report.json',report, create_parents=False)
         manifest=dict(schema_version='five_behavior_scene_manifest_v1',split_version='split_v2',
             status=report['status'],scope=report['scope'],report_sha256=sha(out/'report.json'),
             group_status=report['group_status'],rows=[dict(r,mode=m) for r in report['rows']
                 for m,d in r['candidates'].items() if d['eligible']])
-        write(out/'manifest.json',manifest)
+        write(out/'manifest.json',manifest, create_parents=False)
     return 0 if report['status']=='RESET_COVERAGE_PRESENT' else 1
 
 
@@ -285,7 +272,7 @@ def rescreen(args):
             if previous_row and previous_row[0]['raw_sha256']!=row['raw_sha256']:
                 raise ValueError('conflicting scene bytes')
             pool.setdefault((row['scene_id'],row['start_frame']),(row,path.parent))
-    write(out/'report.json',report)
+    write(out/'report.json',report, create_parents=False)
     try:
         with (out/'attempts.jsonl').open('w') as attempts:
             for key,(old,parent) in sorted(pool.items()):
@@ -314,8 +301,8 @@ def rescreen(args):
     except Exception as exc:report.update(status='FAILED',error=repr(exc));raise
     finally:
         report.update(finished_at=now(),rejections=dict(errors),coverage=coverage(report['rows']),stop_coverage=stop_coverage(report['rows']))
-        if provenance()!=report['source_sha256']:report['status']='INVALIDATED_SOURCE_CHANGED'
-        write(out/'report.json',report)
+        if selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py')!=report['source_sha256']:report['status']='INVALIDATED_SOURCE_CHANGED'
+        write(out/'report.json',report, create_parents=False)
     return 0 if report['status']=='SCREEN_COMPLETE' else 1
 
 

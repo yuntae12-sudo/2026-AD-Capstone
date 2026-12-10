@@ -18,7 +18,7 @@ from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.trajectory import Trajectory
 from autonav.control.pd import pd_control
 from autonav.control.tracking import tracking_error
-from scripts.dataset.screen_womd_training import write_json
+from autonav.io import write_json
 
 
 def reference(speed, acceleration, curvature, stop=False):
@@ -155,7 +155,7 @@ def run_case(
 def run_real_fixed(proto):
     from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal
     from autonav.scenarios.womd20 import parse_scenario
-    from scripts.dataset.screen_womd_training import development_split
+    from autonav.scenarios.womd20 import development_split
 
     scenario = parse_scenario(proto.read_bytes())
     if development_split(scenario.scenario_id)[0] == "test":
@@ -244,12 +244,12 @@ def main():
     for case in cases:
         result = run_case(*case)
         report["cases"].append(result)
-        write_json(args.output, report)
+        write_json(args.output, report, ensure_ascii=True, create_parents=False)
         print({k: v for k, v in result.items() if k != "steps"}, flush=True)
     report["all_passed"] = all(c["passed"] for c in report["cases"])
     report["real_fixed_paths"] = [run_real_fixed(path) for path in args.real_proto]
     report["all_passed"] &= all(c["passed"] for c in report["real_fixed_paths"])
-    write_json(args.output, report)
+    write_json(args.output, report, ensure_ascii=True, create_parents=False)
     return 0 if report["all_passed"] else 1
 
 

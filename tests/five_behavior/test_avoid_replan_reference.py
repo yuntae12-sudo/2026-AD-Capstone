@@ -39,17 +39,3 @@ def test_mapped_sections_do_not_fill_a_gap_or_extend_a_missing_road():
     assert lateral_section(a.union(b),np.zeros(2),normal)==(-2.,2.)
     assert lateral_section(a.union(b),np.array([0.,5.]),normal)==(-1.,2.)
     assert lateral_section(a,np.array([11.,0.]),normal) is None
-
-
-def test_target_lane_progress_cap_uses_current_predicted_crossing_and_keeps_other_lane_clear():
-    from dataclasses import replace
-    from autonav.planning.references.sac_pd_reference_v36 import target_lane_progress_limit
-    ego=Ego(np.zeros(2),np.array([3.,0.]),np.zeros(2),True,0.,4.,2.)
-    other=replace(ego,position=np.array([15.,4.]),velocity=np.zeros(2))
-    objects=[other]
-    e=NS(ego=ego,target_route=NS(center=np.array([[-10.,0.],[100.,0.]])),_check_objects=lambda:objects)
-    assert target_lane_progress_limit(e,30.)==30.
-    objects[:]=[replace(other,velocity=np.array([0.,-1.]))]
-    assert target_lane_progress_limit(e,30.)==pytest.approx(10.65)
-    objects[:]=[replace(other,position=np.array([-15.,0.]))]
-    assert target_lane_progress_limit(e,30.)==30.

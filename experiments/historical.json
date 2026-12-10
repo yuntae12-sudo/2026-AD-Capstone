@@ -2592,6 +2592,2811 @@
           "reason": "ITS 전용 구현 또는 그 실행 의존 경로. 공용 테스트는 별도로 이관하고 현재 5행동 PPO/SAC/PD는 보존."
         }
       ]
+    },
+    {
+      "id": "framework-final-20261205",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "정식 생성기 중심 정리 · 과거 설정 퇴역 · 공용 진단/셸 위치 정리",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+      "snapshot": {
+        "path": "outputs/framework_final_20261205/source-before.tar.gz",
+        "sha256": "3da4f6d1cec51dabd53f3468b6f712b395d19db16ca5aa892ca3ce3a7dfd65ed",
+        "storage": "local",
+        "description": "Cleanup-start source. Not original model training source."
+      },
+      "files": [
+        {
+          "path": "configs/experiments/pure_sac_v1.json",
+          "git_path": "configs/experiments/pure_sac_v1.json",
+          "sha256": "793bad26e10fe52152f65bdd0028949af39b9af3d51d67c7e2dddb141b456ecf",
+          "git_sha256": "793bad26e10fe52152f65bdd0028949af39b9af3d51d67c7e2dddb141b456ecf",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_aligned_consistency_trial.json",
+          "git_path": "configs/experiments/sac_fan_aligned_consistency_trial.json",
+          "sha256": "25f7db5023957bfd15e131c82d9918dd65d5a7b7fee6568d02a35bf4f7fa943e",
+          "git_sha256": "25f7db5023957bfd15e131c82d9918dd65d5a7b7fee6568d02a35bf4f7fa943e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+          "git_path": "configs/experiments/sac_fan_avoid_kinematics_20261201.json",
+          "sha256": "a3864504d63243b5b2f2442d2c19b9c719f51d05c605931af4798a8ba1ec00d3",
+          "git_sha256": "a3864504d63243b5b2f2442d2c19b9c719f51d05c605931af4798a8ba1ec00d3",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_balanced_stop_trial.json",
+          "git_path": "configs/experiments/sac_fan_balanced_stop_trial.json",
+          "sha256": "f9fe8211854192ef0fc8e2c21ea5146cd93ef3057d3361128d73f829f82bbc0d",
+          "git_sha256": "f9fe8211854192ef0fc8e2c21ea5146cd93ef3057d3361128d73f829f82bbc0d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v1.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v1.json",
+          "sha256": "2cbf938c513d24996c57cd6e27365b256f08b4b2f56f15d582852f65d5112dc2",
+          "git_sha256": "2cbf938c513d24996c57cd6e27365b256f08b4b2f56f15d582852f65d5112dc2",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v10.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v10.json",
+          "sha256": "85ec7cba674b5cca951c3a64104cfb4008049340b1f2bc19b39919f94da82599",
+          "git_sha256": "85ec7cba674b5cca951c3a64104cfb4008049340b1f2bc19b39919f94da82599",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v11.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v11.json",
+          "sha256": "efb9eb5e977a00c610b053de03a1c4e505581c60d1eaa8715740eae02b79a560",
+          "git_sha256": "efb9eb5e977a00c610b053de03a1c4e505581c60d1eaa8715740eae02b79a560",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v12.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v12.json",
+          "sha256": "a653f96a2978a6376747482435fb336f299690849d46f37596527c9687d1379b",
+          "git_sha256": "a653f96a2978a6376747482435fb336f299690849d46f37596527c9687d1379b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v13.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v13.json",
+          "sha256": "50ad51f2ba8ffefb523db442a8b7c325f30cfbafea0c53352821e24789a701c6",
+          "git_sha256": "50ad51f2ba8ffefb523db442a8b7c325f30cfbafea0c53352821e24789a701c6",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v14.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v14.json",
+          "sha256": "6651c8fb11ccd6ea6a6debf6de442502fdbcb2ca52247558d30106df67b24b6a",
+          "git_sha256": "6651c8fb11ccd6ea6a6debf6de442502fdbcb2ca52247558d30106df67b24b6a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v15.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v15.json",
+          "sha256": "2569eb8920f9a0b55986a3553528b5c875c8c9f97422223c3b794d582d387d71",
+          "git_sha256": "2569eb8920f9a0b55986a3553528b5c875c8c9f97422223c3b794d582d387d71",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v16.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v16.json",
+          "sha256": "6d67cca39ea4d39db9d90ce2f43faddc66ef54a7504dd720fa09ad696f7e4c48",
+          "git_sha256": "6d67cca39ea4d39db9d90ce2f43faddc66ef54a7504dd720fa09ad696f7e4c48",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v17.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v17.json",
+          "sha256": "b1e683a1f2a1bd901b6a6a1b93cef20c68e488fca85b8b006649cd88e27dc87e",
+          "git_sha256": "b1e683a1f2a1bd901b6a6a1b93cef20c68e488fca85b8b006649cd88e27dc87e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v18.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v18.json",
+          "sha256": "aff0dca049a445fd1b94c8ec3c3bb53fcbc4dd955355a2e4a1f0ac26a21e6593",
+          "git_sha256": "aff0dca049a445fd1b94c8ec3c3bb53fcbc4dd955355a2e4a1f0ac26a21e6593",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v19.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v19.json",
+          "sha256": "306b13c3903fb9c3c90ac0382e8cb742e337504f61d12c3ca916e71c6b06c492",
+          "git_sha256": "306b13c3903fb9c3c90ac0382e8cb742e337504f61d12c3ca916e71c6b06c492",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v2.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v2.json",
+          "sha256": "e9d38b391a01b53df48b4ec0b6e50b723af524f217d3d683095983469287e0d1",
+          "git_sha256": "e9d38b391a01b53df48b4ec0b6e50b723af524f217d3d683095983469287e0d1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v20.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v20.json",
+          "sha256": "bdffce430ee60f2c3ec4b272d36770ffcc81fe490ea27928577dd06c59714984",
+          "git_sha256": "bdffce430ee60f2c3ec4b272d36770ffcc81fe490ea27928577dd06c59714984",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v21.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v21.json",
+          "sha256": "8845f8e22b45f5f62b3320cf8df0bc89041d4271e1fbf625d0d961ac5245bb02",
+          "git_sha256": "8845f8e22b45f5f62b3320cf8df0bc89041d4271e1fbf625d0d961ac5245bb02",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v22.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v22.json",
+          "sha256": "70b66a554816c6a0edf5088ca02c51cb29686ee1a233f624a783b8f9fd88dc84",
+          "git_sha256": "70b66a554816c6a0edf5088ca02c51cb29686ee1a233f624a783b8f9fd88dc84",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v23.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v23.json",
+          "sha256": "258e9be0debf4d3f87065acf878feddf77f47ee89cc8e0b34b693a7bfc6cf767",
+          "git_sha256": "258e9be0debf4d3f87065acf878feddf77f47ee89cc8e0b34b693a7bfc6cf767",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v24.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v24.json",
+          "sha256": "f39e8080d4deb624c4a74ec0e029b4db55135dfc07512b1f0b641541179ad70f",
+          "git_sha256": "f39e8080d4deb624c4a74ec0e029b4db55135dfc07512b1f0b641541179ad70f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v25.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v25.json",
+          "sha256": "67b608cc1581929969f86f2700be16ef3f2f1bcbfd5a1f5a60783218d1051865",
+          "git_sha256": "67b608cc1581929969f86f2700be16ef3f2f1bcbfd5a1f5a60783218d1051865",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v26.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v26.json",
+          "sha256": "575e35c559b0396b4b4707f29ce2df6e8e08ca3dca546523aeb8cbb17dc1f890",
+          "git_sha256": "575e35c559b0396b4b4707f29ce2df6e8e08ca3dca546523aeb8cbb17dc1f890",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v27.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v27.json",
+          "sha256": "b492e2c4ec97dc3e3bbb94a22bfe5cc68db338d04bbbcc0c4822ff62e3c8b28f",
+          "git_sha256": "b492e2c4ec97dc3e3bbb94a22bfe5cc68db338d04bbbcc0c4822ff62e3c8b28f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v28.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v28.json",
+          "sha256": "d9e1be804cfd045351e4f4539d9f3d21e7f8a8824dd345b721705296fa53251f",
+          "git_sha256": "d9e1be804cfd045351e4f4539d9f3d21e7f8a8824dd345b721705296fa53251f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v29.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v29.json",
+          "sha256": "8e80631a27fc178afd2bccb1076042a33a8a48fab7669892f3837b12c091053b",
+          "git_sha256": "8e80631a27fc178afd2bccb1076042a33a8a48fab7669892f3837b12c091053b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v3.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v3.json",
+          "sha256": "7f1e16e26aa1296f0a14ce7fa0094b1080dc79444eb344f31f05241596bd9823",
+          "git_sha256": "7f1e16e26aa1296f0a14ce7fa0094b1080dc79444eb344f31f05241596bd9823",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v30.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v30.json",
+          "sha256": "2bed396f181ab98a2df9ba6ba2a59ec9ee8147ecbd29bfdb05f31ed1e56501ba",
+          "git_sha256": "2bed396f181ab98a2df9ba6ba2a59ec9ee8147ecbd29bfdb05f31ed1e56501ba",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v31.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v31.json",
+          "sha256": "4df8c87836c5537511b418900bb24eaa9b73149a873baed622e0294b571a53a9",
+          "git_sha256": "4df8c87836c5537511b418900bb24eaa9b73149a873baed622e0294b571a53a9",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v32.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v32.json",
+          "sha256": "f800c513c720c9b46d0323dbcad04716046ca583c48c03599675c537b6aac500",
+          "git_sha256": "f800c513c720c9b46d0323dbcad04716046ca583c48c03599675c537b6aac500",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v33.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v33.json",
+          "sha256": "e891985c233e4016f22d546b9946d8aa2600fc5a4304de78db95198ffe9e714c",
+          "git_sha256": "e891985c233e4016f22d546b9946d8aa2600fc5a4304de78db95198ffe9e714c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v34.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v34.json",
+          "sha256": "4fd7cc9b06b410e2cefa6695ce6ef516c8aabeffabc51c31f721653c9e9cc48f",
+          "git_sha256": "4fd7cc9b06b410e2cefa6695ce6ef516c8aabeffabc51c31f721653c9e9cc48f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v35.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v35.json",
+          "sha256": "ea0abd3bc7a4071e206410bea1c325501893e6b1d7d26bae13562a21def0ed1d",
+          "git_sha256": "ea0abd3bc7a4071e206410bea1c325501893e6b1d7d26bae13562a21def0ed1d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v36.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v36.json",
+          "sha256": "ad346d0ac404c67246e6b2dc412c82aad86b0b18ea8d458ca3717cd5b98430d6",
+          "git_sha256": "ad346d0ac404c67246e6b2dc412c82aad86b0b18ea8d458ca3717cd5b98430d6",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v37.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v37.json",
+          "sha256": "5a2832f9bbb228e1fddca57f1540a93729be35b6fc82d7609e29f1eb1cb9c75b",
+          "git_sha256": "5a2832f9bbb228e1fddca57f1540a93729be35b6fc82d7609e29f1eb1cb9c75b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v4.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v4.json",
+          "sha256": "1fb66117662bf16f15464552bb2ee45eb74b65f02974a746ab85cf68f3f04d44",
+          "git_sha256": "1fb66117662bf16f15464552bb2ee45eb74b65f02974a746ab85cf68f3f04d44",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v5.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v5.json",
+          "sha256": "ed8bbedd28686ae99fb88aa51cf829d869b4d51e4ba11d59438be976317a6a4d",
+          "git_sha256": "ed8bbedd28686ae99fb88aa51cf829d869b4d51e4ba11d59438be976317a6a4d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v6.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v6.json",
+          "sha256": "e2cc263df934967496dc2b3ca08264ff115af872b685fc0811d38c70e8291445",
+          "git_sha256": "e2cc263df934967496dc2b3ca08264ff115af872b685fc0811d38c70e8291445",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v7.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v7.json",
+          "sha256": "16aef6e5989e72a4956806cdeb5a686b610fb097f7f89fb4d5c16ca5985c337d",
+          "git_sha256": "16aef6e5989e72a4956806cdeb5a686b610fb097f7f89fb4d5c16ca5985c337d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v8.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v8.json",
+          "sha256": "62ddee573439e818980f0386aea995be874c19d86775e46441aeb50351580ad9",
+          "git_sha256": "62ddee573439e818980f0386aea995be874c19d86775e46441aeb50351580ad9",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_command_trial_v9.json",
+          "git_path": "configs/experiments/sac_fan_command_trial_v9.json",
+          "sha256": "a17b1116ee0bcecfcc4c852d7fcf85e5b1cc655aec813b7b9d67c200f31719bb",
+          "git_sha256": "a17b1116ee0bcecfcc4c852d7fcf85e5b1cc655aec813b7b9d67c200f31719bb",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_configured_stop_trial.json",
+          "git_path": "configs/experiments/sac_fan_configured_stop_trial.json",
+          "sha256": "b20e32da0932407268a17e721c73ae6f2201d2eb263448ffdd7d55af4eeaa10c",
+          "git_sha256": "b20e32da0932407268a17e721c73ae6f2201d2eb263448ffdd7d55af4eeaa10c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_continued_physics_trial.json",
+          "git_path": "configs/experiments/sac_fan_continued_physics_trial.json",
+          "sha256": "5216954c1d18b529e34ce3cfe60b7769ee68a6c8fe0f6219a02837eacbb9b91d",
+          "git_sha256": "5216954c1d18b529e34ce3cfe60b7769ee68a6c8fe0f6219a02837eacbb9b91d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_current_lane_progress_trial.json",
+          "git_path": "configs/experiments/sac_fan_current_lane_progress_trial.json",
+          "sha256": "88190d7d6b65090021f28c4422c8a2d6e64717b863b41125e9281eeff3770e39",
+          "git_sha256": "88190d7d6b65090021f28c4422c8a2d6e64717b863b41125e9281eeff3770e39",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_finite_stop_20261201.json",
+          "git_path": "configs/experiments/sac_fan_finite_stop_20261201.json",
+          "sha256": "98c1cd9f70531f6e4a9cd1eab87a048cfea791d81ff19db212f87db9ef5847e3",
+          "git_sha256": "98c1cd9f70531f6e4a9cd1eab87a048cfea791d81ff19db212f87db9ef5847e3",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_follow_ray_compare_20261201.json",
+          "git_path": "configs/experiments/sac_fan_follow_ray_compare_20261201.json",
+          "sha256": "b817870fc6d8439e2f3a4ccf51b257b18845cfbc8a1647adb576bbd1959c2b0d",
+          "git_sha256": "b817870fc6d8439e2f3a4ccf51b257b18845cfbc8a1647adb576bbd1959c2b0d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_joint_progress_trial.json",
+          "git_path": "configs/experiments/sac_fan_joint_progress_trial.json",
+          "sha256": "cec31231b7bcaee5928db17165862ad0b7028761176d4a49299d2a0b064e4b34",
+          "git_sha256": "cec31231b7bcaee5928db17165862ad0b7028761176d4a49299d2a0b064e4b34",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+          "git_path": "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
+          "sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4",
+          "git_sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_keep_ray_compare_20261201.json",
+          "git_path": "configs/experiments/sac_fan_keep_ray_compare_20261201.json",
+          "sha256": "ed8e5137eb6c5d453dee6a3cf7374e0a945e04b79a4d5ba0a34ffce48fd2dd83",
+          "git_sha256": "ed8e5137eb6c5d453dee6a3cf7374e0a945e04b79a4d5ba0a34ffce48fd2dd83",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_linear_consistency_trial.json",
+          "git_path": "configs/experiments/sac_fan_linear_consistency_trial.json",
+          "sha256": "945ee34faa6ad3ef52ea241aefa1a578dbccbb6a4cd39b8157544ad98671d8e3",
+          "git_sha256": "945ee34faa6ad3ef52ea241aefa1a578dbccbb6a4cd39b8157544ad98671d8e3",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_map_bounded_avoid_trial.json",
+          "git_path": "configs/experiments/sac_fan_map_bounded_avoid_trial.json",
+          "sha256": "363e84a479c2f13f18a426b87087f3a049ba22acf6c50c12ccaef018b16a33e4",
+          "git_sha256": "363e84a479c2f13f18a426b87087f3a049ba22acf6c50c12ccaef018b16a33e4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_one_step_feasibility_trial.json",
+          "git_path": "configs/experiments/sac_fan_one_step_feasibility_trial.json",
+          "sha256": "bd142b1ea5b620e0b861e4aac8880631caefef87e27c471affec16ff4b46bf30",
+          "git_sha256": "bd142b1ea5b620e0b861e4aac8880631caefef87e27c471affec16ff4b46bf30",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_predictive_avoid_trial.json",
+          "git_path": "configs/experiments/sac_fan_predictive_avoid_trial.json",
+          "sha256": "2c652391454a2a5c14ce9f01c1ed466fefea8309446a8373017abafe06a77dd1",
+          "git_sha256": "2c652391454a2a5c14ce9f01c1ed466fefea8309446a8373017abafe06a77dd1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_predictive_physics_trial.json",
+          "git_path": "configs/experiments/sac_fan_predictive_physics_trial.json",
+          "sha256": "7f897b31e269ecc7aa2af1ae75033d4d5b6a0a88116776470a27bd81be4c80cf",
+          "git_sha256": "7f897b31e269ecc7aa2af1ae75033d4d5b6a0a88116776470a27bd81be4c80cf",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+          "git_path": "configs/experiments/sac_fan_predictive_stop_geometry_trial.json",
+          "sha256": "9d5815ac2475bc4445e236939a8b95d10e4ee7ea3f5dfbbac1845d871721eb9c",
+          "git_sha256": "9d5815ac2475bc4445e236939a8b95d10e4ee7ea3f5dfbbac1845d871721eb9c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_rear_cruise_trial.json",
+          "git_path": "configs/experiments/sac_fan_rear_cruise_trial.json",
+          "sha256": "51246a7127fed29437a56003f7d37e60a69ce9b5846be18278bba3bb9a8810d0",
+          "git_sha256": "51246a7127fed29437a56003f7d37e60a69ce9b5846be18278bba3bb9a8810d0",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_residual_speed_trial.json",
+          "git_path": "configs/experiments/sac_fan_residual_speed_trial.json",
+          "sha256": "a6a3b8d71df3f0b86bd57d9a9be0a78f8df53ab64ee1fbf5a4010d52ef113c6c",
+          "git_sha256": "a6a3b8d71df3f0b86bd57d9a9be0a78f8df53ab64ee1fbf5a4010d52ef113c6c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_restart_v3.json",
+          "git_path": "configs/experiments/sac_fan_restart_v3.json",
+          "sha256": "f24d36c49ebd480d46af3215218aadf1b2af82eb84e325077debd058395fe6d1",
+          "git_sha256": "f24d36c49ebd480d46af3215218aadf1b2af82eb84e325077debd058395fe6d1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_restart_v4.json",
+          "git_path": "configs/experiments/sac_fan_restart_v4.json",
+          "sha256": "0020ceb149bbc1e0fdc2be92e141972967d157e8cc23875b728766be68003767",
+          "git_sha256": "0020ceb149bbc1e0fdc2be92e141972967d157e8cc23875b728766be68003767",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_comfort_trial.json",
+          "sha256": "fb4c75b79823b97d26d0a84a4d41f4f83fbd0b280e7363842324dba7c8146e5a",
+          "git_sha256": "fb4c75b79823b97d26d0a84a4d41f4f83fbd0b280e7363842324dba7c8146e5a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_trial.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_trial.json",
+          "sha256": "706cbdf925f44ec91bc2ad1cfc8284f9a0eb69dee5f5a5cd7630804e76489526",
+          "git_sha256": "706cbdf925f44ec91bc2ad1cfc8284f9a0eb69dee5f5a5cd7630804e76489526",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v2.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v2.json",
+          "sha256": "3a7c09d1637962247ff8c187eca30bb992a80f8d99f29ce25b67452155475a78",
+          "git_sha256": "3a7c09d1637962247ff8c187eca30bb992a80f8d99f29ce25b67452155475a78",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v3.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v3.json",
+          "sha256": "3aaba241675099539e9709fc61bee0e8d0750e8cc569d18ae6f6d6b7f868519f",
+          "git_sha256": "3aaba241675099539e9709fc61bee0e8d0750e8cc569d18ae6f6d6b7f868519f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v4.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v4.json",
+          "sha256": "f2accfbded42c14fa01fdd9f8deeaae8d3a8db765159cbd8b1ac8635f6ca3664",
+          "git_sha256": "f2accfbded42c14fa01fdd9f8deeaae8d3a8db765159cbd8b1ac8635f6ca3664",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v5.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v5.json",
+          "sha256": "e8eec4e93ce795661e3d9adce15e488d1d51c58388887676f597f520e1c5b623",
+          "git_sha256": "e8eec4e93ce795661e3d9adce15e488d1d51c58388887676f597f520e1c5b623",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v6.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v6.json",
+          "sha256": "24a733bed754f3819abd7848e910cb93aeeeab296458101226258695f28a36b4",
+          "git_sha256": "24a733bed754f3819abd7848e910cb93aeeeab296458101226258695f28a36b4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_corridor_v7.json",
+          "git_path": "configs/experiments/sac_fan_stop_corridor_v7.json",
+          "sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290",
+          "git_sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_feasibility_trial.json",
+          "git_path": "configs/experiments/sac_fan_stop_feasibility_trial.json",
+          "sha256": "09592f75b526f1ac1a60d077b472e7687804d983e94fe1d8ded929d586039bf2",
+          "git_sha256": "09592f75b526f1ac1a60d077b472e7687804d983e94fe1d8ded929d586039bf2",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_pd_objective_20261201.json",
+          "git_path": "configs/experiments/sac_fan_stop_pd_objective_20261201.json",
+          "sha256": "a2b88004852163619aa04e73f2d9cbe61407cbb10ed8c7aaf55ddbfc35f45285",
+          "git_sha256": "a2b88004852163619aa04e73f2d9cbe61407cbb10ed8c7aaf55ddbfc35f45285",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_residual_trial.json",
+          "git_path": "configs/experiments/sac_fan_stop_residual_trial.json",
+          "sha256": "9984393117a141b88f5bbcf5d593b887320da06465e844c7d21246f3502150bf",
+          "git_sha256": "9984393117a141b88f5bbcf5d593b887320da06465e844c7d21246f3502150bf",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_stop_rest_objective_trial.json",
+          "git_path": "configs/experiments/sac_fan_stop_rest_objective_trial.json",
+          "sha256": "9f5ea05f384869146e281469c6623c9d7b98b4b74994c6d86477a8acd03944ce",
+          "git_sha256": "9f5ea05f384869146e281469c6623c9d7b98b4b74994c6d86477a8acd03944ce",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+          "git_path": "configs/experiments/sac_fan_traffic_stop_feasibility_v2.json",
+          "sha256": "462ada15df4f2872f4582c59f298063ad323a07411930e74a00903a8834f970d",
+          "git_sha256": "462ada15df4f2872f4582c59f298063ad323a07411930e74a00903a8834f970d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_aligned_consistency_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_aligned_consistency_trial.json",
+          "sha256": "945ad9df63b9edcbeb83fed6d2e0583c9c32939218b642c41ee61aac666f1ea1",
+          "git_sha256": "945ad9df63b9edcbeb83fed6d2e0583c9c32939218b642c41ee61aac666f1ea1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_aligned_stop_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_aligned_stop_trial.json",
+          "sha256": "8934cd051070f06927b92b3d3175418d38ca291a471c2f4858113493caa39008",
+          "git_sha256": "8934cd051070f06927b92b3d3175418d38ca291a471c2f4858113493caa39008",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_avoid_kinematics_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_avoid_kinematics_diagnostic_20261201.json",
+          "sha256": "584db60848d496ed70e4a6d968feeb0895e5777fb8fc2bdac3ee9c06badc0bd8",
+          "git_sha256": "584db60848d496ed70e4a6d968feeb0895e5777fb8fc2bdac3ee9c06badc0bd8",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_balanced_stop_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_balanced_stop_joint_trial.json",
+          "sha256": "7f4fab423710eb1f36fa79c2c165c11cbde4f7ec6a90b1959af43cf7b8676ea6",
+          "git_sha256": "7f4fab423710eb1f36fa79c2c165c11cbde4f7ec6a90b1959af43cf7b8676ea6",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_binding_only_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_binding_only_v2.json",
+          "sha256": "45408c6b52b45eeda05466bc51c4a98a4765985dc694ad6363bb38402ddf5515",
+          "git_sha256": "45408c6b52b45eeda05466bc51c4a98a4765985dc694ad6363bb38402ddf5515",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_binding_only_v3.json",
+          "git_path": "configs/experiments/sac_five_behavior_binding_only_v3.json",
+          "sha256": "ae52470794e96db1d6bf45d2b78ecf8a150cc4d68d976c7f6f63bee0a7aedaef",
+          "git_sha256": "ae52470794e96db1d6bf45d2b78ecf8a150cc4d68d976c7f6f63bee0a7aedaef",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_boundary_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_boundary_joint_trial.json",
+          "sha256": "abdac979734d983afd3a84877496e90f6450e9a34434f10f603a70abc2322c29",
+          "git_sha256": "abdac979734d983afd3a84877496e90f6450e9a34434f10f603a70abc2322c29",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_boundary_projection_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_boundary_projection_trial.json",
+          "sha256": "05ab0abd61eee2408c8daf579a3731126c374c86a6fed22c384897d53d815e1e",
+          "git_sha256": "05ab0abd61eee2408c8daf579a3731126c374c86a6fed22c384897d53d815e1e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_candidate1000_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_candidate1000_20261201.json",
+          "sha256": "5c2923dfb915be08ae804d1c0cada18dca582d265e9b77f1d0cc588ecee4096e",
+          "git_sha256": "5c2923dfb915be08ae804d1c0cada18dca582d265e9b77f1d0cc588ecee4096e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v1.json",
+          "sha256": "0ccef64cae74a4bbe481fc4c84e5b5fb210482cca69cde5c937224ff3e08812b",
+          "git_sha256": "0ccef64cae74a4bbe481fc4c84e5b5fb210482cca69cde5c937224ff3e08812b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v10.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v10.json",
+          "sha256": "d8db4a873b91e99cd82026b1500078325491be3bd98d4a516c6d9eab64e77d6a",
+          "git_sha256": "d8db4a873b91e99cd82026b1500078325491be3bd98d4a516c6d9eab64e77d6a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v11.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v11.json",
+          "sha256": "ce767ac0d85077d45e950c0f1488a02ef17d59b7a536f73b4b153cea2ab22357",
+          "git_sha256": "ce767ac0d85077d45e950c0f1488a02ef17d59b7a536f73b4b153cea2ab22357",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v12.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v12.json",
+          "sha256": "5e0aec3a540f12fd4770825b46abc049d0235c93a64c0b87919c2ad8008237f1",
+          "git_sha256": "5e0aec3a540f12fd4770825b46abc049d0235c93a64c0b87919c2ad8008237f1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v13.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v13.json",
+          "sha256": "b38d628cdae5421733af990328ae1704470832e5bb04cb356783ac62f5272d1b",
+          "git_sha256": "b38d628cdae5421733af990328ae1704470832e5bb04cb356783ac62f5272d1b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v14.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v14.json",
+          "sha256": "cd525236e6432c54523e8036e1cea103bb18293bc7a2d15a9a5c9c89b304dce8",
+          "git_sha256": "cd525236e6432c54523e8036e1cea103bb18293bc7a2d15a9a5c9c89b304dce8",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v15.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v15.json",
+          "sha256": "93f041dae09a472f8e27e38115d2f0e1c10087c12d729f775aaf5b2a8e43b808",
+          "git_sha256": "93f041dae09a472f8e27e38115d2f0e1c10087c12d729f775aaf5b2a8e43b808",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v16.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v16.json",
+          "sha256": "c561be474bd7fb224ba4a3ed76423711411bbaa5405f48d5979a7181571c29f7",
+          "git_sha256": "c561be474bd7fb224ba4a3ed76423711411bbaa5405f48d5979a7181571c29f7",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v19.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v19.json",
+          "sha256": "3269cd80dc9085594b53f485dba6499763d6a43f7d5de58dd4242297e235dd01",
+          "git_sha256": "3269cd80dc9085594b53f485dba6499763d6a43f7d5de58dd4242297e235dd01",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v2.json",
+          "sha256": "917b534b17640ba9dc54ada652cd5152d019dfa4916ad45c2844fc906f91451e",
+          "git_sha256": "917b534b17640ba9dc54ada652cd5152d019dfa4916ad45c2844fc906f91451e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v20.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v20.json",
+          "sha256": "add0e2c8b3967b36f3b861ae7bb4beb6c63823801163b6dcd1c0e3e6a2906d4b",
+          "git_sha256": "add0e2c8b3967b36f3b861ae7bb4beb6c63823801163b6dcd1c0e3e6a2906d4b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v21.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v21.json",
+          "sha256": "0c8ea191d4c7bbb4f9d53897a79174353e50fc180a9604fb71293d3581e403d0",
+          "git_sha256": "0c8ea191d4c7bbb4f9d53897a79174353e50fc180a9604fb71293d3581e403d0",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v22.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v22.json",
+          "sha256": "048130edb770c2ca5e60905b5e68d29ffbd8a2d3eaf895a210cfd12ab16fdd2a",
+          "git_sha256": "048130edb770c2ca5e60905b5e68d29ffbd8a2d3eaf895a210cfd12ab16fdd2a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v23.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v23.json",
+          "sha256": "86de58880608e5676c07232ac1ab18ba381b104026bf8cf7e7aa4068440fb3f5",
+          "git_sha256": "86de58880608e5676c07232ac1ab18ba381b104026bf8cf7e7aa4068440fb3f5",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v24.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v24.json",
+          "sha256": "138901131ecd91759bd3a9c0e34060ffd7d0a2d723b9a688ae4743c2ac5f6d98",
+          "git_sha256": "138901131ecd91759bd3a9c0e34060ffd7d0a2d723b9a688ae4743c2ac5f6d98",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v26.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v26.json",
+          "sha256": "07d452062e0cb6d15ac9991cbaf42c8ffba640b9494bd035a49742f00cdec68f",
+          "git_sha256": "07d452062e0cb6d15ac9991cbaf42c8ffba640b9494bd035a49742f00cdec68f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v27.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v27.json",
+          "sha256": "9769f2b0f04603786b85aab3b5112b0413292d54186661057e9cec64d1ab561b",
+          "git_sha256": "9769f2b0f04603786b85aab3b5112b0413292d54186661057e9cec64d1ab561b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v28.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v28.json",
+          "sha256": "cc3bc813549344f99a9568929a5f12ae0611878b5d2faaefaac5c0a87266d714",
+          "git_sha256": "cc3bc813549344f99a9568929a5f12ae0611878b5d2faaefaac5c0a87266d714",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v29.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v29.json",
+          "sha256": "a399ff8c0320ac09055b5cc90df18d2431eaab28eb3dfe70560390e873ff1299",
+          "git_sha256": "a399ff8c0320ac09055b5cc90df18d2431eaab28eb3dfe70560390e873ff1299",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v3.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v3.json",
+          "sha256": "77efc821aa6cb2754d5b1f57c474b0ecc157b708d053de4f4d9ae70b12306b55",
+          "git_sha256": "77efc821aa6cb2754d5b1f57c474b0ecc157b708d053de4f4d9ae70b12306b55",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v30.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v30.json",
+          "sha256": "65901f55c82bee54c6fbfc159e4f39fb2bda5efef21715b616b884577af880f4",
+          "git_sha256": "65901f55c82bee54c6fbfc159e4f39fb2bda5efef21715b616b884577af880f4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v31.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v31.json",
+          "sha256": "57b50bba2781c7f2af8b954220999daf5c19bad1970a15d5478281c11083eda0",
+          "git_sha256": "57b50bba2781c7f2af8b954220999daf5c19bad1970a15d5478281c11083eda0",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v32.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v32.json",
+          "sha256": "00339b128d1c258d7c70c2ec772357f212a754f3515b67b1da10bc6b980d6a4d",
+          "git_sha256": "00339b128d1c258d7c70c2ec772357f212a754f3515b67b1da10bc6b980d6a4d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v33.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v33.json",
+          "sha256": "dba065ae0ed6f49fda6ed788193f7838b2c7afb0a69e8862e80b5f7bb25854aa",
+          "git_sha256": "dba065ae0ed6f49fda6ed788193f7838b2c7afb0a69e8862e80b5f7bb25854aa",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v34.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v34.json",
+          "sha256": "a4a4c8e9a6c4a2dfc63ead74b93eb66925bf67595a325a6195edfc72552a90aa",
+          "git_sha256": "a4a4c8e9a6c4a2dfc63ead74b93eb66925bf67595a325a6195edfc72552a90aa",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v35.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v35.json",
+          "sha256": "90cdd33edb5d44adeda3cfcf32377dea3cf99b885805e3bf386d73b9c3a44fc9",
+          "git_sha256": "90cdd33edb5d44adeda3cfcf32377dea3cf99b885805e3bf386d73b9c3a44fc9",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v36.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v36.json",
+          "sha256": "e93e62f817ad8b5ac52492203c2543661f8ff910e9cb82a5f182aab3c1323580",
+          "git_sha256": "e93e62f817ad8b5ac52492203c2543661f8ff910e9cb82a5f182aab3c1323580",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v37.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v37.json",
+          "sha256": "2d6db37c9948e6a9f4815d3a57955f94369a614feaa6a5e48dbaad398ba1f33e",
+          "git_sha256": "2d6db37c9948e6a9f4815d3a57955f94369a614feaa6a5e48dbaad398ba1f33e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v4.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v4.json",
+          "sha256": "58835316f675aefed2e61d2d75423a1bd9dc293464cba616cb7c74eeedae242d",
+          "git_sha256": "58835316f675aefed2e61d2d75423a1bd9dc293464cba616cb7c74eeedae242d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v5.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v5.json",
+          "sha256": "f69f154c319da8577a44e2af2da910b72a282f117e8969fe912f8b5ea6dd1f05",
+          "git_sha256": "f69f154c319da8577a44e2af2da910b72a282f117e8969fe912f8b5ea6dd1f05",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v6.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v6.json",
+          "sha256": "8255a5ce7443a2a0b0d2ebf08cfb369fd903aa7a69ce7fdfcb635cea6d4f7b5a",
+          "git_sha256": "8255a5ce7443a2a0b0d2ebf08cfb369fd903aa7a69ce7fdfcb635cea6d4f7b5a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v6b.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v6b.json",
+          "sha256": "85de024195c9c736abb0e2b729e9630ec4c58cf19d0a1e651f245107c76aaec6",
+          "git_sha256": "85de024195c9c736abb0e2b729e9630ec4c58cf19d0a1e651f245107c76aaec6",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v7.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v7.json",
+          "sha256": "9ea398b71d1182e023239e1a787e736ec81aeedb4d3e9328645612318e4fcb8d",
+          "git_sha256": "9ea398b71d1182e023239e1a787e736ec81aeedb4d3e9328645612318e4fcb8d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v8.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v8.json",
+          "sha256": "6740e2588624cc7931f319fab8c0c58ca7048ecb8ce460a528b43c37380b1649",
+          "git_sha256": "6740e2588624cc7931f319fab8c0c58ca7048ecb8ce460a528b43c37380b1649",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_command_trial_v9.json",
+          "git_path": "configs/experiments/sac_five_behavior_command_trial_v9.json",
+          "sha256": "5661218198a59cc7696a7ddae643324dbd84561580e5dda805f51040ccbc4469",
+          "git_sha256": "5661218198a59cc7696a7ddae643324dbd84561580e5dda805f51040ccbc4469",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_configured_stop_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_configured_stop_trial.json",
+          "sha256": "0637bc46f618a25efad65cbbc3e406e9d9d3864fbf62e331e30c077d03378306",
+          "git_sha256": "0637bc46f618a25efad65cbbc3e406e9d9d3864fbf62e331e30c077d03378306",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_continued_physics_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_continued_physics_trial.json",
+          "sha256": "ef96552f09b8bfedb93249ebb5c64a46329a6ebc10a3ca80829b395333ea2832",
+          "git_sha256": "ef96552f09b8bfedb93249ebb5c64a46329a6ebc10a3ca80829b395333ea2832",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_current_lane_progress_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_current_lane_progress_trial.json",
+          "sha256": "5339f8a7138b328be9cc11b962dd5b1d7a7b4cff1997f735bd005e4329393f53",
+          "git_sha256": "5339f8a7138b328be9cc11b962dd5b1d7a7b4cff1997f735bd005e4329393f53",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_finite_candidate1000_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_finite_candidate1000_20261201.json",
+          "sha256": "973a6f82cc27b019468e3db2468682d2ae6c4908f93465de4a2431c343345fef",
+          "git_sha256": "973a6f82cc27b019468e3db2468682d2ae6c4908f93465de4a2431c343345fef",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_finite_stop_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_finite_stop_diagnostic_20261201.json",
+          "sha256": "9e29b6a97bee1111f3575c406361c1a555675882196ded6d7f68151d74e6c76d",
+          "git_sha256": "9e29b6a97bee1111f3575c406361c1a555675882196ded6d7f68151d74e6c76d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_follow_ray_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_follow_ray_diagnostic_20261201.json",
+          "sha256": "be8a585830d51864f81504e6fd5f375da39547c7d98da2a7becd6ff9abc6ed8b",
+          "git_sha256": "be8a585830d51864f81504e6fd5f375da39547c7d98da2a7becd6ff9abc6ed8b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_integration_candidate1000_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_integration_candidate1000_20261201.json",
+          "sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b",
+          "git_sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_interpolation_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_interpolation_trial.json",
+          "sha256": "c38679a33657a85fd14915f353f513ece786e4a5d6431561f21ac5802eda5921",
+          "git_sha256": "c38679a33657a85fd14915f353f513ece786e4a5d6431561f21ac5802eda5921",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_joint_progress_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_joint_progress_trial.json",
+          "sha256": "33ea674b2778cf8a7c92857184127eeca58292316403c1dadc6018cc4f732f52",
+          "git_sha256": "33ea674b2778cf8a7c92857184127eeca58292316403c1dadc6018cc4f732f52",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_keep_avoid_safety_compare_20261202.json",
+          "git_path": "configs/experiments/sac_five_behavior_keep_avoid_safety_compare_20261202.json",
+          "sha256": "6989ddf38c8869492fe427ae636513f152448f5b028c7e2f77138bfdc80a4162",
+          "git_sha256": "6989ddf38c8869492fe427ae636513f152448f5b028c7e2f77138bfdc80a4162",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_keep_follow_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_keep_follow_diagnostic_20261201.json",
+          "sha256": "1611a90cd3366df2bbad35da2d9f2c5f0d346cfed32418e7c24e2284209a26e3",
+          "git_sha256": "1611a90cd3366df2bbad35da2d9f2c5f0d346cfed32418e7c24e2284209a26e3",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_keep_ray_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_keep_ray_diagnostic_20261201.json",
+          "sha256": "f977e31b9f3b18b8570735e7a0c78bb637da294ebe6ace6e667b0c92e09413c1",
+          "git_sha256": "f977e31b9f3b18b8570735e7a0c78bb637da294ebe6ace6e667b0c92e09413c1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_keep_velocity_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_keep_velocity_20261201.json",
+          "sha256": "6e058a1770a47ec9adc035afa0d5d110a420a61a163badcb4ab59103195e6ad8",
+          "git_sha256": "6e058a1770a47ec9adc035afa0d5d110a420a61a163badcb4ab59103195e6ad8",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_keep_velocity_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_keep_velocity_diagnostic_20261201.json",
+          "sha256": "b75f5d53669a9244c154dcd98b38d5a90a50e195ad6651fcd3de276f9e6dde4e",
+          "git_sha256": "b75f5d53669a9244c154dcd98b38d5a90a50e195ad6651fcd3de276f9e6dde4e",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_lead_occupancy_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_lead_occupancy_trial.json",
+          "sha256": "1d284ffc7486cefe5f7cb1e971b2833ff5d136554ac770a72bd155075d1627f5",
+          "git_sha256": "1d284ffc7486cefe5f7cb1e971b2833ff5d136554ac770a72bd155075d1627f5",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_linear_consistency_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_linear_consistency_trial.json",
+          "sha256": "ae49b33392a07d912071ed31381c4cd51b05f014dfda9c678da5eb42455e11c8",
+          "git_sha256": "ae49b33392a07d912071ed31381c4cd51b05f014dfda9c678da5eb42455e11c8",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_map_bounded_avoid_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_map_bounded_avoid_trial.json",
+          "sha256": "40c131cc12baa27974dea5f9477eb670a4294ffa3562224b497020c557ae11da",
+          "git_sha256": "40c131cc12baa27974dea5f9477eb670a4294ffa3562224b497020c557ae11da",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_mapped1000_20261130.json",
+          "git_path": "configs/experiments/sac_five_behavior_mapped1000_20261130.json",
+          "sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec",
+          "git_sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_mapped_rear_validation_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_mapped_rear_validation_v1.json",
+          "sha256": "16124c6dc04acecca8cf0c1a200abfbdb5ba309c05a1dabb03b56ba4a5cc5338",
+          "git_sha256": "16124c6dc04acecca8cf0c1a200abfbdb5ba309c05a1dabb03b56ba4a5cc5338",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_obstruction_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_obstruction_v2.json",
+          "sha256": "d6cdacc48f3993063dddfb06636671f663bb07068da35d603ca79bef2b57bf70",
+          "git_sha256": "d6cdacc48f3993063dddfb06636671f663bb07068da35d603ca79bef2b57bf70",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_one_step_feasibility_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_one_step_feasibility_trial.json",
+          "sha256": "f04e402988414414f796d5cf2b11d39e69fdf7e14e1a0329103993eb8589a829",
+          "git_sha256": "f04e402988414414f796d5cf2b11d39e69fdf7e14e1a0329103993eb8589a829",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_ordered_follow_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_ordered_follow_diagnostic_20261201.json",
+          "sha256": "c30be44bb7906116cce31c89382b5713e98f80acfdaeda04f34dbcb3b8c66065",
+          "git_sha256": "c30be44bb7906116cce31c89382b5713e98f80acfdaeda04f34dbcb3b8c66065",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pd10_rear_prediction_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_pd10_rear_prediction_trial.json",
+          "sha256": "a3d2f2d045716d2a295151615b3570a22c33484c6761529db8579d49d5e3f2b1",
+          "git_sha256": "a3d2f2d045716d2a295151615b3570a22c33484c6761529db8579d49d5e3f2b1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pd10_rear_trend_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_pd10_rear_trend_trial.json",
+          "sha256": "283a558ab2efe691be19e237afcc7b86ea5419ffceb0bb0160587b11ded8fe6a",
+          "git_sha256": "283a558ab2efe691be19e237afcc7b86ea5419ffceb0bb0160587b11ded8fe6a",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pd10_rear_window_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_pd10_rear_window_trial.json",
+          "sha256": "a0f4f59bd619bfc174accd4c02de957b08519431711b5cafb9f04e8f3ebb1cc0",
+          "git_sha256": "a0f4f59bd619bfc174accd4c02de957b08519431711b5cafb9f04e8f3ebb1cc0",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pd_kp10_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_pd_kp10_trial.json",
+          "sha256": "ad16a1b3d13e04617cb097a13e7b47aef645877f6460e11b8de4ea6086ca0c8d",
+          "git_sha256": "ad16a1b3d13e04617cb097a13e7b47aef645877f6460e11b8de4ea6086ca0c8d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pd_objective_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_pd_objective_trial.json",
+          "sha256": "ad763d0826fb955dcbe9c53c6fddb4946d235ebe152aa6b9479fcf76702059dc",
+          "git_sha256": "ad763d0826fb955dcbe9c53c6fddb4946d235ebe152aa6b9479fcf76702059dc",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pilot1000_execution_fix_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_pilot1000_execution_fix_v1.json",
+          "sha256": "8265ee83242ba465c49dc2ecbf0feecf5f6b7b61d7a73485e610d83df865587d",
+          "git_sha256": "8265ee83242ba465c49dc2ecbf0feecf5f6b7b61d7a73485e610d83df865587d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pilot1000_pending.json",
+          "git_path": "configs/experiments/sac_five_behavior_pilot1000_pending.json",
+          "sha256": "373a52421f08796df34b476b3ed6f3e8972b73b17ca8d1387b66f75d8853ab47",
+          "git_sha256": "373a52421f08796df34b476b3ed6f3e8972b73b17ca8d1387b66f75d8853ab47",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_pilot1000_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_pilot1000_v1.json",
+          "sha256": "4507b157b0d7ee1c80bfcd93cca60751ca7c8903362a8c84775db7cb40e67bff",
+          "git_sha256": "4507b157b0d7ee1c80bfcd93cca60751ca7c8903362a8c84775db7cb40e67bff",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_position_balanced_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_position_balanced_joint_trial.json",
+          "sha256": "cf60764210dc395098fec6c4bf105939cb63a57b38806200d6efb5d988724760",
+          "git_sha256": "cf60764210dc395098fec6c4bf105939cb63a57b38806200d6efb5d988724760",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_position_prediction_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_position_prediction_joint_trial.json",
+          "sha256": "198acb160666663acef2bae2fe7c6f1996fc9d79993201695b36aa9d62eba293",
+          "git_sha256": "198acb160666663acef2bae2fe7c6f1996fc9d79993201695b36aa9d62eba293",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_position_prediction_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_position_prediction_trial.json",
+          "sha256": "7ed94313a0f642b42941e833c8619ef49e427176e70866a9f78aad8e172bfd4b",
+          "git_sha256": "7ed94313a0f642b42941e833c8619ef49e427176e70866a9f78aad8e172bfd4b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_position_progress_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_position_progress_joint_trial.json",
+          "sha256": "d9ba5685ab555da516dca58eaf0de69c4d52e5506782cccbfe8155f61b57c02d",
+          "git_sha256": "d9ba5685ab555da516dca58eaf0de69c4d52e5506782cccbfe8155f61b57c02d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_predictive_avoid_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_predictive_avoid_trial.json",
+          "sha256": "b5527bda50cfc8e598e90ecefb606540e2a5059e5130be71212cccfaa172ef3d",
+          "git_sha256": "b5527bda50cfc8e598e90ecefb606540e2a5059e5130be71212cccfaa172ef3d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_predictive_interpolation_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_predictive_interpolation_trial.json",
+          "sha256": "a6212140397676ba23df3015ffd9bcac8beeb8b5e41d955fed63a018e22f53c9",
+          "git_sha256": "a6212140397676ba23df3015ffd9bcac8beeb8b5e41d955fed63a018e22f53c9",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_predictive_physics_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_predictive_physics_trial.json",
+          "sha256": "6059b8816848c6f0b8e07e00cf5f49a00cfad374dc6c4bca6bb31d14a3a5557f",
+          "git_sha256": "6059b8816848c6f0b8e07e00cf5f49a00cfad374dc6c4bca6bb31d14a3a5557f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_predictive_stop_geometry_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_predictive_stop_geometry_trial.json",
+          "sha256": "f82cd78b4808e5da1286bb9adfb71cead3afc59d1404ee3e7ba249928cbb0fc8",
+          "git_sha256": "f82cd78b4808e5da1286bb9adfb71cead3afc59d1404ee3e7ba249928cbb0fc8",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_progress_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_progress_trial.json",
+          "sha256": "9f23656bed38ba8565c27ba64149e4a809aa45a8c9007864beb20d476d3838b5",
+          "git_sha256": "9f23656bed38ba8565c27ba64149e4a809aa45a8c9007864beb20d476d3838b5",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive1000_20261128.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive1000_20261128.json",
+          "sha256": "557116f6783da9dca2e5d14c5b6e29961cc1326a5b4a04ca8b627fdc3cac4173",
+          "git_sha256": "557116f6783da9dca2e5d14c5b6e29961cc1326a5b4a04ca8b627fdc3cac4173",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_hidden_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_hidden_joint_trial.json",
+          "sha256": "15d68e8ec996ea895a776b8db361c5c75f9b658467cf5ded2976848c36674f66",
+          "git_sha256": "15d68e8ec996ea895a776b8db361c5c75f9b658467cf5ded2976848c36674f66",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_hidden_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_hidden_trial.json",
+          "sha256": "b060118f3046341f1058111d627fe208db7cea33663829cd63f86a1832b84bc1",
+          "git_sha256": "b060118f3046341f1058111d627fe208db7cea33663829cd63f86a1832b84bc1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_validation_v4.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_validation_v4.json",
+          "sha256": "eb5026db7f2dc663c13964bf4ae07f12a5ff1cb8483b98afcba813d479d282cb",
+          "git_sha256": "eb5026db7f2dc663c13964bf4ae07f12a5ff1cb8483b98afcba813d479d282cb",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_validation_v5.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_validation_v5.json",
+          "sha256": "c0e78e1235acc4c74a96272051f18248e3bf761159389aa571034047f775d03d",
+          "git_sha256": "c0e78e1235acc4c74a96272051f18248e3bf761159389aa571034047f775d03d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_validation_v6.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_validation_v6.json",
+          "sha256": "4c0241225ecd8768ce6e8b98882333dc297e38391e16e9b870f66e7aec94f148",
+          "git_sha256": "4c0241225ecd8768ce6e8b98882333dc297e38391e16e9b870f66e7aec94f148",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_validation_v7.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_validation_v7.json",
+          "sha256": "4e9defe8fc09168dea6022d7801a6616c3d86832fa09b362ebb57642a4afabaa",
+          "git_sha256": "4e9defe8fc09168dea6022d7801a6616c3d86832fa09b362ebb57642a4afabaa",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_visible_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_visible_joint_trial.json",
+          "sha256": "3b797e328653524e903c188f7dfe0ebd511fd5911b28918dee718a17694f54d7",
+          "git_sha256": "3b797e328653524e903c188f7dfe0ebd511fd5911b28918dee718a17694f54d7",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_cruise_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_cruise_trial.json",
+          "sha256": "f2abf10c6bdbae94aa8ec25250552a0f9801899387fde4113e9c9ed8024b6c37",
+          "git_sha256": "f2abf10c6bdbae94aa8ec25250552a0f9801899387fde4113e9c9ed8024b6c37",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_motion_only_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_motion_only_trial.json",
+          "sha256": "28c0991725caeab14d8b9a827de366d34b6600d69d071ece1858fa9690109ce9",
+          "git_sha256": "28c0991725caeab14d8b9a827de366d34b6600d69d071ece1858fa9690109ce9",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_motion_progress_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_motion_progress_trial.json",
+          "sha256": "00e100e546290154012cda2f814d725b0a6f542ff039ef92301e09bf7e8e042c",
+          "git_sha256": "00e100e546290154012cda2f814d725b0a6f542ff039ef92301e09bf7e8e042c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_motion_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_motion_trial.json",
+          "sha256": "39ff2f206f4cc9517d9e9533c5b1062617f30ee727349cee42d614d42598a111",
+          "git_sha256": "39ff2f206f4cc9517d9e9533c5b1062617f30ee727349cee42d614d42598a111",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_prediction_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_prediction_trial.json",
+          "sha256": "410ec45a0724f113e2eaf31957f5387502bb429afb971b3094153033c3406f23",
+          "git_sha256": "410ec45a0724f113e2eaf31957f5387502bb429afb971b3094153033c3406f23",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_trend_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_trend_trial.json",
+          "sha256": "35e8a9acec65bd22f85d043bd3c1e92d4b52772a7b1e7c53820fa94f73a68647",
+          "git_sha256": "35e8a9acec65bd22f85d043bd3c1e92d4b52772a7b1e7c53820fa94f73a68647",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_rear_window_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_rear_window_trial.json",
+          "sha256": "03452c5a97cbed58a7b72f2a346617918a9747a1cfa2ae9e8ae1fb07f8b10511",
+          "git_sha256": "03452c5a97cbed58a7b72f2a346617918a9747a1cfa2ae9e8ae1fb07f8b10511",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reentry_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_reentry_trial.json",
+          "sha256": "4d48c5f77cece9a843d1e9394cfd39d7eafcbe4621d13f174bcefba96570c550",
+          "git_sha256": "4d48c5f77cece9a843d1e9394cfd39d7eafcbe4621d13f174bcefba96570c550",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_residual_speed_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_residual_speed_trial.json",
+          "sha256": "3c1246676cead98a452ecdf3c6f2772fc402615891c5fb96a35ecbe21ab2e98c",
+          "git_sha256": "3c1246676cead98a452ecdf3c6f2772fc402615891c5fb96a35ecbe21ab2e98c",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_safe_evasion_joint_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_safe_evasion_joint_v2.json",
+          "sha256": "bbac28b3b313187f8864724684a24078e681fba6c7f8092d17a85a264b46ebe3",
+          "git_sha256": "bbac28b3b313187f8864724684a24078e681fba6c7f8092d17a85a264b46ebe3",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_safe_evasion_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_safe_evasion_v2.json",
+          "sha256": "24686d609cae03060448ae753191811235e2406155c7e0d01fa65ab4dde2db8d",
+          "git_sha256": "24686d609cae03060448ae753191811235e2406155c7e0d01fa65ab4dde2db8d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_binding_log_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_binding_log_joint_trial.json",
+          "sha256": "969367c75edc1412aa6c9c1ea21d1889a3a34d6529bda65e5a5f6c0d7a6ee581",
+          "git_sha256": "969367c75edc1412aa6c9c1ea21d1889a3a34d6529bda65e5a5f6c0d7a6ee581",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_binding_log_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_binding_log_trial.json",
+          "sha256": "0b0ff54efa796bd1ded09669bcb2880a76294c838a186014feb954a1d86b72bd",
+          "git_sha256": "0b0ff54efa796bd1ded09669bcb2880a76294c838a186014feb954a1d86b72bd",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_binding_reactive_joint_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_binding_reactive_joint_trial.json",
+          "sha256": "b0092dfc1c593d80d83106994d0222b8996e16a57dcfc61d3e0d47cd5b34458d",
+          "git_sha256": "b0092dfc1c593d80d83106994d0222b8996e16a57dcfc61d3e0d47cd5b34458d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_binding_reactive_trial.json",
+          "sha256": "bfabf507dafd736912e4c7a65dfecbe29ff1cf3569f7fadb499b42d31ebdf16b",
+          "git_sha256": "bfabf507dafd736912e4c7a65dfecbe29ff1cf3569f7fadb499b42d31ebdf16b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_comfort_log_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_comfort_log_trial.json",
+          "sha256": "c1459dd09ed91c364801e14372de8b8ae96b91d31aa2a9935c9242787d65d002",
+          "git_sha256": "c1459dd09ed91c364801e14372de8b8ae96b91d31aa2a9935c9242787d65d002",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_log_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_log_trial.json",
+          "sha256": "4c3d397e3ba37c9493a356bc2254352211955bedd46a34b67126d461f3912731",
+          "git_sha256": "4c3d397e3ba37c9493a356bc2254352211955bedd46a34b67126d461f3912731",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_log_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_log_v2.json",
+          "sha256": "7b331f85d2d883d8c9c884490772fee37fa3be1a514f480379ceffc305d65c02",
+          "git_sha256": "7b331f85d2d883d8c9c884490772fee37fa3be1a514f480379ceffc305d65c02",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_log_v3.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_log_v3.json",
+          "sha256": "b07520d92edd81d5ee0a8ed18f748d71bbf91ef44759c41e2ef539a959fefeda",
+          "git_sha256": "b07520d92edd81d5ee0a8ed18f748d71bbf91ef44759c41e2ef539a959fefeda",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v2.json",
+          "sha256": "505f76d134d3f1a3974eaade030992edcd356b52dc1d9cb57a9c1245b41fca69",
+          "git_sha256": "505f76d134d3f1a3974eaade030992edcd356b52dc1d9cb57a9c1245b41fca69",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v3.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_corridor_reactive_v3.json",
+          "sha256": "ef504d70a1be097a85675d759057cd3a34507ee652a6d7f7e536c9c89061f4c4",
+          "git_sha256": "ef504d70a1be097a85675d759057cd3a34507ee652a6d7f7e536c9c89061f4c4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_feasibility_log_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_feasibility_log_trial.json",
+          "sha256": "3e49f5c182c218c9dc283743c57fbc841ab7108d36b2e64fb84f4a046aeea904",
+          "git_sha256": "3e49f5c182c218c9dc283743c57fbc841ab7108d36b2e64fb84f4a046aeea904",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_feasibility_reactive_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_feasibility_reactive_trial.json",
+          "sha256": "86135bc7bde2421c629722fb336f63d9954e68dd2644d80b0f7725b47814abc1",
+          "git_sha256": "86135bc7bde2421c629722fb336f63d9954e68dd2644d80b0f7725b47814abc1",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_pd10_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_pd10_trial.json",
+          "sha256": "4ab93d6e132fb6195ca4d89644fd8c47e8213c49c5760882adfe3ffb83cd5f85",
+          "git_sha256": "4ab93d6e132fb6195ca4d89644fd8c47e8213c49c5760882adfe3ffb83cd5f85",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_pd_diagnostic_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_pd_diagnostic_20261201.json",
+          "sha256": "2779cd136a6541d8aaf2e7584447ed0e23208ee7d0db84f95bfd05cdd9ba7555",
+          "git_sha256": "2779cd136a6541d8aaf2e7584447ed0e23208ee7d0db84f95bfd05cdd9ba7555",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_pose_consistency_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_pose_consistency_trial.json",
+          "sha256": "ffafe6574967f5c49de151b5a83492836ae62944ddbda274876b413d404fdb20",
+          "git_sha256": "ffafe6574967f5c49de151b5a83492836ae62944ddbda274876b413d404fdb20",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_progress_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_progress_trial.json",
+          "sha256": "a0088129fda26f1bdcb94539dec104c9350e68e62f122b4535274ba5c95aafc5",
+          "git_sha256": "a0088129fda26f1bdcb94539dec104c9350e68e62f122b4535274ba5c95aafc5",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_release_drive_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_release_drive_trial.json",
+          "sha256": "4d1298629faa652ac0d31a3344210311dcee0034f203f45d15862a6c185a9ea6",
+          "git_sha256": "4d1298629faa652ac0d31a3344210311dcee0034f203f45d15862a6c185a9ea6",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_release_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_release_trial.json",
+          "sha256": "2051d433ae65eae6318288efdfe85d7bf08c627ae28ed2505d59ee115d33b86f",
+          "git_sha256": "2051d433ae65eae6318288efdfe85d7bf08c627ae28ed2505d59ee115d33b86f",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_reserve_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_reserve_trial.json",
+          "sha256": "c3eb91b69c2e928ccda62d49b9ae03fdd768ece95123fc08ee49d6c65d897069",
+          "git_sha256": "c3eb91b69c2e928ccda62d49b9ae03fdd768ece95123fc08ee49d6c65d897069",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_residual_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_residual_trial.json",
+          "sha256": "5b4d1383277d630f4775d27b35b1a06685c39a87ea2395f5260538f407ba5815",
+          "git_sha256": "5b4d1383277d630f4775d27b35b1a06685c39a87ea2395f5260538f407ba5815",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_rest_objective_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_rest_objective_trial.json",
+          "sha256": "8a7d3fb80f5468c311db1619f30a2a169180c8c470e39a06388b2a188ed9a568",
+          "git_sha256": "8a7d3fb80f5468c311db1619f30a2a169180c8c470e39a06388b2a188ed9a568",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stop_tracking_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_stop_tracking_trial.json",
+          "sha256": "782689e4e92b493be2969eb106320a29968b857990bcb21d0fbbe7fed410f5e4",
+          "git_sha256": "782689e4e92b493be2969eb106320a29968b857990bcb21d0fbbe7fed410f5e4",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_stopfix1000_20261128.json",
+          "git_path": "configs/experiments/sac_five_behavior_stopfix1000_20261128.json",
+          "sha256": "d101eb81d6ee640ceda2a4f48f3364510e27525bf42f465438c6c4bce0f460ca",
+          "git_sha256": "d101eb81d6ee640ceda2a4f48f3364510e27525bf42f465438c6c4bce0f460ca",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_threshold_stop_trial.json",
+          "git_path": "configs/experiments/sac_five_behavior_threshold_stop_trial.json",
+          "sha256": "0c6450db5afb19bc82f8de04fe000f13fe56a38589074d39a0bd7f387d143a1d",
+          "git_sha256": "0c6450db5afb19bc82f8de04fe000f13fe56a38589074d39a0bd7f387d143a1d",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_traffic_stop_log_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_traffic_stop_log_v2.json",
+          "sha256": "4d5b0e4520d763a99f3ff4e39bc4567fa21f30a6f78c927c47c488ba26bb0d19",
+          "git_sha256": "4d5b0e4520d763a99f3ff4e39bc4567fa21f30a6f78c927c47c488ba26bb0d19",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_traffic_stop_reactive_v2.json",
+          "git_path": "configs/experiments/sac_five_behavior_traffic_stop_reactive_v2.json",
+          "sha256": "3b626df6be265f4ac591ffef64a2af069706ae1a0485daa84b9fca0a7783b56b",
+          "git_sha256": "3b626df6be265f4ac591ffef64a2af069706ae1a0485daa84b9fca0a7783b56b",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "configs/experiments/sac_hybrid_pilot_v1.json",
+          "git_path": "configs/experiments/sac_hybrid_pilot_v1.json",
+          "sha256": "32ea9a3bf9589a8ed84222a0534c2efcdcc27c903eb385ccfb3e8ffaf131a089",
+          "git_sha256": "32ea9a3bf9589a8ed84222a0534c2efcdcc27c903eb385ccfb3e8ffaf131a089",
+          "reason": "과거 비교/학습 조건. 현재 CLI·설정 의존·기능 검증의 소비자 없음. 원본 바이트는 Git와 정리 전 소스 보관본으로 재현."
+        },
+        {
+          "path": "scripts/diagnostics/diagnose_sac_pd_replanning.py",
+          "git_path": "scripts/diagnostics/diagnose_sac_pd_replanning.py",
+          "sha256": "ec14e99519882606e2e337ec7969b99455cb671270989ddab5a7debc25a25f37",
+          "git_sha256": "ec14e99519882606e2e337ec7969b99455cb671270989ddab5a7debc25a25f37",
+          "reason": "종료한 과거 비교 실행기/추론 어댑터. 현재 소비자 없음 또는 호출하는 옛 진단 실행기가 이미 퇴역됨."
+        },
+        {
+          "path": "scripts/diagnostics/run_sac_initial_capture.py",
+          "git_path": "scripts/diagnostics/run_sac_initial_capture.py",
+          "sha256": "aa161f81f0f42b285a002453f5cb469344496f21af3f0cde44947aff9582b532",
+          "git_sha256": "aa161f81f0f42b285a002453f5cb469344496f21af3f0cde44947aff9582b532",
+          "reason": "종료한 과거 비교 실행기/추론 어댑터. 현재 소비자 없음 또는 호출하는 옛 진단 실행기가 이미 퇴역됨."
+        },
+        {
+          "path": "scripts/diagnostics/sac_branch_reconstruction.py",
+          "git_path": "scripts/diagnostics/sac_branch_reconstruction.py",
+          "sha256": "8ba5aa7421d478be3dfda165e453ab068087b51b16f0f2d0d270b10296d7856a",
+          "git_sha256": "8ba5aa7421d478be3dfda165e453ab068087b51b16f0f2d0d270b10296d7856a",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/diagnostics.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/diagnostics.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_critic_initialization.py",
+          "git_path": "scripts/diagnostics/sac_critic_initialization.py",
+          "sha256": "4605fd64101b912a9f2b080f109b2c9aef4c7f57ff7ccbe1208210f8792e16a4",
+          "git_sha256": "4605fd64101b912a9f2b080f109b2c9aef4c7f57ff7ccbe1208210f8792e16a4",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/critic_initialization.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/critic_initialization.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_diagnostic_continuation.py",
+          "git_path": "scripts/diagnostics/sac_diagnostic_continuation.py",
+          "sha256": "c9fc7f873b1a006b60a2785f5da38089758c3326da8aeddf7f4bfe947d5ec765",
+          "git_sha256": "c9fc7f873b1a006b60a2785f5da38089758c3326da8aeddf7f4bfe947d5ec765",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/diagnostic_continuation.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/diagnostic_continuation.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_diagnostic_sampling.py",
+          "git_path": "scripts/diagnostics/sac_diagnostic_sampling.py",
+          "sha256": "5750849a9eba3716b6b38e9af7fc2ca87faa373bf84f6fbbf8922043fa57dcb7",
+          "git_sha256": "5750849a9eba3716b6b38e9af7fc2ca87faa373bf84f6fbbf8922043fa57dcb7",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/diagnostic_sampling.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/diagnostic_sampling.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_failure_replay.py",
+          "git_path": "scripts/diagnostics/sac_failure_replay.py",
+          "sha256": "93d0f00e99505021f807c23869f2d043f5b2b1865c4569db288a771d421d584a",
+          "git_sha256": "93d0f00e99505021f807c23869f2d043f5b2b1865c4569db288a771d421d584a",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/failure_replay.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/failure_replay.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_fixed_policy_continuation.py",
+          "git_path": "scripts/diagnostics/sac_fixed_policy_continuation.py",
+          "sha256": "51bdc29cb16bf85294981431780456699e167d8e637b230192de06065609042a",
+          "git_sha256": "51bdc29cb16bf85294981431780456699e167d8e637b230192de06065609042a",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/fixed_policy_continuation.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/fixed_policy_continuation.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_fixed_policy_critic.py",
+          "git_path": "scripts/diagnostics/sac_fixed_policy_critic.py",
+          "sha256": "c8b36cc260edcc1273b625a24839bb1d67eb989655d187583f437a69498d2cf2",
+          "git_sha256": "c8b36cc260edcc1273b625a24839bb1d67eb989655d187583f437a69498d2cf2",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/fixed_policy_critic.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/fixed_policy_critic.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_goal_retention_sampling.py",
+          "git_path": "scripts/diagnostics/sac_goal_retention_sampling.py",
+          "sha256": "8a57092b5deb49e1b1128cb92bc03227053072ae4901a8727b32a63db36169a4",
+          "git_sha256": "8a57092b5deb49e1b1128cb92bc03227053072ae4901a8727b32a63db36169a4",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/goal_retention_sampling.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/goal_retention_sampling.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_initial_state_capture.py",
+          "git_path": "scripts/diagnostics/sac_initial_state_capture.py",
+          "sha256": "a61ca461216df8cb8e962829b01cad5494e6bef96249be4b174d78052937907f",
+          "git_sha256": "a61ca461216df8cb8e962829b01cad5494e6bef96249be4b174d78052937907f",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/initial_state_capture.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/initial_state_capture.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_keep_progress_trial.py",
+          "git_path": "scripts/diagnostics/sac_keep_progress_trial.py",
+          "sha256": "eccac6484243c136f199e1bb53ca5fa62e0b8bcf0dcc3654f073eafe8e64b979",
+          "git_sha256": "eccac6484243c136f199e1bb53ca5fa62e0b8bcf0dcc3654f073eafe8e64b979",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/keep_progress_trial.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/keep_progress_trial.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_soft_return_bounds.py",
+          "git_path": "scripts/diagnostics/sac_soft_return_bounds.py",
+          "sha256": "a913ae84e765cbd9fbfafbc3122bac6f16d629d2a579ef747bca3ddf46c37356",
+          "git_sha256": "a913ae84e765cbd9fbfafbc3122bac6f16d629d2a579ef747bca3ddf46c37356",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/soft_return_bounds.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/soft_return_bounds.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_successor_reconstruction.py",
+          "git_path": "scripts/diagnostics/sac_successor_reconstruction.py",
+          "sha256": "c3c6011c8ecf9fd169917fcffc675205fda2569555d3b5240f76921c4a16a584",
+          "git_sha256": "c3c6011c8ecf9fd169917fcffc675205fda2569555d3b5240f76921c4a16a584",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/successor_reconstruction.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/successor_reconstruction.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_target_components.py",
+          "git_path": "scripts/diagnostics/sac_target_components.py",
+          "sha256": "00d9f2b15a49d820633f67ce92877e1812fff7ea963d45f3d9968af216a1cbcc",
+          "git_sha256": "00d9f2b15a49d820633f67ce92877e1812fff7ea963d45f3d9968af216a1cbcc",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/target_components.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/target_components.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_terminal_retention_continuation.py",
+          "git_path": "scripts/diagnostics/sac_terminal_retention_continuation.py",
+          "sha256": "13f2ce2a77b17c5e65eeb256579362f978b87620514c7c45e8b087dc40393f33",
+          "git_sha256": "13f2ce2a77b17c5e65eeb256579362f978b87620514c7c45e8b087dc40393f33",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/diagnostic_continuation.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/diagnostic_continuation.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_terminal_retention_exposure.py",
+          "git_path": "scripts/diagnostics/sac_terminal_retention_exposure.py",
+          "sha256": "5d9d912c263fb425ce0ff9b177536f9aabb4112d5074feb8507dfb856f1b3e91",
+          "git_sha256": "5d9d912c263fb425ce0ff9b177536f9aabb4112d5074feb8507dfb856f1b3e91",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/terminal_retention_exposure.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/terminal_retention_exposure.py"
+        },
+        {
+          "path": "scripts/diagnostics/sac_terminal_retention_sampling.py",
+          "git_path": "scripts/diagnostics/sac_terminal_retention_sampling.py",
+          "sha256": "3fb5ea23172edf935cea49d109a4a9ec8ffa65618e3e5d4227af470db7b12055",
+          "git_sha256": "3fb5ea23172edf935cea49d109a4a9ec8ffa65618e3e5d4227af470db7b12055",
+          "reason": "공용 계산을 src/autonav/evaluation/sac/terminal_retention_sampling.py로 통합/이관. 현재 호출부와 기능 검증도 정식 구현으로 연결.",
+          "replacement": "src/autonav/evaluation/sac/terminal_retention_sampling.py"
+        },
+        {
+          "path": "scripts/run_merge_v2_full_evidence.sh",
+          "git_path": "scripts/run_merge_v2_full_evidence.sh",
+          "sha256": "3405c543e97a4a00bd7b98f444538c850a16d51e34d8f19978dadec3f72806cf",
+          "git_sha256": "3405c543e97a4a00bd7b98f444538c850a16d51e34d8f19978dadec3f72806cf",
+          "reason": "역할별 셸 실행 경로로 이동: scripts/dataset/run_merge_v2_full_evidence.sh",
+          "replacement": "scripts/dataset/run_merge_v2_full_evidence.sh"
+        },
+        {
+          "path": "scripts/run_womd_proto_locator_fullscan.sh",
+          "git_path": "scripts/run_womd_proto_locator_fullscan.sh",
+          "sha256": "5ad37a440ace7f39f7b8261efab28072610ba06df6a30a0b5af584bbe5b51f6f",
+          "git_sha256": "5ad37a440ace7f39f7b8261efab28072610ba06df6a30a0b5af584bbe5b51f6f",
+          "reason": "역할별 셸 실행 경로로 이동: scripts/dataset/run_womd_proto_locator_fullscan.sh",
+          "replacement": "scripts/dataset/run_womd_proto_locator_fullscan.sh"
+        },
+        {
+          "path": "scripts/run_womd_proto_shard_download.sh",
+          "git_path": "scripts/run_womd_proto_shard_download.sh",
+          "sha256": "a7298b71ed41b45640bea534b4c1b3cdbfa6423594eb777b3aa0b369f2b268b7",
+          "git_sha256": "a7298b71ed41b45640bea534b4c1b3cdbfa6423594eb777b3aa0b369f2b268b7",
+          "reason": "역할별 셸 실행 경로로 이동: scripts/dataset/run_womd_proto_shard_download.sh",
+          "replacement": "scripts/dataset/run_womd_proto_shard_download.sh"
+        },
+        {
+          "path": "src/autonav/environment/womd_control/geometry.py",
+          "git_path": "src/autonav/environment/womd_control/geometry.py",
+          "sha256": "75d98eb28e331eacc69dd2fa0c9c3094cef66475a1edb389d8512ce753c89a27",
+          "git_sha256": "75d98eb28e331eacc69dd2fa0c9c3094cef66475a1edb389d8512ce753c89a27",
+          "reason": "실제 구현으로 직접 연결하는 중앙 src 별칭표로 대체. 직렬화 클래스 정체성 유지."
+        },
+        {
+          "path": "src/autonav/environment/womd_control/interpolation.py",
+          "git_path": "src/autonav/environment/womd_control/interpolation.py",
+          "sha256": "0ce4ae6ebb9a46fc974512cd0b7d71aef39c393eeef3ed7f2625e65dbb3bd015",
+          "git_sha256": "0ce4ae6ebb9a46fc974512cd0b7d71aef39c393eeef3ed7f2625e65dbb3bd015",
+          "reason": "실제 구현으로 직접 연결하는 중앙 src 별칭표로 대체. 직렬화 클래스 정체성 유지."
+        },
+        {
+          "path": "src/autonav/planning/references/registry.py",
+          "git_path": "src/autonav/planning/references/registry.py",
+          "sha256": "f732a3c6340f370bfee90fc06979a94e9e716eb9ea8ce2a2eeaf83b156acd933",
+          "git_sha256": "f732a3c6340f370bfee90fc06979a94e9e716eb9ea8ce2a2eeaf83b156acd933",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_command_reference.py",
+          "git_path": "src/autonav/planning/references/sac_command_reference.py",
+          "sha256": "8f579f230eafdcb7f58bd8dc102465264106aaa59f12ebe47cbc010623348c7d",
+          "git_sha256": "8f579f230eafdcb7f58bd8dc102465264106aaa59f12ebe47cbc010623348c7d",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_command_reference_v2.py",
+          "git_path": "src/autonav/planning/references/sac_command_reference_v2.py",
+          "sha256": "536447b774c63338a3bf0bfad4aba90194dc7806dd60a6e303e74b634cbec551",
+          "git_sha256": "536447b774c63338a3bf0bfad4aba90194dc7806dd60a6e303e74b634cbec551",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_command_reference_v3.py",
+          "git_path": "src/autonav/planning/references/sac_command_reference_v3.py",
+          "sha256": "af3576b8015433ff6506e2d172900e0c1f0106818723fe60479161492815ea73",
+          "git_sha256": "af3576b8015433ff6506e2d172900e0c1f0106818723fe60479161492815ea73",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_keep_forecast_reference.py",
+          "git_path": "src/autonav/planning/references/sac_keep_forecast_reference.py",
+          "sha256": "e6ec7e204676f303039997f296e1d6b15791212e9dbb07e662dbb8e5090d395f",
+          "git_sha256": "e6ec7e204676f303039997f296e1d6b15791212e9dbb07e662dbb8e5090d395f",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference.py",
+          "sha256": "4f839e36186f0f8c706e0a89a0ce5f93a26899ad9ff273452cbbe9907c1e988a",
+          "git_sha256": "4f839e36186f0f8c706e0a89a0ce5f93a26899ad9ff273452cbbe9907c1e988a",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v10.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v10.py",
+          "sha256": "5214bfc8ce06194dd450e48a25bc7bac37a9fb565ee975dde2d2a6ccc62388ff",
+          "git_sha256": "5214bfc8ce06194dd450e48a25bc7bac37a9fb565ee975dde2d2a6ccc62388ff",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v11.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v11.py",
+          "sha256": "38c2cca1510c21e5dc4398bc4bec409b483d8662421f88ab345d0e0e71f781c2",
+          "git_sha256": "38c2cca1510c21e5dc4398bc4bec409b483d8662421f88ab345d0e0e71f781c2",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v12.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v12.py",
+          "sha256": "92e8f70a48a59a566528483fb864c06fd3dae19c2de07ffaa647b25ed6c141a4",
+          "git_sha256": "92e8f70a48a59a566528483fb864c06fd3dae19c2de07ffaa647b25ed6c141a4",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v13.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v13.py",
+          "sha256": "f4542b01f64f561275af993b8ca96609da18020c68b3914ffd83c72545cb70ea",
+          "git_sha256": "f4542b01f64f561275af993b8ca96609da18020c68b3914ffd83c72545cb70ea",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v14.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v14.py",
+          "sha256": "5d484945f5aa4032f00fb4313035a595eedc4e7461830118f000a6ae7cb2e27e",
+          "git_sha256": "5d484945f5aa4032f00fb4313035a595eedc4e7461830118f000a6ae7cb2e27e",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v15.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v15.py",
+          "sha256": "85ad48bb84de220d8da4851a44c8bc6b80931675479778ab61e5923b26827f94",
+          "git_sha256": "85ad48bb84de220d8da4851a44c8bc6b80931675479778ab61e5923b26827f94",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v16.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v16.py",
+          "sha256": "c5a79e795ba58b0be4cb8bf314f3f4d44ebe1fad8491ce4d47911d2f1a6fde85",
+          "git_sha256": "c5a79e795ba58b0be4cb8bf314f3f4d44ebe1fad8491ce4d47911d2f1a6fde85",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v17.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v17.py",
+          "sha256": "267a2d3b2254051cb912e925cab34b58744a306e265b04f28195687e43880b3a",
+          "git_sha256": "267a2d3b2254051cb912e925cab34b58744a306e265b04f28195687e43880b3a",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v18.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v18.py",
+          "sha256": "54d55909a46f7dc17043ccbe9ecbffddcab6f0cc387acdc51d2997728644f5bb",
+          "git_sha256": "54d55909a46f7dc17043ccbe9ecbffddcab6f0cc387acdc51d2997728644f5bb",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v19.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v19.py",
+          "sha256": "6a091d8def79ee4ea4ffb6f056141aed8c65abab1a42be256cc2e97a19fa77b8",
+          "git_sha256": "6a091d8def79ee4ea4ffb6f056141aed8c65abab1a42be256cc2e97a19fa77b8",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v20.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v20.py",
+          "sha256": "351aed2c8be91fef4ac60e7054a8a2e9c8107fd1ddf7ba16ea4cdd6b2bc39cf8",
+          "git_sha256": "351aed2c8be91fef4ac60e7054a8a2e9c8107fd1ddf7ba16ea4cdd6b2bc39cf8",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v21.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v21.py",
+          "sha256": "2cd59102fbd6d88485df3a67b8b982ed57e8904b266ef12d2c9a4b8269a4fe61",
+          "git_sha256": "2cd59102fbd6d88485df3a67b8b982ed57e8904b266ef12d2c9a4b8269a4fe61",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v22.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v22.py",
+          "sha256": "9931607a8ff385701fb6ba7ce6059e5f45ca8a45545ce4cba5d159768ccb87ce",
+          "git_sha256": "9931607a8ff385701fb6ba7ce6059e5f45ca8a45545ce4cba5d159768ccb87ce",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v23.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v23.py",
+          "sha256": "577ac70f21f856a0907bffd9023a700bfc0c18db1700ea047c3a04cb905b7d1c",
+          "git_sha256": "577ac70f21f856a0907bffd9023a700bfc0c18db1700ea047c3a04cb905b7d1c",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v24.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v24.py",
+          "sha256": "817a29500f31230bf1a935f0ec2f411111e2850f51d94ee0f0fd093e73c6402f",
+          "git_sha256": "817a29500f31230bf1a935f0ec2f411111e2850f51d94ee0f0fd093e73c6402f",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v25.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v25.py",
+          "sha256": "c522a4884f28cf973d26e42518c1c4583a101d3527d4e38bbf9240b4075d27df",
+          "git_sha256": "c522a4884f28cf973d26e42518c1c4583a101d3527d4e38bbf9240b4075d27df",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v26.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v26.py",
+          "sha256": "1aa3c68290a463a31755f22258bb0f1529285529532e6baae859a4af463aea93",
+          "git_sha256": "1aa3c68290a463a31755f22258bb0f1529285529532e6baae859a4af463aea93",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v27.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v27.py",
+          "sha256": "94e91ab54dec04d2abe4030f21b6e6ae9860a3c101db6aead6f10c32bdde90c7",
+          "git_sha256": "94e91ab54dec04d2abe4030f21b6e6ae9860a3c101db6aead6f10c32bdde90c7",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v28.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v28.py",
+          "sha256": "d63d4ccf280a3c28f9b168f25729c9b1f48ae890838feb8970b3df656e4580d5",
+          "git_sha256": "d63d4ccf280a3c28f9b168f25729c9b1f48ae890838feb8970b3df656e4580d5",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v29.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v29.py",
+          "sha256": "17e7eb500d1305dbb19dffa274d6b1fb35cf6ec33f82f6c7c16b358656415b06",
+          "git_sha256": "17e7eb500d1305dbb19dffa274d6b1fb35cf6ec33f82f6c7c16b358656415b06",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v30.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v30.py",
+          "sha256": "1d1a7dfe410cfb04de5b109c07cd885880eadec16a3f22ef9b6119582835cc9c",
+          "git_sha256": "1d1a7dfe410cfb04de5b109c07cd885880eadec16a3f22ef9b6119582835cc9c",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v31.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v31.py",
+          "sha256": "4f6e16a86b90aecf3fa3324ef8f31f48d8e61df48b3570e71f8b0c3a2494bbde",
+          "git_sha256": "4f6e16a86b90aecf3fa3324ef8f31f48d8e61df48b3570e71f8b0c3a2494bbde",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v32.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v32.py",
+          "sha256": "6f482f3aa06aed955780ce312b2096e5be184694680d554504062e0edb2cd19c",
+          "git_sha256": "6f482f3aa06aed955780ce312b2096e5be184694680d554504062e0edb2cd19c",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v33.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v33.py",
+          "sha256": "8d6a27397675e7f9dcefd444d46a75ad01c89af03314d5370a62cf650647dc96",
+          "git_sha256": "8d6a27397675e7f9dcefd444d46a75ad01c89af03314d5370a62cf650647dc96",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v34.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v34.py",
+          "sha256": "26bcf100d6cda5442d51beed210cc7c1f347a2ae76550f31a7370599d7002d87",
+          "git_sha256": "26bcf100d6cda5442d51beed210cc7c1f347a2ae76550f31a7370599d7002d87",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v35.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v35.py",
+          "sha256": "70ba7f7fb16552bc92fbe1267951990e49ddd0410a3fbdd386247a63e5dffc12",
+          "git_sha256": "70ba7f7fb16552bc92fbe1267951990e49ddd0410a3fbdd386247a63e5dffc12",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v36.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v36.py",
+          "sha256": "f64b73a1dbb8a502cd4cad1750aa1304d82c5e50c19c275dc6e2ab20649f8fee",
+          "git_sha256": "f64b73a1dbb8a502cd4cad1750aa1304d82c5e50c19c275dc6e2ab20649f8fee",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v37.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v37.py",
+          "sha256": "74354623b26c04fcc79472519fcf9c05957e1fbbfbd2d7ec33d7c25d61993fa8",
+          "git_sha256": "74354623b26c04fcc79472519fcf9c05957e1fbbfbd2d7ec33d7c25d61993fa8",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v5.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v5.py",
+          "sha256": "456b14ff6b6d4d5a195a6603d4f8c8413c29d8788034d68556be7f60b1681266",
+          "git_sha256": "456b14ff6b6d4d5a195a6603d4f8c8413c29d8788034d68556be7f60b1681266",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v6.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v6.py",
+          "sha256": "c908f2ee962c0de1a92f80fe4ca89b1d42b9d3024f876f78d193ee011f58d108",
+          "git_sha256": "c908f2ee962c0de1a92f80fe4ca89b1d42b9d3024f876f78d193ee011f58d108",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v7.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v7.py",
+          "sha256": "110191d191b363a855b9040c539797eb62c2a28c1fe0d608913a1757b80b3804",
+          "git_sha256": "110191d191b363a855b9040c539797eb62c2a28c1fe0d608913a1757b80b3804",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v8.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v8.py",
+          "sha256": "f27f1e799b7ec83f5a2b491e5efd2c26ee85d8a7f9138ae0ba5ee67c49a47030",
+          "git_sha256": "f27f1e799b7ec83f5a2b491e5efd2c26ee85d8a7f9138ae0ba5ee67c49a47030",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_pd_reference_v9.py",
+          "git_path": "src/autonav/planning/references/sac_pd_reference_v9.py",
+          "sha256": "3d130e67fe85ff83f2b6f53229b6b924bbe19dfa0b92fb25a1405773a335da55",
+          "git_sha256": "3d130e67fe85ff83f2b6f53229b6b924bbe19dfa0b92fb25a1405773a335da55",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/references/sac_predictive_avoid_reference.py",
+          "git_path": "src/autonav/planning/references/sac_predictive_avoid_reference.py",
+          "sha256": "8a602a858882e1674ac06745c8637394a9b0f2915ac489f6e98fea9f6f81c213",
+          "git_sha256": "8a602a858882e1674ac06745c8637394a9b0f2915ac489f6e98fea9f6f81c213",
+          "reason": "정식 CommandReference와 기능별 계산으로 대체된 과거 생성기 계보/선택표. 정리 전 동일 입력 fixture 및 Git/로컬 복원본 보존."
+        },
+        {
+          "path": "src/autonav/planning/sac/legacy_inference.py",
+          "git_path": "src/autonav/planning/sac/legacy_inference.py",
+          "sha256": "5f00a691e78360da4568da45455e90ccb30c210c0e717f7e59ab5c58408ee17f",
+          "git_sha256": "5f00a691e78360da4568da45455e90ccb30c210c0e717f7e59ab5c58408ee17f",
+          "reason": "종료한 과거 비교 실행기/추론 어댑터. 현재 소비자 없음 또는 호출하는 옛 진단 실행기가 이미 퇴역됨."
+        },
+        {
+          "path": "src/autonav/training/sac/five_behavior_data.py",
+          "git_path": "src/autonav/training/sac/five_behavior_data.py",
+          "sha256": "1d362ce7fd5af5e400ef60437bb27265110f50dc765e9c9d74ed21a88a591952",
+          "git_sha256": "1d362ce7fd5af5e400ef60437bb27265110f50dc765e9c9d74ed21a88a591952",
+          "reason": "공용 MODES 소비자는 정식 scenarios.five_behavior_manifest로 연결. 과거 학습 데이터 facade는 원본 소스로 복원."
+        },
+        {
+          "path": "src/autonav/training/sac/networks.py",
+          "git_path": "src/autonav/training/sac/networks.py",
+          "sha256": "c62119c918aeb4595179afdb60cc0d8ed3dd70418211ac1555938fcce93c01c1",
+          "git_sha256": "c62119c918aeb4595179afdb60cc0d8ed3dd70418211ac1555938fcce93c01c1",
+          "reason": "실제 구현으로 직접 연결하는 중앙 src 별칭표로 대체. 직렬화 클래스 정체성 유지."
+        },
+        {
+          "path": "src/autonav/training/sac/policy.py",
+          "git_path": "src/autonav/training/sac/policy.py",
+          "sha256": "f1690bbfaf7cddfb001b15a668a44a6a9e086ff46a68e5079b11dd3894fa382a",
+          "git_sha256": "f1690bbfaf7cddfb001b15a668a44a6a9e086ff46a68e5079b11dd3894fa382a",
+          "reason": "실제 구현으로 직접 연결하는 중앙 src 별칭표로 대체. 직렬화 클래스 정체성 유지."
+        },
+        {
+          "path": "src/autonav/training/sac/supplemental_evaluation.py",
+          "git_path": "src/autonav/training/sac/supplemental_evaluation.py",
+          "sha256": "9fd7c0951eb80e680e5314e518293ff1bc003dbe1b6d05280186b03603e41a11",
+          "git_sha256": "9fd7c0951eb80e680e5314e518293ff1bc003dbe1b6d05280186b03603e41a11",
+          "reason": "실제 구현으로 직접 연결하는 중앙 src 별칭표로 대체. 직렬화 클래스 정체성 유지."
+        },
+        {
+          "path": "tests/five_behavior/test_command_reference_v3.py",
+          "git_path": "tests/five_behavior/test_command_reference_v3.py",
+          "sha256": "1b0f25fe66fc6da892c7ebb89611de15be2f60aad0587af4f3df0d4e88314e5b",
+          "git_sha256": "1b0f25fe66fc6da892c7ebb89611de15be2f60aad0587af4f3df0d4e88314e5b",
+          "reason": "활성 안전/잔차 검사는 test_reference_profiles로 이관, 퇴역한 초기 longitudinal_profile 전용 검사는 원본 Git으로 보존."
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_terminal_branch_replay.py",
+          "git_path": "scripts/diagnostics/audit_sac_terminal_branch_replay.py",
+          "sha256": "8a3017c766eb2e40a68895929431d2346fa8fe3072e4f35892b800f4345c7251",
+          "git_sha256": "8a3017c766eb2e40a68895929431d2346fa8fe3072e4f35892b800f4345c7251",
+          "reason": "중복273행 audit는 공용 branch_audit로 통합. 기존 CLI의 --terminal-retention으로 명시적 검사 모드를 선택.",
+          "replacement": "scripts/diagnostics/audit_sac_branch_replay.py"
+        },
+        {
+          "path": "experiments/update_inventory.py",
+          "git_path": "experiments/update_inventory.py",
+          "sha256": "b99ba5fa48224fe74ad2e81be3338da857b4ff93b74cfa7259a7ed3995b71834",
+          "git_sha256": "b99ba5fa48224fe74ad2e81be3338da857b4ff93b74cfa7259a7ed3995b71834",
+          "reason": "목록 갱신 실행기를 scripts/maintenance로 이동. experiments에는 기록/인덱스만 둔다.",
+          "replacement": "scripts/maintenance/update_inventory.py"
+        }
+      ],
+      "scope": "SOURCE_AND_CONFIG_RESTORATION_NOT_ORIGINAL_CHECKPOINT_RUNTIME_OR_PERFORMANCE",
+      "record": "docs/records/framework-final-20261205.md"
+    },
+    {
+      "id": "structural-cleanup-20261205",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "종료한 ITS 데이터 구축·진단과 테스트 전용 실험 사본 정리",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+      "snapshot": {
+        "path": "outputs/structural_cleanup_20261205/source-before.tar.gz",
+        "sha256": "3d8bc29d74f3ddb19b37bf5ed279db067c0a2ace9d98ed6e03d20a471dddb6ad",
+        "storage": "local",
+        "description": "정리 직전 미커밋 소스. 원본 모델 학습 당시 소스와 구분."
+      },
+      "files": [
+        {
+          "path": "configs/dataset.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/dataset.yaml",
+          "git_sha256": "171f8cd5b99a31f739756eca257f6d22e1d11a8d54a230fd121d73e77816f423",
+          "sha256": "171f8cd5b99a31f739756eca257f6d22e1d11a8d54a230fd121d73e77816f423"
+        },
+        {
+          "path": "configs/dataset_test.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/dataset_test.yaml",
+          "git_sha256": "d27edf5133a533093232135e900f3a104112972f7feec5d409f142e4f3892be4",
+          "sha256": "d27edf5133a533093232135e900f3a104112972f7feec5d409f142e4f3892be4"
+        },
+        {
+          "path": "configs/dataset_validation.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/dataset_validation.yaml",
+          "git_sha256": "afc403768b82e835a255ba6871574f10f214e28bf69ddd0df43b1bc492ba6072",
+          "sha256": "afc403768b82e835a255ba6871574f10f214e28bf69ddd0df43b1bc492ba6072"
+        },
+        {
+          "path": "configs/merge.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/merge.yaml",
+          "git_sha256": "a6f15a34e95bafe5da3090e7655db25bb1af86a4579180f47c1906449bbc3e7d",
+          "sha256": "a6f15a34e95bafe5da3090e7655db25bb1af86a4579180f47c1906449bbc3e7d"
+        },
+        {
+          "path": "configs/merge_v2.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/merge_v2.yaml",
+          "git_sha256": "99cdc2a1bd4031672db4df205efd61e8fdc114f4bd000e5dda3226305aa14e34",
+          "sha256": "99cdc2a1bd4031672db4df205efd61e8fdc114f4bd000e5dda3226305aa14e34"
+        },
+        {
+          "path": "configs/merge_v2_decision_filter.yaml",
+          "reason": "옛 ITS 데이터 구축·선정 설정. merge_v2.yaml은 설명문만, filter는 과거 freeze 해시 근거",
+          "git_path": "configs/merge_v2_decision_filter.yaml",
+          "git_sha256": "538c40d6594493ffb3ab40164145f71ab0ba4977edde4c7b64e7d65b97d24375",
+          "sha256": "538c40d6594493ffb3ab40164145f71ab0ba4977edde4c7b64e7d65b97d24375"
+        },
+        {
+          "path": "scripts/dataset/apply_merge_v2_frozen_criteria_to_validation.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/apply_merge_v2_frozen_criteria_to_validation.py",
+          "git_sha256": "bf8f4f538eddb73600ba6825b252f7bb26bdb6ec8b51e098f7dc99aa270ea3fd",
+          "sha256": "bf8f4f538eddb73600ba6825b252f7bb26bdb6ec8b51e098f7dc99aa270ea3fd"
+        },
+        {
+          "path": "scripts/dataset/assign_merge_v2_decision_tiers.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/assign_merge_v2_decision_tiers.py",
+          "git_sha256": "c4084d44aeb860b266c6519a0466de64fcdb45b8aa58c3c4035c906eba39d6ab",
+          "sha256": "c4084d44aeb860b266c6519a0466de64fcdb45b8aa58c3c4035c906eba39d6ab"
+        },
+        {
+          "path": "scripts/dataset/augment_merge_v2_source_front_evidence.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/augment_merge_v2_source_front_evidence.py",
+          "git_sha256": "2fbb282fc9c0ee151814ec1b06f98804e1afc282167a2fbd65a263fc1020ade0",
+          "sha256": "2fbb282fc9c0ee151814ec1b06f98804e1afc282167a2fbd65a263fc1020ade0"
+        },
+        {
+          "path": "scripts/dataset/build_merge_decision_canonical_manifest_v2.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/build_merge_decision_canonical_manifest_v2.py",
+          "git_sha256": "f64eb2d26b9d8c2d84439da4edcf0b44b08dae3549ba5590b3eecf9bbff71dda",
+          "sha256": "f64eb2d26b9d8c2d84439da4edcf0b44b08dae3549ba5590b3eecf9bbff71dda"
+        },
+        {
+          "path": "scripts/dataset/build_merge_manifest.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/build_merge_manifest.py",
+          "git_sha256": "2b09049a382b88479f8e6b780694131ff623e004c254b0580c55434b53242bf6",
+          "sha256": "2b09049a382b88479f8e6b780694131ff623e004c254b0580c55434b53242bf6"
+        },
+        {
+          "path": "scripts/dataset/build_test_dataset.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/build_test_dataset.py",
+          "git_sha256": "43ecfae570e681dad50332193d560973b5007d59ed6479a141a8f0659a41ffdd",
+          "sha256": "43ecfae570e681dad50332193d560973b5007d59ed6479a141a8f0659a41ffdd"
+        },
+        {
+          "path": "scripts/dataset/build_v2_target_scenario_ids.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/build_v2_target_scenario_ids.py",
+          "git_sha256": "c8b1990edbca0225a1cf64f3ab0a26e25f282367fcfa86de02ff49de8ce7d7c6",
+          "sha256": "c8b1990edbca0225a1cf64f3ab0a26e25f282367fcfa86de02ff49de8ce7d7c6"
+        },
+        {
+          "path": "scripts/dataset/classify_merge_v2_context_eligibility.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/classify_merge_v2_context_eligibility.py",
+          "git_sha256": "321a5efbc41b14f1aec04820a4ed6e4501bd40fd26a3b359e75fbf59bd20af01",
+          "sha256": "321a5efbc41b14f1aec04820a4ed6e4501bd40fd26a3b359e75fbf59bd20af01"
+        },
+        {
+          "path": "scripts/dataset/extract_merge_scenes.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/extract_merge_scenes.py",
+          "git_sha256": "9a4e01b839241044947c04533c83934aca9f3f81a0d3ca6e6a89532d5d9171a6",
+          "sha256": "9a4e01b839241044947c04533c83934aca9f3f81a0d3ca6e6a89532d5d9171a6"
+        },
+        {
+          "path": "scripts/dataset/extract_merge_v2_evidence.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/extract_merge_v2_evidence.py",
+          "git_sha256": "78e91d86a44314f9a4bfb48576ef3ddb070cd08bf409f4e438d5278b508fba9b",
+          "sha256": "78e91d86a44314f9a4bfb48576ef3ddb070cd08bf409f4e438d5278b508fba9b"
+        },
+        {
+          "path": "scripts/dataset/freeze_test_dataset.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/freeze_test_dataset.py",
+          "git_sha256": "1f53a964a0f2e34ba83c662ef2ca5e3b7d8516f94489ef2d0039e68c411d7414",
+          "sha256": "1f53a964a0f2e34ba83c662ef2ca5e3b7d8516f94489ef2d0039e68c411d7414"
+        },
+        {
+          "path": "scripts/dataset/recompute_merge_v2_kfm_discriminability.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/recompute_merge_v2_kfm_discriminability.py",
+          "git_sha256": "67234ee1f106af9c0b825b05eb28029d365db2b4fed6119c52e8835ecab16cf3",
+          "sha256": "67234ee1f106af9c0b825b05eb28029d365db2b4fed6119c52e8835ecab16cf3"
+        },
+        {
+          "path": "scripts/dataset/run_merge_v2_full_evidence.sh",
+          "reason": "옛 MERGE v2 target/required-shard 경로를 고정한 배치 셸",
+          "git_path": "scripts/run_merge_v2_full_evidence.sh",
+          "git_sha256": "3405c543e97a4a00bd7b98f444538c850a16d51e34d8f19978dadec3f72806cf",
+          "sha256": "3ba9fd7b4e63b736c465bcca602e8d8a8628c42bc7e3dbb92690a04af989078e"
+        },
+        {
+          "path": "scripts/dataset/run_womd_proto_locator_fullscan.sh",
+          "reason": "옛 MERGE v2 target/required-shard 경로를 고정한 배치 셸",
+          "git_path": "scripts/run_womd_proto_locator_fullscan.sh",
+          "git_sha256": "5ad37a440ace7f39f7b8261efab28072610ba06df6a30a0b5af584bbe5b51f6f",
+          "sha256": "3c0404997e8fb3cb22a115d809a097a8e8f4c5eaa92bc8047fb5cbd836a8c9c4"
+        },
+        {
+          "path": "scripts/dataset/run_womd_proto_shard_download.sh",
+          "reason": "옛 MERGE v2 target/required-shard 경로를 고정한 배치 셸",
+          "git_path": "scripts/run_womd_proto_shard_download.sh",
+          "git_sha256": "a7298b71ed41b45640bea534b4c1b3cdbfa6423594eb777b3aa0b369f2b268b7",
+          "sha256": "65852e8b0ff1d66bb4e57e180de7c93c9c99016d3b3e8914385b3058e4ce093c"
+        },
+        {
+          "path": "scripts/dataset/summarize_required_proto_shards.py",
+          "reason": "옛 ITS TFExample/MERGE v1·v2/tier 데이터 구축. 현재 native 5행동 데이터 준비와 별도",
+          "git_path": "scripts/dataset/summarize_required_proto_shards.py",
+          "git_sha256": "c312e53800c43af52819d48d0d272c832a3f0ce3b6179c70b1941e8fb9f230ef",
+          "sha256": "c312e53800c43af52819d48d0d272c832a3f0ce3b6179c70b1941e8fb9f230ef"
+        },
+        {
+          "path": "scripts/diagnostics/analyze_wandb_training_history.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/analyze_wandb_training_history.py",
+          "git_sha256": "e1ecd8dc6e7d5626e5d1b92b5b27c307e44bbc1d62e580773b9bbc14404500fd",
+          "sha256": "e1ecd8dc6e7d5626e5d1b92b5b27c307e44bbc1d62e580773b9bbc14404500fd"
+        },
+        {
+          "path": "scripts/diagnostics/audit_merge_v2_decision_relevance.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/audit_merge_v2_decision_relevance.py",
+          "git_sha256": "3b4d362a7eeee2fdc861847ab22bc34605ac4fb1e23a3a237e5ad528d26c149c",
+          "sha256": "3b4d362a7eeee2fdc861847ab22bc34605ac4fb1e23a3a237e5ad528d26c149c"
+        },
+        {
+          "path": "scripts/diagnostics/audit_merge_v2_safety_geometry.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/audit_merge_v2_safety_geometry.py",
+          "git_sha256": "7afa70c2c3e0640ab789b14034630fb4ba238513f6ffc2c5c40c980b3fd63b3a",
+          "sha256": "7afa70c2c3e0640ab789b14034630fb4ba238513f6ffc2c5c40c980b3fd63b3a"
+        },
+        {
+          "path": "scripts/diagnostics/audit_womd_gt_merge_v3_decision.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/audit_womd_gt_merge_v3_decision.py",
+          "git_sha256": "558f4cad2330858bae11045d2f2bdfd50938107492cccfc2cac009cb00bc640d",
+          "sha256": "558f4cad2330858bae11045d2f2bdfd50938107492cccfc2cac009cb00bc640d"
+        },
+        {
+          "path": "scripts/diagnostics/freeze_gate_analysis.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/freeze_gate_analysis.py",
+          "git_sha256": "f10cb679be14224a1c1bcf1f3331c2bfad428decee39e9df14cbcc411f460838",
+          "sha256": "f10cb679be14224a1c1bcf1f3331c2bfad428decee39e9df14cbcc411f460838"
+        },
+        {
+          "path": "scripts/diagnostics/migrate_sac_stationary_rear_checkpoint.py",
+          "reason": "11/30 뒤차 초기화 수정의 두 source SHA만 허용하는 일회성 checkpoint 이관",
+          "git_path": "scripts/diagnostics/migrate_sac_stationary_rear_checkpoint.py",
+          "git_sha256": "81f31ed85d0e2e7337546238d1c8e88e8e937aa1073f158199d4df45b0ca7946",
+          "sha256": "81f31ed85d0e2e7337546238d1c8e88e8e937aa1073f158199d4df45b0ca7946"
+        },
+        {
+          "path": "scripts/diagnostics/retrain_progression_analysis.py",
+          "reason": "종료한 ITS/MERGE 또는 fixed TRAIN64·step36 PPO 결과에 묶인 분석",
+          "git_path": "scripts/diagnostics/retrain_progression_analysis.py",
+          "git_sha256": "879ace3f84ada6fc73de1e89979fda8f9b7ac03b2aa758cececce53ad5fab0df",
+          "sha256": "879ace3f84ada6fc73de1e89979fda8f9b7ac03b2aa758cececce53ad5fab0df"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/critic_initialization.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_critic_initialization.py",
+          "git_sha256": "4605fd64101b912a9f2b080f109b2c9aef4c7f57ff7ccbe1208210f8792e16a4",
+          "sha256": "4605fd64101b912a9f2b080f109b2c9aef4c7f57ff7ccbe1208210f8792e16a4"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/fixed_policy_critic.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_fixed_policy_critic.py",
+          "git_sha256": "c8b36cc260edcc1273b625a24839bb1d67eb989655d187583f437a69498d2cf2",
+          "sha256": "c8b36cc260edcc1273b625a24839bb1d67eb989655d187583f437a69498d2cf2"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/initial_state_capture.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_initial_state_capture.py",
+          "git_sha256": "a61ca461216df8cb8e962829b01cad5494e6bef96249be4b174d78052937907f",
+          "sha256": "a61ca461216df8cb8e962829b01cad5494e6bef96249be4b174d78052937907f"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/successor_reconstruction.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_successor_reconstruction.py",
+          "git_sha256": "c3c6011c8ecf9fd169917fcffc675205fda2569555d3b5240f76921c4a16a584",
+          "sha256": "eb3767b097e7e0e5099a351df4e78de5c12d10163459b08c11fc2d37c71e44f0"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/target_components.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_target_components.py",
+          "git_sha256": "00d9f2b15a49d820633f67ce92877e1812fff7ea963d45f3d9968af216a1cbcc",
+          "sha256": "00d9f2b15a49d820633f67ce92877e1812fff7ea963d45f3d9968af216a1cbcc"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/terminal_retention_exposure.py",
+          "reason": "현재 제품 코드/CLI 소비자 없이 전용 테스트에서만 호출하는 옛 진단 helper",
+          "git_path": "scripts/diagnostics/sac_terminal_retention_exposure.py",
+          "git_sha256": "5d9d912c263fb425ce0ff9b177536f9aabb4112d5074feb8507dfb856f1b3e91",
+          "sha256": "376a0228d4b66815dcee5f5f0dd74cab0a685144d195190d2027147f7ff356d0"
+        },
+        {
+          "path": "src/autonav/planning/references/sac_corridor_lateral.py",
+          "reason": "현재 src/scripts/tests의 함수·정적 import 소비자 없음; 옛 alias 표에는 남음. 현재 PD corridor 구현은 별도",
+          "git_path": "src/autonav/planning/references/sac_corridor_lateral.py",
+          "git_sha256": "39c3f2d8aa6165a729916e0436a36065013ca879e36d7e410057ffc07bc9876d",
+          "sha256": "39c3f2d8aa6165a729916e0436a36065013ca879e36d7e410057ffc07bc9876d"
+        },
+        {
+          "path": "src/autonav/planning/references/sac_maneuver_lateral.py",
+          "reason": "현재 src/scripts/tests의 함수·정적 import 소비자 없음; 옛 alias 표에는 남음. 현재 PD corridor 구현은 별도",
+          "git_path": "src/autonav/planning/references/sac_maneuver_lateral.py",
+          "git_sha256": "cf6ded304a1ec1fcee21f7c44486bc2467d4e688212886d7f5ce223227c3afec",
+          "sha256": "cf6ded304a1ec1fcee21f7c44486bc2467d4e688212886d7f5ce223227c3afec"
+        },
+        {
+          "path": "src/autonav/scenarios/scenario_loader.py",
+          "reason": "옛 TFExample/Waymax expansion loader; 현재 NativeScenes는 womd20 사용",
+          "git_path": "src/autonav/scenarios/scenario_loader.py",
+          "git_sha256": "0717c5906945657bee495ca179cb20bb0df044c3bef5ff4092bd1eedb5493469",
+          "sha256": "0717c5906945657bee495ca179cb20bb0df044c3bef5ff4092bd1eedb5493469"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/dataset_builder.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/dataset_builder.py",
+          "git_sha256": "7f5bd6a22900165be00d693b9f08fde1c7970b102192a774ea3d81833ccca00f",
+          "sha256": "7f5bd6a22900165be00d693b9f08fde1c7970b102192a774ea3d81833ccca00f"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/interaction_evidence.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/interaction_evidence.py",
+          "git_sha256": "0881e4e1140a36f33bb60129e1e8f1aa507773f9fc1882171d6bfaf6747eda27",
+          "sha256": "0881e4e1140a36f33bb60129e1e8f1aa507773f9fc1882171d6bfaf6747eda27"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/lane_assignment.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/lane_assignment.py",
+          "git_sha256": "88c9a365cb1098d8e4c6b8f2ab889e66fea279860e525e7ad5fcab1db866c22d",
+          "sha256": "88c9a365cb1098d8e4c6b8f2ab889e66fea279860e525e7ad5fcab1db866c22d"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/merge_detector.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/merge_detector.py",
+          "git_sha256": "a8246ebd8bdd8880badc40f2e2e751956c6eea4e385e405f2f0d72340b1c7d12",
+          "sha256": "a8246ebd8bdd8880badc40f2e2e751956c6eea4e385e405f2f0d72340b1c7d12"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/scenario_features.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/scenario_features.py",
+          "git_sha256": "d5e57314cd239f2b400e9afe2831e3b5a6efa674e8c3589fae728583f04a25cd",
+          "sha256": "d5e57314cd239f2b400e9afe2831e3b5a6efa674e8c3589fae728583f04a25cd"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/v2_review_viz.py",
+          "reason": "현재 사용자가 종료한 ITS/MERGE 데이터 추출·검토 전용 소비 묶음",
+          "git_path": "src/autonav/scenarios/merge/v2_review_viz.py",
+          "git_sha256": "f418cd8885793ab003db24038d97d9d1d34878896f8441e314c080580270fa7d",
+          "sha256": "f418cd8885793ab003db24038d97d9d1d34878896f8441e314c080580270fa7d"
+        },
+        {
+          "path": "src/autonav/visualization/sac_failure_report.py",
+          "reason": "현재 src/scripts/tests에서 import 소비자 없는 옛 failure_analysis 보고서 작성기",
+          "git_path": "src/autonav/visualization/sac_failure_report.py",
+          "git_sha256": "b527f0110078aa7c74c0102a32d076d687727547f60ccb85403d3f0569d69606",
+          "sha256": "b527f0110078aa7c74c0102a32d076d687727547f60ccb85403d3f0569d69606"
+        },
+        {
+          "path": "tests/control/__init__.py",
+          "reason": "__init__.py만 남고 실제 검사 파일이 없는 빈 테스트 패키지",
+          "git_path": "tests/control/__init__.py",
+          "git_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "tests/policies/__init__.py",
+          "reason": "__init__.py만 남고 실제 검사 파일이 없는 빈 테스트 패키지",
+          "git_path": "tests/policies/__init__.py",
+          "git_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "tests/rewards/__init__.py",
+          "reason": "__init__.py만 남고 실제 검사 파일이 없는 빈 테스트 패키지",
+          "git_path": "tests/rewards/__init__.py",
+          "git_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "tests/scenarios/test_build_merge_manifest.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_build_merge_manifest.py",
+          "git_sha256": "d84f231fdf7c1f30bfbf0084a804f9874c8befd2097bcd374709ff962da59d11",
+          "sha256": "d84f231fdf7c1f30bfbf0084a804f9874c8befd2097bcd374709ff962da59d11"
+        },
+        {
+          "path": "tests/scenarios/test_dataset_builder.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_dataset_builder.py",
+          "git_sha256": "b0526017120c8c2cf81fe13fd4c769bde7ec13f310be240e262d6729177089cc",
+          "sha256": "b0526017120c8c2cf81fe13fd4c769bde7ec13f310be240e262d6729177089cc"
+        },
+        {
+          "path": "tests/scenarios/test_extract_merge_scenes_cli.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_extract_merge_scenes_cli.py",
+          "git_sha256": "0b67d2848312f4518e8c68d23b631fe62dc22c1f3004470c1af9903459f72f31",
+          "sha256": "0b67d2848312f4518e8c68d23b631fe62dc22c1f3004470c1af9903459f72f31"
+        },
+        {
+          "path": "tests/scenarios/test_extract_merge_v2_evidence_resume.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_extract_merge_v2_evidence_resume.py",
+          "git_sha256": "d74aab2cd9894bf8a98c7ef42605887275362c1d8af7fc24957c468630d53e54",
+          "sha256": "d74aab2cd9894bf8a98c7ef42605887275362c1d8af7fc24957c468630d53e54"
+        },
+        {
+          "path": "tests/scenarios/test_extract_merge_v2_evidence_scan.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_extract_merge_v2_evidence_scan.py",
+          "git_sha256": "560e887cf69fa1c0ae5442a8d8eb516ffc1a542a41c21674d385f6eda931bdc7",
+          "sha256": "560e887cf69fa1c0ae5442a8d8eb516ffc1a542a41c21674d385f6eda931bdc7"
+        },
+        {
+          "path": "tests/scenarios/test_lane_assignment.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_lane_assignment.py",
+          "git_sha256": "4f7d83f87c89cf018dee961a5016e0646ad67d6c30d3aeb3337fd08c978cb516",
+          "sha256": "4f7d83f87c89cf018dee961a5016e0646ad67d6c30d3aeb3337fd08c978cb516"
+        },
+        {
+          "path": "tests/scenarios/test_merge_detector.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_merge_detector.py",
+          "git_sha256": "3b77752de0e01b4ae252b92642677b376652bf24f6295cae5a338ec4bc1ef86d",
+          "sha256": "3b77752de0e01b4ae252b92642677b376652bf24f6295cae5a338ec4bc1ef86d"
+        },
+        {
+          "path": "tests/scenarios/test_scenario_features.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_scenario_features.py",
+          "git_sha256": "3250ffc5e753f464e0b6ab74125fd69268959f449c322f2cdb2b3270a17f0cf7",
+          "sha256": "3250ffc5e753f464e0b6ab74125fd69268959f449c322f2cdb2b3270a17f0cf7"
+        },
+        {
+          "path": "tests/scenarios/test_scenario_loader.py",
+          "reason": "옛 TFExample/MERGE 추출/loader 전용 검증",
+          "git_path": "tests/scenarios/test_scenario_loader.py",
+          "git_sha256": "3ba8479ff878cfe0bd97e6c1d742020d325aa6ae7d9c1d4385124264b0846021",
+          "sha256": "3ba8479ff878cfe0bd97e6c1d742020d325aa6ae7d9c1d4385124264b0846021"
+        },
+        {
+          "path": "tests/tracking/__init__.py",
+          "reason": "__init__.py만 남고 실제 검사 파일이 없는 빈 테스트 패키지",
+          "git_path": "tests/tracking/__init__.py",
+          "git_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_mapped_rear_environment_v1.json",
+          "reason": "과거 실험 JSON은 복원 기록으로 이동. 현재 기능 검사는 명시적 임시 설정으로 유지.",
+          "git_path": "configs/experiments/sac_five_behavior_mapped_rear_environment_v1.json",
+          "git_sha256": "b845fed7e478553a2d8c5d638c3368a2cfc005f5b43c1578f42d9c912e43df04",
+          "sha256": "b845fed7e478553a2d8c5d638c3368a2cfc005f5b43c1578f42d9c912e43df04"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json",
+          "reason": "과거 실험 JSON은 복원 기록으로 이동. 현재 기능 검사는 명시적 임시 설정으로 유지.",
+          "git_path": "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json",
+          "git_sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef",
+          "sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json",
+          "reason": "과거 실험 JSON은 복원 기록으로 이동. 현재 기능 검사는 명시적 임시 설정으로 유지.",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_training_environment_v1.json",
+          "git_sha256": "a540bbfab124cdff1aba91e9023d4d096882ad8acdce48ecf9a49f5d09626ec9",
+          "sha256": "a540bbfab124cdff1aba91e9023d4d096882ad8acdce48ecf9a49f5d09626ec9"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_reactive_visible_trial.json",
+          "reason": "과거 실험 JSON은 복원 기록으로 이동. 현재 기능 검사는 명시적 임시 설정으로 유지.",
+          "git_path": "configs/experiments/sac_five_behavior_reactive_visible_trial.json",
+          "git_sha256": "cd9028df0434ce8f019cbb2458acef4d8033fe9faed5c5524d4c0aff036e7def",
+          "sha256": "cd9028df0434ce8f019cbb2458acef4d8033fe9faed5c5524d4c0aff036e7def"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_obstruction_v3.json",
+          "reason": "과거 실험 JSON은 복원 기록으로 이동. 현재 기능 검사는 명시적 임시 설정으로 유지.",
+          "git_path": "configs/experiments/sac_five_behavior_obstruction_v3.json",
+          "git_sha256": "c4d9cd4f712e64be76dcd09a5dd3461005fb5600f9b8da62f9db27bf0c077af3",
+          "sha256": "c4d9cd4f712e64be76dcd09a5dd3461005fb5600f9b8da62f9db27bf0c077af3"
+        },
+        {
+          "path": "tests/training/test_sac_critic_initialization.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_critic_initialization.py",
+          "git_sha256": "d8b5ae90464aaad969b2ffe8b3905e87e464e0255cb47efabde5dac34cd8e06e",
+          "sha256": "3eb1ff187184225d3f4d4d86456d7dc765277be87e6974d5c470420a4ef1e3b2"
+        },
+        {
+          "path": "tests/training/test_sac_fixed_policy_critic.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_fixed_policy_critic.py",
+          "git_sha256": "bc5963f89bcf4a011c3f833914377db3d08cca434f88cb2197d5c71eda2cb4a5",
+          "sha256": "6f40f735f3708a3540b0e30efa0bcdfbea55392f303a2801e325e19ac91a179e"
+        },
+        {
+          "path": "tests/training/test_sac_initial_state_capture.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_initial_state_capture.py",
+          "git_sha256": "f227a6db4f5c2e1bff08c50e1f4359f87979ecf1e2e185a092e8d4d6f774bb54",
+          "sha256": "a8a90be62750e66f75c5c540696cf205381ebf8c97aadd95741552f1ed2ddb82"
+        },
+        {
+          "path": "tests/training/test_sac_successor_reconstruction.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_successor_reconstruction.py",
+          "git_sha256": "f30e67cb7971c9fe73e55d2930fa17cb9ffa70357bbc08ed20a1c624bfdfd30d",
+          "sha256": "edba5073841142836a6f7fc9c76d95b6620ce0cf7bad3bc04b53908c142a7d80"
+        },
+        {
+          "path": "tests/training/test_sac_target_components.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_target_components.py",
+          "git_sha256": "6694480abe6f7f9f5f41fae66af4ba590fef0dbc6230cce32b13ab30d5bf148c",
+          "sha256": "abb05b15d07076fc3d01b0fbb5f4c509316768460340fa4f855f93b2844ce1fd"
+        },
+        {
+          "path": "tests/training/test_sac_terminal_retention_exposure.py",
+          "reason": "종료한 전용 진단 helper 검사. 현재 learner·재개·샘플링 검사는 별도로 유지.",
+          "git_path": "tests/training/test_sac_terminal_retention_exposure.py",
+          "git_sha256": "6579f3596cc5a96c17a0fdb7bd1f9b860b63b078d4a577ef577498a0c2df3a74",
+          "sha256": "04f1c46d337c1c0b60f7fe6a492de9c018102f267fbe84e9f865151410683370"
+        },
+        {
+          "path": "tests/five_behavior/test_stationary_checkpoint_migration.py",
+          "reason": "종료한 일회성 이관/ITS 데이터 구축 실행기의 전용 검사.",
+          "git_path": "tests/five_behavior/test_stationary_checkpoint_migration.py",
+          "git_sha256": "83770f16241a00a67def61f32b7210e1b1150561e39310154c5c61d92a442388",
+          "sha256": "83770f16241a00a67def61f32b7210e1b1150561e39310154c5c61d92a442388"
+        },
+        {
+          "path": "tests/scripts/test_summarize_required_proto_shards.py",
+          "reason": "종료한 일회성 이관/ITS 데이터 구축 실행기의 전용 검사.",
+          "git_path": "tests/scripts/test_summarize_required_proto_shards.py",
+          "git_sha256": "dd686c0321398bd6b40ca6322c7e10e7a79f902bf23970a12e0f210e5e5fa4a9",
+          "sha256": "dd686c0321398bd6b40ca6322c7e10e7a79f902bf23970a12e0f210e5e5fa4a9"
+        },
+        {
+          "path": "src/autonav/scenarios/scenario_proto_loader.py",
+          "reason": "옛 ITS topology 분류 제거. 공통 Scenario iterator와 해당 회귀 검사는 womd20 정식 경로로 이전.",
+          "git_path": "src/autonav/scenarios/scenario_proto_loader.py",
+          "git_sha256": "be0e62b594182a0968e20100d3b12c93141482ae8226573abfb8e2b27b0bbbea",
+          "sha256": "be0e62b594182a0968e20100d3b12c93141482ae8226573abfb8e2b27b0bbbea",
+          "replacement": "src/autonav/scenarios/womd20.py"
+        },
+        {
+          "path": "src/autonav/scenarios/merge/merge_v2.py",
+          "reason": "옛 ITS topology 분류 제거. 공통 Scenario iterator와 해당 회귀 검사는 womd20 정식 경로로 이전.",
+          "git_path": "src/autonav/scenarios/merge/merge_v2.py",
+          "git_sha256": "ddb8ba8eab49792252a14e24d2f165e5402a8b933a848396467bef7906b5658f",
+          "sha256": "ddb8ba8eab49792252a14e24d2f165e5402a8b933a848396467bef7906b5658f"
+        },
+        {
+          "path": "tests/scenarios/test_merge_v2.py",
+          "reason": "옛 ITS topology 분류 제거. 공통 Scenario iterator와 해당 회귀 검사는 womd20 정식 경로로 이전.",
+          "git_path": "tests/scenarios/test_merge_v2.py",
+          "git_sha256": "cb2b146eb39665383ea8c78889c2c20dd56c16e581affcf4d60464ec6ec5be77",
+          "sha256": "cb2b146eb39665383ea8c78889c2c20dd56c16e581affcf4d60464ec6ec5be77",
+          "replacement": "tests/scenarios/test_womd20.py"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/failure_analysis.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "src/autonav/evaluation/sac/failure_analysis.py",
+          "git_sha256": "f1cf5991aec6044027c2eae2a331101262b9b4cb695d64b4976539a2ad58920f",
+          "sha256": "f1cf5991aec6044027c2eae2a331101262b9b4cb695d64b4976539a2ad58920f"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/failure_replay.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "scripts/diagnostics/sac_failure_replay.py",
+          "git_sha256": "93d0f00e99505021f807c23869f2d043f5b2b1865c4569db288a771d421d584a",
+          "sha256": "93d0f00e99505021f807c23869f2d043f5b2b1865c4569db288a771d421d584a"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/legacy_metrics.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "src/autonav/evaluation/sac/legacy_metrics.py",
+          "git_sha256": "a8d271a6a6ed421508f2cdc7378ee4f1a233c9bc7d5ec861382015855d93d0ae",
+          "sha256": "a8d271a6a6ed421508f2cdc7378ee4f1a233c9bc7d5ec861382015855d93d0ae"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/diagnostics.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "src/autonav/evaluation/sac/diagnostics.py",
+          "git_sha256": "9ce61bbb6d6ba0b0c005b6141015b4737c767b6d54fec2df03a81e1154c80b28",
+          "sha256": "9ce61bbb6d6ba0b0c005b6141015b4737c767b6d54fec2df03a81e1154c80b28"
+        },
+        {
+          "path": "tests/training/test_sac_failure_analysis.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "tests/training/test_sac_failure_analysis.py",
+          "git_sha256": "2e3b35e2ff10e54d2addb5ce04bd8d4309b578f2792ce757c50ab5ea517899a6",
+          "sha256": "7b793a39a61e0ef73eb287ad74526de66106e1be147cdd7595681048061c29fa"
+        },
+        {
+          "path": "tests/training/test_sac_branch_reconstruction.py",
+          "reason": "현재 실행기 소비자가 없는 과거 KEEP/FOLLOW 진단 묶음. 기존 보고서·원본 실행 소스 보존.",
+          "git_path": "tests/training/test_sac_branch_reconstruction.py",
+          "git_sha256": "5e93b64e75ecfbe8fc79513f8ecd58eaae62298d5180fa48fb1f46a6779dfeea",
+          "sha256": "d8cecc8a9c5e8f812e3b2ac0123886423fe31da76a638ebcdb7931cd64855262"
+        },
+        {
+          "path": "src/autonav/training/sac/gates.py",
+          "reason": "종료한 BC KEEP/FOLLOW 게이트 전용 구현. 현재 5행동 학습 허용 및 공통 안전 검사는 유지.",
+          "git_path": "src/autonav/training/sac/gates.py",
+          "git_sha256": "6feb95f26d34adda401771a8e83ffe0fbf376d51b2f8842606dbe43f68852eaa",
+          "sha256": "6feb95f26d34adda401771a8e83ffe0fbf376d51b2f8842606dbe43f68852eaa"
+        },
+        {
+          "path": "tests/training/test_sac_gates.py",
+          "reason": "종료한 BC KEEP/FOLLOW 게이트 전용 구현. 현재 5행동 학습 허용 및 공통 안전 검사는 유지.",
+          "git_path": "tests/training/test_sac_gates.py",
+          "git_sha256": "976251d52a4ab3eb2272d52d471e22b002248092cab3b9073ed049f7bc0bb9f3",
+          "sha256": "976251d52a4ab3eb2272d52d471e22b002248092cab3b9073ed049f7bc0bb9f3"
+        },
+        {
+          "path": "src/autonav/environment/five_behavior/reference.py",
+          "reason": "통합 테스트만 사용하는 고정 입력 생성기를 기존 테스트 지원 파일로 이동.",
+          "git_path": "src/autonav/environment/five_behavior/reference.py",
+          "git_sha256": "e53441a9750bbbdc3c0784ed286b825b4ca805f0f5dbb4af448a9eb7c3f3e7ef",
+          "sha256": "e53441a9750bbbdc3c0784ed286b825b4ca805f0f5dbb4af448a9eb7c3f3e7ef",
+          "replacement": "tests/five_behavior/scenes.py"
+        },
+        {
+          "path": "scripts/figures/__init__.py",
+          "reason": "종료한 중간발표 ITS PPO 그래프 생성기. paper 원본/그림/분석 결과는 보존.",
+          "git_path": "scripts/figures/__init__.py",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf"
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/README.md",
+          "reason": "종료한 중간발표 ITS PPO 그래프 생성기. paper 원본/그림/분석 결과는 보존.",
+          "git_path": "scripts/figures/capstone_midterm/README.md",
+          "git_sha256": "5e6d771f76da43c4d48f5235be72e359fcc16d340d5db889bda8b8342c7c6f6c",
+          "sha256": "5e6d771f76da43c4d48f5235be72e359fcc16d340d5db889bda8b8342c7c6f6c"
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/__init__.py",
+          "reason": "종료한 중간발표 ITS PPO 그래프 생성기. paper 원본/그림/분석 결과는 보존.",
+          "git_path": "scripts/figures/capstone_midterm/__init__.py",
+          "git_sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf",
+          "sha256": "c4cc8d894a9cb6e2da5510317e540d22b50b75b2a187f86675d20e86d967f9bf"
+        },
+        {
+          "path": "scripts/figures/capstone_midterm/fig03_ppo_training.py",
+          "reason": "종료한 중간발표 ITS PPO 그래프 생성기. paper 원본/그림/분석 결과는 보존.",
+          "git_path": "scripts/figures/capstone_midterm/fig03_ppo_training.py",
+          "git_sha256": "bfa20262c8ccae94ffc58e819f39ecb66c355b57633e7ea3a92c532aaff54c50",
+          "sha256": "bfa20262c8ccae94ffc58e819f39ecb66c355b57633e7ea3a92c532aaff54c50"
+        }
+      ],
+      "scope": "과거 전용 개발 파일 정리. 현재 PPO/SAC/PD 알고리즘·안전 기준·데이터·모델·연구 결과 보존.",
+      "record": "docs/records/structural-cleanup-20261205.md"
+    },
+    {
+      "id": "framework-responsibilities-20261205",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "순환 의존 해소·공용 기능의 정식 위치 통합",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+      "snapshot": {
+        "path": "outputs/framework_responsibilities_20261205/source-before.tar.gz",
+        "sha256": "4dffe127d78d20f0c6e3189e7898d18b8ea5cac49ae7e5ce34fcebdad388af85",
+        "storage": "local",
+        "description": "책임 정리 직전 미커밋 소스; 모델 학습 당시 소스와 구분."
+      },
+      "files": [
+        {
+          "path": "scripts/evaluation/sac_evaluation_progress.py",
+          "git_path": "scripts/evaluation/sac_evaluation_progress.py",
+          "sha256": "f21f02fd575618223c4dbdb53372f77d2ec0ac898b042dee3f4470b194bb7221",
+          "git_sha256": "f21f02fd575618223c4dbdb53372f77d2ec0ac898b042dee3f4470b194bb7221",
+          "replacement": "src/autonav/evaluation/progress.py",
+          "reason": "CLI 진입점이 없는 재사용 평가 진행 모듈을 evaluation으로 이전."
+        },
+        {
+          "path": "scripts/diagnostics/analyze_sac_restart.py",
+          "git_path": "scripts/diagnostics/analyze_sac_restart.py",
+          "sha256": "543ce1d7e730e6599e702f8621d69517b09648fbe2fe283bfd9b842bf7d37459",
+          "git_sha256": "543ce1d7e730e6599e702f8621d69517b09648fbe2fe283bfd9b842bf7d37459",
+          "reason": "고정 scene 8dd5939855c15b3f·fixed_keep/fixed_follow 과거 hybrid 실행 전용 분석. 현재 모델 진단과 다른 입력/보고 형식."
+        },
+        {
+          "path": "scripts/diagnostics/monitor_sac_training.py",
+          "git_path": "scripts/diagnostics/monitor_sac_training.py",
+          "sha256": "70e9fbffd4b79d9e96fa57082cb9c628b7083ace84946833306fad7756f93f82",
+          "git_sha256": "70e9fbffd4b79d9e96fa57082cb9c628b7083ace84946833306fad7756f93f82",
+          "reason": "pure_sac_stable_20261117 멀티 seed 구 실행 기록 전용 터미널 모니터. 현재 sac status/web 경로와 별도."
+        },
+        {
+          "path": "scripts/diagnostics/monitor_sac_continuation.py",
+          "git_path": "scripts/diagnostics/monitor_sac_continuation.py",
+          "sha256": "58248731a9c52fbd5025fdafdb255ad2a1ad43705f7bea95cf5a4f82ef4a7b2f",
+          "git_sha256": "58248731a9c52fbd5025fdafdb255ad2a1ad43705f7bea95cf5a4f82ef4a7b2f",
+          "reason": "종료한 matched continuation 전용 터미널 화면. 현재 웹이 쓰는 판독 함수는 run_status로 보존.",
+          "replacement": "src/autonav/evaluation/sac/run_status.py"
+        }
+      ],
+      "scope": "현재 계산/판정/조건 유지, shared symbols를 src로 이전. 과거 모델 원본 보존.",
+      "record": "docs/records/framework-responsibilities-20261205.md",
+      "symbol_moves": [
+        {
+          "path": "scripts/project_catalog.py",
+          "replacement": "src/autonav/catalog.py",
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/evaluation/sac_evaluation_progress.py",
+          "replacement": "src/autonav/evaluation/progress.py",
+          "kind": "module"
+        },
+        {
+          "path": "scripts/diagnostics/monitor_sac_continuation.py",
+          "replacement": "src/autonav/evaluation/sac/run_status.py",
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_fixed_policy_critic.py",
+          "replacement": "src/autonav/evaluation/sac/replay_audit.py",
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/diagnostics/audit_sac_fixed_policy_continuation.py",
+          "replacement": "src/autonav/evaluation/sac/replay_audit.py",
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/training/train_sac_five_behavior.py",
+          "replacement": "src/autonav/training/sac/checkpoint.py",
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/dataset/screen_womd_training.py",
+          "replacement": "src/autonav/scenarios/womd20.py",
+          "symbols": [
+            "development_split",
+            "prefilter"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/visualization/render_womd_gt_merge_rollouts.py",
+          "replacement": "src/autonav/scenarios/womd20.py",
+          "symbols": [
+            "load_scenario -> load_validation_scenario",
+            "lane_xy",
+            "track_by_object_id",
+            "track_arrays"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/dataset/reselect_sac_five_behavior.py",
+          "replacement": "src/autonav/provenance.py",
+          "symbols": [
+            "provenance -> selection_source_hashes"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/dataset/reselect_sac_five_behavior.py",
+          "replacement": "src/autonav/io.py",
+          "symbols": [
+            "write -> write_json"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "scripts/dataset/screen_womd_training.py",
+          "replacement": "src/autonav/io.py",
+          "symbols": [
+            "write_json"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "src/autonav/planning/references/sac_current_lane_progress.py",
+          "replacement": "src/autonav/planning/references/sac_predictive_progress.py",
+          "symbols": [
+            "CurrentRouteView"
+          ],
+          "kind": "shared_symbols"
+        },
+        {
+          "path": "src/autonav/evaluation/sac/keep_progress_trial.py",
+          "replacement": "src/autonav/planning/references/sac_predictive_progress.py",
+          "symbols": [
+            "CurrentRouteView"
+          ],
+          "kind": "shared_symbols"
+        }
+      ]
+    },
+    {
+      "id": "configs-cleanup-20261205",
+      "classification": "HISTORICAL_SOURCE_RESTORABLE",
+      "label": "설정 역할·이름 정리 전 원본과 PPO 연결 전 인계 설정",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+      "snapshot": {
+        "path": "outputs/configs_cleanup_20261205/source-before.tar.gz",
+        "sha256": "c8fe34c74ed65fd43689c5ad627630cf599928155bcacfbafd5ab959e1b9edbb",
+        "storage": "local",
+        "description": "Pre-cleanup worktree; preserves earlier uncommitted refactoring, not the original training runtime."
+      },
+      "files": [
+        {
+          "path": "configs/experiments/ppo_sac_behavior_diagnostic.json",
+          "git_path": "configs/experiments/ppo_sac_behavior_diagnostic.json",
+          "sha256": "37fe898a10579080f3568f13653af2a0707dab87d0ed4d25491e4156599bf23f",
+          "git_sha256": "37fe898a10579080f3568f13653af2a0707dab87d0ed4d25491e4156599bf23f",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/evaluation/behavior_comparison.json"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_actor_transfer_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_actor_transfer_v1.json",
+          "sha256": "318296970beae6220f665001bdec8c6471267ead9651e08a1fcf68804fd3f2e7",
+          "git_sha256": "318296970beae6220f665001bdec8c6471267ead9651e08a1fcf68804fd3f2e7",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/training/sac_actor_transfer.json"
+        },
+        {
+          "path": "configs/experiments/ppo_sac_development.json",
+          "git_path": "configs/experiments/ppo_sac_development.json",
+          "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
+          "git_sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/evaluation/ppo_sac.json"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_joint_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_joint_v1.json",
+          "sha256": "351673e8a54009e692a726f222bf0c704dc4c770efac627f385d25d249d25e75",
+          "git_sha256": "351673e8a54009e692a726f222bf0c704dc4c770efac627f385d25d249d25e75",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/training/sac.json"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_v1.json",
+          "git_path": "configs/experiments/sac_five_behavior_v1.json",
+          "sha256": "7de14799439fbc3dfe9e4600e9c64461f7a2fc7de47e4154633be4af424c91ca",
+          "git_sha256": "7de14799439fbc3dfe9e4600e9c64461f7a2fc7de47e4154633be4af424c91ca",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/environment/five_behavior_base.json"
+        },
+        {
+          "path": "configs/experiments/sac_fan_adaptive_v5.json",
+          "git_path": "configs/experiments/sac_fan_adaptive_v5.json",
+          "sha256": "edafe217fae20fc27a552b286f6b5f267efa1f2b09cec8700a5350e74c01b8f1",
+          "git_sha256": "edafe217fae20fc27a552b286f6b5f267efa1f2b09cec8700a5350e74c01b8f1",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/planning/adaptive_fan.json"
+        },
+        {
+          "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+          "git_path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
+          "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+          "git_sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/planning/command_fan.json"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+          "git_path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
+          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "git_sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/environment/five_behavior_development.json"
+        },
+        {
+          "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
+          "git_path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
+          "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+          "git_sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+          "reason": "Original configuration before responsibility cleanup; current path: retired; current evaluator config replaces regression dependency"
+        },
+        {
+          "path": "configs/datasets/sac_supplemental_evaluation_v1.json",
+          "git_path": "configs/datasets/sac_supplemental_evaluation_v1.json",
+          "sha256": "8939d88d9c9166cac8ca489e7989b486505a6074f1378470944ba5a0a766ce1f",
+          "git_sha256": "8939d88d9c9166cac8ca489e7989b486505a6074f1378470944ba5a0a766ce1f",
+          "reason": "Original configuration before responsibility cleanup; current path: data/manifests/supplemental_evaluation_registry.json"
+        },
+        {
+          "path": "configs/contracts/planning_v3.json",
+          "git_path": "configs/contracts/planning_v3.json",
+          "sha256": "e754f282200b5cc4ce4097fbdcbc8e0b510b63ee2bb759388806bdd5bb84a4fc",
+          "git_sha256": "e754f282200b5cc4ce4097fbdcbc8e0b510b63ee2bb759388806bdd5bb84a4fc",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/contracts/driving.json"
+        },
+        {
+          "path": "configs/ppo/five_behavior_inference.json",
+          "git_path": "configs/ppo/five_behavior_inference.json",
+          "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de",
+          "git_sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de",
+          "reason": "Original configuration before responsibility cleanup; current path: configs/ppo/model_identity.json"
+        }
+      ]
     }
   ]
 }

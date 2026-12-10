@@ -18,8 +18,8 @@ def main():
     args=parser.parse_args();assert not args.output.exists()
     import jax, jax.numpy as jnp, numpy as np
     from flax import serialization
-    from scripts.diagnostics.audit_sac_fixed_policy_continuation import audit
-    from scripts.diagnostics.sac_soft_return_bounds import entropy_bounds, conditional_return_bounds, ELL_ROUNDING_MARGIN
+    from autonav.evaluation.sac.replay_audit import audit_continuation as audit
+    from autonav.evaluation.sac.soft_return_bounds import entropy_bounds, conditional_return_bounds, ELL_ROUNDING_MARGIN
     from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.planning.sac.critic_factory import diagnostic_critic
     from autonav.contracts.observation import CoreObservation
@@ -42,7 +42,7 @@ def main():
     known_rows={r['collection_id']:r for r in known['rows']}
     paths=[(stage,args.source/'online-learner.msgpack' if stage=='before' else args.diagnostic/'critic-evaluation-state.msgpack') for stage in ('before','after')]
     inputs=dict(checked['source_sha256'],**{str(p):sha(p) for p in [args.actual_values,args.fixed_cohort_values]+[p for _,p in paths]})
-    source_paths=[Path(__file__),Path('scripts/diagnostics/sac_soft_return_bounds.py'),Path('src/autonav/planning/sac/networks.py'),Path('src/autonav/planning/sac/policy.py')]
+    source_paths=[Path(__file__),Path('src/autonav/evaluation/sac/soft_return_bounds.py'),Path('src/autonav/planning/sac/networks.py'),Path('src/autonav/planning/sac/policy.py')]
     sources={str(p):sha(p) for p in source_paths}
     ticks=[json.loads(line) for line in (args.diagnostic/'ticks.jsonl').read_text().splitlines()]
     with np.load(args.diagnostic/'diagnostic-replay.npz',allow_pickle=False) as z:

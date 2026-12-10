@@ -3,7 +3,7 @@ from datetime import datetime
 import math
 from pathlib import Path
 
-from scripts.diagnostics.monitor_sac_continuation import SCOPES, latest_update, live
+from autonav.evaluation.sac.run_status import SCOPES, latest_update, live
 from autonav.evaluation.sac.report_metrics import read_json, summarize, curve
 import scripts.web.sac_five_behavior_dashboard as joint
 
@@ -18,8 +18,6 @@ def hybrid_report(path):
 
 def hybrid_live(report):
     return live(dict(report, start_ticks=report.get("process_start_ticks")))
-
-
 
 
 def inside(path, root):
@@ -147,10 +145,6 @@ def hybrid_snapshot(root, outputs, report):
                 evaluation_target=len(scenes) * 2, evaluation_progress=evaluation,
                 jobs=jobs, workers=[], media=media, links=links, logs=[],
                 total_extra=min(warm, warm_target) + min(updates, target), total_target=warm_target + target)
-
-
-
-
 
 
 def fan_media(root, outputs, decision):

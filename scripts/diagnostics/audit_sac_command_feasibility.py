@@ -27,7 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--configuration', type=Path,
-                        default=ROOT/'configs/experiments/sac_five_behavior_v1.json')
+                        default=ROOT/'configs/environment/five_behavior_base.json')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():

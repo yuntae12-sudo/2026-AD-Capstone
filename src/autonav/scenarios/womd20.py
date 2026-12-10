@@ -8,8 +8,12 @@ SDC route generation and fixed-shape batching are separate future work.
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from typing import Iterable, Iterator
+import hashlib
 
+from autonav.contracts.control import Ego
+from autonav.scenarios.road_geometry import ResetRejected, build_route
 import numpy as np
 
 from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
@@ -219,3 +223,141 @@ def scenario_to_waymax(scenario):
                   "No trajectory padding, object truncation, or time resampling."],
     }
     return state, report
+
+
+def iter_scenario_protobufs(paths: Iterable[str]) -> Iterator[object]:
+    """Yield official WOMD ``Scenario`` messages from TFRecord shards.
+
+    ``paths`` are passed to ``tf.data.TFRecordDataset`` as plain strings,
+    never wrapped in ``pathlib.Path`` -- ``Path("gs://bucket/x")``
+    silently collapses the URI's double slash to ``gs:/bucket/x``
+    (verified: this previously broke every remote/GCS path this
+    function was given, while never surfacing on a local path)."""
+
+    paths = tuple(str(p) for p in paths)
+    invalid = [p for p in paths if "tfexample" in PurePosixPath(p).name]
+    if invalid:
+        raise ValueError(
+            "tf_example shards do not contain entry_lanes/exit_lanes and "
+            f"cannot be topology sources: {invalid}"
+        )
+
+    try:
+        import tensorflow as tf
+        from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
+    except ImportError as exc:
+        raise RuntimeError(
+            "WOMD Scenario protobuf support requires the vendored "
+            "autonav.scenarios.vendor.waymo_open_dataset.protos.scenario_pb2 "
+            "module (see src/autonav/scenarios/vendor/waymo_open_dataset/protos/"
+            "README.md); tf_example shards cannot be used for "
+            "merge_interaction_v2 topology."
+        ) from exc
+
+    for path in paths:
+        for raw in tf.data.TFRecordDataset(path):
+            scenario = scenario_pb2.Scenario()
+            scenario.ParseFromString(bytes(raw.numpy()))
+            yield scenario
+
+
+def development_split(scenario_id):
+    if not scenario_id:
+        raise ValueError("Missing scenario/group ID")
+    bucket = (
+        int(hashlib.sha256(("split_v2|" + scenario_id).encode()).hexdigest(), 16) % 100
+    )
+    return ("train" if bucket < 80 else "validation" if bucket < 90 else "test"), bucket
+
+
+def prefilter(scenario):
+    """Cheap necessary checks only. This never certifies full reset eligibility."""
+    times = validate_scenario(scenario)
+    if np.any(np.abs(np.diff(times) - 0.1) > 0.005):
+        raise ResetRejected("SOURCE_TIMESTEP_OUTSIDE_TOLERANCE")
+    states = scenario.tracks[scenario.sdc_track_index].states
+    starts = [
+        i
+        for i in range(max(2, scenario.current_time_index), len(times) - 50)
+        if all(states[j].valid for j in range(i - 2, i + 1))
+    ]
+    if not starts:
+        raise ResetRejected("INSUFFICIENT_HISTORY_OR_REMAINING_TIME")
+    frame = starts[0]
+    if not all(s.valid for s in states[frame:]):
+        raise ResetRejected("EGO_LOG_VALIDITY_GAP")
+    s, previous = states[frame], states[frame - 1]
+
+    def converted(values):
+        return np.asarray(values, np.float32).astype(np.float64)
+
+    velocity = converted([s.velocity_x, s.velocity_y])
+    ego = Ego(
+        converted([s.center_x, s.center_y]),
+        velocity,
+        (velocity - converted([previous.velocity_x, previous.velocity_y])) / 0.1,
+        True,
+        float(np.float32(s.heading)),
+        float(np.float32(s.length)),
+        float(np.float32(s.width)),
+    )
+    if not (
+        0 <= ego.speed <= 15
+        and min(ego.length, ego.width) > 0
+        and np.linalg.norm(ego.acceleration) <= 6
+    ):
+        raise ResetRejected("INITIAL_STATE_OUTSIDE_ODD")
+    route = build_route(scenario, ego, frame)
+    return dict(
+        start_frame=frame,
+        last_frame=len(times) - 1,
+        remaining_ticks_upper_bound=min(200, len(times) - 1 - frame),
+        initial_speed_mps=ego.speed,
+        route_lane_ids=route.lane_ids,
+        boundary_feature_ids=route.boundary_ids,
+    )
+
+
+def load_validation_scenario(scenario_id: str):
+    import csv
+    from autonav.paths import repository_root
+    ROOT = repository_root()
+    locators = {
+        row["scenario_id"]: row
+        for row in csv.DictReader((ROOT / "data/manifests/v2/womd_scenario_proto_locator.csv").open())
+    }
+    locator = locators[scenario_id]
+    if locator["proto_split"] != "validation":
+        raise RuntimeError(f"local GT rendering is validation-only; got {locator['proto_split']}")
+    shard = ROOT / "data/womd/scenario_proto/validation" / (
+        f"validation.tfrecord-{int(locator['proto_shard_index']):05d}-of-00150"
+    )
+    if not shard.exists():
+        raise FileNotFoundError(shard)
+    wanted = int(locator["record_index"])
+    for index, scenario in enumerate(iter_scenario_protobufs([str(shard)])):
+        if index == wanted:
+            if scenario.scenario_id != scenario_id:
+                raise RuntimeError(f"locator drift: expected {scenario_id}, got {scenario.scenario_id}")
+            return scenario, locator, shard
+    raise RuntimeError(f"record {wanted} not found in {shard}")
+
+
+def lane_xy(scenario, lane_id: int) -> np.ndarray:
+    for feature in scenario.map_features:
+        if int(feature.id) == lane_id and feature.HasField("lane"):
+            return np.asarray([(p.x, p.y) for p in feature.lane.polyline], dtype=float)
+    raise KeyError(f"lane {lane_id} not found")
+
+
+def track_by_object_id(scenario, object_id: int | None):
+    if object_id is None:
+        return None
+    return next((track for track in scenario.tracks if int(track.id) == int(object_id)), None)
+
+
+def track_arrays(track) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    xy = np.asarray([(s.center_x, s.center_y) for s in track.states], dtype=float)
+    heading = np.asarray([s.heading for s in track.states], dtype=float)
+    valid = np.asarray([s.valid for s in track.states], dtype=bool)
+    return xy, heading, valid

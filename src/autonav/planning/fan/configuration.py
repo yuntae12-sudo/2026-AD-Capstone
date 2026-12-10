@@ -1,8 +1,6 @@
-"""Build the current command reference or an explicit historical comparison."""
+"""Build the canonical command reference and independent raw SAC fan."""
 
 from autonav.contracts.planning import Maneuver
-from importlib import import_module
-from autonav.planning.references.registry import REFERENCE_TYPES
 
 
 def command_selector(configuration):
@@ -16,18 +14,12 @@ def command_selector(configuration):
         raise ValueError('AVOID full safety replaces, rather than stacks with, kinematic residual projection')
     version = configuration.get('command_reference')
     if version is not None:
-        spec = REFERENCE_TYPES.get(version) if isinstance(version, str) else None
-        if spec is None:
-            raise ValueError('unknown command reference version')
-        module, name, missing_restart = spec
+        if version != 'pd_map_bounded_avoid_v1' or not keep_bounds:
+            raise ValueError('historical command reference retired; restore framework-final-20261205 source')
         if selector.restart is None:
-            raise ValueError(missing_restart)
-        if keep_bounds:
-            from autonav.planning.references.command_reference import CommandReference
-            reference_type = CommandReference
-        else:
-            reference_type = getattr(import_module(module), name)
-        selector.restart = reference_type(selector.restart)
+            raise ValueError('command reference requires restart fallback')
+        from autonav.planning.references.command_reference import CommandReference
+        selector.restart = CommandReference(selector.restart)
     if configuration.get('post_lateral_follow'):
         if (configuration['post_lateral_follow']!='retain_physical_route_v1'
                 or configuration.get('command_reference')!='pd_map_bounded_avoid_v1'):

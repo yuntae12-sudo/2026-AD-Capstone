@@ -3,7 +3,6 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_command_reference import CommandAwareReference
 from autonav.planning.fan.configuration import command_selector
 from autonav.environment.five_behavior.geometry import LaneChangeCorridor
 from autonav.scenarios.road_geometry import Route
@@ -42,28 +41,8 @@ def test_unrelated_boundary_cannot_fill_a_missing_median():
         LaneChangeCorridor(a,b,[np.array([[0.,0.],[10.,0.]])])
 
 
-def test_keep_and_follow_use_existing_reference():
-    result=object();fallback=NS(active=False,center=lambda *args:(result,{'source':'legacy'}))
-    reference=CommandAwareReference(fallback)
-    for mode in (Maneuver.KEEP,Maneuver.FOLLOW):
-        e=NS(command=NS(draft=NS(maneuver=mode)))
-        assert reference.center(e,None,None)[0] is result
 
 
-def test_command_reference_preserves_sac_residual_and_actual_anchor(monkeypatch):
-    from autonav.planning.references import sac_command_reference as module
-    ego=NS(speed=3.,position=np.array([10.,20.]),velocity=np.array([3.,0.]),acceleration=np.zeros(2))
-    t=np.arange(1,31)*.1;anchor=ego.position+t[:,None]*ego.velocity
-    residual=np.c_[t*.01,t*.02]
-    generated=anchor+np.array([0.,1.])
-    monkeypatch.setattr(module,'_reference',lambda e:generated)
-    e=NS(ego=ego,planning_anchor=lambda token:ego,command=NS(draft=NS(maneuver=Maneuver.MERGE)),
-         proposal_from_world=lambda points,token,**kw:points)
-    r=CommandAwareReference(None)
-    points,detail=r.center(e,'token',NS(xy_world=anchor+residual))
-    np.testing.assert_allclose(points,generated+residual)
-    np.testing.assert_array_equal(ego.velocity,[3.,0.])
-    assert detail['rule_assistance'] and detail['not_a_learned_policy_improvement']
 
 
 def test_unqualified_trial_cannot_start_training(monkeypatch,tmp_path):

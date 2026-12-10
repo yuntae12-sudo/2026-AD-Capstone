@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from scripts.visualization import render_sac_evaluation as exporter
-from scripts.evaluation import sac_evaluation_progress as progress
+from autonav.evaluation import progress
 from autonav.visualization import sac_gif
 from autonav.visualization.sac_evidence import require_comparable
 from tests.visualization.test_sac_gif import evidence

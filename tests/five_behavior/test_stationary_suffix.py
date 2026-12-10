@@ -52,3 +52,31 @@ def test_unaligned_or_unscoped_model_has_no_extra_rows():
         assert stationary_suffix_constraints(distances,ego)==([],[])
         with linear_candidate_scope((15,False)):
             assert stationary_suffix_constraints(distances,ego) is None
+
+
+@pytest.mark.parametrize('suffix', [None, (15, False)])
+def test_footprint_refinement_preserves_stationary_suffix_pair(monkeypatch, suffix):
+    """The AVOID replan path must accept the same suffix metadata as its LP model."""
+    from autonav.contracts.planning import ObservationToken
+    from autonav.planning.references import sac_footprint_refinement as refinement
+    from autonav.planning.references.sac_linear_model import candidate_stationary_suffix
+    ego = Ego(np.zeros(2), np.array([1., 0.]), np.zeros(2), True, 0., 4., 2.)
+    env = SimpleNamespace(ego=ego, token=ObservationToken('fixture', 'fixture', 0, 0),
+                          tick=0, command=SimpleNamespace(command_id=1), route=object(),
+                          _check_objects=lambda: [])
+    calls = []
+    original = refinement._trajectory
+    def trajectory(*args):
+        calls.append(candidate_stationary_suffix())
+        return original(*args)
+    monkeypatch.setattr(refinement, '_trajectory', trajectory)
+    monkeypatch.setattr(refinement, 'linprog',
+                        lambda *args, **kwargs: SimpleNamespace(success=False, status=2))
+    with linear_candidate_scope(suffix):
+        xy, history = refinement.refine(env, np.minimum(np.arange(1, 31)*.1, 1.5),
+            np.array([1., 0.]), np.array([0., 1.]), np.zeros(60),
+            np.zeros((1, 60)), np.zeros(1), [(None, None)]*60)
+        assert candidate_stationary_suffix() == suffix
+    assert xy is None and history == [dict(iteration=0, solved=False, status=2)]
+    assert len(calls) == 31 and all(value == suffix for value in calls)
+    assert candidate_stationary_suffix() is None

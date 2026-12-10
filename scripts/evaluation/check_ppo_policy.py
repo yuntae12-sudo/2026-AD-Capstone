@@ -9,7 +9,7 @@ import sys
 
 from autonav.paths import repository_root
 ROOT = repository_root()
-DEFAULT_CONFIG = ROOT / "configs/experiments/sac_five_behavior_v1.json"
+DEFAULT_CONFIG = ROOT / "configs/environment/five_behavior_base.json"
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--start-frame", required=True, type=int, help="explicit original WOMD start frame")
     parser.add_argument("--configuration", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--platform", choices=("cpu", "gpu"), default="cpu", help="PPO inference device; Waymax stays on CPU")
-    parser.add_argument("--specification", type=Path, default=ROOT / "configs/ppo/five_behavior_inference.json")
+    parser.add_argument("--specification", type=Path, default=ROOT / "configs/ppo/model_identity.json")
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT))
     os.environ["JAX_PLATFORMS"] = "cpu" if args.platform == "cpu" else "cuda,cpu"

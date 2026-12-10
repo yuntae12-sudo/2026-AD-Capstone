@@ -10,12 +10,12 @@ import subprocess
 import tempfile
 from zoneinfo import ZoneInfo
 
-from scripts.project_catalog import summary as catalog_summary
+from autonav.catalog import summary as catalog_summary
 
 ROOT = repository_root()
 SCOPE = 'SAC_PROJECT_STATUS'
 FIVE_FILES = (
-    'configs/experiments/sac_five_behavior_v1.json',
+    'configs/environment/five_behavior_base.json',
     'scripts/training/train_sac_five_behavior.py',
     'src/autonav/environment/five_behavior/environment.py',
     'src/autonav/environment/five_behavior/observation.py',
@@ -26,7 +26,7 @@ JOINT_FILES = ('scripts/training/train_sac_five_behavior.py',
     'src/autonav/planning/sac/inference.py', 'src/autonav/evaluation/sac/five_behavior.py',
     'src/autonav/control/pd.py', 'src/autonav/safety/trajectory.py',
     'src/autonav/training/sac/five_behavior_collection.py',
-    'src/autonav/training/sac/five_behavior_runner.py', 'configs/experiments/sac_five_behavior_joint_v1.json')
+    'src/autonav/training/sac/five_behavior_runner.py', 'configs/training/sac.json')
 
 
 def read(path):
@@ -52,6 +52,9 @@ def processes(repo):
              'run_sac_online.py': 'training', 'run_pure_sac_experiment.py': 'training',
              'evaluate_sac_models.py': 'evaluation', 'evaluate_sac_fan_recovery.py': 'evaluation',
              'evaluate_ppo_sac.py': {'run': 'evaluation'},
+             'evaluate_asmc_pd.py': 'evaluation',
+             'replay_ppo_failure.py': 'diagnostic',
+             'train_ppo_sac.py': {'collect': 'collection', 'train': 'training'},
              'render_sac_evaluation.py': 'render'}
     for directory in Path('/proc').glob('[0-9]*'):
         try:
@@ -125,15 +128,193 @@ def ppo_sac_runs(repo):
             max_ticks_per_episode=report.get('max_ticks_per_episode', 0),
             performance_qualified=False, training_updates=0, forced_actions=bool(report.get('forced_actions', False)),
             diagnostic=bool(report.get('diagnostic_plan')),
+            current_lane_bounds_trial=bool(report.get('current_lane_bounds_trial', False)),
+            minimum_sweep_interval_s=report.get('minimum_sweep_interval_s',.002),
+            footprint_refinement_trial=report.get('footprint_refinement_trial',False),
+            partitioned_evaluation=bool(report.get('partition_execution')),
             executed_decisions=dict(executed), shadow_ppo_predictions=dict(shadow),
             report_path=str(path.relative_to(repo / 'outputs')), modified=path.stat().st_mtime))
     return sorted(found, key=lambda r: r['modified'], reverse=True)
 
 
+def ppo_comparisons(repo):
+    """Saved paired analyses are not simulator runs or performance approvals."""
+    found = []
+    for directory in (repo / 'outputs').iterdir():
+        if not directory.is_dir() or directory.is_symlink():
+            continue
+        path = directory / 'report.json'
+        report = read(path)
+        if report.get('scope') != 'PPO_SAC_PAIRED_REPORT_COMPARISON':
+            continue
+        found.append(dict(name=directory.name, status=report.get('status'), axis=report.get('axis'),
+            comparable=report.get('comparable', False), changed_axis=report.get('changed_axis', False),
+            paired_conditions=report.get('paired_conditions', 0), unique_scenes=report.get('unique_scenes', 0),
+            reasons=report.get('reasons', []), by_supplier=report.get('by_supplier', {}),
+            independent_test=False, performance_qualified=False,
+            report_path=str(path.relative_to(repo / 'outputs')), modified=path.stat().st_mtime))
+    return sorted(found, key=lambda r: r['modified'], reverse=True)
+
+
+def ppo_failure_replays(repo):
+    from scripts.web.sac_five_behavior_dashboard import process_info
+    found=[]
+    for path in (repo/'outputs').glob('*/report.json'):
+        if not path.resolve().is_relative_to((repo/'outputs').resolve()):continue
+        r=read(path)
+        if r.get('scope')!='RECORDED_TRAINING_FAILURE_DIAGNOSTIC' or 'episode_index' not in r:continue
+        info=process_info(r.get('pid'));alive=False
+        if info and info['state']!='Z' and info['start']==str(r.get('process_start_ticks')):
+            try:
+                argv=info['argv'];i=next(i for i,a in enumerate(argv) if Path(a).name=='replay_ppo_failure.py')
+                target=next((a.split('=',1)[1] for a in argv[i:] if a.startswith('--output=')),None)
+                if target is None:target=argv[argv.index('--output',i)+1]
+                alive=((info['cwd']/argv[i]).resolve()==(repo/'scripts/evaluation/replay_ppo_failure.py').resolve()
+                       and (info['cwd']/target).resolve()==path.parent.resolve())
+            except (StopIteration,ValueError,IndexError):pass
+        state=r.get('status','UNKNOWN')
+        if state=='RUNNING' and not alive:state='INTERRUPTED_NO_PROCESS'
+        found.append(dict(name=path.parent.name,status=state,process_alive=alive,
+            episode_index=r['episode_index'],physical_ticks=r.get('physical_ticks',0),
+            minimum_sweep_interval_s=r.get('minimum_sweep_interval_s',.002),
+            footprint_refinement_trial=r.get('footprint_refinement_trial',False),
+            refinement_enabled=bool(r.get('refinement_module') or r.get('footprint_refinement_trial')),refinement_attempts=r.get('refinement_attempts',0),
+            outcome=r.get('outcome'),inputs_unchanged=r.get('inputs_unchanged'),
+            policy_after_recorded_prefix=r.get('policy_after_recorded_prefix'),
+            experimental_traffic=r.get('experimental_traffic'),traffic_actor_ids=r.get('traffic_actor_ids',[]),
+            capture_ticks=r.get('capture_ticks',[]),captured_ticks=r.get('captured_ticks',[]),
+            generation_conflicts=r.get('generation_conflicts',0),first_generation_conflict=r.get('first_generation_conflict'),
+            independent_test=False,performance_qualified=False,candidate_adopted=False,
+            report_path=str(path.relative_to(repo/'outputs')),modified=path.stat().st_mtime))
+    return sorted(found,key=lambda row:row['modified'],reverse=True)
+
+
+def ppo_saved_diagnostics(repo):
+    """Completed nested audits only; never infer a live run from these files."""
+    outputs = repo / 'outputs'
+    paths = set(outputs.glob('*/*audit.json')) | set(outputs.glob('*/*/audit.json')) | set(outputs.glob('*/regression-comparison.json'))
+    scopes = {'RECORDED_TRAINING_FAILURE_DIAGNOSTIC',
+              'ISOLATED_GENERATOR_NINE_CASE_REGRESSION_AUDIT',
+              'PAIRED_TRAFFIC_SCOPE_DEVELOPMENT_COMPARISON',
+              'AVOID_SELECTION_EXECUTION_STUDY'}
+    found = []
+    for path in sorted(paths):
+        if not path.resolve().is_relative_to(outputs.resolve()):
+            continue
+        report = read(path)
+        if report.get('scope') not in scopes or report.get('status') != 'COMPLETE':
+            continue
+        found.append(dict(name=str(path.parent.relative_to(outputs)), scope=report['scope'],
+            status='COMPLETE', runs=report.get('completed_runs', report.get('runs', report.get('conditions', 0))),
+            unique_scenes=report.get('unique_training_scenes', report.get('unique_scenes', 0)),
+            rows=report.get('rows', []), outcomes=report.get('outcomes', {}),
+            pairs=report.get('pairs'),aggregate=report.get('aggregate'),summary=report.get('summary'),
+            identical_cases=sum(bool(r.get('equal_ego_execution'))
+                                for r in (report.get('rows') or report.get('case_details', []))),
+            refinement_attempts=report.get('refinement_attempts'),
+            comparison_status=report.get('comparison_status'),
+            candidate_adopted=False, independent_test=False, performance_qualified=False,
+            report_path=str(path.relative_to(outputs)), modified=path.stat().st_mtime))
+    return sorted(found, key=lambda row: row['modified'], reverse=True)
+
+
+def asmc_comparisons(repo):
+    found=[]
+    for path in (repo/'outputs').glob('*/report.json'):
+        if not path.resolve().is_relative_to((repo/'outputs').resolve()):continue
+        report=read(path)
+        if report.get('scope')!='ASMC_PPO_DIAGNOSTIC_COMPARISON':continue
+        found.append(dict(name=path.parent.name,status=report.get('status'),
+            paired_conditions=report.get('paired_conditions',0),unique_scenes=report.get('unique_scenes',0),
+            summary=report.get('summary',{}),reasons=report.get('reasons',[]),
+            shared_world_matched=bool(report.get('shared_world',{}).get('matched')),
+            native_execution_coverage=report.get('native_execution_coverage',{}),
+            comparable=False,performance_qualified=False,independent_test=False,
+            report_path=str(path.relative_to(repo/'outputs')),modified=path.stat().st_mtime))
+    return sorted(found,key=lambda row:row['modified'],reverse=True)
+
+
+def asmc_pd_runs(repo):
+    """Native adapter diagnostics remain distinct from a qualified baseline."""
+    from scripts.web.sac_five_behavior_dashboard import process_info
+    found=[]
+    for path in (repo/'outputs').glob('*/report.json'):
+        if not path.resolve().is_relative_to((repo/'outputs').resolve()):continue
+        report=read(path)
+        if report.get('scope')!='NATIVE_ASMC_PD_DEVELOPMENT_DIAGNOSTIC':continue
+        info=process_info(report.get('pid'));alive=False
+        if info and info['state']!='Z' and str(report.get('process_start_ticks'))==info['start']:
+            try:
+                args=info['argv'];i=next(i for i,a in enumerate(args) if Path(a).name=='evaluate_asmc_pd.py')
+                target=next((a.split('=',1)[1] for a in args[i:] if a.startswith('--output=')),None)
+                if target is None:target=args[args.index('--output',i)+1]
+                alive=((info['cwd']/args[i]).resolve()==(repo/'scripts/evaluation/evaluate_asmc_pd.py').resolve()
+                       and (info['cwd']/target).resolve()==path.parent.resolve())
+            except (StopIteration,IndexError,ValueError):pass
+        state=report.get('status','UNKNOWN')
+        if state=='RUNNING' and not alive:state='INTERRUPTED_NO_PROCESS'
+        episodes=report.get('episodes',[])
+        found.append(dict(name=path.parent.name,status=state,process_alive=alive,
+            denominator=report.get('denominator',{}),completed_conditions=len(episodes),
+            finished_episodes=sum(bool(e.get('episode_finished')) for e in episodes),
+            physical_ticks=report.get('physical_ticks',0),current_episode=report.get('current_episode'),
+            outcomes=report.get('outcomes',{}),elapsed_s=report.get('elapsed_s'),
+            terminal_protocol=report.get('terminal_protocol'),
+            invalid_control_references=sum(e.get('plan_failures',{}).get('INVALID_CONTROL_REFERENCE',0) for e in episodes),
+            womd_extensions=sorted({name for e in episodes+([report['current_episode']] if report.get('current_episode') else [])
+                                    for name in e.get('adaptation',{}).get('womd_extensions',[])}),
+            baseline_qualified=False,performance_qualified=False,independent_test=False,
+            report_path=str(path.relative_to(repo/'outputs')),modified=path.stat().st_mtime))
+    return sorted(found,key=lambda row:row['modified'],reverse=True)
+
+
+def ppo_training_runs(repo):
+    """PPO updates and collection probes are distinct from evaluated performance."""
+    from scripts.web.sac_five_behavior_dashboard import process_info
+    found=[]
+    for directory in (repo/'outputs').iterdir():
+        if not directory.is_dir() or directory.is_symlink():
+            continue
+        path=directory/'report.json';report=read(path)
+        if report.get('scope')!='PPO_TRAINING_FROZEN_SAC':
+            continue
+        info=process_info(report.get('pid'));alive=False
+        if info and info['state']!='Z' and str(report.get('process_start_ticks'))==info['start']:
+            args=info['argv']
+            try:
+                i=next(i for i,a in enumerate(args) if Path(a).name=='train_ppo_sac.py')
+                target=next((a.split('=',1)[1] for a in args[i:] if a.startswith('--output=')),None)
+                if target is None:target=args[args.index('--output',i)+1]
+                alive=(args[i+1] in ('train','collect') and
+                    (info['cwd']/args[i]).resolve()==(repo/'scripts/training/train_ppo_sac.py').resolve() and
+                    (info['cwd']/target).resolve()==directory.resolve())
+            except (StopIteration,ValueError,IndexError):
+                pass
+        status=report.get('status','UNKNOWN')
+        if status=='RUNNING' and not alive:status='INTERRUPTED_NO_PROCESS'
+        found.append(dict(name=directory.name,status=status,process_alive=alive,
+            denominator=report.get('denominator',{}),physical_ticks=report.get('physical_ticks',0),
+            decisions=report.get('decisions',0),training_updates=report.get('training_updates',0),
+            action_coverage=report.get('action_coverage'),
+            completed_commands=report.get('completed_commands',{}),
+            initialization=report.get('initialization'),
+            experimental_training=report.get('experimental_training'),
+            minimum_sweep_interval_s=report.get('minimum_sweep_interval_s'),
+            footprint_refinement_trial=report.get('footprint_refinement_trial',False),
+            refinement_attempts=report.get('refinement_attempts'),
+            sac_updates=report.get('sac_updates',0),planned_updates=report.get('configuration',{}).get('updates'),
+            collect_only_decisions=report.get('collect_only_decisions',0),
+            physical_ticks_per_second=report.get('physical_ticks_per_second'),
+            finished_episodes=len(report.get('episodes',[])),current_episode=report.get('current_episode'),
+            performance_qualified=False,latest_checkpoint=report.get('latest_checkpoint'),
+            error=report.get('error'),discarded_rollout_decisions=report.get('discarded_rollout_decisions',0),
+            report_path=str(path.relative_to(repo/'outputs')),modified=path.stat().st_mtime))
+    return sorted(found,key=lambda r:r['modified'],reverse=True)
+
+
 def build_status(repo, active=None):
     repo = Path(repo).resolve()
     files = {name: digest(repo / name) for name in FIVE_FILES if (repo / name).is_file()}
-    config = read(repo / FIVE_FILES[0])
     reports = []
     joint_inputs = []
     joint_runs = []
@@ -165,9 +346,15 @@ def build_status(repo, active=None):
         branch=git('branch', '--show-current'), head=git('rev-parse', 'HEAD'),
         experiment_catalog=catalog_summary(repo),
         ppo_sac_runs=ppo_sac_runs(repo),
+        ppo_training_runs=ppo_training_runs(repo),
+        ppo_comparisons=ppo_comparisons(repo),
+        ppo_saved_diagnostics=ppo_saved_diagnostics(repo),
+        ppo_failure_replays=ppo_failure_replays(repo),
+        asmc_pd_runs=asmc_pd_runs(repo),
+        asmc_comparisons=asmc_comparisons(repo),
         uncommitted=bool(git('status', '--porcelain')), processes=processes(repo) if active is None else active,
         five_behavior=dict(code_present=len(files) == len(FIVE_FILES), source_sha256=files,
-            declared_status=config.get('status'), verification=verification, inventory=inventory,
+            verification=verification, inventory=inventory,
             joint_code_present=all((repo/p).is_file() for p in JOINT_FILES),
             joint_input=max(joint_inputs, key=lambda x:x['modified'], default=None),
             joint_runs=sorted(joint_runs, key=lambda x:x['modified'], reverse=True),

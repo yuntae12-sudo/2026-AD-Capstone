@@ -15,8 +15,7 @@ from autonav.contracts.control import Ego, PDMemory
 from autonav.planning.trajectory import Trajectory
 from autonav.scenarios.road_geometry import Route, box, project
 from autonav.planning.interpolation import interpolation_scope
-from autonav.planning.references.sac_pd_reference_v29 import StableRearStopReference
-from autonav.planning.references.sac_pd_reference_v30 import RefinedCandidateReference
+from autonav.planning.references.command_reference import CommandReference
 from autonav.planning.references.stop import virtual_stop_excess, reference_stop_excess
 
 
@@ -51,9 +50,9 @@ def test_reference_overshoot_refines_even_when_virtual_pd_stays_inside(monkeypat
         # The actual recorded candidate is returned by the upstream generator.
         # Verify it triggers refinement instead of silently trusting the PD-only
         # bound. End-to-end correction is checked by the native driving replay.
-        monkeypatch.setattr(StableRearStopReference,'center',
+        monkeypatch.setattr(CommandReference,'_generate_with_diagnostics',
             lambda *_:(proposal,{'source':'COMMAND_AWARE_REFERENCE'}))
-        _,detail=RefinedCandidateReference(NS()).center(e,None,None)
+        _,detail=CommandReference(NS())._refine_stop(e,None,None)
     assert detail['stop_bound_refinements']>0
     assert detail['stop_bound_correction_m']>=excess
     np.testing.assert_array_equal(e.command.draft.target_pose_world,target)

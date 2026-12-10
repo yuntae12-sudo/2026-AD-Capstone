@@ -27,7 +27,7 @@ def main():
     import jax.numpy as jnp
     import numpy as np
     from flax import serialization
-    from scripts.diagnostics.audit_sac_fixed_policy_continuation import audit
+    from autonav.evaluation.sac.replay_audit import audit_continuation as audit
     from autonav.evaluation.sac.bellman_trace import decompose
     from autonav.planning.sac.actor_factory import diagnostic_actor
     from autonav.planning.sac.critic_factory import diagnostic_critic

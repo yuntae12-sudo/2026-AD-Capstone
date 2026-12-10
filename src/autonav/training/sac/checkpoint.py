@@ -55,3 +55,19 @@ def load_checkpoint(path, template, versions, *, replay_type=Replay):
     return state, replay_type.load(path / "replay.npz", versions), manifest["run_state"]
 
 from autonav.provenance import file_hash
+
+
+def resolve_checkpoint(path):
+    if path is None:
+        raise ValueError('--checkpoint is required')
+    path = Path(path).resolve()
+    if path.is_file():
+        pointer = json.loads(path.read_text())
+        target = Path(pointer['path'])
+        from autonav.provenance import file_hash
+        if file_hash(target/'manifest.json') != pointer['manifest_sha256']:
+            raise ValueError('checkpoint pointer checksum mismatch')
+        path = target
+    if not (path/'manifest.json').is_file():
+        raise ValueError('checkpoint manifest missing')
+    return path

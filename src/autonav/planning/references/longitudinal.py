@@ -147,7 +147,8 @@ def pd_bounded_profile(speed,acceleration,desired,first_reference,distance,memor
         return conditional_profile(dict(speed=speed,acceleration=acceleration,desired=desired,
             first_reference=first_reference,distance=distance,memory=memory,budget=budget,
             longitudinal_kp=longitudinal_kp,minimum_positions=minimum_positions,
-            maximum_positions=maximum_positions,velocity_ceiling=velocity_ceiling))
+            maximum_positions=maximum_positions,velocity_ceiling=velocity_ceiling),
+            pd_bounded_profile=pd_bounded_profile,pd_response_matrices=pd_response_matrices)
     matrix,counts=subdivided_bounds();anchor=matrix[:,:2]@[speed,acceleration]
     A=matrix[:,2:];vmax=max(speed,desired)+.5*max(acceleration,0.)**2+.02
     if velocity_ceiling is not None:
@@ -197,7 +198,8 @@ def pd_bounded_profile(speed,acceleration,desired,first_reference,distance,memor
         cost,constraints,rhs,bounds=augment_static_next_anchor(cost,constraints,rhs,bounds,
             dict(speed=speed,acceleration=acceleration,desired=desired,first_reference=first_reference,
                  distance=distance,memory=memory,budget=budget,longitudinal_kp=longitudinal_kp,
-                 velocity_ceiling=vmax))
+                 velocity_ceiling=vmax),pd_response_matrices=pd_response_matrices,
+            subdivided_bounds=subdivided_bounds)
     result=solve_profile_lp(cost,constraints,rhs,bounds,bounded_solver_options())
     if not result.success:return None
     from autonav.planning.references.sac_pd_viability import enabled, refine_static_profile
@@ -205,7 +207,8 @@ def pd_bounded_profile(speed,acceleration,desired,first_reference,distance,memor
         return refine_static_profile(result.x[:30],dict(speed=speed,acceleration=acceleration,
             desired=desired,first_reference=first_reference,distance=distance,memory=memory,budget=budget,
             longitudinal_kp=longitudinal_kp,minimum_positions=minimum_positions,
-            maximum_positions=maximum_positions,velocity_ceiling=velocity_ceiling))
+            maximum_positions=maximum_positions,velocity_ceiling=velocity_ceiling),
+            pd_bounded_profile=pd_bounded_profile,pd_response_matrices=pd_response_matrices)
     return result.x[:30]
 
 
@@ -282,7 +285,7 @@ def desired_speed(self, e, remaining, desired):
 
 
 def make_distances(self, e, speed, acceleration, desired, next_speed, remaining, budget):
-    from autonav.planning.references.sac_current_lane_progress import CurrentRouteView
+    from autonav.planning.references.sac_predictive_progress import CurrentRouteView
     mode = e.command.draft.maneuver
     if mode == Maneuver.KEEP and not self.continuing(e):
         bounds = target_lane_progress_envelope(CurrentRouteView(e), remaining)
@@ -290,6 +293,7 @@ def make_distances(self, e, speed, acceleration, desired, next_speed, remaining,
             result = pd_bounded_profile(speed, acceleration, desired, next_speed, remaining, e.memory, budget,
                 longitudinal_kp=e.longitudinal_kp, minimum_positions=bounds.minimum, maximum_positions=bounds.maximum)
             self.keep_forecast_bounds = dict(active=True, feasible=result is not None,
+                **({'conflict_witness':bounds.conflict_witness()} if bounds.conflict_witness() else {}),
                 minimum_m=bounds.minimum.tolist(), maximum_m=bounds.maximum.tolist(),
                 rear_count=bounds.rear_count, front_count=bounds.front_count,
                 desired_speed_mps=desired, requested_first_reference_mps=next_speed)
@@ -297,6 +301,7 @@ def make_distances(self, e, speed, acceleration, desired, next_speed, remaining,
     if self.continuing(e) or mode == Maneuver.AVOID:
         bounds = target_lane_progress_envelope(e, remaining)
         self.progress_envelope = dict(minimum_m=bounds.minimum.tolist(), maximum_m=bounds.maximum.tolist(),
+                                     **({'conflict_witness':bounds.conflict_witness()} if bounds.conflict_witness() else {}),
                                      front_count=bounds.front_count, rear_count=bounds.rear_count)
         return pd_bounded_profile(speed, acceleration, desired, next_speed, remaining, e.memory, 16.,
             longitudinal_kp=e.longitudinal_kp, minimum_positions=bounds.minimum, maximum_positions=bounds.maximum)

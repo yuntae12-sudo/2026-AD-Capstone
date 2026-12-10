@@ -8,7 +8,8 @@ import tarfile
 
 import pytest
 
-from scripts import project_catalog as catalog
+from autonav import catalog
+from scripts import project_catalog as catalog_cli
 
 
 def digest(payload):
@@ -129,10 +130,10 @@ def test_default_inventory_follows_current_config_dependencies_not_all_indexed_m
 
 def test_restore_cli_requires_explicit_destination_and_rejects_existing_paths(history, tmp_path, monkeypatch, capsys):
     root, _ = history
-    monkeypatch.setattr(catalog, 'repository_root', lambda: root)
+    monkeypatch.setattr(catalog_cli, 'repository_root', lambda: root)
     with pytest.raises(SystemExit):
-        catalog.main(['restore', 'past'])
-    assert catalog.main(['restore', 'past', '--output', str(tmp_path / 'result')]) == 0
+        catalog_cli.main(['restore', 'past'])
+    assert catalog_cli.main(['restore', 'past', '--output', str(tmp_path / 'result')]) == 0
     assert 'SOURCE_RESTORED' in capsys.readouterr().out
     with pytest.raises(SystemExit):
-        catalog.main(['restore', 'past', '--output', str(tmp_path / 'result')])
+        catalog_cli.main(['restore', 'past', '--output', str(tmp_path / 'result')])

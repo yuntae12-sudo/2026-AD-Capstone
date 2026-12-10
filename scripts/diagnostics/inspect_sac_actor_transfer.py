@@ -12,7 +12,7 @@ ROOT=repository_root()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--configuration',type=Path,default=ROOT/'configs/experiments/sac_five_behavior_actor_transfer_v1.json')
+    p.add_argument('--configuration',type=Path,default=ROOT/'configs/training/sac_actor_transfer.json')
     p.add_argument('--manifest',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--baseline-checkpoint',type=Path)
@@ -33,7 +33,7 @@ def main():
     from autonav.training.sac.preflight import prepare
     from autonav.io import read_json, write_json
     from autonav.scenarios.five_behavior_manifest import reset_selected
-    from autonav.training.sac.five_behavior_data import MODES
+    from autonav.scenarios.five_behavior_manifest import MODES
     from autonav.training.sac.five_behavior_initialization import initialize_joint, TRANSFER
     from autonav.training.sac.learner import initialize
     from autonav.planning.sac.policy import Policy, tensor_observation, proposal_from_action

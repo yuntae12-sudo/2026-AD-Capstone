@@ -28,7 +28,7 @@ def environment():
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     from autonav.planning.fan.configuration import command_selector
     from tests.five_behavior.scenes import scene
-    config = json.loads((ROOT / "configs/experiments/ppo_sac_development.json").read_text())
+    config = json.loads((ROOT / "configs/evaluation/ppo_sac.json").read_text())
     e = FiveBehaviorEnvironment(ROOT / config["environment_configuration"])
     boundary = e.reset(scene(), seed=0)
     selector = command_selector(json.loads((ROOT / config["selector_configuration"]).read_text()))
@@ -188,7 +188,8 @@ def test_interrupted_runner_preserves_partial_progress_and_frozen_inputs(tmp_pat
     config = dict(ppo_specification="unused", sac_migration="unused", environment_configuration="unused",
                   selector_configuration=str(selector))
     plan = dict(scope=runner.SCOPE, configuration=config, seed=0, ppo_checkpoint="unused", sac_checkpoint="unused",
-                input_sha256={str(raw):runner.digest(raw)}, rows=[row], episodes=[], physical_ticks=0)
+                input_sha256={str(raw):runner.digest(raw)},source_sha256={runner.__file__:runner.digest(runner.__file__)},
+                rows=[row], episodes=[], physical_ticks=0)
     monkeypatch.setattr(ppo_module, "FiveBehaviorPolicy", lambda *a, **kw: None)
     monkeypatch.setattr(inference_checkpoint, "load_policy", lambda *a, **kw: None)
     monkeypatch.setattr(configuration, "command_selector", lambda *a: None)
@@ -205,6 +206,7 @@ def test_interrupted_runner_preserves_partial_progress_and_frozen_inputs(tmp_pat
         runner.run(plan, output)
     report = json.loads((output / "report.json").read_text())
     assert report["status"] == "INTERRUPTED" and report["inputs_unchanged"]
+    assert report['sources_unchanged']
     assert report["physical_ticks"] == 1 and report["current_episode"]["ppo_decisions"] == {"FOLLOW":1}
     assert report["episodes"] == []
     with pytest.raises(FileExistsError):

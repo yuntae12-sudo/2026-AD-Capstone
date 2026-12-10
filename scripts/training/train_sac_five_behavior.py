@@ -12,29 +12,13 @@ ROOT = repository_root()
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('command', choices=['check', 'smoke', 'train', 'resume', 'evaluate', 'status'])
-    p.add_argument('--configuration', type=Path, default=ROOT/'configs/experiments/sac_five_behavior_joint_v1.json')
+    p.add_argument('--configuration', type=Path, default=ROOT/'configs/training/sac.json')
     p.add_argument('--manifest', type=Path, help='reset-verified five_behavior_scene_manifest_v1')
     p.add_argument('--output', type=Path, required=True, help='fresh output directory (existing for status)')
     p.add_argument('--checkpoint', type=Path, help='checkpoint directory or latest-checkpoint.json')
     p.add_argument('--platform', choices=['cpu', 'cuda', 'auto'], default='cpu')
     p.add_argument('--all-scenes', action='store_true', help='evaluate all unique development scenes per mode')
     return p
-
-
-def resolve_checkpoint(path):
-    if path is None:
-        raise ValueError('--checkpoint is required')
-    path = Path(path).resolve()
-    if path.is_file():
-        pointer = json.loads(path.read_text())
-        target = Path(pointer['path'])
-        from autonav.provenance import file_hash
-        if file_hash(target/'manifest.json') != pointer['manifest_sha256']:
-            raise ValueError('checkpoint pointer checksum mismatch')
-        path = target
-    if not (path/'manifest.json').is_file():
-        raise ValueError('checkpoint manifest missing')
-    return path
 
 
 def main(argv=None):
@@ -69,6 +53,7 @@ def main(argv=None):
     import jax
     if args.platform == 'cuda' and jax.devices()[0].platform != 'gpu':
         raise RuntimeError('--platform cuda requested but no GPU device is available')
+    from autonav.training.sac.checkpoint import resolve_checkpoint
     from autonav.training.sac.preflight import prepare
     from autonav.training.sac.five_behavior_runner import train
     from autonav.evaluation.sac.five_behavior import evaluate

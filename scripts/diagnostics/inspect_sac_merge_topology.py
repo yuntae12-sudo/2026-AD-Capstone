@@ -8,10 +8,8 @@ import argparse
 from collections import Counter
 from datetime import datetime
 import hashlib
-import json
 import os
 from pathlib import Path
-import sys
 import time
 from zoneinfo import ZoneInfo
 import numpy as np
@@ -21,9 +19,10 @@ ROOT=repository_root()
 os.environ.setdefault('JAX_PLATFORMS','cpu')
 from autonav.scenarios.womd20 import raw_records, parse_scenario
 from autonav.scenarios.five_behavior_selection import development_split, logged_ego, LoggedCandidateProbe, describe_candidates
-from autonav.scenarios.road_geometry import project, wrap, arc
+from autonav.scenarios.road_geometry import project, wrap
 from autonav.environment.five_behavior.routes import merge_join
-from scripts.dataset.reselect_sac_five_behavior import provenance, write
+from autonav.provenance import selection_source_hashes
+from autonav.io import write_json as write
 
 
 def main():
@@ -38,7 +37,7 @@ def main():
     out=args.output.resolve()
     if not out.is_relative_to(ROOT/'outputs'):raise ValueError('local outputs required')
     out.mkdir(parents=True,exist_ok=False);(out/'candidates').mkdir()
-    source=provenance();source[str(Path(__file__).relative_to(ROOT))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    source=selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py');source[str(Path(__file__).relative_to(ROOT))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     report=dict(status='RUNNING',scope='ADJACENT_CONVERGENCE_BEFORE_ODD_FILTER_NOT_DRIVING_PERFORMANCE',
         started_at=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(),source_sha256=source,
         policy_steps=0,learning_updates=0,frame_stride=20,requested_splits=args.splits,
@@ -87,7 +86,7 @@ def main():
                     row['cached_proto']='candidates/'+name;report['rows'].append(row)
             report['scanned_shards'].append(shard)
             report.update(errors=dict(errors),elapsed_seconds=time.monotonic()-started)
-            write(out/'report.json',report)
+            write(out/'report.json',report, create_parents=False)
             print(shard,report['development_scenes'],'convergence_frames',len(report['rows']),flush=True)
         report['status']='COMPLETE'
     except KeyboardInterrupt:report['status']='INTERRUPTED'
@@ -95,9 +94,9 @@ def main():
     finally:
         report.update(errors=dict(errors),elapsed_seconds=time.monotonic()-started,
                       finished_at=datetime.now(ZoneInfo('Asia/Seoul')).isoformat())
-        current=provenance();current[str(Path(__file__).relative_to(ROOT))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        current=selection_source_hashes(ROOT, ROOT/'scripts/dataset/reselect_sac_five_behavior.py');current[str(Path(__file__).relative_to(ROOT))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         if current!=source:report['status']='INVALIDATED_SOURCE_CHANGED'
-        write(out/'report.json',report)
+        write(out/'report.json',report, create_parents=False)
     return 0 if report['status']=='COMPLETE' else 1
 
 if __name__=='__main__':raise SystemExit(main())

@@ -7,15 +7,9 @@ All generated trajectories still require the unchanged full checker.
 """
 import numpy as np
 from autonav.contracts.planning import Maneuver
-from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
+from autonav.planning.references.sac_predictive_progress import CurrentRouteView, target_lane_progress_envelope
 from autonav.planning.references.longitudinal import pd_reference_speed
 from autonav.planning.references.longitudinal import pd_bounded_profile
-
-
-class CurrentRouteView:
-    def __init__(self, environment):
-        self.environment=environment;self.target_route=environment.route
-    def __getattr__(self,name):return getattr(self.environment,name)
 
 
 class CurrentLaneProgress:

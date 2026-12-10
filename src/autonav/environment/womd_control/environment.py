@@ -752,6 +752,17 @@ class SACPlanningEnvironment:
     ):
         before = self.token
         executed = self.command
+        control = self._advance_physics(control, new_memory)
+        return self._finish_step(before, executed, proposal, check, control,
+                                 executed_trajectory, attempts)
+
+    def _advance_physics(self, control, new_memory):
+        """Advance the shared simulation once, without a policy lifecycle.
+
+        Native external planners use this same actuator, actor update and
+        geometry restoration. Command acceptance/termination stays with its
+        original owner.
+        """
         applied = np.asarray(
             [control.acceleration_mps2, control.curvature_per_m], np.float32
         )
@@ -772,6 +783,7 @@ class SACPlanningEnvironment:
             ),
             valid=self._jnp.asarray([True]),
         )
+        previous_sim = self._state.sim_trajectory
         self._state = self._step(self._state, action)
         # Waymax's dynamics update carries dimensions from the previous sim
         # frame. A newly appearing logged object can therefore be valid with
@@ -779,14 +791,22 @@ class SACPlanningEnvironment:
         # frame before geometry checks; never overwrite controlled ego XY/v/yaw.
         next_frame = self.frame + 1
         sim, log = self._state.sim_trajectory, self._state.log_trajectory
+        # A simulated actor can outlive its recorded trajectory (e.g. mapped
+        # IDM). Invalid log frames contain zero size, not a new measurement.
+        # Keep its last simulated geometry only while dynamics keeps it valid.
+        # Valid logged measurements, including corrupt ones, remain unchanged.
+        continued = sim.valid[:, next_frame] & ~log.valid[:, next_frame]
         updates = {
             name: getattr(sim, name)
             .at[:, next_frame]
-            .set(getattr(log, name)[:, next_frame])
-            for name in ("length", "width", "height", "timestamp_micros")
+            .set(self._jnp.where(continued, getattr(previous_sim, name)[:, self.frame],
+                                getattr(log, name)[:, next_frame]))
+            for name in ("length", "width", "height")
         }
+        updates["timestamp_micros"] = sim.timestamp_micros.at[:, next_frame].set(
+            log.timestamp_micros[:, next_frame])
         z = (
-            log.z[:, next_frame]
+            self._jnp.where(continued, previous_sim.z[:, self.frame], log.z[:, next_frame])
             .at[self.ego_index]
             .set(sim.z[self.ego_index, next_frame])
         )
@@ -801,6 +821,10 @@ class SACPlanningEnvironment:
             - float(self._scenario.timestamps_seconds[self.start_frame])
             - self.tick * DT
         )
+        return control
+
+    def _finish_step(self, before, executed, proposal, check, control,
+                     executed_trajectory, attempts):
         failure = self._actual_failure()
         target_valid = (
             self._refresh_target()

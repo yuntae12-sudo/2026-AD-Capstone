@@ -15,7 +15,7 @@ TRIAL=dict(status='USER_APPROVED_SEPARATE_TRAINING_EXPERIMENT',
 
 
 def test_training_requires_exact_explicit_traffic_protocol(tmp_path):
-    c=json.loads(Path('configs/experiments/sac_five_behavior_reactive1000_20261128.json').read_text())
+    c=protocol_configuration(tmp_path, TRIAL, 'bounded_command_rear_idm_v2')
     c['training_permitted']=True
     p=tmp_path/'config.json';p.write_text(json.dumps(c))
     assert load_configuration(p)['traffic_protocol']=='bounded_command_rear_idm_v2'
@@ -30,12 +30,13 @@ def test_training_protocol_cannot_hide_ego():
 
 
 def test_mapped_pilot_is_explicit_and_old_comparison_stays_disabled(tmp_path):
-    c=load_configuration('configs/experiments/sac_five_behavior_mapped1000_20261130.json')
-    assert c['training_permitted'] and c['online_updates']==1000
-    assert not c['pilot_admission']['driving_qualified']
+    trial=dict(TRIAL, model='mapped_command_rear_idm_v3')
+    c=protocol_configuration(tmp_path, trial, 'mapped_command_rear_idm_v3')
+    p=tmp_path/'pilot.json';p.write_text(json.dumps(c))
+    assert load_configuration(p)['traffic_protocol']=='mapped_command_rear_idm_v3'
     c.pop('traffic_protocol');p=tmp_path/'pilot.json';p.write_text(json.dumps(c))
     with pytest.raises(ValueError,match='traffic protocol'):load_configuration(p)
-    c=json.loads(Path('configs/experiments/sac_five_behavior_mapped_rear_validation_v1.json').read_text())
+    c=protocol_configuration(tmp_path, dict(trial, status='COMPARISON_ONLY_NOT_ADOPTED'), None)
     c['training_permitted']=True;p.write_text(json.dumps(c))
     with pytest.raises(ValueError,match='diagnostic only'):load_configuration(p)
 
@@ -66,3 +67,13 @@ def test_reactive_checkpoint_and_replay_reject_log_environment(tmp_path):
         load_checkpoint(tmp_path/'checkpoint',state,wrong,replay_type=BalancedBehaviorReplay)
     with pytest.raises(ValueError):
         BalancedBehaviorReplay.load(tmp_path/'checkpoint/replay.npz',wrong)
+
+
+def protocol_configuration(tmp_path, trial, protocol):
+    environment=json.loads(Path('configs/environment/five_behavior_base.json').read_text())
+    environment['experimental_traffic']=trial
+    path=tmp_path/'environment.json';path.write_text(json.dumps(environment))
+    c=json.loads(Path('configs/training/sac.json').read_text())
+    c.update(environment_configuration=str(path), training_permitted=True)
+    if protocol:c['traffic_protocol']=protocol
+    return c

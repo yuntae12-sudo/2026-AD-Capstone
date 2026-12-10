@@ -11,11 +11,9 @@ from __future__ import annotations
 from autonav.paths import repository_root
 
 import argparse
-import csv
 import io
 import json
 import math
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +24,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from autonav.scenarios.scenario_proto_loader import iter_scenario_protobufs
+from autonav.scenarios.womd20 import load_validation_scenario as load_scenario, lane_xy, track_by_object_id, track_arrays
 
 
 ROOT = repository_root()
@@ -47,48 +45,6 @@ def load_evidence() -> dict[str, dict[str, Any]]:
                 row = json.loads(line)
                 result[row["candidate_id"]] = row
     return result
-
-
-def load_scenario(scenario_id: str):
-    locators = {
-        row["scenario_id"]: row
-        for row in csv.DictReader((ROOT / "data/manifests/v2/womd_scenario_proto_locator.csv").open())
-    }
-    locator = locators[scenario_id]
-    if locator["proto_split"] != "validation":
-        raise RuntimeError(f"local GT rendering is validation-only; got {locator['proto_split']}")
-    shard = ROOT / "data/womd/scenario_proto/validation" / (
-        f"validation.tfrecord-{int(locator['proto_shard_index']):05d}-of-00150"
-    )
-    if not shard.exists():
-        raise FileNotFoundError(shard)
-    wanted = int(locator["record_index"])
-    for index, scenario in enumerate(iter_scenario_protobufs([str(shard)])):
-        if index == wanted:
-            if scenario.scenario_id != scenario_id:
-                raise RuntimeError(f"locator drift: expected {scenario_id}, got {scenario.scenario_id}")
-            return scenario, locator, shard
-    raise RuntimeError(f"record {wanted} not found in {shard}")
-
-
-def lane_xy(scenario, lane_id: int) -> np.ndarray:
-    for feature in scenario.map_features:
-        if int(feature.id) == lane_id and feature.HasField("lane"):
-            return np.asarray([(p.x, p.y) for p in feature.lane.polyline], dtype=float)
-    raise KeyError(f"lane {lane_id} not found")
-
-
-def track_by_object_id(scenario, object_id: int | None):
-    if object_id is None:
-        return None
-    return next((track for track in scenario.tracks if int(track.id) == int(object_id)), None)
-
-
-def track_arrays(track) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    xy = np.asarray([(s.center_x, s.center_y) for s in track.states], dtype=float)
-    heading = np.asarray([s.heading for s in track.states], dtype=float)
-    valid = np.asarray([s.valid for s in track.states], dtype=bool)
-    return xy, heading, valid
 
 
 def bounds_for(source: np.ndarray, target: np.ndarray, ego_xy: np.ndarray, ego_valid: np.ndarray):

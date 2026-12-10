@@ -4,7 +4,8 @@ import json
 from types import SimpleNamespace
 import pytest
 
-from scripts.dataset.screen_womd_training import development_split, prefilter, summarize
+from autonav.scenarios.womd20 import development_split, prefilter
+from scripts.dataset.screen_womd_training import summarize
 import scripts.dataset.screen_womd_training as screen_womd_training
 from scripts.diagnostics.benchmark_womd_control import timing
 from autonav.environment.womd_control.environment import SACPlanningEnvironment

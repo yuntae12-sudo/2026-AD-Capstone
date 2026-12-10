@@ -14,6 +14,7 @@ data/manifests/*
 !data/manifests/evidence_validation.jsonl
 !data/manifests/freeze.json
 !data/manifests/phase2_dataset_split.csv
+!data/manifests/supplemental_evaluation_registry.json
 
 # Local runtime artifacts are not committed. Some checkpoints, manifests and
 # historical source snapshots are irreplaceable research evidence: ignoring

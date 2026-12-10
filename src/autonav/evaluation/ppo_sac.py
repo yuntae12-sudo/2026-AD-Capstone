@@ -17,19 +17,22 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def select_rows(manifest, *, scene_paths=None, limit=0):
-    """Use validation only; one run per raw scene/start, never per mode label."""
+def select_rows(manifest, *, scene_paths=None, limit=0, split='validation'):
+    """Select a declared split; train rows are for explicit frozen diagnostics."""
+    if split not in ('train','validation'):
+        raise ValueError('unsupported diagnostic split')
     if limit < 0:
         raise ValueError("limit must be nonnegative")
     manifest = Path(manifest).resolve()
     data = read_json(manifest)
     if data.get("schema_version") == "five_behavior_scene_manifest_v1":
         from autonav.scenarios.five_behavior_manifest import NativeScenes
-        source = NativeScenes(manifest).evaluation_rows(None)
+        scenes = NativeScenes(manifest)
+        source = scenes.evaluation_rows(None) if split=='validation' else [r for r in scenes.rows if r['split']==split]
     elif data.get("schema") == "ppo-five-behavior-development-v1":
         locations = read_json(scene_paths) if scene_paths else {}
         source = [dict(r, proto_path=locations.get(r["scene_id"], r["proto"]))
-                  for r in data["rows"] if r["split"] == "validation"]
+                  for r in data["rows"] if r["split"] == split]
     else:
         raise ValueError("unsupported development manifest")
     unique = {}
@@ -50,7 +53,7 @@ def select_rows(manifest, *, scene_paths=None, limit=0):
     return rows, dict(source_conditions=len(source), unique_conditions_available=len(unique),
                       selected_conditions=len(rows), unique_scenes=len({r["raw_sha256"] for r in rows}),
                       recorded_groups=len({r["group_id"] for r in rows}),
-                      independent_test=False, forced_initial_actions=False)
+                      independent_test=False, forced_initial_actions=False, data_split=split)
 
 
 def diagnostic_rows(rows, specification):
@@ -144,14 +147,25 @@ def inspect_initial_observations(plan):
 
 
 def prepare(configuration, manifest, ppo_checkpoint, sac_checkpoint, *, scene_paths=None, limit=0,
-            diagnostic_plan=None):
+            diagnostic_plan=None, current_lane_bounds_trial=None,minimum_sweep_interval_s=None,footprint_refinement=None):
     root = repository_root()
     config = read_json(configuration)
+    if minimum_sweep_interval_s is None:minimum_sweep_interval_s=config.get('minimum_sweep_interval_s',.002)
+    if footprint_refinement is None:footprint_refinement=config.get('footprint_refinement_trial',False)
+    if minimum_sweep_interval_s not in (.001,.002):raise ValueError('unsupported sweep comparison')
+    if type(footprint_refinement) is not bool:raise ValueError('footprint trial flag must be boolean')
+    if current_lane_bounds_trial is None:
+        current_lane_bounds_trial=config.get('current_lane_bounds_trial',False)
+    if type(current_lane_bounds_trial) is not bool:
+        raise ValueError('current_lane_bounds_trial must be boolean')
     if config.get("scope") != SCOPE or config.get("training_permitted") is not False:
         raise ValueError("expected a frozen PPO/SAC evaluation configuration")
     if type(config.get("seed")) is not int or config["seed"] < 0:
         raise ValueError("invalid evaluation seed")
-    rows, denominator = select_rows(manifest, scene_paths=scene_paths, limit=limit)
+    split=config.get('diagnostic_split','validation')
+    if split not in ('train','validation') or (split=='train' and not diagnostic_plan):
+        raise ValueError('train split requires an explicit frozen diagnostic plan')
+    rows, denominator = select_rows(manifest, scene_paths=scene_paths, limit=limit, split=split)
     diagnostic = None
     if diagnostic_plan:
         if limit:
@@ -193,6 +207,9 @@ def prepare(configuration, manifest, ppo_checkpoint, sac_checkpoint, *, scene_pa
                 rows=rows, denominator=denominator, episodes=[], physical_ticks=0,
                 training_updates=0, performance_qualified=False,
                 forced_actions=denominator['forced_initial_actions'], diagnostic_plan=diagnostic,
+                current_lane_bounds_trial=current_lane_bounds_trial,
+                minimum_sweep_interval_s=minimum_sweep_interval_s,
+                footprint_refinement_trial=bool(footprint_refinement),
                 ppo_checkpoint=str(Path(ppo_checkpoint).resolve()),
                 sac_checkpoint=str(Path(sac_checkpoint).resolve()))
 
@@ -232,10 +249,17 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
         return action
 
     context = {}
+    reward_context = {}
+    def capture_reward_context(e):
+        from autonav.scenarios.road_geometry import project
+        reward_context.update(before=e.ego, previous=e.ego_at(e.frame-1), route=e.route,
+                              progress=project(e.route.center,e.ego.position)[0])
+
     def propose(e, token):
         if diagnostic:
             # The selected command can affect forecasts; snapshot after command acceptance.
             context['checker_objects_before'] = plain([asdict(v) for v in e._check_objects()])
+            capture_reward_context(e)
         return sac.propose(e, token)
 
     bridge = PPOSACBridge(environment, choose, propose, selector, action_names=ACTION_NAMES)
@@ -248,6 +272,7 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
             # Capture current observations only. Do not add any future ground truth to policies.
             context = dict(ego_before=plain(asdict(environment.ego)),
                 objects_before=plain({k: asdict(v) for k, v in environment._objects().items()}))
+            capture_reward_context(environment)
         step = bridge.step(boundary)
         boundary = step.boundary
         if step.receipt is not None and not step.receipt.accepted:
@@ -255,6 +280,11 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
         if step.result is None or environment.tick != old_tick + 1:
             raise ValueError("bridge must advance exactly one physical tick")
         result = step.result
+        if diagnostic:
+            from autonav.training.sac.five_behavior import reward_for_tick
+            reward = reward_for_tick(environment, result, **reward_context)
+            context['training_reward'] = plain(asdict(reward))
+            context['completion_event'] = bool(environment.completion_event)
         mode = result.executed_command_snapshot.draft.maneuver.value
         sources[result.source.value] += 1
         counts["ticks"] += 1
@@ -266,6 +296,10 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
                         and environment.command.draft.maneuver.value != "STOP")
         if environment.completion_event or (mode == "STOP" and environment.feedback.stage.value == "HOLD") or stop_resumed:
             completions.add((mode, result.executed_command_snapshot.command_id))
+        traffic_detail={}
+        if diagnostic and getattr(environment,'traffic_experiment',None):
+            from autonav.environment.five_behavior.reactive_rear import snapshot
+            traffic_detail=dict(traffic=environment.traffic_experiment,traffic_state=snapshot(environment))
         json_line(ticks, dict(scene_id=row["scene_id"], start_frame=row["start_frame"],
             case_id=row.get("case_id"), supplier=supplier,
             tick=environment.tick, pre_token=to_wire(result.pre_token), next_token=to_wire(boundary.token),
@@ -274,6 +308,7 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
             check_valid=result.check_result.valid, check_reason=to_wire(result.check_result.reason),
             flags=list(result.event_flags), terminal_reason=to_wire(boundary.terminal_reason),
             proposal=to_wire(step.policy_proposal), selection=plain(step.selection),
+            **traffic_detail,
             **(dict(context, ego_after=plain(asdict(environment.ego)),
                     actual_control=to_wire(result.actual_control)) if diagnostic else {})))
         if progress:
@@ -289,7 +324,24 @@ def drive_episode(environment, boundary, ppo, sac, selector, row, ticks, decisio
                 completed_commands=dict(Counter(mode for mode, _ in completions)))
 
 
+def execution_selector(configuration, *, current_lane_bounds_trial=False):
+    """Explicit generator comparison; never changes safety or learned weights."""
+    from autonav.planning.fan.configuration import command_selector
+    selector = command_selector(configuration)
+    if current_lane_bounds_trial:
+        from autonav.evaluation.sac.keep_progress_trial import install_current_lane_bounds
+        reference = selector.restart
+        while hasattr(reference, 'reference'):
+            reference = reference.reference
+        if reference is None or not hasattr(reference, 'make_distances'):
+            raise ValueError('current-lane comparison requires a command reference')
+        install_current_lane_bounds(reference)
+    return selector
+
+
 def run(plan, output, *, max_ticks=0):
+    from autonav.safety.trajectory import sweep_resolution_trial
+    from autonav.planning.references.sac_footprint_refinement import footprint_refinement_trial
     """Called only by the user's explicit run command; preserves partial results."""
     import jax
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
@@ -321,7 +373,7 @@ def run(plan, output, *, max_ticks=0):
                 executed_decisions=executed_decisions or {}, shadow_ppo_predictions=shadow_ppo_predictions or {})
             report["physical_ticks"] = sum(r["counts"]["ticks"] for r in report["episodes"]) + tick
             write_json(output / "report.json", report)
-        with jax.default_device(jax.devices("cpu")[0]), (output / "ticks.jsonl").open("x") as ticks, (output / "decisions.jsonl").open("x") as decisions:
+        with footprint_refinement_trial(plan.get('footprint_refinement_trial',False)) as refinements, sweep_resolution_trial(plan.get('minimum_sweep_interval_s',.002)), jax.default_device(jax.devices("cpu")[0]), (output / "ticks.jsonl").open("x") as ticks, (output / "decisions.jsonl").open("x") as decisions:
             for row in plan["rows"]:
                 if digest(row["proto_path"]) != row["raw_sha256"]:
                     raise ValueError("raw scenario changed after preparation")
@@ -332,10 +384,13 @@ def run(plan, output, *, max_ticks=0):
                 boundary = environment.reset(at_frame(scenario, row["start_frame"]), seed=plan["seed"])
                 if environment.start_frame != row["start_frame"] or not boundary.needs_ppo_action:
                     raise ValueError("native PPO reset boundary mismatch")
-                selector = command_selector(read_json(root / config["selector_configuration"]))
+                selector = execution_selector(read_json(root / config["selector_configuration"]),
+                    current_lane_bounds_trial=plan.get('current_lane_bounds_trial', False))
                 report["episodes"].append(drive_episode(environment, boundary, ppo, sac, selector,
                     row, ticks, decisions, max_ticks=max_ticks, progress=progress))
                 report["current_episode"] = None
+                report['refinement_attempts']=len(refinements)
+                if plan.get('footprint_refinement_trial'):write_json(output/'refinements.json',refinements)
                 write_json(output / "report.json", report)
                 if plan.get('diagnostic_plan'):
                     episode = report['episodes'][-1]
@@ -346,9 +401,10 @@ def run(plan, output, *, max_ticks=0):
         raise
     finally:
         report["inputs_unchanged"] = all(Path(p).is_file() and digest(p) == h for p, h in plan["input_sha256"].items())
+        report['sources_unchanged']=all((root/p).is_file() and digest(root/p)==h for p,h in plan['source_sha256'].items())
         report["finished_at"] = datetime.now(ZoneInfo("Asia/Seoul")).isoformat()
-        if not report["inputs_unchanged"]:
-            report.update(status="FAILED", error="input or model artifacts changed during evaluation")
+        if not report["inputs_unchanged"] or not report['sources_unchanged']:
+            report.update(status="FAILED", error="input, model or source artifacts changed during evaluation")
         report["outcomes"] = dict(Counter(r["outcome"] for r in report["episodes"]))
         report["ppo_decisions"] = dict(sum((Counter(r["ppo_decisions"]) for r in report["episodes"]), Counter()))
         report["executed_decisions"] = dict(sum((Counter(r.get("executed_decisions", {})) for r in report["episodes"]), Counter()))

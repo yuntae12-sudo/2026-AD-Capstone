@@ -22,7 +22,7 @@ def main():
     import jax
     import hashlib
     from flax import serialization
-    from scripts.training.train_sac_five_behavior import resolve_checkpoint
+    from autonav.training.sac.checkpoint import resolve_checkpoint
     from autonav.contracts.planning import Maneuver, to_wire
     from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
     from autonav.integration.ppo_sac import ACTION_NAMES, PPOSACBridge

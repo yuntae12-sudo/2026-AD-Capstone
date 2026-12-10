@@ -36,3 +36,11 @@ def file_hash(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def selection_source_hashes(root, entrypoint):
+    ROOT = Path(root)
+    paths = [Path(entrypoint), ROOT/'src/autonav/scenarios/five_behavior_selection.py',
+             ROOT/'src/autonav/scenarios/womd20.py', ROOT/'configs/environment/five_behavior_base.json']
+    paths.extend(sac_source_paths(ROOT))
+    return {str(p.relative_to(ROOT)): file_hash(p) for p in paths}

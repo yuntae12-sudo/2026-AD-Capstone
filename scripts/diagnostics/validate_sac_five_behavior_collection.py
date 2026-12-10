@@ -40,7 +40,7 @@ def main():
     from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
     from autonav.io import read_json, write_json
     from autonav.scenarios.five_behavior_manifest import reset_selected
-    from autonav.training.sac.five_behavior_data import MODES
+    from autonav.scenarios.five_behavior_manifest import MODES
     from autonav.training.sac.preflight import prepare
     from autonav.planning.sac.inference import make_policy
     from autonav.evaluation.sac.five_behavior import evaluation_supplier

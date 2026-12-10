@@ -5,6 +5,36 @@
   "scope": "CURATED_INDEX_NOT_ALL_EXPERIMENTS_NOT_NEW_ADOPTION",
   "records": [
     {
+      "id": "ppo-sac-learning-20261205",
+      "label": "SAC 고정 PPO 추가 학습 · 사용자 실행 준비",
+      "classification": "DEVELOPMENT",
+      "scope": "합성 수집/업데이트/저장/추론 검증; 실제 데이터 학습·독립 평가 미실행",
+      "training_permitted": true,
+      "performance_qualified": false,
+      "depends_on": [
+        "ppo-sac-integration-20261204"
+      ],
+      "runtime": {
+        "strategy": "PPO_ONLY_FROZEN_SAC_NOT_EXACT_RESUME",
+        "command": "python -m scripts ppo-train",
+        "configuration": "configs/training/ppo_sac.json"
+      },
+      "artifacts": [
+        {
+          "role": "configuration",
+          "path": "configs/training/ppo_sac.json",
+          "storage": "repository",
+          "sha256": "d23ed7a00ad0a0df2eaf0f86294eed4efbaf87b053b8d7919c3279d86c7b9825"
+        },
+        {
+          "role": "training_migration",
+          "path": "experiments/ppo-training-migration.json",
+          "storage": "repository",
+          "sha256": "e3612df3decfd0237cc148c898a4e400c5b01f7c0fc187107f1bda97db878743"
+        }
+      ]
+    },
+    {
       "id": "ppo-sac-integration-20261204",
       "label": "실제 PPO+SAC 고정 모델 통합 · 주행 평가 준비",
       "classification": "CURRENT_HANDOFF",
@@ -17,20 +47,24 @@
       "runtime": {
         "strategy": "EXPLICIT_INFERENCE_MIGRATION_NOT_TRAINING_RESUME",
         "command": "python -m scripts ppo-sac",
-        "delivery_commit": "a21d463ecdbee8e373cf8a54bf30334074aabfe2"
+        "delivery_commit": "a21d463ecdbee8e373cf8a54bf30334074aabfe2",
+        "configuration": "configs/evaluation/ppo_sac.json",
+        "configuration_record": "docs/records/configs-cleanup-20261205.md"
       },
       "artifacts": [
         {
           "role": "configuration",
           "path": "configs/experiments/ppo_sac_development.json",
-          "storage": "repository",
-          "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459"
+          "storage": "git",
+          "sha256": "962ed5690c19c75055b49b83969c5a9a298fd6f0cea465f1c6cc2f9e46639459",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "ppo_artifact_specification",
           "path": "configs/ppo/five_behavior_inference.json",
-          "storage": "repository",
-          "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de"
+          "storage": "git",
+          "sha256": "6b2de843fc2379e86a0bc39acabeb2647a7d375a7e978bbc299d7f2265b627de",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "sac_inference_migration",
@@ -72,8 +106,8 @@
     },
     {
       "id": "preppo-20261202",
-      "label": "현재 PPO 인계 후보 · 주행 합격 아님",
-      "classification": "CURRENT_HANDOFF",
+      "label": "PPO 연결 전 SAC 인계 비교 기준 · 당시 기록",
+      "classification": "HISTORICAL_HANDOFF_BASELINE",
       "scope": "고정 모델 개발평가 43조건/19원본, 실제 팀 PPO·독립 test·새 학습 미실행",
       "seed": 0,
       "training_permitted": false,
@@ -93,20 +127,23 @@
         {
           "role": "configuration",
           "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
-          "storage": "repository",
-          "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea"
+          "storage": "git",
+          "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "environment_configuration",
           "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
-          "storage": "repository",
-          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c"
+          "storage": "git",
+          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "selector_configuration",
           "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
-          "storage": "repository",
-          "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926"
+          "storage": "git",
+          "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "model",
@@ -171,20 +208,25 @@
         {
           "role": "configuration",
           "path": "configs/experiments/sac_five_behavior_integration_candidate1000_20261201.json",
-          "storage": "repository",
-          "sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b"
+          "storage": "git",
+          "sha256": "fe9f4e50aa12cc33a01819d158327602f908bba87c990e1650bd9c20dfb3a05b",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
         },
         {
           "role": "environment_configuration",
           "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
-          "storage": "repository",
-          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c"
+          "storage": "git",
+          "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
         },
         {
           "role": "selector_configuration",
           "path": "configs/experiments/sac_fan_keep_follow_compare_20261201.json",
-          "storage": "repository",
-          "sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4"
+          "storage": "git",
+          "sha256": "365b4667c354566b840086563349a07e8117c74e5760ef6b20a6c369f3d10af4",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
         },
         {
           "role": "scene_manifest",
@@ -241,20 +283,26 @@
         {
           "role": "configuration",
           "path": "configs/experiments/sac_five_behavior_mapped1000_20261130.json",
-          "storage": "repository",
-          "sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec"
+          "storage": "git",
+          "sha256": "d8df0a5745a5d865392495f77dadcddd648fdddd743739d25be1b29c8b93faec",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
         },
         {
           "role": "environment_configuration",
           "path": "configs/experiments/sac_five_behavior_mapped_rear_training_v1.json",
-          "storage": "repository",
-          "sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef"
+          "storage": "git",
+          "sha256": "88a0bad34fcab22aed28bd42b198bb39b33269cea197ae5d69e97bf6b49f40ef",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "structural-cleanup-20261205"
         },
         {
           "role": "selector_configuration",
           "path": "configs/experiments/sac_fan_stop_corridor_v7.json",
-          "storage": "repository",
-          "sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290"
+          "storage": "git",
+          "sha256": "4b443b6d3afb89714dea5185b8e863df790c93fb354f439faf572e31c443c290",
+          "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991",
+          "source_history": "framework-final-20261205"
         },
         {
           "role": "scene_manifest",

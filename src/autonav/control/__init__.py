@@ -1,1 +1,1 @@
-"""PD tracking, the virtual vehicle model, and the preserved ITS MPC controller."""
+"""PD waypoint tracking, emergency braking, and the virtual vehicle model."""

@@ -23,7 +23,7 @@ def append_stop_restart(events, tick, speed, threshold):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--configuration',type=Path,default=ROOT/'configs/experiments/sac_five_behavior_actor_transfer_v1.json')
+    p.add_argument('--configuration',type=Path,default=ROOT/'configs/training/sac_actor_transfer.json')
     p.add_argument('--manifest',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--ticks',type=int,default=100)
@@ -61,7 +61,7 @@ def main():
     from autonav.io import json_line
     from autonav.scenarios.five_behavior_manifest import reset_selected
     from autonav.io import read_json, write_json
-    from autonav.training.sac.five_behavior_data import MODES
+    from autonav.scenarios.five_behavior_manifest import MODES
     from autonav.training.sac.five_behavior_initialization import initialize_joint
     from autonav.planning.sac.policy import Policy, proposal_from_action
     from autonav.training.sac.five_behavior import reward_for_tick

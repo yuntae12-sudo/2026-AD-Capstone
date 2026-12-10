@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from scripts.diagnostics.sac_diagnostic_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
+from autonav.evaluation.sac.diagnostic_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
 from autonav.provenance import file_hash
 
 
@@ -82,7 +82,7 @@ def test_precision_change_is_not_silent_continuation(completed, key, value):
 
 
 def test_replay_sampling_cannot_change_silently_on_resume(completed):
-    from scripts.diagnostics.sac_diagnostic_sampling import sampling_spec
+    from autonav.evaluation.sac.diagnostic_sampling import sampling_spec
     path, source, arm, collection = completed
     recent = sampling_spec("half_recent256")
     with pytest.raises(ValueError, match="replay sampling"):
@@ -158,7 +158,7 @@ def budget_resume(completed):
 
 
 def test_budget_audit_accepts_only_verified_inherited_and_final_boundaries(budget_resume):
-    from scripts.diagnostics.audit_sac_branch_replay import validated_budget_end_indices
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
     current, report, rows = budget_resume
     assert validated_budget_end_indices(current, report, rows) == {1, 3}
     report.pop("continuation_history")
@@ -166,8 +166,8 @@ def test_budget_audit_accepts_only_verified_inherited_and_final_boundaries(budge
 
 
 def test_budget_audit_preserves_recent_sampling_metadata(budget_resume):
-    from scripts.diagnostics.audit_sac_branch_replay import validated_budget_end_indices
-    from scripts.diagnostics.sac_diagnostic_sampling import sampling_spec
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
+    from autonav.evaluation.sac.diagnostic_sampling import sampling_spec
     current, report, rows = budget_resume
     entry = report["continuation_history"][0]
     source_path = current.parent / "report.json"
@@ -184,7 +184,7 @@ def test_budget_audit_preserves_recent_sampling_metadata(budget_resume):
 
 @pytest.mark.parametrize("damage", ["hash", "prefix", "count", "restart", "missing_hash", "duplicate"])
 def test_budget_audit_rejects_unverified_cutoffs(budget_resume, damage):
-    from scripts.diagnostics.audit_sac_branch_replay import validated_budget_end_indices
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
     current, report, rows = budget_resume
     entry = report["continuation_history"][0]
     if damage == "hash":

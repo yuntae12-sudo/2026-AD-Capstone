@@ -32,7 +32,7 @@ def test_editable_import_and_cli_outside_checkout(tmp_path):
 def test_legacy_imports_share_class_and_module_identity():
     for old, new in [('src.contracts.planning', 'autonav.contracts.planning'),
                      ('src.environment.womd_control.control', 'autonav.environment.womd_control.control'),
-                     ('src.planning.sac_pd_reference_v37', 'autonav.planning.references.sac_pd_reference_v37')]:
+                     ('src.training.sac.policy', 'autonav.planning.sac.policy')]:
         original = importlib.import_module(new)
         assert importlib.import_module(old) is original
         assert original.__spec__.name == new
@@ -122,14 +122,14 @@ def test_packaged_historical_runtime_uses_frozen_imports_and_configs(tmp_path):
     for folder in ('src/autonav', 'scripts', 'configs/contracts'):
         (tmp_path/folder).mkdir(parents=True)
     (tmp_path/'requirements.txt').write_text('')
-    config = tmp_path/'configs/contracts/planning_v3.json'
+    config = tmp_path/'configs/contracts/driving.json'
     config.write_text('{"frozen": true}')
     (tmp_path/'src/autonav/__init__.py').write_text('SOURCE = "historical"\n')
     (tmp_path/'scripts/probe.py').write_text(
         'import autonav,json,os\nfrom pathlib import Path\n'
         'assert autonav.SOURCE == "historical"\n'
         'root=Path(os.environ["AUTONAV_PROJECT_ROOT"])\n'
-        'assert json.loads((root/"configs/contracts/planning_v3.json").read_text())["frozen"]\n'
+        'assert json.loads((root/"configs/contracts/driving.json").read_text())["frozen"]\n'
         'assert Path(autonav.__file__).is_relative_to(root)\nprint("FROZEN_RUNTIME_OK")\n')
     subprocess.run(['git', '-C', str(tmp_path), 'add', '.'], check=True)
     subprocess.run(['git', '-C', str(tmp_path), '-c', 'user.name=Layout test',

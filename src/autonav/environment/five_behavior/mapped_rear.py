@@ -10,6 +10,7 @@ from scipy.interpolate import CubicHermiteSpline
 from waymax import datatypes
 from autonav.contracts.planning import DT
 from autonav.scenarios.road_geometry import arc, project, sample, wrap
+from autonav.environment.five_behavior.rear_physics import bounded_rear_speed
 
 
 def continued_path(scenario, actor_id, current, route):
@@ -109,9 +110,9 @@ class MappedRearIDM:
         acceleration=2.*(1.-(v/self.desired_vel)**4-interaction)
         previous=datatypes.dynamic_slice(state.sim_trajectory,jnp.maximum(0,state.timestep-1),1,axis=-1)
         old_a=jnp.where(previous.valid[index,0],(v-previous.speed[index,0])/DT,0.)
-        old_a=jnp.clip(old_a,-6.,2.)
-        acceleration=jnp.clip(jnp.clip(acceleration,old_a-20.*DT,old_a+20.*DT),-6.,2.)
-        new_speed=jnp.maximum(0.,v+DT*acceleration)
+        # Jerk is relative to actual history, including the log-to-IDM boundary.
+        # Clipping this anchor invents a different previous acceleration.
+        new_speed,_=bounded_rear_speed(v,old_a,acceleration)
         station,_,_=projection(xy[index],self.path)
         next_s=station+.5*(v+new_speed)*DT
         x=jnp.interp(next_s,self.path_s,self.path[:,0]);y=jnp.interp(next_s,self.path_s,self.path[:,1])

@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from scripts.diagnostics.sac_terminal_retention_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
+from autonav.evaluation.sac.diagnostic_continuation import MAX_CONTINUATION_UPDATES, validate_source, continuation_lineage, validate_replay_capacity
 from autonav.provenance import file_hash
-from scripts.diagnostics.sac_terminal_retention_sampling import sampling_spec
+from autonav.evaluation.sac.terminal_retention_sampling import sampling_spec
 
 
 @pytest.fixture
@@ -31,7 +31,7 @@ def completed(tmp_path):
 
 def check(fixture, total=3):
     path,source,arm,collection = fixture
-    return validate_source(path, source["versions"], arm, collection, total, replay_sampling=sampling_spec())
+    return validate_source(path, source["versions"], arm, collection, total, replay_sampling=sampling_spec(), terminal_retention=True)
 
 
 def test_lineage_preserves_cumulative_count_and_explicit_collection_fork(completed):
@@ -89,7 +89,7 @@ def test_sampling_mode_allocation_hash_and_missing_spec_are_rejected(completed):
     for bad in [None, {}, dict(sampling_spec(), failure_terminal_draws=16),
                 dict(sampling_spec(), script_sha256="changed")]:
         with pytest.raises(ValueError, match="replay sampling"):
-            validate_source(path, source["versions"], arm, collection, 3, replay_sampling=bad)
+            validate_source(path, source["versions"], arm, collection, 3, replay_sampling=bad, terminal_retention=True)
     original = copy.deepcopy(source)
     for bad in [None, {}, dict(sampling_spec(), goal_terminal_draws=16)]:
         source["replay_sampling"] = bad
@@ -163,26 +163,26 @@ def budget_resume(completed):
 
 
 def test_budget_audit_accepts_only_verified_inherited_and_final_boundaries(budget_resume):
-    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
     current, report, rows = budget_resume
-    assert validated_budget_end_indices(current, report, rows) == {1, 3}
+    assert validated_budget_end_indices(current, report, rows, terminal_retention=True) == {1, 3}
     report.pop("continuation_history")
-    assert validated_budget_end_indices(current, report, rows) == {3}
+    assert validated_budget_end_indices(current, report, rows, terminal_retention=True) == {3}
 
 
 def test_budget_audit_preserves_terminal_sampling_metadata(budget_resume):
-    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
     current, report, rows = budget_resume
     assert report["replay_sampling"] == sampling_spec()
-    assert validated_budget_end_indices(current, report, rows) == {1, 3}
+    assert validated_budget_end_indices(current, report, rows, terminal_retention=True) == {1, 3}
     report.pop("replay_sampling")
     with pytest.raises(ValueError, match="replay sampling"):
-        validated_budget_end_indices(current, report, rows)
+        validated_budget_end_indices(current, report, rows, terminal_retention=True)
 
 
 @pytest.mark.parametrize("damage", ["hash", "prefix", "count", "restart", "missing_hash", "duplicate"])
 def test_budget_audit_rejects_unverified_cutoffs(budget_resume, damage):
-    from scripts.diagnostics.audit_sac_terminal_branch_replay import validated_budget_end_indices
+    from autonav.evaluation.sac.branch_audit import validated_budget_end_indices
     current, report, rows = budget_resume
     entry = report["continuation_history"][0]
     if damage == "hash":
@@ -198,4 +198,4 @@ def test_budget_audit_rejects_unverified_cutoffs(budget_resume, damage):
     else:
         report["continuation_history"].append(entry.copy())
     with pytest.raises(ValueError):
-        validated_budget_end_indices(current, report, rows)
+        validated_budget_end_indices(current, report, rows, terminal_retention=True)

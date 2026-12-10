@@ -29,7 +29,7 @@ def test_relocated_command_help_works_outside_checkout(relative, tmp_path):
 
 
 def test_canonical_process_discovery_is_limited_to_the_checkout(tmp_path):
-    name = 'run_sac_online.py'
+    name = 'train_sac_five_behavior.py'
     canonical = ROOT / 'scripts/training' / name
     assert script_path(ROOT, name) == canonical
     assert canonical in entrypoint_paths(ROOT, name)

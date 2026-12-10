@@ -60,7 +60,9 @@ def test_option_is_explicit_and_invalid_versions_are_rejected():
     import json
     from pathlib import Path
     root=Path(__file__).resolve().parents[2]
-    original=json.loads((root/'configs/experiments/sac_fan_predictive_stop_geometry_trial.json').read_text())
+    original=json.loads((root/'configs/planning/command_fan.json').read_text())
+    # Isolate the speed-budget wrapper using the same canonical generator.
+    original={k:v for k,v in original.items() if k in ('total_candidates','lateral_offsets_m','low_speed_restart','road_margin_m','collision_margin_m','reward_ttc_threshold_s','command_reference','keep_progress_bounds')}
     assert not isinstance(command_selector(original).restart,ResidualSpeedBudget)
     assert isinstance(command_selector(dict(original,residual_speed_budget='sampled_derivative_v1')).restart,ResidualSpeedBudget)
     with pytest.raises(ValueError,match='unsupported residual'):

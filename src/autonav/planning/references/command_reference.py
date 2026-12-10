@@ -177,7 +177,8 @@ class CommandReference:
             candidate_model='affine_fixed_observed_suffix', execution_alignment='unchanged_full_xy',
             stop_alignment_scope='entire_predicted_horizon', map_bounded_avoid_knots=True,
             action_semantics='pd_map_bounded_avoid_experimental_v1',
-            keep_forecast_generation='checker_forecast_v1', keep_forecast_bounds=self.keep_forecast_bounds)
+            keep_forecast_generation='checker_forecast_v1', keep_forecast_bounds=self.keep_forecast_bounds,
+            **({'current_lane_bounds':self.current_lane_bounds} if getattr(self,'current_lane_bounds',None) else {}))
 
     def _generate(self,e,token,original):
         mode=e.command.draft.maneuver

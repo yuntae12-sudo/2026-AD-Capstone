@@ -12,7 +12,7 @@ from tests.environment.test_womd_control import scene
 
 
 def configuration():
-    return json.loads((Path(__file__).resolve().parents[2]/'configs/experiments/sac_fan_adaptive_v5.json').read_text())
+    return json.loads((Path(__file__).resolve().parents[2]/'configs/planning/adaptive_fan.json').read_text())
 
 
 def test_replay_uses_policy_gaussian_action_not_the_recovery_candidate():

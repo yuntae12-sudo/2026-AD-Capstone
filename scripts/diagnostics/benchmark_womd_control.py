@@ -24,7 +24,8 @@ ROOT = repository_root()
 import numpy as np
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal, scripted_proposal
 from autonav.scenarios.womd20 import parse_scenario
-from scripts.dataset.screen_womd_training import development_split, write_json
+from autonav.scenarios.womd20 import development_split
+from autonav.io import write_json
 
 
 def timing(values):
@@ -87,7 +88,7 @@ def main():
         status="RUNNING",
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    write_json(args.output, report)
+    write_json(args.output, report, ensure_ascii=True, create_parents=False)
     try:
         for trial in range(args.trials):
             started = time.perf_counter()
@@ -122,7 +123,7 @@ def main():
                 after_first_tick=timing(durations[1:]),
                 execution_sources=dict(Counter(r["source"] for r in entry["steps"])),
             )
-            write_json(args.output, report)
+            write_json(args.output, report, ensure_ascii=True, create_parents=False)
             print(
                 json.dumps({k: v for k, v in entry.items() if k != "steps"}), flush=True
             )
@@ -131,7 +132,7 @@ def main():
         report.update(status="ERROR", error=f"{type(error).__name__}: {error}")
         raise
     finally:
-        write_json(args.output, report)
+        write_json(args.output, report, ensure_ascii=True, create_parents=False)
 
 
 if __name__ == "__main__":

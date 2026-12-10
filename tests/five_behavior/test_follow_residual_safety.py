@@ -59,8 +59,8 @@ def test_avoid_safety_option_rejects_double_projection():
     import json
     from pathlib import Path
     from autonav.planning.fan.configuration import command_selector
-    cfg=json.loads(Path('configs/experiments/sac_fan_keep_follow_compare_20261201.json').read_text())
-    cfg['avoid_residual_safety']='seven_fan_ray_search_v1'
+    cfg=json.loads(Path('configs/planning/command_fan.json').read_text())
+    cfg['avoid_residual_kinematics']='ray_search_v1'
     with pytest.raises(ValueError,match='replaces'):
         command_selector(cfg)
     del cfg['avoid_residual_kinematics']

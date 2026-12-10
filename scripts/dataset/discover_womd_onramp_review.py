@@ -23,7 +23,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
-from scripts.visualization.render_womd_gt_merge_rollouts import load_scenario, lane_xy, track_arrays
+from autonav.scenarios.womd20 import load_validation_scenario as load_scenario, lane_xy, track_arrays
 
 ROOT = repository_root()
 AUDIT = ROOT / 'outputs/womd_gt_merge_audit_20261010'

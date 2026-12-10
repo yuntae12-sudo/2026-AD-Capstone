@@ -29,8 +29,8 @@ def enabled():
     return _audit.get() is not None
 
 
-def conditional_profile(p):
-    from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
+def conditional_profile(p, *, pd_bounded_profile, pd_response_matrices):
+    """Evaluate the unchanged witness using the caller's profile solver."""
     audit = _audit.get()
     token = _audit.set(None)  # Never recursively extend the witness horizon.
     mode, reserve = anchor_solver_state()

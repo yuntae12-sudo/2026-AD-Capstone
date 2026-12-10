@@ -3,7 +3,12 @@
 현재 브랜치는 `refactor/yuntae_261203`이다. 팀원 전달 이력
 `a21d463ecdbee8e373cf8a54bf30334074aabfe2`를 현재 Framework로 통합한다.
 모델 이름은 설정·출처로 관리하며 다음 모델을 위해 Python 버전 복사본을 만들지 않는다.
-기존 ITS4행동 PPO는 `autonav.decision.ppo.its_merge`에 별도로 유지한다.
+기존 ITS4행동 PPO는 개발 종료에 따라 현재 경로에서 제거했다. 현재 5행동 PPO 추론은
+`src/autonav/decision/ppo/`에 유지한다. [수정 목적별 코드 안내](code-navigation.md)를 먼저 본다.
+원본 PPO 학습 루프는 로컬 동결 소스에 보존한다. 현재 `training/ppo/`는 SAC 고정 PPO
+학습 연결·합성 검사와 실제 WOMD 개발 학습·재평가까지 수행했다. 최신 제한 실험은
+추가학습 후 행동 선택·주행 결과가 같았으며 독립 test 성능은 미검증이다. 실행과 분석은
+[통합 기록](../records/ppo-sac-integration-20261204.md)에 보존한다.
 
 ## 보관 위치와 환경
 
@@ -31,12 +36,12 @@ export JAX_PLATFORMS=cpu JAX_ENABLE_X64=true PYTHONDONTWRITEBYTECODE=1
 | --- | --- |
 | PPO 관측 텐서·신경망 | `src/autonav/decision/ppo/networks.py` |
 | PPO 가중치 검증·masked argmax | `src/autonav/decision/ppo/policy.py` |
-| PPO 모델 식별·원본 해시 | `configs/ppo/five_behavior_inference.json` |
+| PPO 모델 식별·원본 해시 | `configs/ppo/model_identity.json` |
 | SAC 추론 이관 로더 | `src/autonav/planning/sac/inference_checkpoint.py` |
 | SAC 원본→현재 구현 대응·검증 근거 | `experiments/sac-inference-migration.json` |
 | 행동 경계·새 token·SAC·PD 연결 | `src/autonav/integration/ppo_sac.py` |
 | 평가 패널·진행·결과 기록 | `src/autonav/evaluation/ppo_sac.py` |
-| 실행 조건 | `configs/experiments/ppo_sac_development.json` |
+| 실행 조건 | `configs/evaluation/ppo_sac.json` |
 | 실행 CLI | `scripts/evaluation/{check_ppo_policy,evaluate_ppo_sac}.py` |
 
 SAC 이관 로더는 원본 manifest/learner hash와 기록된 recipe, 현재 추론 소스 hash,
@@ -96,7 +101,7 @@ python -m scripts ppo-sac run --output outputs/ppo_sac_development_all20
 
 ### 행동 선택 원인 분리
 
-`configs/experiments/ppo_sac_behavior_diagnostic.json`은 고유4조건/4raw 장면을9회
+`configs/evaluation/behavior_comparison.json`은 고유4조건/4raw 장면을9회
 반복한다. 첫11e6/start62는 KEEP·FOLLOW·PPO, 기존 MERGE(a7ca/start10)·
 AVOID(738b/start2)·STOP(82b9/start2) 성공 조건은 초기 행동 지정과 PPO를 비교한다.
 독립 test가 아니며 반복 횟수를 독립 장면 수로 세지 않는다.
@@ -110,7 +115,7 @@ COMMITTED/HOLD와 mask는 그대로 따른다. 과거 규칙 공급기의 전체
 
 ```bash
 python -m scripts ppo-sac prepare \
-  --diagnostic-plan configs/experiments/ppo_sac_behavior_diagnostic.json \
+  --diagnostic-plan configs/evaluation/behavior_comparison.json \
   --inspect-initial --output outputs/ppo_sac_behavior_diagnostic_ready
 ```
 
@@ -119,7 +124,7 @@ python -m scripts ppo-sac prepare \
 
 ```bash
 python -m scripts ppo-sac run \
-  --diagnostic-plan configs/experiments/ppo_sac_behavior_diagnostic.json \
+  --diagnostic-plan configs/evaluation/behavior_comparison.json \
   --output outputs/ppo_sac_behavior_diagnostic_run
 ```
 
@@ -157,4 +162,9 @@ python scripts/web/serve_sac_dashboard.py
 SAC30관측×mean/sample60출력 오차0, SAC48파라미터 leaf 동일.
 기존 prescribed-action5행동30틱 경로/검사/PD 회귀도 정확히 일치한다.
 합성 장면의 실제 가중치 연결 검사는 WOMD 주행 성능을 대신하지 않는다.
-현재 실제 WOMD 결합 주행·독립 test·새 강화학습·현재 GPU 검증은 미실행이다.
+2026-12-05 정정: 위 고정 입력 비교와 별도로 실제 WOMD 결합 주행은 이미 수행됐다.
+`outputs/ppo_sac_behavior_diagnostic_run/report.json`의 01:18:30 KST 완료 기록은
+고유4조건/원본4장면을 반복한9episode·1,058틱, ROUTE_GOAL7/TASK_LOST2다.
+강제 행동 비교를 포함한 개발 진단이며 성능 합격은 아니다. 이 결과는 이번 구조 정리에서
+다시 주행한 결과가 아니다. 독립 test·새 강화학습·현재 GPU 검증은 미실행이다.
+이번 구조 변경 뒤 CPU 추론9/30관측과5행동30틱의 동작 보존을 다시 확인했다.

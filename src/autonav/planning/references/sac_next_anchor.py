@@ -8,13 +8,11 @@ No guarantee is made for moving bounds, lateral motion or recursive viability;
 the unchanged full checker remains authoritative.
 """
 import numpy as np
-from autonav.planning.references.longitudinal import subdivided_bounds
 from autonav.planning.interpolation import first_knot_velocity_weights
 from autonav.contracts.control import PDMemory
 
 
-def augment_static_next_anchor(cost,A,b,bounds,p):
- from autonav.planning.references.longitudinal import pd_response_matrices
+def augment_static_next_anchor(cost,A,b,bounds,p,*,pd_response_matrices,subdivided_bounds):
  matrices=pd_response_matrices(p['speed'],p['memory'],longitudinal_kp=p['longitudinal_kp'])
  pos,vel,acc=[m[0] for m in matrices]
  error=np.r_[-p['speed'],first_knot_velocity_weights()]

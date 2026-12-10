@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts.diagnostics.sac_terminal_retention_sampling import FAILURE_REASONS, draw_indices, sample_recent, terminal_pools
-from scripts.diagnostics.sac_diagnostic_sampling import indices_hash
+from autonav.evaluation.sac.terminal_retention_sampling import FAILURE_REASONS, draw_indices, sample_recent, terminal_pools
+from autonav.evaluation.sac.diagnostic_sampling import indices_hash
 
 
 @pytest.mark.parametrize("ending", [

@@ -1,10 +1,9 @@
 """The current selector must preserve the pre-consolidation command behavior.
 
-The historical class is an explicit comparison oracle, not the current path.
-When retiring historical runtime options, retain equivalent frozen fixtures.
+Expected outputs were frozen before retiring the old classes at 759a421.
+Do not regenerate them to hide a behavior change.
 """
 from autonav.planning.references import command_reference
-from autonav.planning.references.sac_keep_forecast_reference import KeepForecastReference
 from tests.reference_edge_cases import capture
 import json
 from pathlib import Path
@@ -23,11 +22,12 @@ from autonav.scenarios.road_geometry import Route
 from tests.reference_baseline import plain
 
 
-def test_current_reference_preserves_boundaries_and_state_transitions(monkeypatch):
-    current = capture()
-    monkeypatch.setattr(command_reference, 'CommandReference', KeepForecastReference)
-    historical = capture()
-    assert current == historical
+def baseline():
+    return json.loads((Path(__file__).parents[1]/'fixtures/command_reference_baseline.json').read_text())
+
+
+def test_current_reference_preserves_boundaries_and_state_transitions():
+    assert capture() == baseline()['edges']
 
 
 @pytest.mark.parametrize('raw_scale', [0., .001])
@@ -45,21 +45,17 @@ def test_recorded_finite_map_restart_preserves_candidates_and_pd_checks(monkeypa
            planning_anchor=lambda _: ego, _check_objects=lambda: [], _trajectory=Trajectory)
     e.proposal_from_world = lambda *args, **kw: SACPlanningEnvironment.proposal_from_world(e, *args, **kw)
     e._check = lambda tr, objects: check_trajectory(tr, ego, route, objects, memory, 180, longitudinal_kp=10.)
-    settings = json.loads(Path('configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json').read_text())
+    settings = json.loads(Path('configs/planning/command_fan.json').read_text())
     original = proposal_from_action(e, token, np.random.default_rng(0).normal(0., raw_scale, (30, 2)))
-    results = []
-    for factory in (command_reference.CommandReference, KeepForecastReference):
-        with monkeypatch.context() as m:
-            m.setattr(command_reference, 'CommandReference', factory)
-            selector = command_selector(settings)
-            root = selector.restart
-            while hasattr(root, 'reference'):
-                root = root.reference
-            assert root.near_end_restart(e)
-            with interpolation_scope(e.interpolation_method):
-                proposal, detail = selector.select(e, token, original)
-            results.append(plain(dict(proposal=proposal, detail=detail), token.episode_uid))
-    assert results[0] == results[1]
+    selector = command_selector(settings)
+    root = selector.restart
+    while hasattr(root, 'reference'):
+        root = root.reference
+    assert root.near_end_restart(e)
+    with interpolation_scope(e.interpolation_method):
+        proposal, detail = selector.select(e, token, original)
+    assert plain(dict(proposal=proposal, detail=detail), token.episode_uid) == baseline()['finite_map'][str(raw_scale)]
+
 
 
 def test_new_stop_goal_releases_previous_settling_state():
@@ -71,12 +67,21 @@ def test_new_stop_goal_releases_previous_settling_state():
            stop_reasons={'traffic'}, _map_stops=lambda: [], _check_objects=lambda: [],
            settings=dict(stop_position_tolerance_m=1., stop_speed_tolerance_mps=.2,
                          stop_comfort_decel_mps2=2.))
-    references = [command_reference.CommandReference(None), KeepForecastReference(None)]
+    references = [command_reference.CommandReference(None)]
     for reference in references:
         assert reference.desired_speed(e, 0., 0.) == 0.
         assert reference.settling_stop_key == ('settling-fixture', 1)
     e.command.command_id = 2
     e.command.draft.target_pose_world = np.array([10., 0., 0.])
     outputs = [reference.desired_speed(e, 9.7, 10.) for reference in references]
-    assert outputs[0] == outputs[1] and outputs[0] > 0.
+    assert outputs[0] > 0.
     assert all(reference.settling_stop_key is None for reference in references)
+
+
+@pytest.mark.parametrize('label', ['pd_aware_v4', 'pd_predictive_stop_geometry_v1', 'pd_map_bounded_avoid_v1'])
+def test_retired_configuration_is_rejected_instead_of_silently_using_current_behavior(label):
+    settings=json.loads(Path('configs/planning/command_fan.json').read_text())
+    settings.pop('keep_progress_bounds')
+    settings['command_reference']=label
+    with pytest.raises(ValueError,match='historical command reference retired'):
+        command_selector(settings)

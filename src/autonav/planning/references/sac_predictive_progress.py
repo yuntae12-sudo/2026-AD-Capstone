@@ -11,12 +11,33 @@ from autonav.scenarios.road_geometry import project
 from autonav.planning.traffic_projection import traffic_station
 
 
+class CurrentRouteView:
+    """Apply the same progress bounds to the current route without copying state."""
+
+    def __init__(self, environment):
+        self.environment = environment
+        self.target_route = environment.route
+
+    def __getattr__(self, name):
+        return getattr(self.environment, name)
+
+
 @dataclass(frozen=True)
 class ProgressEnvelope:
     minimum: np.ndarray
     maximum: np.ndarray
     front_count: int
     rear_count: int
+
+    def conflict_witness(self):
+        """Explain inconsistent generation bounds without changing the solve."""
+        indices=np.flatnonzero(self.minimum>self.maximum)
+        if not len(indices):return None
+        i=int(indices[0])
+        return dict(reason='LONGITUDINAL_BOUNDS_CONFLICT',time_from_now_s=(i+1)*.1,
+            minimum_progress_m=float(self.minimum[i]),maximum_progress_m=float(self.maximum[i]),
+            deficit_m=float(self.minimum[i]-self.maximum[i]),
+            conflicting_samples=int(len(indices)))
 
 
 def target_lane_progress_envelope(e, remaining):

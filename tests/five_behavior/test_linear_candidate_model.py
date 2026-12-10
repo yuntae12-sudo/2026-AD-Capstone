@@ -14,11 +14,6 @@ from autonav.planning.references.sac_linear_model import linear_candidate_scope,
 CASES = json.loads((Path(__file__).parents[1] / 'fixtures/lateral_alignment_affine.json').read_text())
 
 
-@pytest.mark.parametrize('version', ['linear', 'aligned'])
-def test_trial_configuration_loads_real_selector(version):
-    from autonav.training.sac.configuration import load_configuration
-    configuration = Path(__file__).parents[2]/f'configs/experiments/sac_five_behavior_{version}_consistency_trial.json'
-    assert load_configuration(configuration)['training_permitted'] is False
 
 
 @pytest.mark.parametrize('case', CASES, ids=lambda c: c['scene_id'])

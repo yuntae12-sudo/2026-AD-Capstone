@@ -22,7 +22,8 @@ from autonav.safety.trajectory import check_trajectory
 from autonav.planning.trajectory import Trajectory
 from autonav.environment.womd_control.environment import SACPlanningEnvironment, route_reference_proposal, scripted_proposal
 from autonav.scenarios.womd20 import parse_scenario
-from scripts.dataset.screen_womd_training import development_split, write_json
+from autonav.scenarios.womd20 import development_split
+from autonav.io import write_json
 
 
 def historical(revision):
@@ -116,14 +117,14 @@ def main():
                     {k: v for k, v in row.items() if k not in ("actual", "expected")},
                     flush=True,
                 )
-                write_json(args.output, report)
+                write_json(args.output, report, ensure_ascii=True, create_parents=False)
             result, boundary = e.step_waypoints(
                 route_reference_proposal(e, boundary.token), boundary.token
             )
             if result.terminated or result.truncated:
                 break
     report["all_passed"] = all(r["passed"] for r in report["cases"])
-    write_json(args.output, report)
+    write_json(args.output, report, ensure_ascii=True, create_parents=False)
     return 0 if report["all_passed"] else 1
 
 

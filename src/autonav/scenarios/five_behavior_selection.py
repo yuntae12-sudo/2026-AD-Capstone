@@ -3,8 +3,6 @@
 No stop goals, actors, geometry, or trajectories are synthesized. Frame selection
 changes only a copied proto's reset index, retaining every original data frame.
 """
-from dataclasses import replace
-import hashlib
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,15 +10,15 @@ import numpy as np
 from autonav.contracts.planning import BehaviorCommand, CommandDraft, Direction, Maneuver, Stage, to_wire
 from autonav.environment.five_behavior.environment import FiveBehaviorEnvironment
 from autonav.contracts.control import Ego
-from autonav.scenarios.road_geometry import ResetRejected, project, sample
+from autonav.scenarios.road_geometry import ResetRejected, project
 from autonav.scenarios.womd20 import validate_scenario
 
 
 def development_split(scene_id):
     if not scene_id:
         raise ValueError('missing scene ID')
-    bucket = int(hashlib.sha256(('split_v2|' + scene_id).encode()).hexdigest(), 16) % 100
-    return ('train' if bucket < 80 else 'validation' if bucket < 90 else 'test'), bucket
+    from autonav.scenarios.womd20 import development_split as split
+    return split(scene_id)
 
 
 def at_frame(scenario, frame):

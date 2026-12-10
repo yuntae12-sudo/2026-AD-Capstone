@@ -1,0 +1,36 @@
+{
+  "format": "five_behavior_ppo_training_migration_v1",
+  "scope": "PPO_ONLY_FROZEN_SAC_EXECUTION",
+  "original_files": {
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/learner.py": "8da4936cdc6bf54514b6c3a83043cd048c2e6c0a677f988c093f068618f2fc5e",
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/returns.py": "005c46160afad04c5c57d718bfc511738a150ea7a8e9cbe13ba9c98c05ef45ed",
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/rollout.py": "98418410031414425f94846d3d991e78f3caafef15f9918dc16f4c3581f86b7b",
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/five_behavior.py": "7198984a2ede3ddac5bcf8258931c927ead12f41b8f0d958a723c8e7b0bc8513",
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/networks.py": "a4b4286dbb07eafe08daddc17f7dce6cdc0c27c6ec47cf7e13e7bbf85b4a1218",
+    "outputs/deliveries/ppo_best021_20261204/frozen-source/src/training/ppo_womd/checkpoint.py": "af5a409523aba4d06785b32a1c61ef280686ddc11faca0ae186ab5a51c027dee"
+  },
+  "target_modules": [
+    "src/autonav/training/ppo/configuration.py",
+    "src/autonav/training/ppo/learner.py",
+    "src/autonav/training/ppo/returns.py",
+    "src/autonav/training/ppo/rollout.py",
+    "src/autonav/training/ppo/checkpoint.py",
+    "src/autonav/training/ppo/runner.py"
+  ],
+  "mathematics_parity": {
+    "loss": true,
+    "update_minibatch": true,
+    "create_state": true,
+    "returns_byte_equal": true
+  },
+  "initialization": "Original policy and value params; fresh optimizer; NOT original strict resume",
+  "runtime_change": "Frenet execution replaced by current frozen SAC, fan and PD; same native tick reward and decision discount.",
+  "exact_resume_supported": false,
+  "native_training_verified": false,
+  "performance_qualified": false,
+  "repurposed_retired_paths": [
+    "src/autonav/training/ppo/__init__.py",
+    "src/autonav/training/ppo/checkpoint.py",
+    "src/autonav/training/ppo/rollout.py"
+  ]
+}

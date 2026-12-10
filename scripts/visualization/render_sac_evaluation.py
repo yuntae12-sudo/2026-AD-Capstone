@@ -14,7 +14,7 @@ import time
 
 ROOT = repository_root()
 
-from scripts.evaluation.sac_evaluation_progress import read_json, write_report, TerminalProgress, job_directory
+from autonav.evaluation.progress import read_json, write_report, TerminalProgress, job_directory
 
 SCOPE = 'HYBRID_EVALUATION_COMPARISON_MEDIA'
 COMPARISONS = [

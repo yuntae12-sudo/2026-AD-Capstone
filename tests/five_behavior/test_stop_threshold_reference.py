@@ -11,7 +11,7 @@ from autonav.planning.trajectory import Trajectory
 from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.sac_lateral_profile import bounded_lateral_profile
 from autonav.planning.references.lateral import low_speed_constraint_times
-from autonav.planning.references.sac_pd_reference_v26 import ApproachingRearStopReference
+from autonav.planning.references.command_reference import CommandReference
 
 
 @pytest.mark.parametrize('case',json.loads((Path(__file__).parents[1]/'fixtures/stop_threshold_curvature_rate.json').read_text())['cases'])
@@ -37,7 +37,7 @@ def test_rear_clearance_does_not_toggle_with_observed_deceleration_and_excludes_
     rear=replace(ego,position=np.array([-8.,0.]),velocity=np.array([2.,0.]))
     e=NS(ego=ego,command=NS(draft=NS(maneuver=Maneuver.STOP)),stop_reasons={'traffic'},
          _map_stops=lambda:[],_check_objects=lambda:[rear])
-    reference=ApproachingRearStopReference(None)
+    reference=CommandReference(None)
     assert reference.rear_braking_traffic_stop(e)
     rear=replace(rear,prediction_deceleration_mps2=1.)
     assert reference.rear_braking_traffic_stop(e)

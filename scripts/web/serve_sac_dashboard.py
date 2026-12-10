@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("unknown experiment")
                 data = snapshot(available[name], self.outputs)
             elif url.path == '/api/collection':
-                from scripts.diagnostics.sac_five_behavior_composition import snapshot as collection_snapshot
+                from autonav.evaluation.sac.collection_composition import snapshot as collection_snapshot
                 available = {p.name:p for p in experiments(self.outputs)}
                 name = query.get('id',[''])[0]
                 if name not in available:

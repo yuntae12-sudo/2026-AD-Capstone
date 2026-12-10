@@ -53,10 +53,3 @@ def test_scope_restores_after_failed_solve():
             assert enabled()
             raise RuntimeError('diagnostic failure')
     assert not enabled()
-
-
-@pytest.mark.parametrize('name',['predictive_stop_geometry','one_step_feasibility'])
-def test_new_comparison_configuration_loads_without_enabling_training(name):
-    from autonav.training.sac.configuration import load_configuration
-    config=load_configuration(Path(__file__).parents[2]/f'configs/experiments/sac_five_behavior_{name}_trial.json')
-    assert config['training_permitted'] is False

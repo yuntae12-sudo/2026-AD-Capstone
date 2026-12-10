@@ -14,7 +14,7 @@ from autonav.scenarios.five_behavior_selection import development_split
 from autonav.training.sac.five_behavior import BalancedBehaviorReplay, BehaviorCollectionCounts
 from autonav.training.sac.five_behavior_collection import collect_five_behavior_step
 from autonav.scenarios.five_behavior_manifest import NativeScenes
-from autonav.training.sac.five_behavior_data import MODES
+from autonav.scenarios.five_behavior_manifest import MODES
 from autonav.io import write_json
 from autonav.training.sac.five_behavior_runner import checkpoint_run, restore, ready
 from autonav.evaluation.sac.metrics import summarize_evaluation
@@ -265,7 +265,7 @@ def test_runner_loop_and_episode_resume_with_fake_physics_and_learner(tmp_path, 
     config = dict(seed=0, minimum_replay_per_mode=1, warmup_transitions=5,
         replay_capacity=20, online_updates=2, batch_size=256, checkpoint_every_episodes=1,
         evaluation_every_updates=100, maximum_episodes=20, maximum_episodes_without_update=20,
-        environment_configuration='unused', selector_configuration='configs/experiments/sac_fan_adaptive_v5.json')
+        environment_configuration='unused', selector_configuration='configs/planning/adaptive_fan.json')
     versions = dict(BalancedBehaviorReplay(1).versions, initialization={'kind':'fresh_actor_critics_optimizers_alpha_replay'})
     monkeypatch.setattr(runner, 'prepare', lambda *a: (config, scenes, versions,
         dict(coverage=scenes.coverage(), missing_validation_modes=['MERGE'])))

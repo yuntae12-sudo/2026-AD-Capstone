@@ -16,7 +16,8 @@ from autonav.decision.ppo.networks import ActorCritic, stack_observations
 
 
 CHECKPOINT_FORMAT = "womd20-ppo-five-behavior-frenet-v1"
-DEFAULT_SPECIFICATION = "configs/ppo/five_behavior_inference.json"
+SAC_CHECKPOINT_FORMAT = "womd20-ppo-five-behavior-sac-v1"
+DEFAULT_SPECIFICATION = "configs/ppo/model_identity.json"
 
 def read_specification(path=None):
     specification = json.loads(Path(path or repository_root() / DEFAULT_SPECIFICATION).read_text())
@@ -43,8 +44,13 @@ def _read_parameters(directory: Path, specification):
         metadata = json.loads(metadata_bytes)
         run = metadata["run"]
         runtime = run["runtime"]
-        if metadata["checkpoint_format"] != CHECKPOINT_FORMAT:
+        if metadata["checkpoint_format"] not in (CHECKPOINT_FORMAT, SAC_CHECKPOINT_FORMAT):
             raise ContractError("expected the five-behavior Flax checkpoint format")
+        if metadata["checkpoint_format"] == SAC_CHECKPOINT_FORMAT:
+            if (runtime.get('execution') != 'frozen_sac_command_fan_pd'
+                    or len(metadata.get('frozen_sac_learner_sha256', '')) != 64
+                    or metadata['frozen_sac_learner_sha256'] != specification.get('frozen_sac_learner_sha256')):
+                raise ContractError('expected explicit frozen SAC training provenance')
         if runtime["contract_schema"] != 3 or runtime["binding"] != BINDING:
             raise ContractError("expected schema-3 five-behavior observation binding")
         if tuple(run["action_order"]) != ACTION_ORDER or tuple(ACTION_NAMES) != ACTION_ORDER:

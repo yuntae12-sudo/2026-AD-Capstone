@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.visualization.render_womd_gt_merge_rollouts import lane_xy, load_scenario, track_by_object_id
+from autonav.scenarios.womd20 import lane_xy, load_validation_scenario as load_scenario, track_by_object_id
 from autonav.scenarios.merge.lane_geometry import LanePolyline, compute_arc_length
 from autonav.scenarios.merge.physical_merge_validation import RoadContext, classify_physical_merge, validate_ego_lateral_entry, validate_target_lane_track
 

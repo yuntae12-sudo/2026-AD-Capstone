@@ -89,7 +89,7 @@ def main():
     report['residual_speed_trial'] = bool(a.residual_speed_trial)
     report['current_lane_bounds_trial'] = bool(a.current_lane_bounds_trial)
     if a.current_lane_bounds_trial:
-        report['current_lane_bounds_trial_sha256'] = file_hash(ROOT/'scripts/diagnostics/sac_keep_progress_trial.py')
+        report['current_lane_bounds_trial_sha256'] = file_hash(ROOT/'src/autonav/evaluation/sac/keep_progress_trial.py')
     if a.residual_speed_trial:
         report['residual_speed_trial_source'] = 'src/autonav/planning/references/sac_residual_speed.py'
         report['residual_speed_trial_sha256'] = file_hash(ROOT/report['residual_speed_trial_source'])
@@ -104,7 +104,7 @@ def main():
                 policy = Policy(state.actor, config['seed'], deterministic=True)
                 selector = command_selector(read_json(ROOT/config['selector_configuration']))
                 if a.current_lane_bounds_trial:
-                    from scripts.diagnostics.sac_keep_progress_trial import install_current_lane_bounds
+                    from autonav.evaluation.sac.keep_progress_trial import install_current_lane_bounds
                     selector.restart = install_current_lane_bounds(selector.restart)
                 if a.residual_speed_trial:
                     from autonav.planning.references.sac_residual_speed import ResidualSpeedBudget

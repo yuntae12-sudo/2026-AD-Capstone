@@ -21,7 +21,7 @@ from autonav.planning.sac.policy import proposal_from_action
 from tests.five_behavior.scenes import scene
 
 
-CONFIG = Path('configs/experiments/sac_five_behavior_preppo_candidate_20261202.json')
+CONFIG = Path('configs/evaluation/ppo_sac.json')
 
 
 def plain(value, episode_uid):

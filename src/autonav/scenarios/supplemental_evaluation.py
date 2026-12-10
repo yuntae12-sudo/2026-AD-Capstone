@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-REGISTRY=repository_root()/'configs/datasets/sac_supplemental_evaluation_v1.json'
+REGISTRY=repository_root()/'data/manifests/supplemental_evaluation_registry.json'
 VERSION='split_v2_with_official_eval_v1'
 
 

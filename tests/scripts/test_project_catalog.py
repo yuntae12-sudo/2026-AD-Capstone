@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from scripts import project_catalog as catalog
+from autonav import catalog
 from scripts import __main__ as commands
 
 
@@ -102,3 +102,37 @@ def test_curated_repository_artifacts_and_inventory_cover_all_configs():
     assert {c['path'] for c in inventory['configurations']}==expected
     for config in inventory['configurations']:
         assert hashlib.sha256((root/config['path']).read_bytes()).hexdigest()==config['sha256']
+
+
+def test_git_artifacts_verify_immutable_bytes_without_recreating_retired_config(tmp_path):
+    data=fixture(tmp_path)
+    subprocess.run(['git','init','-q',str(tmp_path)],check=True)
+    subprocess.run(['git','-C',str(tmp_path),'add','configs/example.json'],check=True)
+    subprocess.run(['git','-C',str(tmp_path),'-c','user.name=Test','-c','user.email=test@example.invalid',
+                    'commit','-qm','frozen config'],check=True)
+    commit=subprocess.check_output(['git','-C',str(tmp_path),'rev-parse','HEAD'],text=True).strip()
+    artifact=data['records'][0]['artifacts'][0]
+    artifact.update(storage='git',source_commit=commit)
+    (tmp_path/'configs/example.json').unlink()
+    records=[dict(data['records'][0],artifacts=[artifact])]
+    assert catalog.verify(tmp_path,records)['status']=='FILES_VERIFIED'
+    assert not (tmp_path/'configs/example.json').exists()
+    artifact['sha256']='0'*64
+    assert catalog.verify(tmp_path,records)['status']=='FAILED'
+
+
+def test_current_configuration_is_separate_from_historical_artifact_bytes(tmp_path):
+    data = fixture(tmp_path)
+    data['records'][0]['runtime'] = dict(configuration='configs/current.json')
+    data['records'][0]['artifacts'][0]['path'] = 'configs/retired.json'
+    configs = [dict(path='configs/current.json', configuration_references=['configs/environment.json']),
+               dict(path='configs/environment.json', configuration_references=[]),
+               dict(path='configs/optional.json', configuration_references=[])]
+    (tmp_path/'experiments/inventory.json').write_text(json.dumps(dict(configurations=configs, scripts=[])))
+    selected = catalog.current_inventory(tmp_path, data)
+    assert {c['path'] for c in selected['configurations']} == {'configs/current.json', 'configs/environment.json'}
+    (tmp_path/'experiments/catalog.json').write_text(json.dumps(data))
+    assert catalog.summary(tmp_path)['evaluation_configuration'] == 'configs/current.json'
+    data['records'][0]['runtime']['configuration'] = 'configs/missing.json'
+    with pytest.raises(ValueError, match='current configuration missing'):
+        catalog.current_inventory(tmp_path, data)

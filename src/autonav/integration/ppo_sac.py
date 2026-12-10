@@ -46,6 +46,14 @@ class PPOSACBridge:
             receipt, boundary = e.select(action, boundary.token)
             if not receipt.accepted:
                 return HandoffStep(boundary=boundary, receipt=receipt)
+        return self.execute(boundary, receipt=receipt)
+
+    def execute(self, boundary, *, receipt=None):
+        """Execute an already selected command, without another policy sample."""
+        e = self.environment
+        e._require(boundary.token)
+        if boundary.terminated or boundary.truncated:
+            raise ContractError('reset before stepping a terminated episode')
         if not boundary.needs_sac_action:
             result, next_boundary = e.step_forced(boundary.token)
             return HandoffStep(boundary=next_boundary, receipt=receipt, result=result)

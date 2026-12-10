@@ -12,20 +12,23 @@
     {
       "role": "configuration",
       "path": "configs/experiments/sac_five_behavior_preppo_candidate_20261202.json",
-      "storage": "repository",
-      "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea"
+      "storage": "git",
+      "sha256": "321ca8194f647c6b5f2c2cc46919ed1cabc6dd7e4f21b3e726fade4966dcf3ea",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
     },
     {
       "role": "environment_configuration",
       "path": "configs/experiments/sac_five_behavior_ordered_follow_20261201.json",
-      "storage": "repository",
-      "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c"
+      "storage": "git",
+      "sha256": "4ce758f3ebc26692fdcaf17d6f3dadc988ddef4445594307148f1549a7a9b40c",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
     },
     {
       "role": "selector_configuration",
       "path": "configs/experiments/sac_fan_keep_avoid_safety_compare_20261202.json",
-      "storage": "repository",
-      "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926"
+      "storage": "git",
+      "sha256": "f63ea0b8e72034c8587d0911227bc8f8d3285503f2a267b3edb2d228c0444926",
+      "source_commit": "759a421b4cb02ccf593f548038dd93c1811e7991"
     }
   ],
   "model": [

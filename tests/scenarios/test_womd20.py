@@ -10,7 +10,7 @@ import tensorflow as tf
 
 from scripts.dataset.prepare_womd20 import replay
 from autonav.scenarios.vendor.waymo_open_dataset.protos import scenario_pb2
-from autonav.scenarios.womd20 import scenario_to_waymax, validate_scenario
+from autonav.scenarios.womd20 import scenario_to_waymax, validate_scenario, iter_scenario_protobufs
 from autonav.scenarios.womd20_index import scan_index
 
 
@@ -154,3 +154,40 @@ def test_index_reports_crc_corruption_and_rejects_different_root(tmp_path):
     other.mkdir()
     with pytest.raises(ValueError, match="root mismatch"):
         scan_index(other, output, limit_shards=1)
+
+
+def test_tfexample_cannot_masquerade_as_topology_source():
+    with pytest.raises(ValueError, match="do not contain entry_lanes"):
+        next(iter_scenario_protobufs(["training_tfexample.tfrecord-00000-of-01000"]))
+
+
+def test_iter_scenario_protobufs_preserves_gcs_uri_double_slash():
+    """Regression: ``pathlib.Path("gs://bucket/x")`` silently collapses
+    to ``gs:/bucket/x`` (single slash), which TensorFlow's GCS
+    filesystem then reports as NotFoundError -- this broke every
+    remote-shard read while never surfacing on a local path. The path
+    must reach ``tf.data.TFRecordDataset`` as the exact string given."""
+
+    import autonav.scenarios.womd20 as loader
+
+    captured = []
+
+    class _FakeDataset:
+        def __init__(self, path):
+            captured.append(path)
+
+        def __iter__(self):
+            return iter(())
+
+    original = loader.tf if hasattr(loader, "tf") else None
+    import tensorflow as tf
+
+    real_ctor = tf.data.TFRecordDataset
+    tf.data.TFRecordDataset = _FakeDataset
+    try:
+        gcs_uri = "gs://waymo_open_dataset_motion_v_1_3_1/uncompressed/scenario/training/training.tfrecord-00500-of-01000"
+        list(loader.iter_scenario_protobufs([gcs_uri]))
+    finally:
+        tf.data.TFRecordDataset = real_ctor
+
+    assert captured == [gcs_uri]

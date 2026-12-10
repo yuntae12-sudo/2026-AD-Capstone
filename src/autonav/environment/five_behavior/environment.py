@@ -19,7 +19,7 @@ from autonav.scenarios.road_geometry import box, project, sample, wrap
 from autonav.environment.five_behavior.geometry import LaneChangeCorridor, choose_avoid, surrounding_sectors
 from autonav.environment.five_behavior.routes import mapped_route, merge_join, control_lane_ids
 
-DEFAULT_CONFIG = repository_root() / 'configs/experiments/sac_five_behavior_v1.json'
+DEFAULT_CONFIG = repository_root() / 'configs/environment/five_behavior_base.json'
 
 
 class FiveBehaviorEnvironment(SACPlanningEnvironment):

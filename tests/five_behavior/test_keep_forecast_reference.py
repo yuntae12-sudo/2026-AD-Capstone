@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from autonav.contracts.planning import Maneuver
 from autonav.contracts.control import Ego, PDMemory
-from autonav.planning.references.sac_keep_forecast_reference import KeepForecastReference
-from autonav.planning.references.sac_predictive_avoid_reference import MapBoundedAvoidReference
+from autonav.planning.references.command_reference import CommandReference
+from autonav.planning.references import longitudinal
 from autonav.planning.references.sac_current_lane_progress import CurrentRouteView
 from autonav.planning.references.sac_predictive_progress import target_lane_progress_envelope
 
@@ -19,7 +19,7 @@ def environment(remaining=30.):
 
 
 def test_same_forecast_bounds_are_satisfied_without_changing_objective():
-    e=environment();ref=KeepForecastReference(None);ref.continuing=lambda _:False
+    e=environment();ref=CommandReference(None);ref.continuing=lambda _:False
     result=ref.make_distances(e,5.,0.,5.,5.,30.,16.)
     bounds=target_lane_progress_envelope(CurrentRouteView(e),30.)
     assert result is not None
@@ -29,19 +29,17 @@ def test_same_forecast_bounds_are_satisfied_without_changing_objective():
 
 
 def test_impossible_rear_and_map_constraints_stay_infeasible():
-    e=environment(10.);ref=KeepForecastReference(None);ref.continuing=lambda _:False
+    e=environment(10.);ref=CommandReference(None);ref.continuing=lambda _:False
     assert ref.make_distances(e,5.,0.,5.,5.,10.,16.) is None
     assert ref.keep_forecast_bounds['feasible'] is False
 
 
-@pytest.mark.parametrize('mode,continuing,no_rear',[
-    (Maneuver.FOLLOW,False,False),(Maneuver.STOP,False,False),
-    (Maneuver.AVOID,False,False),(Maneuver.MERGE,False,False),
-    (Maneuver.KEEP,True,False),(Maneuver.KEEP,False,True)])
-def test_other_modes_post_lateral_and_no_rear_preserve_existing_generator(monkeypatch,mode,continuing,no_rear):
-    e=environment();e.command.draft.maneuver=mode
-    if no_rear:e._check_objects=lambda:[]
-    ref=KeepForecastReference(None);ref.continuing=lambda _:continuing
+def test_follow_keeps_ordinary_profile_without_adding_keep_rear_constraints(monkeypatch):
+    e=environment();e.command.draft.maneuver=Maneuver.FOLLOW
+    ref=CommandReference(None);ref.continuing=lambda _:False
+    ref.near_end_restart=lambda _:False
+    ref.keep_forecast_bounds=dict(active=False)
     sentinel=object()
-    monkeypatch.setattr(MapBoundedAvoidReference,'make_distances',lambda *args:sentinel)
+    monkeypatch.setattr(longitudinal,'pd_profile',lambda *args,**kw:sentinel)
     assert ref.make_distances(e,5.,0.,5.,5.,30.,16.) is sentinel
+    assert ref.keep_forecast_bounds == dict(active=False)

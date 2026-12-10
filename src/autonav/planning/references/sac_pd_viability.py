@@ -26,8 +26,8 @@ def enabled():
     return _audit.get() is not None
 
 
-def refine_static_profile(profile, parameters):
-    from autonav.planning.references.longitudinal import pd_bounded_profile, pd_response_matrices
+def refine_static_profile(profile, parameters, *, pd_bounded_profile, pd_response_matrices):
+    """Use the caller's solver while keeping this constraint independent of its caller."""
     history=_audit.get()
     if history is None:return profile
     p=parameters

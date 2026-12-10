@@ -8,8 +8,7 @@ from autonav.contracts.control import Ego
 from autonav.planning.trajectory import Trajectory
 from autonav.safety.trajectory import _reference_kinematics
 from autonav.planning.references.longitudinal import pd_profile
-from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
-from autonav.planning.references.sac_pd_reference_v7 import HorizonResidualReference
+from autonav.planning.references.command_reference import CommandReference
 
 
 def trajectory(points,velocity,acceleration,yaw=0.):
@@ -40,18 +39,15 @@ def test_uniform_residual_gain_avoids_braking_gain_derivative_violation():
     e=NS(ego=ego,command=NS(draft=NS(maneuver=Maneuver.STOP)))
     forward=ego.velocity/ego.speed;normal=np.array([-forward[1],forward[0]])
     points=np.array(data['points']);speeds=np.array(data['speeds']);residual=np.array(data['residual'])
-    curves=[points+ref.residual_offset(e,speeds,residual,forward,normal)
-            for ref in (StopArrivalReference(None),HorizonResidualReference(None))]
-    old,new=[_reference_kinematics(trajectory(p,ego.velocity,ego.acceleration,ego.yaw),0) for p in curves]
-    assert not old.valid and 'curvature_rate' in old.violations
-    assert isinstance(new,tuple)
-    tr=trajectory(curves[1],ego.velocity,ego.acceleration,ego.yaw)
+    shaped=points+CommandReference(None).residual_offset(e,speeds,residual,forward,normal)
+    tr=trajectory(shaped,ego.velocity,ego.acceleration,ego.yaw)
+    assert isinstance(_reference_kinematics(tr,0),tuple)
     np.testing.assert_allclose(tr.evaluate(0.,1),ego.velocity,atol=1e-12)
     np.testing.assert_allclose(tr.evaluate(0.,2),ego.acceleration,atol=1e-12)
 
 
 def test_stop_objective_approaches_goal_without_relaxing_tolerance():
-    from autonav.planning.references.sac_pd_reference_v8 import StopApproachReference
+    from autonav.planning.references.command_reference import CommandReference
     from tests.five_behavior.test_obstruction_binding import context
     from dataclasses import replace
     e,_=context();e.ego=replace(e.ego,velocity=np.array([.585,0.]))
@@ -59,7 +55,7 @@ def test_stop_objective_approaches_goal_without_relaxing_tolerance():
     e.command.draft.maneuver=Maneuver.STOP
     e.command.draft.target_pose_world=np.array([12.374,0.,0.])
     e.settings.update(stop_position_tolerance_m=1.,stop_comfort_decel_mps2=2.)
-    ref=StopApproachReference(None)
+    ref=CommandReference(None)
     assert .585<ref.desired_speed(e,1.88,.376)<np.sqrt(2*.8*1.88)
     e.command.draft.target_pose_world=np.array([10.59,0.,0.])
     assert ref.desired_speed(e,.29,.1)==0.
@@ -69,22 +65,22 @@ def test_stop_objective_approaches_goal_without_relaxing_tolerance():
 def test_slow_keep_can_reach_mapped_goal_but_fast_and_stop_reserves_stay():
     from dataclasses import replace
     from tests.five_behavior.test_obstruction_binding import context
-    from autonav.planning.references.sac_pd_reference_v9 import EarlyStopReference
-    from autonav.planning.references.sac_pd_reference_v10 import MapEndRestartReference
+    from autonav.planning.references.command_reference import CommandReference
+    from autonav.planning.references.command_reference import CommandReference
     e,_=context();e._check_objects=lambda:[]
     e.ego=replace(e.ego,position=np.array([97.,0.]),velocity=np.zeros(2))
     e.route=replace(e.route,goal_s=97.8)
     e.command.draft.maneuver=Maneuver.KEEP
-    old,new=EarlyStopReference(None),MapEndRestartReference(None)
-    assert e.route.length-e.ego.length/2-old.map_end_reserve(e)<e.route.goal_s
+    new=CommandReference(None)
+    assert e.route.length-e.ego.length/2-1.05<e.route.goal_s
     assert e.route.length-e.ego.length/2-new.map_end_reserve(e)>e.route.goal_s
     assert new.desired_speed(e,.85,0.)==.5
     e.route=replace(e.route,goal_s=np.float64(97.8))
     assert isinstance(new.near_end_restart(e),bool)
     e.ego=replace(e.ego,velocity=np.array([2.,0.]))
-    assert new.map_end_reserve(e)==old.map_end_reserve(e)
+    assert new.map_end_reserve(e)==1.05
     e.ego=replace(e.ego,velocity=np.zeros(2));e.command.draft.maneuver=Maneuver.STOP
-    assert new.map_end_reserve(e)==old.map_end_reserve(e)
+    assert new.map_end_reserve(e)==1.05
 
 
 def test_distance_bound_includes_actual_pd_travel_not_only_reference_points():
@@ -149,12 +145,12 @@ def test_approaching_stop_bounds_pd_with_existing_braking_memory():
 def test_stop_goal_settles_without_accelerating_out_of_dwell_or_leaking_commands():
     from dataclasses import replace
     from tests.five_behavior.test_obstruction_binding import context
-    from autonav.planning.references.sac_pd_reference_v14 import StopSettlingReference
+    from autonav.planning.references.command_reference import CommandReference
     e,_=context();e._check_objects=lambda:[];e.episode_uid='stop-test';e.command.command_id=2
     e.command.draft.maneuver=Maneuver.STOP;e.command.draft.target_pose_world=np.array([10.99,0.,0.])
     e.settings.update(stop_position_tolerance_m=1.,stop_speed_tolerance_mps=.2,stop_comfort_decel_mps2=2.)
     e.ego=replace(e.ego,velocity=np.array([.09,0.]))
-    ref=StopSettlingReference(None)
+    ref=CommandReference(None)
     assert ref.desired_speed(e,.69,.3)==0.
     # Preserve the STOP objective even if controller transients raise speed.
     e.ego=replace(e.ego,velocity=np.array([.25,0.]))

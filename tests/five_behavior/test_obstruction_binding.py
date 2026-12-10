@@ -14,6 +14,8 @@ def context():
     objects={}
     e=NS(ego=ego,route=route,_objects=lambda:objects,
          command=NS(draft=NS(desired_speed_mps=10.)),settings=dict(prediction_horizon_s=3.,prediction_step_s=.1,stop_speed_tolerance_mps=.2))
+    e.episode_uid='stop-fixture';e.command.command_id=1;e.stop_reasons={'traffic'}
+    e._map_stops=lambda:[];e._check_objects=lambda:list(objects.values())
     return e,objects
 
 
@@ -65,11 +67,11 @@ def test_finite_map_pass_space_is_required_without_extrapolation():
 
 
 def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
-    from autonav.planning.references.sac_pd_reference_v5 import GoalAwareReference
+    from autonav.planning.references.command_reference import CommandReference
     e,_=context();e.command.draft.maneuver=Maneuver.STOP
     e.command.draft.target_pose_world=np.array([11.,0.,0.])
     e.settings.update(stop_comfort_decel_mps2=2.,stop_position_tolerance_m=1.)
-    r=GoalAwareReference(None)
+    r=CommandReference(None)
     assert r.desired_speed(e,.7,10.)<1.1
     e.ego=replace(e.ego,position=np.array([10.5,0.]))
     assert r.desired_speed(e,.2,10.)==0.
@@ -77,16 +79,16 @@ def test_stop_objective_reacts_to_fixed_goal_before_profile_runs_out_of_space():
 
 def test_stop_arrival_conditions_residual_without_falsifying_measured_anchor():
     from autonav.planning.references.longitudinal import pd_profile
-    from autonav.planning.references.sac_pd_reference_v6 import StopArrivalReference
+    from autonav.planning.references.command_reference import CommandReference
     from autonav.planning.trajectory import Trajectory
     # Recorded failure geometry, translated to local coordinates: nonzero
     # measured lateral acceleration must not be replaced with a fake zero.
     ego=Ego(np.zeros(2),np.array([-.04167633,-1.46248186]),
             np.array([.04179895,1.25255108]),True,-1.59515393,5.286,2.332)
-    e=NS(ego=ego,command=NS(draft=NS(maneuver=Maneuver.STOP)))
+    e,_=context();e.ego=ego;e.command.draft.maneuver=Maneuver.STOP;e.command.draft.target_pose_world=np.array([10.,0.,0.])
     f=ego.velocity/ego.speed;n=np.array([-f[1],f[0]])
     d=pd_profile(ego.speed,float(ego.acceleration@f),0.,1.26799882,1.76207524)
-    ref=StopArrivalReference(None);points,speeds=ref.make_points(e,d)
+    ref=CommandReference(None);points,speeds=ref.make_points(e,d)
     residual=np.outer(np.sin(np.arange(1,31)*.2)*.0004,n)
     points+=ref.residual_offset(e,speeds,residual,f,n)
     tr=Trajectory(NS(generated_tick=0,anchor_world_xy=ego.position,anchor_yaw=ego.yaw,

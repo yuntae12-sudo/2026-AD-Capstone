@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from scripts.diagnostics.sac_goal_retention_sampling import draw_indices, goal_terminal_indices, sample_recent
+from autonav.evaluation.sac.goal_retention_sampling import draw_indices, goal_terminal_indices, sample_recent
 
 
 def test_goal_band_requires_a_real_terminal_not_budget_bootstrap():

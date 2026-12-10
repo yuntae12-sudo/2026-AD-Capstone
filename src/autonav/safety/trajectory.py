@@ -6,7 +6,28 @@ from autonav.control.vehicle_model import advance
 from autonav.scenarios.road_geometry import box, overlaps, wrap
 from autonav.safety.types import CheckResult
 from dataclasses import replace
+from contextlib import contextmanager
+from contextvars import ContextVar
 import numpy as np
+
+_minimum_sweep_interval = ContextVar('minimum_sweep_interval', default=0.002)
+
+
+@contextmanager
+def sweep_resolution_trial(minimum_interval_s=0.001):
+    """Explicit comparison only; leave all geometric/physical limits intact.
+
+    The default checker still rejects requirements below 2 ms. This scope
+    permits evaluating the same required samples down to 1 ms, never clamps
+    a required interval to a coarser supported value.
+    """
+    if minimum_interval_s not in (0.001,0.002):
+        raise ValueError('supported sweep comparison limits are 0.001 and 0.002 s')
+    token=_minimum_sweep_interval.set(minimum_interval_s)
+    try:
+        yield
+    finally:
+        _minimum_sweep_interval.reset(token)
 
 
 class SceneObjects:
@@ -148,9 +169,9 @@ def _reference_kinematics(trajectory, tick, max_other_speed=0.0):
         estimated_ego_max_speed_mps=max_speed,
         estimated_other_max_speed_mps=max_other,
         required_interval_s=float(interval),
-        minimum_supported_interval_s=0.002,
+        minimum_supported_interval_s=_minimum_sweep_interval.get(),
     )
-    if interval < 0.002 - 1e-12:
+    if interval < _minimum_sweep_interval.get() - 1e-12:
         return CheckResult(False, "UNRESOLVED_SWEEP", sweep_diagnostics=sweep_diagnostics)
     times = np.linspace(
         now, trajectory.end, int(np.ceil((trajectory.end - now) / interval)) + 1
